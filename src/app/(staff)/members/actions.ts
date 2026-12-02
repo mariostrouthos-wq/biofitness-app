@@ -1,0 +1,144 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { requireAdmin, requireStaff } from "@/lib/auth";
+import { dbMessage, fail } from "@/lib/actions";
+import { addDays, num, str, today } from "@/lib/format";
+
+function memberFields(fd: FormData) {
+  return {
+    full_name: str(fd, "full_name"),
+    email: str(fd, "email")?.toLowerCase() ?? null,
+    phone: str(fd, "phone"),
+    birth_date: str(fd, "birth_date"),
+    trainer_id: str(fd, "trainer_id"),
+    notes: str(fd, "notes"),
+    telegram_chat_id: str(fd, "telegram_chat_id"),
+    viber_user_id: str(fd, "viber_user_id"),
+    messages_opt_out: fd.get("messages_opt_out") === "on",
+  };
+}
+
+export async function createMember(fd: FormData) {
+  const { supabase } = await requireStaff();
+  const fields = memberFields(fd);
+  if (!fields.full_name) fail("/members/new", "Το ονοματεπώνυμο είναι υποχρεωτικό.");
+  const { data, error } = await supabase.from("members").insert(fields).select("id").single();
+  if (error) fail("/members/new", dbMessage(error));
+  revalidatePath("/members");
+  redirect(`/members/${data.id}`);
+}
+
+export async function updateMember(id: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const fields = memberFields(fd);
+  if (!fields.full_name) fail(`/members/${id}`, "Το ονοματεπώνυμο είναι υποχρεωτικό.");
+  const status = str(fd, "status") === "inactive" ? "inactive" : "active";
+  const { error } = await supabase.from("members").update({ ...fields, status }).eq("id", id);
+  if (error) fail(`/members/${id}`, dbMessage(error));
+  revalidatePath(`/members/${id}`);
+  redirect(`/members/${id}?saved=1`);
+}
+
+export async function addMembership(memberId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const packageId = str(fd, "package_id");
+  if (!packageId) fail(back, "Επιλέξτε πακέτο.");
+  const { data: pkg, error: pkgErr } = await supabase
+    .from("packages")
+    .select("price, duration_days, session_count")
+    .eq("id", packageId)
+    .single();
+  if (pkgErr) fail(back, dbMessage(pkgErr));
+  const starts = str(fd, "starts_on") ?? today();
+  const price = num(fd, "price") ?? Number(pkg.price);
+  const { error } = await supabase.from("memberships").insert({
+    member_id: memberId,
+    package_id: packageId,
+    starts_on: starts,
+    ends_on: pkg.duration_days ? addDays(starts, pkg.duration_days - 1) : null,
+    sessions_left: pkg.session_count,
+    price,
+  });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}
+
+export async function addPayment(memberId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const amount = num(fd, "amount");
+  if (!amount || amount <= 0) fail(back, "Το ποσό πρέπει να είναι μεγαλύτερο από 0.");
+  const method = str(fd, "method");
+  const { error } = await supabase.from("payments").insert({
+    member_id: memberId,
+    membership_id: str(fd, "membership_id"),
+    amount,
+    method: method === "card" || method === "bank" ? method : "cash",
+    paid_on: str(fd, "paid_on") ?? today(),
+    note: str(fd, "note"),
+  });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}
+
+export async function deletePayment(memberId: string, paymentId: string) {
+  const { supabase } = await requireAdmin();
+  const { error } = await supabase.from("payments").delete().eq("id", paymentId);
+  if (error) fail(`/members/${memberId}`, dbMessage(error));
+  revalidatePath(`/members/${memberId}`);
+}
+
+export async function checkIn(memberId: string) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const { error } = await supabase.from("attendance").insert({ member_id: memberId });
+  if (error) fail(back, dbMessage(error));
+  // Session packages: use up one session from the newest active membership that has sessions left
+  const { data: ms } = await supabase
+    .from("memberships")
+    .select("id, sessions_left")
+    .eq("member_id", memberId)
+    .gt("sessions_left", 0)
+    .or(`ends_on.is.null,ends_on.gte.${today()}`)
+    .order("starts_on", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (ms) await supabase.from("memberships").update({ sessions_left: ms.sessions_left - 1 }).eq("id", ms.id);
+  revalidatePath(back);
+  redirect(`${back}?checkedin=1`);
+}
+
+export async function addMeasurement(memberId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const { error } = await supabase.from("measurements").insert({
+    member_id: memberId,
+    measured_on: str(fd, "measured_on") ?? today(),
+    weight_kg: num(fd, "weight_kg"),
+    body_fat_pct: num(fd, "body_fat_pct"),
+    waist_cm: num(fd, "waist_cm"),
+    chest_cm: num(fd, "chest_cm"),
+    hips_cm: num(fd, "hips_cm"),
+    note: str(fd, "note"),
+  });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}
+
+/** Copies a template program (days and exercises) into a personal program for this member. */
+export async function assignProgram(memberId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const templateId = str(fd, "program_id");
+  if (!templateId) fail(back, "Επιλέξτε πρόγραμμα.");
+  const { data, error } = await supabase.rpc("assign_program", { template_id: templateId, target_member: memberId });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(`/programs/${data}`);
+}

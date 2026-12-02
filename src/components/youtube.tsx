@@ -1,0 +1,26 @@
+import { youtubeId } from "@/lib/youtube";
+
+export function YouTubeEmbed({ url, title }: { url: string | null; title: string }) {
+  const id = youtubeId(url);
+  if (!id) return null;
+  return (
+    <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+      <iframe
+        className="h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${id}`}
+        title={title}
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
+export function YouTubeThumb({ url, title }: { url: string | null; title: string }) {
+  const id = youtubeId(url);
+  if (!id) return <div className="flex aspect-video items-center justify-center rounded-lg bg-zinc-100 text-xs text-zinc-400 dark:bg-zinc-800">Χωρίς βίντεο</div>;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt={title} className="aspect-video w-full rounded-lg object-cover" loading="lazy" />
+  );
+}

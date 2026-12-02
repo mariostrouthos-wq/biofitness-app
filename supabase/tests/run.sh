@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs the SQL tests against a scratch Postgres (no Supabase needed).
+# Usage: PGHOST=/tmp PGPORT=5433 PGUSER=postgres supabase/tests/run.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+DB=biofitness_test_$$
+psql -q -c "create database $DB"
+trap 'psql -q -c "drop database $DB"' EXIT
+args=(-d "$DB" -v ON_ERROR_STOP=1 -q -f tests/auth_stub.sql)
+for f in migrations/*.sql; do args+=(-f "$f"); done
+args+=(-f tests/rls_test.sql -f tests/messaging_test.sql)
+psql "${args[@]}"
