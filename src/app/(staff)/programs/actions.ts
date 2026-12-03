@@ -75,3 +75,66 @@ export async function removeProgramExercise(programId: string, rowId: string) {
   if (error) fail(`/programs/${programId}`, dbMessage(error));
   revalidatePath(`/programs/${programId}`);
 }
+
+export async function updateProgramInfo(programId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const name = str(fd, "name");
+  if (!name) fail(back, "Δώστε όνομα στο πρόγραμμα.");
+  const level = str(fd, "level");
+  const { error } = await supabase
+    .from("programs")
+    .update({
+      name,
+      description: str(fd, "description"),
+      level: level && ["beginner", "intermediate", "advanced"].includes(level) ? level : null,
+      goal: str(fd, "goal"),
+      sport: str(fd, "sport"),
+      condition: str(fd, "condition"),
+      days_per_week: num(fd, "days_per_week"),
+      duration_weeks: num(fd, "duration_weeks"),
+      notes: str(fd, "notes"),
+    })
+    .eq("id", programId);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  revalidatePath("/programs");
+  redirect(back);
+}
+
+/** Copies a program (e.g. a ready-made one) into a new template the staff can change freely. */
+export async function duplicateProgram(programId: string) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const { data: src } = await supabase
+    .from("programs")
+    .select("name, description, level, goal, sport, condition, days_per_week, duration_weeks, notes, program_days(week, day, title, program_exercises(exercise_id, position, sets, reps, rest_seconds, note))")
+    .eq("id", programId)
+    .single();
+  if (!src) fail(back, "Το πρόγραμμα δεν βρέθηκε.");
+  const { program_days, ...info } = src as typeof src & {
+    program_days: { week: number; day: number; title: string | null; program_exercises: Record<string, unknown>[] }[];
+  };
+  const { data: copy, error } = await supabase
+    .from("programs")
+    .insert({ ...info, name: `${info.name} (αντίγραφο)`, is_template: true })
+    .select("id")
+    .single();
+  if (error || !copy) fail(back, error ? dbMessage(error) : "Αποτυχία αντιγραφής.");
+  for (const d of program_days) {
+    const { data: day, error: dayError } = await supabase
+      .from("program_days")
+      .insert({ program_id: copy.id, week: d.week, day: d.day, title: d.title })
+      .select("id")
+      .single();
+    if (dayError || !day) fail(`/programs/${copy.id}`, dayError ? dbMessage(dayError) : "Αποτυχία αντιγραφής ημέρας.");
+    if (d.program_exercises.length) {
+      const { error: exError } = await supabase
+        .from("program_exercises")
+        .insert(d.program_exercises.map((r) => ({ ...r, program_day_id: day.id })));
+      if (exError) fail(`/programs/${copy.id}`, dbMessage(exError));
+    }
+  }
+  revalidatePath("/programs");
+  redirect(`/programs/${copy.id}`);
+}

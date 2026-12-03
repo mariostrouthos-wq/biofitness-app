@@ -12,13 +12,24 @@ function fields(fd: FormData, back: string) {
   const youtube_url = str(fd, "youtube_url");
   if (!name) fail(back, "Το όνομα της άσκησης είναι υποχρεωτικό.");
   if (youtube_url && !isYoutubeUrl(youtube_url)) fail(back, "Ο σύνδεσμος πρέπει να είναι βίντεο YouTube.");
-  return { name, youtube_url, muscle_group: str(fd, "muscle_group"), instructions: str(fd, "instructions") };
+  const level = str(fd, "level");
+  return {
+    name,
+    youtube_url,
+    name_en: str(fd, "name_en"),
+    muscle_group: str(fd, "muscle_group"),
+    secondary_muscles: (str(fd, "secondary_muscles") ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    equipment: str(fd, "equipment"),
+    level: level && ["beginner", "intermediate", "advanced"].includes(level) ? level : null,
+    category: str(fd, "category"),
+    instructions: str(fd, "instructions"),
+  };
 }
 
 export async function createExercise(fd: FormData) {
   const { supabase } = await requireStaff();
   const { error } = await supabase.from("exercises").insert(fields(fd, "/exercises"));
-  if (error) fail("/exercises", dbMessage(error));
+  if (error) fail("/exercises", error.code === "23505" ? "Υπάρχει ήδη άσκηση με αυτό το αγγλικό όνομα." : dbMessage(error));
   revalidatePath("/exercises");
   redirect("/exercises");
 }
