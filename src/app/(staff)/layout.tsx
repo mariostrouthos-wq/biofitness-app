@@ -11,6 +11,7 @@ const nav = [
   { href: "/programs", label: "Προγράμματα" },
   { href: "/packages", label: "Πακέτα" },
   { href: "/messages", label: "Μηνύματα" },
+  { href: "/reports", label: "Αναφορές" },
   { href: "/expenses", label: "Έξοδα" },
   { href: "/locations", label: "Καταστήματα" },
 ];
