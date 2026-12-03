@@ -28,6 +28,12 @@ CRM και προγράμματα προπόνησης για το BioFitness: �
 
 Όταν ένας πελάτης φτιάξει λογαριασμό με το ίδιο email που έχει η καρτέλα μέλους, συνδέεται αυτόματα με αυτήν.
 
+## Online
+
+- Η εφαρμογή ανεβαίνει αυτόματα στο Vercel σε κάθε αλλαγή του `main` (https://biofitness-app.vercel.app).
+- Στο Vercel > Settings > Environment Variables ορίζονται τα `NEXT_PUBLIC_SUPABASE_URL` και `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- Στο Supabase > Authentication > URL Configuration, το Site URL είναι η διεύθυνση του Vercel.
+
 ## Αυτόματα μηνύματα
 
 - Η βάση βάζει κάθε ώρα στην ουρά τα μηνύματα της ημέρας (`enqueue_due_messages`). Κάθε μήνυμα στέλνεται μία φορά.
