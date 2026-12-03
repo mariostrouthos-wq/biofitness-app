@@ -136,6 +136,7 @@ export function rowsToMembers(rows: string[][]): { members: ImportRow[]; skipped
   const members: ImportRow[] = [];
   let skipped = 0;
   const seen = new Set<string>();
+  const seenEmails = new Set<string>();
   for (const r of data) {
     const full = get(r, "full") || [get(r, "first"), get(r, "last")].filter(Boolean).join(" ");
     const rawEmail = get(r, "email").toLowerCase();
@@ -152,12 +153,19 @@ export function rowsToMembers(rows: string[][]): { members: ImportRow[]; skipped
       continue;
     }
     seen.add(key);
+    // Email must be unique per member (it links the client's login), so a shared family email stays on the first one
+    let ownEmail = email;
+    let shared = "";
+    if (email && seenEmails.has(email)) {
+      ownEmail = null;
+      shared = `Κοινό email με άλλο μέλος: ${email}`;
+    } else if (email) seenEmails.add(email);
     members.push({
       full_name: full.replace(/\s+/g, " ").trim(),
-      email,
+      email: ownEmail,
       phone,
       birth_date: toIsoDate(get(r, "birth")),
-      notes: extraNotes(get(r, "notes"), get(r, "code"), get(r, "balance"), get(r, "expiry")),
+      notes: [extraNotes(get(r, "notes"), get(r, "code"), get(r, "balance"), get(r, "expiry")), shared].filter(Boolean).join("\n") || null,
       address: get(r, "address") || null,
       card_number: /^0*$/.test(get(r, "card")) ? null : get(r, "card"),
     });

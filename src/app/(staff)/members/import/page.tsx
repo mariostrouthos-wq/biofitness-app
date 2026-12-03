@@ -39,6 +39,13 @@ async function importMembers(fd: FormData) {
     `${m.full_name.trim().toLowerCase()}|${m.email?.toLowerCase() ?? m.phone ?? ""}`;
   const known = new Set(existing?.map(keyOf));
   const fresh = members.filter((m) => !known.has(keyOf(m)));
+  const usedEmails = new Set(existing?.map((m) => m.email?.toLowerCase()).filter(Boolean));
+  for (const m of fresh) {
+    if (m.email && usedEmails.has(m.email)) {
+      m.notes = [m.notes, `Κοινό email με άλλο μέλος: ${m.email}`].filter(Boolean).join("\n");
+      m.email = null;
+    }
+  }
 
   if (fresh.length) {
     const { error } = await supabase.from("members").insert(fresh);
