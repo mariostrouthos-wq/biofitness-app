@@ -1,7 +1,4 @@
 -- Run after auth_stub.sql + migrations on a scratch database.
--- Supabase grants these by default; plain Postgres needs them for the test.
-grant all on all tables in schema public to authenticated;
-grant execute on all functions in schema public to authenticated;
 
 -- First user becomes admin, the rest clients
 insert into auth.users (id, email, raw_user_meta_data) values
