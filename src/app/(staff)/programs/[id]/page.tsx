@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
-import { Button, Card, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
-import { addDay, addProgramExercise, deleteDay, deleteProgram, removeProgramExercise } from "../actions";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
+import { Badge, goals, levelLabel, levels, muscleGroups } from "@/lib/library";
+import { addDay, addProgramExercise, deleteDay, deleteProgram, duplicateProgram, removeProgramExercise, updateProgramInfo } from "../actions";
 
 type Row = {
   id: string;
@@ -22,11 +23,17 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
   const { data: program } = await supabase
     .from("programs")
-    .select("id, name, description, is_template, members(id, full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, exercises(id, name, youtube_url)))")
+    .select("id, name, description, is_template, library_key, level, goal, sport, condition, days_per_week, duration_weeks, notes, members(id, full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, exercises(id, name, youtube_url)))")
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
-  const { data: exercises } = await supabase.from("exercises").select("id, name, muscle_group").order("name");
+  const { data: exercises } = await supabase.from("exercises").select("id, name, muscle_group").order("name").range(0, 4999);
+  const byGroup = new Map<string, { id: string; name: string }[]>();
+  for (const e of exercises ?? []) {
+    const g = e.muscle_group ?? "Άλλες";
+    byGroup.set(g, [...(byGroup.get(g) ?? []), e]);
+  }
+  const groupOrder = [...new Set([...muscleGroups, ...byGroup.keys()])].filter((g) => byGroup.has(g));
 
   const member = program.members as unknown as { id: string; full_name: string } | null;
   const days = (program.program_days as unknown as Day[]).sort((a, b) => a.week - b.week || a.day - b.day);
@@ -34,9 +41,30 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
   return (
     <>
-      <PageTitle action={<form action={deleteProgram.bind(null, id)}><Button variant="ghost" type="submit">Διαγραφή προγράμματος</Button></form>}>
+      <PageTitle
+        action={
+          <div className="flex gap-2">
+            <form action={duplicateProgram.bind(null, id)}><Button variant="ghost" type="submit">Αντίγραφο για προσαρμογή</Button></form>
+            <form action={deleteProgram.bind(null, id)}><Button variant="ghost" type="submit">Διαγραφή</Button></form>
+          </div>
+        }
+      >
         {program.name}
       </PageTitle>
+      <div className="-mt-3 mb-3 flex flex-wrap gap-1.5">
+        {levelLabel(program.level) && <Badge tone="sky">{levelLabel(program.level)}</Badge>}
+        {program.goal && <Badge tone="emerald">{program.goal}</Badge>}
+        {program.sport && <Badge>{program.sport}</Badge>}
+        {program.condition && <Badge tone="amber">{program.condition}</Badge>}
+        {program.days_per_week && <Badge>{program.days_per_week} φορές/εβδομάδα</Badge>}
+        {program.duration_weeks && <Badge>{program.duration_weeks} εβδομάδες</Badge>}
+      </div>
+      {program.description && <p className="mb-3 max-w-3xl text-sm text-zinc-700 dark:text-zinc-300">{program.description}</p>}
+      {program.notes && (
+        <p className="mb-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          ⚠️ {program.notes}
+        </p>
+      )}
       {member && (
         <p className="-mt-4 mb-4 text-sm text-zinc-600">
           Προσωπικό πρόγραμμα του <Link className="underline" href={`/members/${member.id}`}>{member.full_name}</Link>
@@ -75,7 +103,11 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
             <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-6 sm:items-end">
               <div className="sm:col-span-2">
                 <Select label="Άσκηση" name="exercise_id" required>
-                  {exercises?.map((e) => <option key={e.id} value={e.id}>{e.name}{e.muscle_group ? ` (${e.muscle_group})` : ""}</option>)}
+                  {groupOrder.map((g) => (
+                    <optgroup key={g} label={g}>
+                      {byGroup.get(g)!.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+                    </optgroup>
+                  ))}
                 </Select>
               </div>
               <Field label="Σετ" name="sets" type="number" min={1} defaultValue={3} />
@@ -97,6 +129,32 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
           </form>
         </Card>
       </div>
+
+      <details className="mt-4">
+        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">Στοιχεία προγράμματος</summary>
+        <div className="mt-3">
+          <Card>
+            <form action={updateProgramInfo.bind(null, id)} className="grid gap-3 sm:grid-cols-3">
+              <div className="sm:col-span-3"><Field label="Όνομα *" name="name" required defaultValue={program.name} /></div>
+              <Select label="Επίπεδο" name="level" defaultValue={program.level ?? ""}>
+                <option value="">—</option>
+                {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </Select>
+              <Select label="Στόχος" name="goal" defaultValue={program.goal ?? ""}>
+                <option value="">—</option>
+                {goals.map((g) => <option key={g}>{g}</option>)}
+              </Select>
+              <Field label="Άθλημα" name="sport" defaultValue={program.sport ?? ""} placeholder="π.χ. Ποδόσφαιρο" />
+              <Field label="Πάθηση / ομάδα" name="condition" defaultValue={program.condition ?? ""} placeholder="π.χ. Πόνος μέσης" />
+              <Field label="Φορές την εβδομάδα" name="days_per_week" type="number" min={1} max={7} defaultValue={program.days_per_week ?? ""} />
+              <Field label="Διάρκεια (εβδομάδες)" name="duration_weeks" type="number" min={1} defaultValue={program.duration_weeks ?? ""} />
+              <div className="sm:col-span-3"><TextArea label="Περιγραφή" name="description" rows={2} defaultValue={program.description ?? ""} /></div>
+              <div className="sm:col-span-3"><TextArea label="Σημειώσεις ασφαλείας" name="notes" rows={2} defaultValue={program.notes ?? ""} /></div>
+              <div><Button type="submit">Αποθήκευση</Button></div>
+            </form>
+          </Card>
+        </div>
+      </details>
     </>
   );
 }

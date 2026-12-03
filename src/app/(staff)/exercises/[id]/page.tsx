@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
+import { Badge, levelLabel, youtubeSearchUrl } from "@/lib/library";
 import { Button, Card, ErrorNote, PageTitle } from "@/components/ui";
 import { YouTubeEmbed } from "@/components/youtube";
+import { youtubeId } from "@/lib/youtube";
 import { deleteExercise, updateExercise } from "../actions";
 import { ExerciseForm } from "../exercise-form";
 
@@ -11,17 +14,50 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
   const { supabase } = await requireStaff();
   const { data: exercise } = await supabase.from("exercises").select("*").eq("id", id).maybeSingle();
   if (!exercise) notFound();
+  const { data: usedIn } = await supabase
+    .from("program_exercises")
+    .select("program_days!inner(programs!inner(id, name, is_template))")
+    .eq("exercise_id", id)
+    .limit(200);
+  const programs = new Map<string, string>();
+  for (const r of (usedIn ?? []) as unknown as { program_days: { programs: { id: string; name: string; is_template: boolean } } }[]) {
+    const p = r.program_days.programs;
+    if (p.is_template) programs.set(p.id, p.name);
+  }
 
   return (
     <>
       <PageTitle action={<form action={deleteExercise.bind(null, id)}><Button variant="ghost" type="submit">Διαγραφή</Button></form>}>
         {exercise.name}
       </PageTitle>
+      {exercise.name_en && <p className="-mt-4 mb-3 text-sm text-zinc-500">{exercise.name_en}</p>}
+      <div className="mb-4 flex flex-wrap gap-1.5">
+        {exercise.muscle_group && <Badge tone="emerald">{exercise.muscle_group}</Badge>}
+        {(exercise.secondary_muscles as string[] | null)?.map((m) => <Badge key={m}>{m}</Badge>)}
+        {exercise.equipment && <Badge>{exercise.equipment}</Badge>}
+        {levelLabel(exercise.level) && <Badge tone="sky">{levelLabel(exercise.level)}</Badge>}
+        {exercise.category && <Badge tone="amber">{exercise.category}</Badge>}
+      </div>
       <ErrorNote message={typeof error === "string" ? error : null} />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <YouTubeEmbed url={exercise.youtube_url} title={exercise.name} />
+          {!youtubeId(exercise.youtube_url) && (
+            <p className="text-sm text-zinc-500">
+              Δεν έχει μπει βίντεο ακόμα.{" "}
+              <a className="text-red-600 underline" href={youtubeSearchUrl(exercise.name, exercise.name_en)} target="_blank" rel="noreferrer">▶ Βρες βίντεο στο YouTube</a>
+              {" "}και επικόλλησε τον σύνδεσμο στη φόρμα.
+            </p>
+          )}
           {exercise.instructions && <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions}</p>}
+          {programs.size > 0 && (
+            <div className="mt-4 text-sm">
+              <p className="mb-1 text-zinc-500">Υπάρχει στα προγράμματα:</p>
+              <ul className="list-inside list-disc">
+                {[...programs].map(([pid, name]) => <li key={pid}><Link className="underline" href={`/programs/${pid}`}>{name}</Link></li>)}
+              </ul>
+            </div>
+          )}
         </Card>
         <Card title="Επεξεργασία"><ExerciseForm action={updateExercise.bind(null, id)} exercise={exercise} /></Card>
       </div>
