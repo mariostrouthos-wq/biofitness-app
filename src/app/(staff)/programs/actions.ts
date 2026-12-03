@@ -49,24 +49,75 @@ export async function deleteDay(programId: string, dayId: string) {
   revalidatePath(`/programs/${programId}`);
 }
 
+/** The prescription fields of one exercise in a program, as Trainerize offers them. */
+function prescription(fd: FormData) {
+  return {
+    sets: num(fd, "sets"),
+    reps: str(fd, "reps"),
+    duration: str(fd, "duration"),
+    distance: str(fd, "distance"),
+    load: str(fd, "load"),
+    tempo: str(fd, "tempo"),
+    rest_seconds: num(fd, "rest_seconds"),
+    superset: str(fd, "superset")?.toUpperCase() ?? null,
+    note: str(fd, "note"),
+  };
+}
+
 export async function addProgramExercise(programId: string, dayId: string, fd: FormData) {
   const { supabase } = await requireStaff();
   const back = `/programs/${programId}`;
   const exerciseId = str(fd, "exercise_id");
-  if (!exerciseId) fail(back, "Επιλέξτε άσκηση.");
-  const { count } = await supabase.from("program_exercises").select("id", { count: "exact", head: true }).eq("program_day_id", dayId);
+  if (!exerciseId) fail(back, "Επιλέξτε άσκηση από τη λίστα.");
+  const { data: lastRow } = await supabase
+    .from("program_exercises")
+    .select("position")
+    .eq("program_day_id", dayId)
+    .order("position", { ascending: false })
+    .limit(1)
+    .maybeSingle();
   const { error } = await supabase.from("program_exercises").insert({
     program_day_id: dayId,
     exercise_id: exerciseId,
-    position: count ?? 0,
-    sets: num(fd, "sets"),
-    reps: str(fd, "reps"),
-    rest_seconds: num(fd, "rest_seconds"),
-    note: str(fd, "note"),
+    position: (lastRow?.position ?? -1) + 1,
+    ...prescription(fd),
   });
   if (error) fail(back, dbMessage(error));
   revalidatePath(back);
   redirect(back);
+}
+
+export async function updateProgramExercise(programId: string, rowId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const { error } = await supabase.from("program_exercises").update(prescription(fd)).eq("id", rowId);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}
+
+/** Swaps an exercise with its neighbour in the same day (dir -1 = up, 1 = down). */
+export async function moveProgramExercise(programId: string, dayId: string, rowId: string, dir: number) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const { data: rows } = await supabase
+    .from("program_exercises")
+    .select("id, position")
+    .eq("program_day_id", dayId)
+    .order("position")
+    .order("id");
+  const list = rows ?? [];
+  const i = list.findIndex((r) => r.id === rowId);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  for (const [k, r] of list.entries()) {
+    if (r.position !== k) {
+      const { error } = await supabase.from("program_exercises").update({ position: k }).eq("id", r.id);
+      if (error) fail(back, dbMessage(error));
+    }
+  }
+  revalidatePath(back);
 }
 
 export async function removeProgramExercise(programId: string, rowId: string) {
@@ -108,7 +159,7 @@ export async function duplicateProgram(programId: string) {
   const back = `/programs/${programId}`;
   const { data: src } = await supabase
     .from("programs")
-    .select("name, description, level, goal, sport, condition, days_per_week, duration_weeks, notes, program_days(week, day, title, program_exercises(exercise_id, position, sets, reps, rest_seconds, note))")
+    .select("name, description, level, goal, sport, condition, days_per_week, duration_weeks, notes, program_days(week, day, title, program_exercises(exercise_id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset))")
     .eq("id", programId)
     .single();
   if (!src) fail(back, "Το πρόγραμμα δεν βρέθηκε.");
