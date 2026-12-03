@@ -71,7 +71,8 @@ const senders: Record<Msg["channel"], (m: Msg) => Promise<void>> = {
   async whatsapp(m) {
     need("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID");
     const trigger = m.message_rules?.trigger ?? "";
-    const tpl = WA_TEMPLATES[trigger];
+    // A message can name its own template (e.g. a test with Meta's "hello_world"); otherwise the rule's trigger decides.
+    const tpl = m.vars?.wa_template ? { name: m.vars.wa_template, params: [] as string[] } : WA_TEMPLATES[trigger];
     if (!tpl) throw new NotConfigured(`Δεν υπάρχει εγκεκριμένο πρότυπο WhatsApp για αυτή την αφορμή (${trigger || "χωρίς κανόνα"})`);
     // Template parameters can't hold new lines, tabs or more than 4 spaces in a row
     const text = (k: string) => String(m.vars?.[k] ?? "").replace(/\s+/g, " ").trim() || "-";
@@ -84,8 +85,10 @@ const senders: Record<Msg["channel"], (m: Msg) => Promise<void>> = {
         type: "template",
         template: {
           name: tpl.name,
-          language: { code: env("WHATSAPP_LANG") || "en" },
-          components: [{ type: "body", parameters: tpl.params.map((k) => ({ type: "text", text: text(k) })) }],
+          language: { code: m.vars?.wa_lang || env("WHATSAPP_LANG") || "en" },
+          ...(tpl.params.length
+            ? { components: [{ type: "body", parameters: tpl.params.map((k) => ({ type: "text", text: text(k) })) }] }
+            : {}),
         },
       }),
     }));
@@ -132,7 +135,7 @@ Deno.serve(async (req) => {
   if (error) return new Response(error.message, { status: 500 });
 
   const result = { sent: 0, failed: 0, skipped: 0 };
-  for (const m of (batch ?? []) as Msg[]) {
+  for (const m of (batch ?? []) as unknown as Msg[]) {
     try {
       await senders[m.channel](m);
       await db.from("message_outbox").update({ status: "sent", sent_at: new Date().toISOString(), error: null }).eq("id", m.id);
