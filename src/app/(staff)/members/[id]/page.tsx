@@ -4,6 +4,9 @@ import { requireStaff } from "@/lib/auth";
 import { today } from "@/lib/format";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea } from "@/components/ui";
 import { MemberForm } from "../member-form";
+import { WhatsAppComposer } from "../whatsapp-composer";
+import { appUrl } from "@/lib/app-url";
+import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
 import {
   addMeasurement,
@@ -45,6 +48,33 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
 
   const owed = Number(balance.data?.balance ?? 0);
   const current = memberships.data?.find((m) => !m.ends_on || m.ends_on >= today());
+
+  // WhatsApp: ready-made messages filled in with this member's details
+  const waNum = waNumber(member.phone);
+  const lastMembership = current ?? memberships.data?.[0];
+  const lastPackage = (lastMembership?.packages as unknown as { name: string } | null)?.name;
+  const waVars = {
+    name: firstName(member.full_name),
+    package: lastPackage,
+    endDate: waDate(lastMembership?.ends_on),
+    balance: euro(owed),
+    appUrl: await appUrl(),
+    email: member.email,
+  };
+  const waLabels: Record<WaTemplate, string> = {
+    free: t("Ελεύθερο μήνυμα"),
+    expiring: t("Λήξη συνδρομής"),
+    expired: t("Η συνδρομή έληξε"),
+    balance: t("Υπενθύμιση οφειλής"),
+    program: t("Νέο πρόγραμμα έτοιμο"),
+    invite: t("Πρόσκληση στην εφαρμογή"),
+    missed: t("Μας έλειψες"),
+    birthday: t("Χρόνια πολλά"),
+  };
+  const waMessages = Object.fromEntries(
+    (["el", "en"] as WaLang[]).map((l) => [l, Object.fromEntries(WA_TEMPLATES.map((k) => [k, waMessage(k, l, waVars)]))]),
+  ) as Record<WaLang, Record<WaTemplate, string>>;
+  const waInitial: WaTemplate = owed > 0 ? "balance" : !current && lastMembership ? "expired" : "free";
 
   return (
     <>
@@ -202,6 +232,25 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             ))}
             {!workouts.data?.length && <li className="text-zinc-500">{t("Δεν έχει καταγράψει προπόνηση ακόμα.")}</li>}
           </ul>
+        </Card>
+
+        <Card title={<span className="flex items-center gap-2">WhatsApp {waNum && <span className="text-sm font-normal text-zinc-500">+{waNum}</span>}</span>}>
+          {waNum ? (
+            <WhatsAppComposer
+              number={waNum}
+              initial={waInitial}
+              messages={waMessages}
+              options={WA_TEMPLATES.map((k) => ({ value: k, label: waLabels[k] }))}
+              labels={{
+                template: t("Έτοιμο μήνυμα"),
+                text: t("Κείμενο (μπορείτε να το αλλάξετε)"),
+                open: t("Άνοιγμα στο WhatsApp"),
+                hint: t("Ανοίγει το WhatsApp με το μήνυμα γραμμένο. Πατάτε Αποστολή εκεί."),
+              }}
+            />
+          ) : (
+            <p className="text-sm text-zinc-500">{t("Προσθέστε κινητό τηλέφωνο (με +357) για να του στείλετε WhatsApp.")}</p>
+          )}
         </Card>
 
         <div id="chat">
