@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
-import { date, euro } from "@/lib/format";
 import { Card, LinkButton, PageTitle, Table, Td } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 export default async function MembersPage({ searchParams }: PageProps<"/members">) {
+  const { t, date, euro } = await getI18n();
   const { supabase } = await requireStaff();
   const { q, status } = await searchParams;
   const search = typeof q === "string" ? q.trim() : "";
@@ -31,24 +32,24 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
       <PageTitle
         action={
           <div className="flex flex-wrap gap-2">
-            <a href="/members/export" download className="rounded-lg border px-4 py-2 text-sm">Εξαγωγή Excel</a>
-            <Link href="/members/import" className="rounded-lg border px-4 py-2 text-sm">Εισαγωγή</Link>
-            <LinkButton href="/members/new">+ Νέο μέλος</LinkButton>
+            <a href="/members/export" download className="rounded-lg border px-4 py-2 text-sm">{t("Εξαγωγή Excel")}</a>
+            <Link href="/members/import" className="rounded-lg border px-4 py-2 text-sm">{t("Εισαγωγή")}</Link>
+            <LinkButton href="/members/new">{t("+ Νέο μέλος")}</LinkButton>
           </div>
         }
       >
-        Μέλη
+        {t("Μέλη")}
       </PageTitle>
       <Card>
         <form className="mb-4 flex flex-wrap gap-2">
-          <input name="q" defaultValue={search} placeholder="Αναζήτηση με όνομα, τηλέφωνο ή email"
+          <input name="q" defaultValue={search} placeholder={t("Αναζήτηση με όνομα, τηλέφωνο ή email")}
             className="min-w-64 flex-1 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="status" value="all" defaultChecked={showInactive} /> Και ανενεργά
+            <input type="checkbox" name="status" value="all" defaultChecked={showInactive} /> {t("Και ανενεργά")}
           </label>
-          <button className="rounded-lg border px-3 py-2 text-sm">Αναζήτηση</button>
+          <button className="rounded-lg border px-3 py-2 text-sm">{t("Αναζήτηση")}</button>
         </form>
-        <Table head={["Όνομα", "Τηλέφωνο", "Λήξη συνδρομής", "Υπόλοιπο", ""]} empty={!members?.length}>
+        <Table head={[t("Όνομα"), t("Τηλέφωνο"), t("Λήξη συνδρομής"), t("Υπόλοιπο"), ""]} empty={!members?.length}>
           {members?.map((m) => {
             const ends = (m.memberships as { ends_on: string | null }[])
               .map((x) => x.ends_on)
@@ -62,7 +63,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
                 <Td>{m.phone ?? "—"}</Td>
                 <Td>{date(ends)}</Td>
                 <Td className={balance > 0 ? "text-red-600" : ""}>{euro(balance)}</Td>
-                <Td className="text-zinc-500">{m.status === "inactive" ? "Ανενεργό" : ""}</Td>
+                <Td className="text-zinc-500">{m.status === "inactive" ? t("Ανενεργό") : ""}</Td>
               </tr>
             );
           })}

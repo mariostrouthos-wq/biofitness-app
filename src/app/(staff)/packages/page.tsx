@@ -2,9 +2,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
-import { euro, num, str } from "@/lib/format";
+import { num, str } from "@/lib/format";
 import { LocationSelect } from "@/components/location-select";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 const kindLabel = {
   monthly: "Συνδρομή χρόνου",
@@ -47,6 +48,7 @@ async function togglePackage(id: string, active: boolean) {
 }
 
 export default async function PackagesPage({ searchParams }: PageProps<"/packages">) {
+  const { t, euro } = await getI18n();
   const { supabase, profile } = await requireStaff();
   const { error } = await searchParams;
   const [{ data: packages }, { data: locations }] = await Promise.all([
@@ -58,44 +60,44 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
 
   return (
     <>
-      <PageTitle>Πακέτα και τιμές</PageTitle>
+      <PageTitle>{t("Πακέτα και τιμές")}</PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
       {isAdmin && (
-        <Card title="Νέο πακέτο">
+        <Card title={t("Νέο πακέτο")}>
           <form action={createPackage} className="grid gap-3 sm:grid-cols-4 sm:items-end">
-            <div className="sm:col-span-2"><Field label="Όνομα" name="name" required placeholder="π.χ. Μηνιαία απεριόριστη" /></div>
-            <Select label="Είδος" name="kind">
-              {Object.entries(kindLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            <div className="sm:col-span-2"><Field label={t("Όνομα")} name="name" required placeholder={t("π.χ. Μηνιαία απεριόριστη")} /></div>
+            <Select label={t("Είδος")} name="kind">
+              {Object.entries(kindLabel).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
             </Select>
-            <Field label="Τιμή (€)" name="price" inputMode="decimal" required />
-            <Field label="Διάρκεια (ημέρες)" name="duration_days" type="number" min={1} placeholder="30" />
-            <Field label="Επισκέψεις" name="session_count" type="number" min={1} placeholder="π.χ. 10" />
-            <Field label="Επισκέψεις/εβδομάδα" name="weekly_visits" type="number" min={1} placeholder="π.χ. 2" />
-            <Field label="Credits" name="credits" type="number" min={1} placeholder="π.χ. 20" />
+            <Field label={t("Τιμή (€)")} name="price" inputMode="decimal" required />
+            <Field label={t("Διάρκεια (ημέρες)")} name="duration_days" type="number" min={1} placeholder="30" />
+            <Field label={t("Επισκέψεις")} name="session_count" type="number" min={1} placeholder={t("π.χ. 10")} />
+            <Field label={t("Επισκέψεις/εβδομάδα")} name="weekly_visits" type="number" min={1} placeholder={t("π.χ. 2")} />
+            <Field label="Credits" name="credits" type="number" min={1} placeholder={t("π.χ. 20")} />
             <LocationSelect locations={locations ?? []} />
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="off_peak_only" /> Μόνο off-peak ώρες
+              <input type="checkbox" name="off_peak_only" /> {t("Μόνο off-peak ώρες")}
             </label>
-            <Button type="submit">Προσθήκη</Button>
+            <Button type="submit">{t("Προσθήκη")}</Button>
           </form>
         </Card>
       )}
       <div className="mt-4">
         <Card>
-          <Table head={["Όνομα", "Είδος", "Τιμή", "Διάρκεια", "Επισκέψεις / credits", ""]} empty={!packages?.length}>
+          <Table head={[t("Όνομα"), t("Είδος"), t("Τιμή"), t("Διάρκεια"), t("Επισκέψεις / credits"), ""]} empty={!packages?.length}>
             {packages?.map((p) => (
               <tr key={p.id} className={p.active ? "" : "opacity-50"}>
                 <Td className="font-medium">
                   {p.name}
                   {p.location_id && locName.has(p.location_id) && <span className="block text-xs text-zinc-500">{locName.get(p.location_id)}</span>}
                 </Td>
-                <Td>{kindLabel[p.kind as keyof typeof kindLabel]}</Td>
+                <Td>{t(kindLabel[p.kind as keyof typeof kindLabel])}</Td>
                 <Td>{euro(p.price)}</Td>
-                <Td>{p.duration_days ? `${p.duration_days} ημέρες` : "—"}</Td>
+                <Td>{p.duration_days ? t("{n} ημέρες", { n: p.duration_days }) : "—"}</Td>
                 <Td>
                   {[
-                    p.session_count && `${p.session_count} επισκέψεις`,
-                    p.weekly_visits && `${p.weekly_visits}/εβδομάδα`,
+                    p.session_count && t("{n} επισκέψεις", { n: p.session_count }),
+                    p.weekly_visits && t("{n}/εβδομάδα", { n: p.weekly_visits }),
                     p.credits && `${p.credits} credits`,
                     p.off_peak_only && "off-peak",
                   ].filter(Boolean).join(" · ") || "—"}
@@ -103,7 +105,7 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
                 <Td>
                   {isAdmin && (
                     <form action={togglePackage.bind(null, p.id, !p.active)}>
-                      <button className="text-xs underline">{p.active ? "Απενεργοποίηση" : "Ενεργοποίηση"}</button>
+                      <button className="text-xs underline">{p.active ? t("Απενεργοποίηση") : t("Ενεργοποίηση")}</button>
                     </form>
                   )}
                 </Td>

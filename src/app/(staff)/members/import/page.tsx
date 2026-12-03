@@ -4,6 +4,7 @@ import { requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { decodeCsv, parseCsv, parseXlsx, rowsToMembers } from "@/lib/import";
 import { Button, Card, ErrorNote, PageTitle } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 async function importMembers(fd: FormData) {
   "use server";
@@ -56,26 +57,26 @@ async function importMembers(fd: FormData) {
 }
 
 export default async function ImportPage({ searchParams }: PageProps<"/members/import">) {
+  const { t } = await getI18n();
   await requireStaff();
   const { error, added, existing, skipped } = await searchParams;
   return (
     <>
-      <PageTitle>Εισαγωγή μελών</PageTitle>
+      <PageTitle>{t("Εισαγωγή μελών")}</PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
       {typeof added === "string" && (
         <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
-          Προστέθηκαν {added} μέλη. Υπήρχαν ήδη {existing}. Παραλείφθηκαν {skipped} γραμμές χωρίς όνομα ή διπλές.
+          {t("Προστέθηκαν {added} μέλη. Υπήρχαν ήδη {existing}. Παραλείφθηκαν {skipped} γραμμές χωρίς όνομα ή διπλές.", { added: String(added), existing: String(existing), skipped: String(skipped) })}
         </p>
       )}
       <Card>
         <form action={importMembers} className="space-y-4">
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Ανεβάστε αρχείο Excel (.xlsx) ή CSV, π.χ. την εξαγωγή από Trainerize ή GymMaster. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες.
-            Αναγνωρίζονται στήλες στα ελληνικά ή αγγλικά: Όνομα/First Name, Επώνυμο/Last Name, Ονοματεπώνυμο/Name, Email,
-            Τηλέφωνο/Phone, Διεύθυνση, Κάρτα, Υπόλοιπο, Λήξη, Ημερομηνία γέννησης/Birthday, Σημειώσεις/Notes. Όσοι υπάρχουν ήδη δεν διπλασιάζονται.
+            {t("Ανεβάστε αρχείο Excel (.xlsx) ή CSV, π.χ. την εξαγωγή από Trainerize ή GymMaster. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες.")}{" "}
+            {t("Αναγνωρίζονται στήλες στα ελληνικά ή αγγλικά: Όνομα/First Name, Επώνυμο/Last Name, Ονοματεπώνυμο/Name, Email, Τηλέφωνο/Phone, Διεύθυνση, Κάρτα, Υπόλοιπο, Λήξη, Ημερομηνία γέννησης/Birthday, Σημειώσεις/Notes. Όσοι υπάρχουν ήδη δεν διπλασιάζονται.")}
           </p>
           <input type="file" name="file" accept=".csv,.xlsx,text/csv" required className="block text-sm" />
-          <Button type="submit">Εισαγωγή</Button>
+          <Button type="submit">{t("Εισαγωγή")}</Button>
         </form>
       </Card>
     </>

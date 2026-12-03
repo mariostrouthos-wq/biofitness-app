@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
-import { addDays, date, dayStartIso, time, today } from "@/lib/format";
+import { addDays, dayStartIso, today } from "@/lib/format";
 import { Button, Card, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
 import { LocationSelect } from "@/components/location-select";
 import { createClass } from "./actions";
+import { getI18n } from "@/lib/i18n/server";
 
 export default async function ClassesPage({ searchParams }: PageProps<"/classes">) {
+  const { t, date, time } = await getI18n();
   const { supabase } = await requireStaff();
   const { error, from, loc } = await searchParams;
   const location = typeof loc === "string" && loc ? loc : null;
@@ -39,18 +41,18 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
       <PageTitle
         action={
           <div className="flex gap-2 text-sm">
-            <Link className="rounded-lg border px-3 py-2" href={q(addDays(start, -7))}>← Προηγούμενη</Link>
-            <Link className="rounded-lg border px-3 py-2" href={q(today())}>Σήμερα</Link>
-            <Link className="rounded-lg border px-3 py-2" href={q(end)}>Επόμενη →</Link>
+            <Link className="rounded-lg border px-3 py-2" href={q(addDays(start, -7))}>{t("← Προηγούμενη")}</Link>
+            <Link className="rounded-lg border px-3 py-2" href={q(today())}>{t("Σήμερα")}</Link>
+            <Link className="rounded-lg border px-3 py-2" href={q(end)}>{t("Επόμενη →")}</Link>
           </div>
         }
       >
-        Πρόγραμμα μαθημάτων
+        {t("Πρόγραμμα μαθημάτων")}
       </PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
       {!!locations?.length && (
         <div className="mb-4 flex flex-wrap gap-2 text-sm">
-          <Link href={`/classes?from=${start}`} className={`rounded-full border px-3 py-1 ${!location ? "border-emerald-600 bg-emerald-600 text-white" : ""}`}>Όλα</Link>
+          <Link href={`/classes?from=${start}`} className={`rounded-full border px-3 py-1 ${!location ? "border-emerald-600 bg-emerald-600 text-white" : ""}`}>{t("Όλα")}</Link>
           {locations.map((l) => (
             <Link key={l.id} href={`/classes?from=${start}&loc=${l.id}`} className={`rounded-full border px-3 py-1 ${location === l.id ? "border-emerald-600 bg-emerald-600 text-white" : ""}`}>{l.name}</Link>
           ))}
@@ -83,21 +85,21 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
         ))}
       </div>
 
-      <Card title="Νέο μάθημα">
+      <Card title={t("Νέο μάθημα")}>
         <form action={createClass} className="grid gap-3 sm:grid-cols-4 lg:grid-cols-8 sm:items-end">
-          <div className="sm:col-span-2"><Field label="Τίτλος" name="title" required placeholder="π.χ. HIIT" /></div>
-          <Field label="Ημέρα" name="day" type="date" required defaultValue={start} />
-          <Field label="Ώρα" name="time" type="time" required defaultValue="18:00" />
-          <Field label="Διάρκεια (λεπτά)" name="duration_min" type="number" min={15} defaultValue={60} />
-          <Field label="Θέσεις" name="capacity" type="number" min={1} defaultValue={10} />
-          <Select label="Προπονητής" name="trainer_id">
+          <div className="sm:col-span-2"><Field label={t("Τίτλος")} name="title" required placeholder={t("π.χ. HIIT")} /></div>
+          <Field label={t("Ημέρα")} name="day" type="date" required defaultValue={start} />
+          <Field label={t("Ώρα")} name="time" type="time" required defaultValue="18:00" />
+          <Field label={t("Διάρκεια (λεπτά)")} name="duration_min" type="number" min={15} defaultValue={60} />
+          <Field label={t("Θέσεις")} name="capacity" type="number" min={1} defaultValue={10} />
+          <Select label={t("Προπονητής")} name="trainer_id">
             <option value="">—</option>
             {trainers?.map((t) => <option key={t.id} value={t.id}>{t.full_name || t.email}</option>)}
           </Select>
           <LocationSelect locations={locations ?? []} defaultValue={location} />
-          <Field label="Credits ανά κράτηση" name="credits_cost" type="number" min={0} defaultValue={0} />
-          <Field label="Επανάληψη (εβδομάδες)" name="repeat_weeks" type="number" min={1} max={26} defaultValue={1} />
-          <Button type="submit">Προσθήκη</Button>
+          <Field label={t("Credits ανά κράτηση")} name="credits_cost" type="number" min={0} defaultValue={0} />
+          <Field label={t("Επανάληψη (εβδομάδες)")} name="repeat_weeks" type="number" min={1} max={26} defaultValue={1} />
+          <Button type="submit">{t("Προσθήκη")}</Button>
         </form>
       </Card>
     </>
