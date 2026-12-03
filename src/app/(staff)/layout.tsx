@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { requireStaff } from "@/lib/auth";
+import { signOut } from "@/app/login/actions";
+
+const nav = [
+  { href: "/", label: "Αρχική" },
+  { href: "/members", label: "Μέλη" },
+  { href: "/classes", label: "Μαθήματα" },
+  { href: "/exercises", label: "Ασκησιολόγιο" },
+  { href: "/programs", label: "Προγράμματα" },
+  { href: "/packages", label: "Πακέτα" },
+  { href: "/messages", label: "Μηνύματα" },
+  { href: "/expenses", label: "Έξοδα" },
+  { href: "/locations", label: "Καταστήματα" },
+];
+
+export default function StaffLayout({ children }: LayoutProps<"/">) {
+  return (
+    <div className="min-h-screen">
+      <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+          <Link href="/" className="text-lg font-bold text-emerald-600">BioFitness</Link>
+          <nav className="flex flex-wrap gap-4 text-sm">
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <Suspense fallback={null}>
+            <UserMenu />
+          </Suspense>
+        </div>
+      </header>
+      <main className="mx-auto max-w-6xl px-4 py-6">
+        <Suspense fallback={<p className="text-sm text-zinc-500">Φόρτωση…</p>}>{children}</Suspense>
+      </main>
+    </div>
+  );
+}
+
+async function UserMenu() {
+  const { profile } = await requireStaff();
+  return (
+    <div className="ml-auto flex items-center gap-3 text-sm text-zinc-500">
+      <span>{profile.full_name || profile.email} · {profile.role === "admin" ? "Διαχειριστής" : "Προπονητής"}</span>
+      <form action={signOut}><button className="underline">Έξοδος</button></form>
+    </div>
+  );
+}

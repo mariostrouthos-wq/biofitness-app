@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BioFitness
 
-## Getting Started
+CRM και προγράμματα προπόνησης για το BioFitness: διαχείριση μελών, συνδρομών, πληρωμών, μαθημάτων, ασκησιολογίου με βίντεο YouTube, προγραμμάτων και αυτόματων μηνυμάτων.
 
-First, run the development server:
+Τεχνολογία: Next.js (web), Supabase (βάση δεδομένων, σύνδεση χρηστών, αρχεία), και αργότερα Expo για iOS και Android.
+
+## Τι υπάρχει σήμερα (βήμα 2: εφαρμογή διαχείρισης)
+
+| Σελίδα | Τι κάνει |
+| --- | --- |
+| Αρχική | Σημερινά μαθήματα, check-in ημέρας, λήξεις 7 ημερών, οφειλές |
+| Μέλη | Αναζήτηση, νέο μέλος, καρτέλα με συνδρομές, πληρωμές, check-in, μετρήσεις, προγράμματα |
+| Μαθήματα | Εβδομαδιαίο πρόγραμμα, επαναλαμβανόμενα μαθήματα, κρατήσεις, παρουσίες, όριο θέσεων |
+| Ασκησιολόγιο | Ασκήσεις με σύνδεσμο YouTube, μυϊκή ομάδα, οδηγίες |
+| Προγράμματα | Πρότυπα ανά εβδομάδα/ημέρα με σετ, επαναλήψεις, διάλειμμα. Ανάθεση σε μέλος ως προσωπικό αντίγραφο |
+| Πακέτα | Τιμοκατάλογος (χρόνου, συνεδριών, personal) |
+| Μηνύματα | Κανόνες αυτόματων μηνυμάτων (γενέθλια, λήξεις, οφειλές, απουσία, μαζική αποστολή) μέσω email, SMS, WhatsApp, Viber, Telegram |
+
+Ρόλοι: **admin** (όλα), **trainer** (όλα εκτός από ρυθμίσεις πακέτων/μηνυμάτων και διαγραφή πληρωμών), **client** (μόνο τα δικά του δεδομένα, για την εφαρμογή πελάτη). Οι κανόνες πρόσβασης ελέγχονται μέσα στη βάση (Row Level Security).
+
+## Εγκατάσταση
+
+1. Φτιάξτε project στο [supabase.com](https://supabase.com) (περιοχή EU, π.χ. Frankfurt).
+2. Στο SQL editor τρέξτε με τη σειρά τα αρχεία του `supabase/migrations/`.
+3. Αντιγράψτε το `.env.example` σε `.env.local` και βάλτε URL και anon key (Project Settings > API).
+4. `npm install` και `npm run dev`, μετά ανοίξτε http://localhost:3000.
+5. Στο Supabase > Authentication > Users δημιουργήστε τον πρώτο χρήστη. **Ο πρώτος χρήστης γίνεται αυτόματα admin.** Όσοι ακολουθούν είναι client· κάντε τους trainer από τον πίνακα `profiles`.
+
+Όταν ένας πελάτης φτιάξει λογαριασμό με το ίδιο email που έχει η καρτέλα μέλους, συνδέεται αυτόματα με αυτήν.
+
+## Αυτόματα μηνύματα
+
+- Η βάση βάζει κάθε ώρα στην ουρά τα μηνύματα της ημέρας (`enqueue_due_messages`). Κάθε μήνυμα στέλνεται μία φορά.
+- Η function `supabase/functions/send-messages` στέλνει την ουρά. Ανέβασμα: `supabase functions deploy send-messages --no-verify-jwt`.
+- Τα κανάλια ενεργοποιούνται όταν οριστούν τα secrets τους (`supabase secrets set ...`), δείτε την αρχή του αρχείου της function. Χωρίς secrets, τα μηνύματα του καναλιού σημειώνονται «Παραλείφθηκε».
+- Το `supabase/cron.sql` ρυθμίζει το χρονοπρόγραμμα (pg_cron).
+
+Σημειώσεις ανά κανάλι: το WhatsApp θέλει εγκεκριμένο πρότυπο από τη Meta, το Viber θέλει bot στο οποίο ο πελάτης έχει κάνει subscribe, και στο Telegram ο πελάτης πρέπει να έχει πατήσει Start στο bot.
+
+## Έλεγχοι
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
+# Έλεγχοι SQL σε απλή Postgres (χωρίς Supabase):
+PGHOST=... PGPORT=... PGUSER=postgres supabase/tests/run.sh
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
