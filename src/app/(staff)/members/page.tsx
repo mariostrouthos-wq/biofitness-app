@@ -28,7 +28,17 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
 
   return (
     <>
-      <PageTitle action={<LinkButton href="/members/new">+ Νέο μέλος</LinkButton>}>Μέλη</PageTitle>
+      <PageTitle
+        action={
+          <div className="flex flex-wrap gap-2">
+            <a href="/members/export" download className="rounded-lg border px-4 py-2 text-sm">Εξαγωγή Excel</a>
+            <Link href="/members/import" className="rounded-lg border px-4 py-2 text-sm">Εισαγωγή</Link>
+            <LinkButton href="/members/new">+ Νέο μέλος</LinkButton>
+          </div>
+        }
+      >
+        Μέλη
+      </PageTitle>
       <Card>
         <form className="mb-4 flex flex-wrap gap-2">
           <input name="q" defaultValue={search} placeholder="Αναζήτηση με όνομα, τηλέφωνο ή email"

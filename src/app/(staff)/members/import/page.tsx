@@ -1,0 +1,67 @@
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireStaff } from "@/lib/auth";
+import { dbMessage, fail } from "@/lib/actions";
+import { parseCsv, parseXlsx, rowsToMembers } from "@/lib/import";
+import { Button, Card, ErrorNote, PageTitle } from "@/components/ui";
+
+async function importMembers(fd: FormData) {
+  "use server";
+  const { supabase } = await requireStaff();
+  const back = "/members/import";
+  const file = fd.get("file");
+  if (!(file instanceof File) || file.size === 0) fail(back, "Επιλέξτε αρχείο.");
+  if (file.size > 5 * 1024 * 1024) fail(back, "Το αρχείο είναι πολύ μεγάλο (όριο 5 MB).");
+
+  const isXlsx = /\.xlsx$/i.test(file.name);
+  let rows: string[][];
+  try {
+    rows = isXlsx ? await parseXlsx(await file.arrayBuffer()) : parseCsv(await file.text());
+  } catch {
+    fail(back, "Δεν ήταν δυνατή η ανάγνωση του αρχείου. Χρησιμοποιήστε .csv ή .xlsx.");
+  }
+  const { members, skipped, columns } = rowsToMembers(rows);
+  if (!columns.includes("full") && !columns.includes("first")) {
+    fail(back, "Δεν βρέθηκε στήλη ονόματος. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες, π.χ. «Όνομα», «Επώνυμο», «Email», «Τηλέφωνο».");
+  }
+
+  // Skip people who already exist (same email, or same name when there is no email)
+  const { data: existing } = await supabase.from("members").select("full_name, email");
+  const emails = new Set(existing?.map((m) => m.email?.toLowerCase()).filter(Boolean));
+  const names = new Set(existing?.map((m) => m.full_name.toLowerCase()));
+  const fresh = members.filter((m) => (m.email ? !emails.has(m.email) : !names.has(m.full_name.toLowerCase())));
+
+  if (fresh.length) {
+    const { error } = await supabase.from("members").insert(fresh);
+    if (error) fail(back, dbMessage(error));
+  }
+  revalidatePath("/members");
+  redirect(`${back}?added=${fresh.length}&existing=${members.length - fresh.length}&skipped=${skipped}`);
+}
+
+export default async function ImportPage({ searchParams }: PageProps<"/members/import">) {
+  await requireStaff();
+  const { error, added, existing, skipped } = await searchParams;
+  return (
+    <>
+      <PageTitle>Εισαγωγή μελών</PageTitle>
+      <ErrorNote message={typeof error === "string" ? error : null} />
+      {typeof added === "string" && (
+        <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          Προστέθηκαν {added} μέλη. Υπήρχαν ήδη {existing}. Παραλείφθηκαν {skipped} γραμμές χωρίς όνομα ή διπλές.
+        </p>
+      )}
+      <Card>
+        <form action={importMembers} className="space-y-4">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Ανεβάστε αρχείο Excel (.xlsx) ή CSV, π.χ. την εξαγωγή από Trainerize. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες.
+            Αναγνωρίζονται στήλες στα ελληνικά ή αγγλικά: Όνομα/First Name, Επώνυμο/Last Name, Ονοματεπώνυμο/Name, Email,
+            Τηλέφωνο/Phone, Ημερομηνία γέννησης/Birthday, Σημειώσεις/Notes. Όσοι υπάρχουν ήδη δεν διπλασιάζονται.
+          </p>
+          <input type="file" name="file" accept=".csv,.xlsx,text/csv" required className="block text-sm" />
+          <Button type="submit">Εισαγωγή</Button>
+        </form>
+      </Card>
+    </>
+  );
+}
