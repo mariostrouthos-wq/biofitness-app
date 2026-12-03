@@ -575,4 +575,11 @@ export const en: Record<string, string> = {
   "Μήνυμα στο WhatsApp": "Message on WhatsApp",
   "Υπενθύμιση λήξης στο WhatsApp": "Expiry reminder on WhatsApp",
   "Υπενθύμιση οφειλής στο WhatsApp": "Balance reminder on WhatsApp",
+  "Απαντήσεις στο WhatsApp": "WhatsApp replies",
+  "{n} νέες": "{n} new",
+  "Σήμανση ως διαβασμένες": "Mark as read",
+  "Μήνυμα": "Message",
+  "Άγνωστος": "Unknown",
+  "Απάντηση στο WhatsApp": "Reply on WhatsApp",
+  "Απαντήσεις του στα αυτόματα μηνύματα": "Their replies to automatic messages",
 };

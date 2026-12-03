@@ -1,15 +1,18 @@
--- Τρέξτε το μία φορά στο SQL editor του Supabase, αφού ανεβάσετε τη function send-messages.
--- Αντικαταστήστε <PROJECT_REF> και <CRON_SECRET> (το ίδιο secret με τη function).
+-- Run once in the Supabase SQL editor, after the send-messages function is deployed
+-- and migration 20261203000700_cron_secret.sql is applied. No secret to paste: the call
+-- reads the secret the database created for itself (private.settings).
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 
--- Κάθε ώρα: βάζει στην ουρά τα μηνύματα της ημέρας (γενέθλια, λήξεις, οφειλές κ.λπ.)
+-- Every hour: queue today's messages (birthdays, expiries, balances, etc.)
 select cron.schedule('enqueue-messages', '5 * * * *', $$ select public.enqueue_due_messages(); $$);
 
--- Κάθε 5 λεπτά: στέλνει ό,τι περιμένει στην ουρά
+-- Every 5 minutes: send whatever is waiting in the queue
 select cron.schedule('send-messages', '*/5 * * * *', $$
   select net.http_post(
-    url := 'https://<PROJECT_REF>.supabase.co/functions/v1/send-messages',
-    headers := jsonb_build_object('Authorization', 'Bearer <CRON_SECRET>')
+    url := 'https://myjknwmcjzjrjjihnzjj.supabase.co/functions/v1/send-messages',
+    headers := jsonb_build_object(
+      'Authorization', 'Bearer ' || (select value from private.settings where key = 'cron_secret')
+    )
   );
 $$);
