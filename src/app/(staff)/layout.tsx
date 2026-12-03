@@ -11,6 +11,7 @@ const nav = [
   { href: "/programs", label: "Προγράμματα" },
   { href: "/packages", label: "Πακέτα" },
   { href: "/messages", label: "Μηνύματα" },
+  { href: "/expenses", label: "Έξοδα" },
 ];
 
 export default function StaffLayout({ children }: LayoutProps<"/">) {

@@ -4,7 +4,7 @@ import { dateTime } from "@/lib/format";
 import { Button, Card, ErrorNote, PageTitle, Select, Table, Td } from "@/components/ui";
 import { bookMember, deleteClass, setBookingStatus } from "../actions";
 
-const statusLabel = { booked: "Κράτηση", attended: "Ήρθε", cancelled: "Ακυρώθηκε", no_show: "Δεν ήρθε" } as const;
+const statusLabel = { booked: "Κράτηση", waitlisted: "Λίστα αναμονής", attended: "Ήρθε", cancelled: "Ακυρώθηκε", no_show: "Δεν ήρθε" } as const;
 
 export default async function ClassPage({ params, searchParams }: PageProps<"/classes/[id]">) {
   const { id } = await params;
@@ -50,8 +50,11 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
               <Td>{statusLabel[b.status]}</Td>
               <Td>
                 <div className="flex gap-3 text-xs">
-                  {b.status !== "attended" && (
+                  {b.status !== "attended" && b.status !== "waitlisted" && (
                     <form action={setBookingStatus.bind(null, id, b.id, "attended")}><button className="text-emerald-700 underline">Ήρθε</button></form>
+                  )}
+                  {b.status === "waitlisted" && (
+                    <form action={setBookingStatus.bind(null, id, b.id, "cancelled")}><button className="text-red-600 underline">Αφαίρεση</button></form>
                   )}
                   {b.status === "booked" && (
                     <>

@@ -6,7 +6,18 @@ export type ImportRow = {
   phone: string | null;
   birth_date: string | null;
   notes: string | null;
+  address: string | null;
+  card_number: string | null;
 };
+
+/** Decodes an uploaded CSV: UTF-8 if valid, otherwise Greek Windows (GymMaster exports). */
+export function decodeCsv(buf: ArrayBuffer): string {
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buf);
+  } catch {
+    return new TextDecoder("windows-1253").decode(buf);
+  }
+}
 
 /** Parses CSV text (comma or semicolon, quoted fields, BOM) into rows of cells. */
 export function parseCsv(text: string): string[][] {
@@ -75,6 +86,11 @@ const aliases: Record<string, string[]> = {
   phone: ["phone", "phonenumber", "mobile", "tel", "telephone", "τηλεφωνο", "κινητο", "cell"],
   birth: ["birthdate", "birthday", "dateofbirth", "dob", "ημερομηνιαγεννησης", "γενεθλια"],
   notes: ["notes", "note", "σημειωσεις", "comments", "σχολια"],
+  address: ["address", "διευθυνση"],
+  card: ["card", "membershipcard", "cardnumber", "καρτα", "αριθμοσκαρτας"],
+  balance: ["balance", "υπολοιπο", "οφειλη"],
+  expiry: ["expiry", "expires", "enddate", "ληξη", "ημερομηνιαληξης"],
+  code: ["code", "κωδικος"],
 };
 
 /** Maps header names (English or Greek, any case) to known fields. */
@@ -106,6 +122,7 @@ function cleanPhone(s: string): string | null {
   if (!t) return null;
   if (t.startsWith("+")) return t;
   if (t.startsWith("00")) return "+" + t.slice(2);
+  if (/^357\d{8}$/.test(t)) return "+" + t;
   if (/^9\d{7}$/.test(t) || /^2\d{7}$/.test(t)) return "+357" + t; // Cyprus numbers without code
   return t;
 }
@@ -137,8 +154,22 @@ export function rowsToMembers(rows: string[][]): { members: ImportRow[]; skipped
       email: email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null,
       phone: cleanPhone(get(r, "phone")),
       birth_date: toIsoDate(get(r, "birth")),
-      notes: get(r, "notes") || null,
+      notes: extraNotes(get(r, "notes"), get(r, "code"), get(r, "balance"), get(r, "expiry")),
+      address: get(r, "address") || null,
+      card_number: get(r, "card") || null,
     });
   }
   return { members, skipped, columns };
+}
+
+/** Keeps old-system details (code, balance, expiry) in the member notes so nothing is lost. */
+function extraNotes(notes: string, code: string, balance: string, expiry: string): string | null {
+  const parts = [notes];
+  const old: string[] = [];
+  if (code) old.push(`κωδικός ${code}`);
+  if (balance && !/^0+([.,]0+)?\s*€?$/.test(balance.trim())) old.push(`υπόλοιπο ${balance}`);
+  if (expiry && /\d/.test(expiry)) old.push(`λήξη ${expiry}`);
+  if (old.length) parts.push(`Από παλιό σύστημα: ${old.join(", ")}`);
+  const out = parts.filter(Boolean).join("\n");
+  return out || null;
 }

@@ -5,7 +5,14 @@ import { dbMessage, fail } from "@/lib/actions";
 import { euro, num, str } from "@/lib/format";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
 
-const kindLabel = { monthly: "Συνδρομή χρόνου", sessions: "Πακέτο συνεδριών", personal: "Personal training" } as const;
+const kindLabel = {
+  monthly: "Συνδρομή χρόνου",
+  sessions: "Σύνολο επισκέψεων",
+  weekly_visits: "Εβδομαδιαίες επισκέψεις",
+  credits: "Credits",
+  combo: "Combo",
+  personal: "Personal training",
+} as const;
 
 async function createPackage(fd: FormData) {
   "use server";
@@ -20,6 +27,9 @@ async function createPackage(fd: FormData) {
     kind,
     duration_days: num(fd, "duration_days"),
     session_count: num(fd, "session_count"),
+    weekly_visits: num(fd, "weekly_visits"),
+    credits: num(fd, "credits"),
+    off_peak_only: fd.get("off_peak_only") === "on",
   });
   if (error) fail("/packages", dbMessage(error));
   revalidatePath("/packages");
@@ -46,28 +56,40 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
       <ErrorNote message={typeof error === "string" ? error : null} />
       {isAdmin && (
         <Card title="Νέο πακέτο">
-          <form action={createPackage} className="grid gap-3 sm:grid-cols-6 sm:items-end">
+          <form action={createPackage} className="grid gap-3 sm:grid-cols-4 sm:items-end">
             <div className="sm:col-span-2"><Field label="Όνομα" name="name" required placeholder="π.χ. Μηνιαία απεριόριστη" /></div>
             <Select label="Είδος" name="kind">
               {Object.entries(kindLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </Select>
             <Field label="Τιμή (€)" name="price" inputMode="decimal" required />
             <Field label="Διάρκεια (ημέρες)" name="duration_days" type="number" min={1} placeholder="30" />
-            <Field label="Συνεδρίες" name="session_count" type="number" min={1} placeholder="π.χ. 10" />
+            <Field label="Επισκέψεις" name="session_count" type="number" min={1} placeholder="π.χ. 10" />
+            <Field label="Επισκέψεις/εβδομάδα" name="weekly_visits" type="number" min={1} placeholder="π.χ. 2" />
+            <Field label="Credits" name="credits" type="number" min={1} placeholder="π.χ. 20" />
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="off_peak_only" /> Μόνο off-peak ώρες
+            </label>
             <Button type="submit">Προσθήκη</Button>
           </form>
         </Card>
       )}
       <div className="mt-4">
         <Card>
-          <Table head={["Όνομα", "Είδος", "Τιμή", "Διάρκεια", "Συνεδρίες", ""]} empty={!packages?.length}>
+          <Table head={["Όνομα", "Είδος", "Τιμή", "Διάρκεια", "Επισκέψεις / credits", ""]} empty={!packages?.length}>
             {packages?.map((p) => (
               <tr key={p.id} className={p.active ? "" : "opacity-50"}>
                 <Td className="font-medium">{p.name}</Td>
                 <Td>{kindLabel[p.kind as keyof typeof kindLabel]}</Td>
                 <Td>{euro(p.price)}</Td>
                 <Td>{p.duration_days ? `${p.duration_days} ημέρες` : "—"}</Td>
-                <Td>{p.session_count ?? "—"}</Td>
+                <Td>
+                  {[
+                    p.session_count && `${p.session_count} επισκέψεις`,
+                    p.weekly_visits && `${p.weekly_visits}/εβδομάδα`,
+                    p.credits && `${p.credits} credits`,
+                    p.off_peak_only && "off-peak",
+                  ].filter(Boolean).join(" · ") || "—"}
+                </Td>
                 <Td>
                   {isAdmin && (
                     <form action={togglePackage.bind(null, p.id, !p.active)}>

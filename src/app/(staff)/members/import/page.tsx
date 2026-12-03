@@ -2,7 +2,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
-import { parseCsv, parseXlsx, rowsToMembers } from "@/lib/import";
+import { decodeCsv, parseCsv, parseXlsx, rowsToMembers } from "@/lib/import";
 import { Button, Card, ErrorNote, PageTitle } from "@/components/ui";
 
 async function importMembers(fd: FormData) {
@@ -16,7 +16,7 @@ async function importMembers(fd: FormData) {
   const isXlsx = /\.xlsx$/i.test(file.name);
   let rows: string[][];
   try {
-    rows = isXlsx ? await parseXlsx(await file.arrayBuffer()) : parseCsv(await file.text());
+    rows = isXlsx ? await parseXlsx(await file.arrayBuffer()) : parseCsv(decodeCsv(await file.arrayBuffer()));
   } catch {
     fail(back, "Δεν ήταν δυνατή η ανάγνωση του αρχείου. Χρησιμοποιήστε .csv ή .xlsx.");
   }
@@ -26,7 +26,14 @@ async function importMembers(fd: FormData) {
   }
 
   // Skip people who already exist (same email, or same name when there is no email)
-  const { data: existing } = await supabase.from("members").select("full_name, email");
+  const { data: existing } = await supabase.from("members").select("full_name, email, card_number");
+  const cards = new Set(existing?.map((m) => m.card_number).filter(Boolean));
+  // A card number already in use stays empty, so the import never fails on the unique index
+  const seenCards = new Set<string>();
+  for (const m of members) {
+    if (m.card_number && (cards.has(m.card_number) || seenCards.has(m.card_number))) m.card_number = null;
+    else if (m.card_number) seenCards.add(m.card_number);
+  }
   const emails = new Set(existing?.map((m) => m.email?.toLowerCase()).filter(Boolean));
   const names = new Set(existing?.map((m) => m.full_name.toLowerCase()));
   const fresh = members.filter((m) => (m.email ? !emails.has(m.email) : !names.has(m.full_name.toLowerCase())));
@@ -54,9 +61,9 @@ export default async function ImportPage({ searchParams }: PageProps<"/members/i
       <Card>
         <form action={importMembers} className="space-y-4">
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Ανεβάστε αρχείο Excel (.xlsx) ή CSV, π.χ. την εξαγωγή από Trainerize. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες.
+            Ανεβάστε αρχείο Excel (.xlsx) ή CSV, π.χ. την εξαγωγή από Trainerize ή GymMaster. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες.
             Αναγνωρίζονται στήλες στα ελληνικά ή αγγλικά: Όνομα/First Name, Επώνυμο/Last Name, Ονοματεπώνυμο/Name, Email,
-            Τηλέφωνο/Phone, Ημερομηνία γέννησης/Birthday, Σημειώσεις/Notes. Όσοι υπάρχουν ήδη δεν διπλασιάζονται.
+            Τηλέφωνο/Phone, Διεύθυνση, Κάρτα, Υπόλοιπο, Λήξη, Ημερομηνία γέννησης/Birthday, Σημειώσεις/Notes. Όσοι υπάρχουν ήδη δεν διπλασιάζονται.
           </p>
           <input type="file" name="file" accept=".csv,.xlsx,text/csv" required className="block text-sm" />
           <Button type="submit">Εισαγωγή</Button>

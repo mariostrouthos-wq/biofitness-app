@@ -1,0 +1,127 @@
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireAdmin } from "@/lib/auth";
+import { dbMessage, fail } from "@/lib/actions";
+import { date, euro, num, str, today } from "@/lib/format";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
+
+async function createExpense(fd: FormData) {
+  "use server";
+  const { supabase } = await requireAdmin();
+  const name = str(fd, "name");
+  const amount = num(fd, "amount");
+  if (!name || !amount) fail("/expenses", "Συμπληρώστε περιγραφή και ποσό.");
+  const { error } = await supabase.from("expenses").insert({
+    name,
+    amount,
+    spent_on: str(fd, "spent_on") ?? today(),
+    vat_pct: num(fd, "vat_pct") ?? 19,
+    category_id: str(fd, "category_id"),
+    note: str(fd, "note"),
+  });
+  if (error) fail("/expenses", dbMessage(error));
+  revalidatePath("/expenses");
+  redirect(`/expenses?month=${(str(fd, "spent_on") ?? today()).slice(0, 7)}`);
+}
+
+async function deleteExpense(id: string) {
+  "use server";
+  const { supabase } = await requireAdmin();
+  const { error } = await supabase.from("expenses").delete().eq("id", id);
+  if (error) fail("/expenses", dbMessage(error));
+  revalidatePath("/expenses");
+}
+
+function monthRange(month: string) {
+  const [y, m] = month.split("-").map(Number);
+  const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
+  return { from: `${month}-01`, to: `${next}-01` };
+}
+
+export default async function ExpensesPage({ searchParams }: PageProps<"/expenses">) {
+  const { supabase } = await requireAdmin();
+  const sp = await searchParams;
+  const error = typeof sp.error === "string" ? sp.error : null;
+  const month = typeof sp.month === "string" && /^\d{4}-\d{2}$/.test(sp.month) ? sp.month : today().slice(0, 7);
+  const { from, to } = monthRange(month);
+
+  const [expenses, categories, payments] = await Promise.all([
+    supabase.from("expenses").select("id, name, spent_on, amount, vat_pct, note, category_id")
+      .gte("spent_on", from).lt("spent_on", to).order("spent_on", { ascending: false }),
+    supabase.from("expense_categories").select("id, name").order("name"),
+    supabase.from("payments").select("amount").gte("paid_on", from).lt("paid_on", to),
+  ]);
+  const catName = new Map(categories.data?.map((c) => [c.id, c.name]));
+  const spent = expenses.data?.reduce((s, e) => s + Number(e.amount), 0) ?? 0;
+  const income = payments.data?.reduce((s, p) => s + Number(p.amount), 0) ?? 0;
+  const byCategory = new Map<string, number>();
+  for (const e of expenses.data ?? []) {
+    const k = catName.get(e.category_id ?? "") ?? "Χωρίς κατηγορία";
+    byCategory.set(k, (byCategory.get(k) ?? 0) + Number(e.amount));
+  }
+
+  return (
+    <>
+      <PageTitle
+        action={
+          <form className="flex items-center gap-2 text-sm">
+            <input type="month" name="month" defaultValue={month} className="rounded-lg border border-zinc-300 px-2 py-1 dark:border-zinc-700 dark:bg-zinc-900" />
+            <Button type="submit" variant="ghost">Προβολή</Button>
+          </form>
+        }
+      >
+        Έξοδα
+      </PageTitle>
+      <ErrorNote message={error} />
+
+      <div className="mb-4 grid gap-4 sm:grid-cols-3">
+        <Card title="Έσοδα μήνα"><p className="text-2xl font-semibold text-emerald-600">{euro(income)}</p></Card>
+        <Card title="Έξοδα μήνα"><p className="text-2xl font-semibold text-red-600">{euro(spent)}</p></Card>
+        <Card title="Κέρδος"><p className={`text-2xl font-semibold ${income - spent >= 0 ? "text-emerald-600" : "text-red-600"}`}>{euro(income - spent)}</p></Card>
+      </div>
+
+      <Card title="Νέο έξοδο">
+        <form action={createExpense} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+          <div className="sm:col-span-2"><Field label="Περιγραφή" name="name" required placeholder="π.χ. Ενοίκιο Δεκεμβρίου" /></div>
+          <Field label="Ποσό (€)" name="amount" inputMode="decimal" required />
+          <Field label="Ημερομηνία" name="spent_on" type="date" defaultValue={today()} />
+          <Select label="Κατηγορία" name="category_id">
+            <option value="">—</option>
+            {categories.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </Select>
+          <Field label="ΦΠΑ %" name="vat_pct" inputMode="decimal" defaultValue="19" />
+          <div className="sm:col-span-2"><Field label="Σημείωση" name="note" /></div>
+          <Button type="submit">Προσθήκη</Button>
+        </form>
+      </Card>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <Card>
+            <Table head={["Ημερομηνία", "Περιγραφή", "Κατηγορία", "Ποσό", ""]} empty={!expenses.data?.length}>
+              {expenses.data?.map((e) => (
+                <tr key={e.id}>
+                  <Td>{date(e.spent_on)}</Td>
+                  <Td className="font-medium">{e.name}{e.note && <span className="block text-xs text-zinc-500">{e.note}</span>}</Td>
+                  <Td>{catName.get(e.category_id ?? "") ?? "—"}</Td>
+                  <Td>{euro(e.amount)}<span className="block text-xs text-zinc-500">ΦΠΑ {e.vat_pct}%</span></Td>
+                  <Td>
+                    <form action={deleteExpense.bind(null, e.id)}><button className="text-xs text-red-600 underline">Διαγραφή</button></form>
+                  </Td>
+                </tr>
+              ))}
+            </Table>
+          </Card>
+        </div>
+        <Card title="Ανά κατηγορία">
+          <ul className="space-y-1 text-sm">
+            {[...byCategory].sort((a, b) => b[1] - a[1]).map(([k, v]) => (
+              <li key={k} className="flex justify-between"><span>{k}</span><span>{euro(v)}</span></li>
+            ))}
+            {!byCategory.size && <li className="text-zinc-500">Κανένα έξοδο</li>}
+          </ul>
+        </Card>
+      </div>
+    </>
+  );
+}

@@ -11,7 +11,15 @@ type Member = {
   telegram_chat_id: string | null;
   viber_user_id: string | null;
   messages_opt_out: boolean;
+  address?: string | null;
+  city?: string | null;
+  gender?: string | null;
+  category?: string | null;
+  card_number?: string | null;
+  referral_source?: string | null;
 };
+const categories = ["Member", "Παιδικό", "PT", "GPT"];
+const referrals = ["Facebook", "Instagram", "Google", "Σύσταση φίλου", "Πέρασα από έξω", "Άλλο"];
 type Trainer = { id: string; full_name: string; email: string | null };
 
 export function MemberForm({
@@ -29,6 +37,23 @@ export function MemberForm({
       <Field label="Τηλέφωνο (με +357)" name="phone" type="tel" defaultValue={member?.phone ?? ""} />
       <Field label="Email" name="email" type="email" defaultValue={member?.email ?? ""} />
       <Field label="Ημερομηνία γέννησης" name="birth_date" type="date" defaultValue={member?.birth_date ?? ""} />
+      <Field label="Διεύθυνση" name="address" defaultValue={member?.address ?? ""} />
+      <Field label="Πόλη" name="city" defaultValue={member?.city ?? ""} placeholder="Λεμεσός" />
+      <Select label="Φύλο" name="gender" defaultValue={member?.gender ?? ""}>
+        <option value="">—</option>
+        <option value="male">Άνδρας</option>
+        <option value="female">Γυναίκα</option>
+        <option value="other">Άλλο</option>
+      </Select>
+      <Select label="Κατηγορία" name="category" defaultValue={member?.category ?? ""}>
+        <option value="">—</option>
+        {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+      </Select>
+      <Field label="Αριθμός κάρτας" name="card_number" defaultValue={member?.card_number ?? ""} />
+      <Select label="Πώς μας βρήκε" name="referral_source" defaultValue={member?.referral_source ?? ""}>
+        <option value="">—</option>
+        {referrals.map((r) => <option key={r} value={r}>{r}</option>)}
+      </Select>
       <Select label="Προπονητής" name="trainer_id" defaultValue={member?.trainer_id ?? ""}>
         <option value="">—</option>
         {trainers.map((t) => <option key={t.id} value={t.id}>{t.full_name || t.email}</option>)}

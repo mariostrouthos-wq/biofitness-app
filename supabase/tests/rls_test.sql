@@ -32,17 +32,15 @@ do $$ begin
   assert (select role from public.profiles where id = auth.uid()) = 'client', 'client must not self-promote';
 end $$;
 
--- Client A books the only seat; client B is refused
+-- Client A books the only seat; client B goes on the waiting list
 insert into public.bookings (class_id, member_id)
   select id, public.my_member_id() from public.class_sessions;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c2';
+insert into public.bookings (class_id, member_id)
+  select id, public.my_member_id() from public.class_sessions;
 do $$ begin
-  begin
-    insert into public.bookings (class_id, member_id) select id, public.my_member_id() from public.class_sessions;
-    assert false, 'full class should refuse a booking';
-  exception when raise_exception then null;
-  end;
-  assert (select count(*) from public.bookings) = 0, 'client B must not see A''s booking';
+  assert (select count(*) from public.bookings) = 1, 'client B sees only own booking';
+  assert (select status from public.bookings) = 'waitlisted', 'full class puts B on the waiting list';
   begin
     insert into public.exercises (name) values ('hack');
     assert false, 'client must not create exercises';
@@ -50,12 +48,21 @@ do $$ begin
   end;
 end $$;
 
+-- A cancels, B is promoted automatically
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
+update public.bookings set status = 'cancelled' where member_id = public.my_member_id();
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c2';
+do $$ begin
+  assert (select status from public.bookings) = 'booked', 'B promoted from waiting list after A cancels';
+end $$;
+
 -- Admin sees everything and can add an exercise with a YouTube link
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
 do $$ begin
   assert (select count(*) from public.members) = 2, 'admin sees all members';
-  assert (select count(*) from public.bookings) = 1, 'admin sees all bookings';
+  assert (select count(*) from public.bookings) = 2, 'admin sees all bookings';
   insert into public.exercises (name, youtube_url) values ('Squat', 'https://www.youtube.com/watch?v=abc');
+  insert into public.expenses (name, amount, category_id) select 'Ενοίκιο Δεκ', 1500, id from public.expense_categories where name = 'Ενοίκιο';
   begin
     insert into public.exercises (name, youtube_url) values ('Bad', 'https://example.com/x');
     assert false, 'non-YouTube link must be refused';
@@ -63,5 +70,10 @@ do $$ begin
   end;
 end $$;
 
+-- Clients and trainers cannot see expenses
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
+do $$ begin
+  assert (select count(*) from public.expenses) = 0, 'client must not see expenses';
+end $$;
 reset role;
 select 'RLS_TESTS_PASSED';

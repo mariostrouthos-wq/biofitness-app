@@ -17,6 +17,12 @@ function memberFields(fd: FormData) {
     telegram_chat_id: str(fd, "telegram_chat_id"),
     viber_user_id: str(fd, "viber_user_id"),
     messages_opt_out: fd.get("messages_opt_out") === "on",
+    address: str(fd, "address"),
+    city: str(fd, "city"),
+    gender: str(fd, "gender"),
+    category: str(fd, "category"),
+    card_number: str(fd, "card_number"),
+    referral_source: str(fd, "referral_source"),
   };
 }
 

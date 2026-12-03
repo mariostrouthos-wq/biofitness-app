@@ -1,4 +1,5 @@
 -- Run after rls_test.sql on the same scratch database (as superuser).
+reset request.jwt.claim.sub;
 insert into public.packages (name, kind, price, duration_days) values ('Μηνιαία', 'monthly', 50, 30);
 update public.members set birth_date = '1990-12-05', phone = '+35799000001' where email = 'a@bio.test';
 insert into public.memberships (member_id, package_id, starts_on, ends_on, price)
