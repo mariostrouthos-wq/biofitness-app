@@ -24,7 +24,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
   const { data: member } = await supabase.from("members").select("*").eq("id", id).maybeSingle();
   if (!member) notFound();
 
-  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates] = await Promise.all([
+  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations] = await Promise.all([
     supabase.from("profiles").select("id, full_name, email").in("role", ["admin", "trainer"]),
     supabase.from("packages").select("id, name, price").eq("active", true).order("name"),
     supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, price, packages(name)").eq("member_id", id).order("starts_on", { ascending: false }),
@@ -34,6 +34,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("measurements").select("*").eq("member_id", id).order("measured_on", { ascending: false }),
     supabase.from("programs").select("id, name, created_at").eq("member_id", id).order("created_at", { ascending: false }),
     supabase.from("programs").select("id, name").eq("is_template", true).order("name"),
+    supabase.from("locations").select("id, name").eq("active", true).order("name"),
   ]);
 
   const owed = Number(balance.data?.balance ?? 0);
@@ -173,7 +174,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
 
         <div className="lg:col-span-2">
           <Card title="Στοιχεία μέλους">
-            <MemberForm action={updateMember.bind(null, id)} trainers={trainers.data ?? []} member={member} />
+            <MemberForm action={updateMember.bind(null, id)} trainers={trainers.data ?? []} locations={locations.data ?? []} member={member} />
           </Card>
         </div>
       </div>

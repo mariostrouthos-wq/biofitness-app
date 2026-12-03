@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { date, euro, num, str, today } from "@/lib/format";
+import { LocationSelect } from "@/components/location-select";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
 
 async function createExpense(fd: FormData) {
@@ -17,6 +18,7 @@ async function createExpense(fd: FormData) {
     spent_on: str(fd, "spent_on") ?? today(),
     vat_pct: num(fd, "vat_pct") ?? 19,
     category_id: str(fd, "category_id"),
+    location_id: str(fd, "location_id"),
     note: str(fd, "note"),
   });
   if (error) fail("/expenses", dbMessage(error));
@@ -45,12 +47,14 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
   const month = typeof sp.month === "string" && /^\d{4}-\d{2}$/.test(sp.month) ? sp.month : today().slice(0, 7);
   const { from, to } = monthRange(month);
 
-  const [expenses, categories, payments] = await Promise.all([
-    supabase.from("expenses").select("id, name, spent_on, amount, vat_pct, note, category_id")
+  const [expenses, categories, payments, locations] = await Promise.all([
+    supabase.from("expenses").select("id, name, spent_on, amount, vat_pct, note, category_id, location_id")
       .gte("spent_on", from).lt("spent_on", to).order("spent_on", { ascending: false }),
     supabase.from("expense_categories").select("id, name").order("name"),
     supabase.from("payments").select("amount").gte("paid_on", from).lt("paid_on", to),
+    supabase.from("locations").select("id, name").order("name"),
   ]);
+  const locName = new Map(locations.data?.map((l) => [l.id, l.name]));
   const catName = new Map(categories.data?.map((c) => [c.id, c.name]));
   const spent = expenses.data?.reduce((s, e) => s + Number(e.amount), 0) ?? 0;
   const income = payments.data?.reduce((s, p) => s + Number(p.amount), 0) ?? 0;
@@ -89,6 +93,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
             <option value="">—</option>
             {categories.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </Select>
+          <LocationSelect locations={locations.data ?? []} />
           <Field label="ΦΠΑ %" name="vat_pct" inputMode="decimal" defaultValue="19" />
           <div className="sm:col-span-2"><Field label="Σημείωση" name="note" /></div>
           <Button type="submit">Προσθήκη</Button>
@@ -103,7 +108,10 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
                 <tr key={e.id}>
                   <Td>{date(e.spent_on)}</Td>
                   <Td className="font-medium">{e.name}{e.note && <span className="block text-xs text-zinc-500">{e.note}</span>}</Td>
-                  <Td>{catName.get(e.category_id ?? "") ?? "—"}</Td>
+                  <Td>
+                    {catName.get(e.category_id ?? "") ?? "—"}
+                    {e.location_id && locName.has(e.location_id) && <span className="block text-xs text-zinc-500">{locName.get(e.location_id)}</span>}
+                  </Td>
                   <Td>{euro(e.amount)}<span className="block text-xs text-zinc-500">ΦΠΑ {e.vat_pct}%</span></Td>
                   <Td>
                     <form action={deleteExpense.bind(null, e.id)}><button className="text-xs text-red-600 underline">Διαγραφή</button></form>

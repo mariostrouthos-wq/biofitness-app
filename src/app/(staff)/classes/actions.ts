@@ -19,6 +19,8 @@ export async function createClass(fd: FormData) {
     starts_at: cyprusToIso(addDays(day, i * 7), at),
     duration_min: num(fd, "duration_min") ?? 60,
     capacity: num(fd, "capacity") ?? 10,
+    location_id: str(fd, "location_id"),
+    credits_cost: num(fd, "credits_cost") ?? 0,
   }));
   const { error } = await supabase.from("class_sessions").insert(rows);
   if (error) fail("/classes", dbMessage(error));

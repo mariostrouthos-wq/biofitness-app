@@ -58,6 +58,7 @@ end $$;
 
 -- Admin sees everything and can add an exercise with a YouTube link
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
+insert into public.locations (name) values ('Pilates studio'), ('Massage room');
 do $$ begin
   assert (select count(*) from public.members) = 2, 'admin sees all members';
   assert (select count(*) from public.bookings) = 2, 'admin sees all bookings';
@@ -74,6 +75,12 @@ end $$;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 do $$ begin
   assert (select count(*) from public.expenses) = 0, 'client must not see expenses';
+  assert (select count(*) from public.locations) = 2, 'client can read locations';
+  begin
+    insert into public.locations (name) values ('hack');
+    assert false, 'client must not create locations';
+  exception when insufficient_privilege then null;
+  end;
 end $$;
 reset role;
 select 'RLS_TESTS_PASSED';

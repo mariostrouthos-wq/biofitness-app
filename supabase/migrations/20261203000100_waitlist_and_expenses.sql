@@ -77,6 +77,7 @@ create table public.expenses (
   amount numeric(10, 2) not null check (amount > 0),
   vat_pct numeric(4, 1) not null default 19 check (vat_pct >= 0),
   category_id uuid references public.expense_categories (id) on delete set null,
+  location_id uuid references public.locations (id) on delete set null,
   note text,
   created_by uuid references public.profiles (id) default auth.uid(),
   created_at timestamptz not null default now()

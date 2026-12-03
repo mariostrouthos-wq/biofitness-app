@@ -23,6 +23,7 @@ function memberFields(fd: FormData) {
     category: str(fd, "category"),
     card_number: str(fd, "card_number"),
     referral_source: str(fd, "referral_source"),
+    location_id: str(fd, "location_id"),
   };
 }
 

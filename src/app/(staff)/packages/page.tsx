@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { euro, num, str } from "@/lib/format";
+import { LocationSelect } from "@/components/location-select";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
 
 const kindLabel = {
@@ -30,6 +31,7 @@ async function createPackage(fd: FormData) {
     weekly_visits: num(fd, "weekly_visits"),
     credits: num(fd, "credits"),
     off_peak_only: fd.get("off_peak_only") === "on",
+    location_id: str(fd, "location_id"),
   });
   if (error) fail("/packages", dbMessage(error));
   revalidatePath("/packages");
@@ -47,7 +49,11 @@ async function togglePackage(id: string, active: boolean) {
 export default async function PackagesPage({ searchParams }: PageProps<"/packages">) {
   const { supabase, profile } = await requireStaff();
   const { error } = await searchParams;
-  const { data: packages } = await supabase.from("packages").select("*").order("active", { ascending: false }).order("name");
+  const [{ data: packages }, { data: locations }] = await Promise.all([
+    supabase.from("packages").select("*").order("active", { ascending: false }).order("name"),
+    supabase.from("locations").select("id, name").eq("active", true).order("name"),
+  ]);
+  const locName = new Map(locations?.map((l) => [l.id, l.name]));
   const isAdmin = profile.role === "admin";
 
   return (
@@ -66,6 +72,7 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
             <Field label="Επισκέψεις" name="session_count" type="number" min={1} placeholder="π.χ. 10" />
             <Field label="Επισκέψεις/εβδομάδα" name="weekly_visits" type="number" min={1} placeholder="π.χ. 2" />
             <Field label="Credits" name="credits" type="number" min={1} placeholder="π.χ. 20" />
+            <LocationSelect locations={locations ?? []} />
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" name="off_peak_only" /> Μόνο off-peak ώρες
             </label>
@@ -78,7 +85,10 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
           <Table head={["Όνομα", "Είδος", "Τιμή", "Διάρκεια", "Επισκέψεις / credits", ""]} empty={!packages?.length}>
             {packages?.map((p) => (
               <tr key={p.id} className={p.active ? "" : "opacity-50"}>
-                <Td className="font-medium">{p.name}</Td>
+                <Td className="font-medium">
+                  {p.name}
+                  {p.location_id && locName.has(p.location_id) && <span className="block text-xs text-zinc-500">{locName.get(p.location_id)}</span>}
+                </Td>
                 <Td>{kindLabel[p.kind as keyof typeof kindLabel]}</Td>
                 <Td>{euro(p.price)}</Td>
                 <Td>{p.duration_days ? `${p.duration_days} ημέρες` : "—"}</Td>

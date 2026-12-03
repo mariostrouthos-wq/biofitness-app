@@ -1,4 +1,5 @@
 import { Button, Field, Select, TextArea } from "@/components/ui";
+import { LocationSelect, type Location } from "@/components/location-select";
 
 type Member = {
   full_name: string;
@@ -17,6 +18,7 @@ type Member = {
   category?: string | null;
   card_number?: string | null;
   referral_source?: string | null;
+  location_id?: string | null;
 };
 const categories = ["Member", "Παιδικό", "PT", "GPT"];
 const referrals = ["Facebook", "Instagram", "Google", "Σύσταση φίλου", "Πέρασα από έξω", "Άλλο"];
@@ -25,10 +27,12 @@ type Trainer = { id: string; full_name: string; email: string | null };
 export function MemberForm({
   action,
   trainers,
+  locations = [],
   member,
 }: {
   action: (fd: FormData) => Promise<void>;
   trainers: Trainer[];
+  locations?: Location[];
   member?: Member;
 }) {
   return (
@@ -49,6 +53,7 @@ export function MemberForm({
         <option value="">—</option>
         {categories.map((c) => <option key={c} value={c}>{c}</option>)}
       </Select>
+      <LocationSelect locations={locations} defaultValue={member?.location_id} />
       <Field label="Αριθμός κάρτας" name="card_number" defaultValue={member?.card_number ?? ""} />
       <Select label="Πώς μας βρήκε" name="referral_source" defaultValue={member?.referral_source ?? ""}>
         <option value="">—</option>
