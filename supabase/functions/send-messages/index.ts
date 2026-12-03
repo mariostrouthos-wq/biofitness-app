@@ -70,28 +70,30 @@ const senders: Record<Msg["channel"], (m: Msg) => Promise<void>> = {
   },
   async whatsapp(m) {
     need("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID");
+    const send = async (payload: Record<string, unknown>) =>
+      ok(await fetch(`https://graph.facebook.com/v23.0/${env("WHATSAPP_PHONE_ID")}/messages`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env("WHATSAPP_TOKEN")}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ messaging_product: "whatsapp", to: waNumber(m.recipient!), ...payload }),
+      }));
+    // Free text only reaches a member who wrote to us in the last 24 hours (e.g. a staff reply or a test).
+    if (String(m.vars?.wa_text) === "true") return await send({ type: "text", text: { body: m.body } });
     const trigger = m.message_rules?.trigger ?? "";
     // A message can name its own template (e.g. a test with Meta's "hello_world"); otherwise the rule's trigger decides.
     const tpl = m.vars?.wa_template ? { name: m.vars.wa_template, params: [] as string[] } : WA_TEMPLATES[trigger];
     if (!tpl) throw new NotConfigured(`Δεν υπάρχει εγκεκριμένο πρότυπο WhatsApp για αυτή την αφορμή (${trigger || "χωρίς κανόνα"})`);
     // Template parameters can't hold new lines, tabs or more than 4 spaces in a row
     const text = (k: string) => String(m.vars?.[k] ?? "").replace(/\s+/g, " ").trim() || "-";
-    await ok(await fetch(`https://graph.facebook.com/v23.0/${env("WHATSAPP_PHONE_ID")}/messages`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${env("WHATSAPP_TOKEN")}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messaging_product: "whatsapp",
-        to: waNumber(m.recipient!),
-        type: "template",
-        template: {
-          name: tpl.name,
-          language: { code: m.vars?.wa_lang || env("WHATSAPP_LANG") || "en" },
-          ...(tpl.params.length
-            ? { components: [{ type: "body", parameters: tpl.params.map((k) => ({ type: "text", text: text(k) })) }] }
-            : {}),
-        },
-      }),
-    }));
+    await send({
+      type: "template",
+      template: {
+        name: tpl.name,
+        language: { code: m.vars?.wa_lang || env("WHATSAPP_LANG") || "en" },
+        ...(tpl.params.length
+          ? { components: [{ type: "body", parameters: tpl.params.map((k) => ({ type: "text", text: text(k) })) }] }
+          : {}),
+      },
+    });
   },
   async viber(m) {
     need("VIBER_TOKEN");
