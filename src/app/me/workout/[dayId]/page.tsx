@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getI18n } from "@/lib/i18n/server";
+import { currentPlan, dayLabel, requireMember } from "@/lib/member";
+import { ErrorNote } from "@/components/ui";
+import { NotLinked } from "../../not-linked";
+import { ExerciseInfo } from "../../exercise-info";
+import { finishWorkout } from "../../actions";
+
+const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-center text-base dark:border-zinc-700 dark:bg-zinc-950";
+
+export default async function WorkoutPage({ params, searchParams }: PageProps<"/me/workout/[dayId]">) {
+  const { dayId } = await params;
+  const { error } = await searchParams;
+  const { t } = await getI18n();
+  const { supabase, member, profile } = await requireMember();
+  if (!member) return <NotLinked email={profile.email} />;
+  const plan = await currentPlan(supabase, member.id);
+  const day = plan?.days.find((d) => d.id === dayId);
+  if (!plan || !day) notFound();
+
+  // Last time's numbers for each exercise, shown as hints.
+  const exerciseIds = [...new Set(day.program_exercises.map((r) => r.exercises.id))];
+  const { data: logs } = exerciseIds.length
+    ? await supabase
+        .from("workout_logs")
+        .select("exercise_id, set_number, reps, weight_kg, duration_seconds, performed_on, created_at")
+        .eq("member_id", member.id)
+        .in("exercise_id", exerciseIds)
+        .order("performed_on", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(500)
+    : { data: [] };
+  const lastDate = new Map<string, string>();
+  const lastSet = new Map<string, { reps: number | null; weight_kg: number | null; duration_seconds: number | null }>();
+  for (const l of logs ?? []) {
+    if (!lastDate.has(l.exercise_id)) lastDate.set(l.exercise_id, l.performed_on);
+    if (lastDate.get(l.exercise_id) === l.performed_on && !lastSet.has(`${l.exercise_id}:${l.set_number}`)) {
+      lastSet.set(`${l.exercise_id}:${l.set_number}`, l);
+    }
+  }
+
+  return (
+    <div>
+      <Link href="/me" className="text-sm text-zinc-500">← {t("Πίσω")}</Link>
+      <h1 className="mt-1 text-2xl font-semibold">{dayLabel(day, t)}</h1>
+      <p className="mb-4 text-sm text-zinc-500">{plan.name}</p>
+      {plan.notes && <p className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
+      <ErrorNote message={typeof error === "string" ? error : null} />
+
+      <form action={finishWorkout.bind(null, day.id)} className="space-y-3">
+        {day.program_exercises.map((r, i) => {
+          const sets = Math.min(Math.max(r.sets ?? 1, 1), 10);
+          const timed = !!r.duration && !r.reps;
+          return (
+            <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <ExerciseInfo row={r} index={i + 1} />
+              <table className="mt-3 w-full text-sm">
+                <thead>
+                  <tr className="text-xs text-zinc-500">
+                    <th className="w-10 text-left font-normal">{t("Σετ")}</th>
+                    <th className="font-normal">kg</th>
+                    <th className="font-normal">{timed ? t("Δευτ.") : t("Επαν.")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Array.from({ length: sets }, (_, s) => {
+                    const prev = lastSet.get(`${r.exercises.id}:${s + 1}`);
+                    return (
+                      <tr key={s}>
+                        <td className="py-1 text-zinc-500">{s + 1}</td>
+                        <td className="px-1 py-1">
+                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={prev?.weight_kg != null ? String(prev.weight_kg) : (r.load?.match(/^\d+([.,]\d+)?/)?.[0] ?? "")} className={input} />
+                        </td>
+                        <td className="px-1 py-1">
+                          {timed ? (
+                            <input name={`sec:${r.id}:${s + 1}`} inputMode="numeric" aria-label={t("Δευτερόλεπτα σετ {n}", { n: s + 1 })} placeholder={prev?.duration_seconds != null ? String(prev.duration_seconds) : (r.duration?.match(/\d+/)?.[0] ?? "")} className={input} />
+                          ) : (
+                            <input name={`reps:${r.id}:${s + 1}`} inputMode="numeric" aria-label={t("Επαναλήψεις σετ {n}", { n: s + 1 })} placeholder={prev?.reps != null ? String(prev.reps) : (r.reps?.match(/\d+/)?.[0] ?? "")} className={input} />
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {lastDate.has(r.exercises.id) && <p className="mt-1 text-xs text-zinc-400">{t("Οι γκρι αριθμοί είναι της προηγούμενης φοράς.")}</p>}
+            </section>
+          );
+        })}
+        {!day.program_exercises.length && <p className="text-sm text-zinc-500">{t("Καμία άσκηση ακόμα.")}</p>}
+
+        <label className="block text-sm">
+          <span className="text-zinc-600 dark:text-zinc-400">{t("Σχόλιο για τον προπονητή (προαιρετικό)")}</span>
+          <textarea name="note" rows={2} maxLength={2000} className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950" />
+        </label>
+        <button type="submit" className="w-full rounded-xl bg-emerald-600 py-3 text-base font-semibold text-white hover:bg-emerald-700">
+          ✓ {t("Ολοκλήρωση προπόνησης")}
+        </button>
+      </form>
+    </div>
+  );
+}

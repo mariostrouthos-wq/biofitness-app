@@ -1,0 +1,75 @@
+import { redirect } from "next/navigation";
+import { getProfile } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+
+export type MemberRow = { id: string; full_name: string; email: string | null; trainer_id: string | null };
+
+/** For the client app: the signed-in client and their member record (null if the account is not linked yet). */
+export async function requireMember() {
+  const profile = await getProfile();
+  if (!profile) redirect("/login");
+  if (profile.role !== "client") redirect("/");
+  const supabase = await createClient();
+  const { data: memberId } = await supabase.rpc("link_my_member");
+  const { data: member } = memberId
+    ? await supabase.from("members").select("id, full_name, email, trainer_id").eq("id", memberId).maybeSingle()
+    : { data: null };
+  return { profile, supabase, member: member as MemberRow | null };
+}
+
+export type PlanExercise = {
+  id: string;
+  position: number;
+  sets: number | null;
+  reps: string | null;
+  duration: string | null;
+  distance: string | null;
+  load: string | null;
+  tempo: string | null;
+  rest_seconds: number | null;
+  superset: string | null;
+  note: string | null;
+  exercises: {
+    id: string;
+    name: string;
+    name_en: string | null;
+    youtube_url: string | null;
+    image_urls: string[] | null;
+    instructions: string | null;
+    instructions_en: string | null;
+    muscle_group: string | null;
+    equipment: string | null;
+  };
+};
+export type PlanDay = { id: string; week: number; day: number; title: string | null; program_exercises: PlanExercise[] };
+export type Plan = { id: string; name: string; description: string | null; notes: string | null; days: PlanDay[] };
+
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+/** The member's current (most recently assigned) program, days in order. */
+export async function currentPlan(supabase: Supabase, memberId: string): Promise<Plan | null> {
+  const { data } = await supabase
+    .from("programs")
+    .select(
+      "id, name, description, notes, program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(id, name, name_en, youtube_url, image_urls, instructions, instructions_en, muscle_group, equipment)))",
+    )
+    .eq("member_id", memberId)
+    .eq("is_template", false)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!data) return null;
+  const days = (data.program_days as unknown as PlanDay[]).sort((a, b) => a.week - b.week || a.day - b.day);
+  for (const d of days) d.program_exercises.sort((a, b) => a.position - b.position);
+  return { id: data.id, name: data.name, description: data.description, notes: data.notes, days };
+}
+
+/** The day after the last one the member completed (wraps around); the first day if none. */
+export function nextDay(plan: Plan, lastDayId: string | null) {
+  if (!plan.days.length) return null;
+  const i = plan.days.findIndex((d) => d.id === lastDayId);
+  return plan.days[(i + 1) % plan.days.length];
+}
+
+export const dayLabel = (d: { week: number; day: number; title: string | null }, t: (s: string, v?: Record<string, string | number>) => string) =>
+  d.title ?? t("Ημέρα {n}", { n: d.day });

@@ -149,3 +149,26 @@ export async function assignProgram(memberId: string, fd: FormData) {
   revalidatePath(back);
   redirect(`/programs/${data}`);
 }
+
+/** Emails the member a sign-in code and link for the client app (creates the account on first use). */
+export async function inviteMember(id: string) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${id}`;
+  const { data: member } = await supabase.from("members").select("email").eq("id", id).single();
+  if (!member?.email) fail(back, "Το μέλος δεν έχει email. Προσθέστε email στα στοιχεία του.");
+  const { sendSignInEmail } = await import("@/lib/supabase/mailer");
+  const { error } = await sendSignInEmail(member.email);
+  if (error) fail(back, error.status === 429 ? "Πολλές αποστολές. Δοκιμάστε ξανά σε λίγα λεπτά." : "Δεν στάλθηκε η πρόσκληση: " + error.message);
+  redirect(`${back}?invited=1`);
+}
+
+export async function sendStaffMessage(id: string, fd: FormData) {
+  const { supabase, profile } = await requireStaff();
+  const back = `/members/${id}`;
+  const body = str(fd, "body");
+  if (!body) redirect(back);
+  const { error } = await supabase.from("messages").insert({ member_id: id, sender_id: profile.id, body: body.slice(0, 4000) });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(`${back}#chat`);
+}
