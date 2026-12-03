@@ -9,6 +9,7 @@ create table if not exists private.settings (
   value text not null
 );
 revoke all on private.settings from public;
+alter table private.settings enable row level security; -- no policies: only the owner (postgres) and security definer code read it
 
 insert into private.settings (key, value)
 values ('cron_secret', replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''))
