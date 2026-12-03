@@ -4,11 +4,13 @@ import Link from "next/link";
 import { sendCode, signIn, verifyCode } from "./actions";
 import { Button, ErrorNote, Field } from "@/components/ui";
 import { LangSwitch } from "@/components/lang-switch";
+import { HashSession } from "./hash-session";
 import { getI18n } from "@/lib/i18n/server";
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
+      <HashSession />
       <Suspense fallback={null}>
         <LoginForm searchParams={searchParams} />
       </Suspense>
