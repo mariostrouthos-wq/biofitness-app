@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { Card, LinkButton, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
+import { WhatsAppLink } from "@/components/whatsapp";
 
 export default async function MembersPage({ searchParams }: PageProps<"/members">) {
   const { t, date, euro } = await getI18n();
@@ -60,7 +61,12 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
             return (
               <tr key={m.id}>
                 <Td><Link href={`/members/${m.id}`} className="font-medium underline">{m.full_name}</Link></Td>
-                <Td>{m.phone ?? "—"}</Td>
+                <Td>
+                  <span className="inline-flex items-center gap-1">
+                    {m.phone ?? "—"}
+                    <WhatsAppLink phone={m.phone} title={t("Μήνυμα στο WhatsApp")} />
+                  </span>
+                </Td>
                 <Td>{date(ends)}</Td>
                 <Td className={balance > 0 ? "text-red-600" : ""}>{euro(balance)}</Td>
                 <Td className="text-zinc-500">{m.status === "inactive" ? t("Ανενεργό") : ""}</Td>

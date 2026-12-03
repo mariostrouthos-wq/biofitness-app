@@ -559,4 +559,20 @@ export const en: Record<string, string> = {
   "Ολοκλήρωση προπόνησης": "Finish workout",
 
   ...enLibrary,
+  // WhatsApp
+  "Ελεύθερο μήνυμα": "Free text",
+  "Η συνδρομή έληξε": "Membership ended",
+  "Υπενθύμιση οφειλής": "Balance reminder",
+  "Νέο πρόγραμμα έτοιμο": "New program ready",
+  "Πρόσκληση στην εφαρμογή": "Invite to the app",
+  "Μας έλειψες": "We missed you",
+  "Χρόνια πολλά": "Happy birthday",
+  "Έτοιμο μήνυμα": "Ready-made message",
+  "Κείμενο (μπορείτε να το αλλάξετε)": "Text (you can edit it)",
+  "Άνοιγμα στο WhatsApp": "Open in WhatsApp",
+  "Ανοίγει το WhatsApp με το μήνυμα γραμμένο. Πατάτε Αποστολή εκεί.": "Opens WhatsApp with the message typed in. Press Send there.",
+  "Προσθέστε κινητό τηλέφωνο (με +357) για να του στείλετε WhatsApp.": "Add a mobile number (with +357) to message them on WhatsApp.",
+  "Μήνυμα στο WhatsApp": "Message on WhatsApp",
+  "Υπενθύμιση λήξης στο WhatsApp": "Expiry reminder on WhatsApp",
+  "Υπενθύμιση οφειλής στο WhatsApp": "Balance reminder on WhatsApp",
 };
