@@ -1,4 +1,7 @@
 // Κοινές λίστες και βοηθητικά για το ασκησιολόγιο και τα προγράμματα.
+import { fold } from "./fold";
+
+export { fold };
 
 export const muscleGroups = [
   "Στήθος", "Πλάτη", "Ώμοι", "Δικέφαλα", "Τρικέφαλα", "Πήχεις",
@@ -7,7 +10,7 @@ export const muscleGroups = [
 ];
 
 export const categories = [
-  "Δύναμη", "Καρδιο", "Πλειομετρικά", "Λειτουργική", "Σταθεροποίηση", "Ισορροπία", "Κινητικότητα", "Διάταση", "Αποκατάσταση",
+  "Δύναμη", "Ολυμπιακή άρση", "Καρδιο", "Πλειομετρικά", "Λειτουργική", "Σταθεροποίηση", "Ισορροπία", "Κινητικότητα", "Διάταση", "Αποκατάσταση",
 ];
 
 export const levels = { beginner: "Αρχάριος", intermediate: "Μέσος", advanced: "Προχωρημένος" } as const;
@@ -18,16 +21,6 @@ export const goals = [
   "Γενική φυσική κατάσταση", "Μυϊκή μάζα", "Δύναμη", "Απώλεια βάρους", "Αθλητική απόδοση", "Κινητικότητα", "Υγεία & αποκατάσταση",
 ];
 
-/** Same folding as public.search_fold in the database: lower case, no Greek accents. */
-export function fold(s: string) {
-  const from = "άέήίόύώϊϋΐΰς";
-  const to = "αεηιουωιυιυσ";
-  return [...s.toLowerCase()].map((c) => {
-    const i = from.indexOf(c);
-    return i >= 0 ? to[i] : c;
-  }).join("");
-}
-
 /** Search words safe to use inside a PostgREST like filter. */
 export function searchTerms(q: string) {
   return fold(q).replace(/[%_*,()\\"]/g, " ").split(/\s+/).filter(Boolean).slice(0, 6);
@@ -36,12 +29,13 @@ export function searchTerms(q: string) {
 export const youtubeSearchUrl = (name: string, nameEn?: string | null) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(`${nameEn || name} exercise technique`)}`;
 
-export function Badge({ children, tone = "zinc" }: { children: React.ReactNode; tone?: "zinc" | "emerald" | "amber" | "sky" }) {
+export function Badge({ children, tone = "zinc" }: { children: React.ReactNode; tone?: "zinc" | "emerald" | "amber" | "sky" | "violet" }) {
   const cls = {
     zinc: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
     emerald: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
     amber: "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
     sky: "bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300",
+    violet: "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
   }[tone];
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs ${cls}`}>{children}</span>;
 }
