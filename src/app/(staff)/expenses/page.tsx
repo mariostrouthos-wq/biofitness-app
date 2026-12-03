@@ -2,9 +2,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
-import { date, euro, num, str, today } from "@/lib/format";
+import { num, str, today } from "@/lib/format";
 import { LocationSelect } from "@/components/location-select";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 async function createExpense(fd: FormData) {
   "use server";
@@ -41,6 +42,7 @@ function monthRange(month: string) {
 }
 
 export default async function ExpensesPage({ searchParams }: PageProps<"/expenses">) {
+  const { t, date, euro } = await getI18n();
   const { supabase } = await requireAdmin();
   const sp = await searchParams;
   const error = typeof sp.error === "string" ? sp.error : null;
@@ -60,7 +62,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
   const income = payments.data?.reduce((s, p) => s + Number(p.amount), 0) ?? 0;
   const byCategory = new Map<string, number>();
   for (const e of expenses.data ?? []) {
-    const k = catName.get(e.category_id ?? "") ?? "Χωρίς κατηγορία";
+    const k = catName.get(e.category_id ?? "") ?? t("Χωρίς κατηγορία");
     byCategory.set(k, (byCategory.get(k) ?? 0) + Number(e.amount));
   }
 
@@ -70,40 +72,40 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
         action={
           <form className="flex items-center gap-2 text-sm">
             <input type="month" name="month" defaultValue={month} className="rounded-lg border border-zinc-300 px-2 py-1 dark:border-zinc-700 dark:bg-zinc-900" />
-            <Button type="submit" variant="ghost">Προβολή</Button>
+            <Button type="submit" variant="ghost">{t("Προβολή")}</Button>
           </form>
         }
       >
-        Έξοδα
+        {t("Έξοδα")}
       </PageTitle>
       <ErrorNote message={error} />
 
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
-        <Card title="Έσοδα μήνα"><p className="text-2xl font-semibold text-emerald-600">{euro(income)}</p></Card>
-        <Card title="Έξοδα μήνα"><p className="text-2xl font-semibold text-red-600">{euro(spent)}</p></Card>
-        <Card title="Κέρδος"><p className={`text-2xl font-semibold ${income - spent >= 0 ? "text-emerald-600" : "text-red-600"}`}>{euro(income - spent)}</p></Card>
+        <Card title={t("Έσοδα μήνα")}><p className="text-2xl font-semibold text-emerald-600">{euro(income)}</p></Card>
+        <Card title={t("Έξοδα μήνα")}><p className="text-2xl font-semibold text-red-600">{euro(spent)}</p></Card>
+        <Card title={t("Κέρδος")}><p className={`text-2xl font-semibold ${income - spent >= 0 ? "text-emerald-600" : "text-red-600"}`}>{euro(income - spent)}</p></Card>
       </div>
 
-      <Card title="Νέο έξοδο">
+      <Card title={t("Νέο έξοδο")}>
         <form action={createExpense} className="grid gap-3 sm:grid-cols-4 sm:items-end">
-          <div className="sm:col-span-2"><Field label="Περιγραφή" name="name" required placeholder="π.χ. Ενοίκιο Δεκεμβρίου" /></div>
-          <Field label="Ποσό (€)" name="amount" inputMode="decimal" required />
-          <Field label="Ημερομηνία" name="spent_on" type="date" defaultValue={today()} />
-          <Select label="Κατηγορία" name="category_id">
+          <div className="sm:col-span-2"><Field label={t("Περιγραφή")} name="name" required placeholder={t("π.χ. Ενοίκιο Δεκεμβρίου")} /></div>
+          <Field label={t("Ποσό (€)")} name="amount" inputMode="decimal" required />
+          <Field label={t("Ημερομηνία")} name="spent_on" type="date" defaultValue={today()} />
+          <Select label={t("Κατηγορία")} name="category_id">
             <option value="">—</option>
             {categories.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </Select>
           <LocationSelect locations={locations.data ?? []} />
-          <Field label="ΦΠΑ %" name="vat_pct" inputMode="decimal" defaultValue="19" />
-          <div className="sm:col-span-2"><Field label="Σημείωση" name="note" /></div>
-          <Button type="submit">Προσθήκη</Button>
+          <Field label={t("ΦΠΑ %")} name="vat_pct" inputMode="decimal" defaultValue="19" />
+          <div className="sm:col-span-2"><Field label={t("Σημείωση")} name="note" /></div>
+          <Button type="submit">{t("Προσθήκη")}</Button>
         </form>
       </Card>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Card>
-            <Table head={["Ημερομηνία", "Περιγραφή", "Κατηγορία", "Ποσό", ""]} empty={!expenses.data?.length}>
+            <Table head={[t("Ημερομηνία"), t("Περιγραφή"), t("Κατηγορία"), t("Ποσό"), ""]} empty={!expenses.data?.length}>
               {expenses.data?.map((e) => (
                 <tr key={e.id}>
                   <Td>{date(e.spent_on)}</Td>
@@ -112,21 +114,21 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
                     {catName.get(e.category_id ?? "") ?? "—"}
                     {e.location_id && locName.has(e.location_id) && <span className="block text-xs text-zinc-500">{locName.get(e.location_id)}</span>}
                   </Td>
-                  <Td>{euro(e.amount)}<span className="block text-xs text-zinc-500">ΦΠΑ {e.vat_pct}%</span></Td>
+                  <Td>{euro(e.amount)}<span className="block text-xs text-zinc-500">{t("ΦΠΑ")} {e.vat_pct}%</span></Td>
                   <Td>
-                    <form action={deleteExpense.bind(null, e.id)}><button className="text-xs text-red-600 underline">Διαγραφή</button></form>
+                    <form action={deleteExpense.bind(null, e.id)}><button className="text-xs text-red-600 underline">{t("Διαγραφή")}</button></form>
                   </Td>
                 </tr>
               ))}
             </Table>
           </Card>
         </div>
-        <Card title="Ανά κατηγορία">
+        <Card title={t("Ανά κατηγορία")}>
           <ul className="space-y-1 text-sm">
             {[...byCategory].sort((a, b) => b[1] - a[1]).map(([k, v]) => (
               <li key={k} className="flex justify-between"><span>{k}</span><span>{euro(v)}</span></li>
             ))}
-            {!byCategory.size && <li className="text-zinc-500">Κανένα έξοδο</li>}
+            {!byCategory.size && <li className="text-zinc-500">{t("Κανένα έξοδο")}</li>}
           </ul>
         </Card>
       </div>

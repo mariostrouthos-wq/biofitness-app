@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { getI18n } from "@/lib/i18n/server";
 
 export function PageTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
@@ -81,7 +82,8 @@ export function LinkButton({ href, children }: { href: string; children: ReactNo
   );
 }
 
-export function Table({ head, children, empty }: { head: string[]; children: ReactNode; empty?: boolean }) {
+export async function Table({ head, children, empty }: { head: string[]; children: ReactNode; empty?: boolean }) {
+  const { t } = await getI18n();
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
@@ -90,7 +92,7 @@ export function Table({ head, children, empty }: { head: string[]; children: Rea
         </thead>
         <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">{children}</tbody>
       </table>
-      {empty && <p className="px-2 py-4 text-sm text-zinc-500">Δεν υπάρχουν εγγραφές ακόμα.</p>}
+      {empty && <p className="px-2 py-4 text-sm text-zinc-500">{t("Δεν υπάρχουν εγγραφές ακόμα.")}</p>}
     </div>
   );
 }
@@ -99,7 +101,9 @@ export function Td({ children, className = "" }: { children: ReactNode; classNam
   return <td className={`px-2 py-2 ${className}`}>{children}</td>;
 }
 
-export function ErrorNote({ message }: { message?: string | null }) {
+/** Shows an error message; messages from server actions are written in Greek and translated here. */
+export async function ErrorNote({ message }: { message?: string | null }) {
   if (!message) return null;
-  return <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{message}</p>;
+  const { t } = await getI18n();
+  return <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{t(message)}</p>;
 }

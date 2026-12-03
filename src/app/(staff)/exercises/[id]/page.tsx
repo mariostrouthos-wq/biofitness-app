@@ -7,8 +7,11 @@ import { YouTubeEmbed } from "@/components/youtube";
 import { youtubeId } from "@/lib/youtube";
 import { deleteExercise, updateExercise } from "../actions";
 import { ExerciseForm } from "../exercise-form";
+import { getI18n } from "@/lib/i18n/server";
+import { exerciseName } from "@/lib/i18n/core";
 
 export default async function ExercisePage({ params, searchParams }: PageProps<"/exercises/[id]">) {
+  const { t, lang } = await getI18n();
   const { id } = await params;
   const { error } = await searchParams;
   const { supabase } = await requireStaff();
@@ -28,16 +31,16 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
 
   return (
     <>
-      <PageTitle action={<form action={deleteExercise.bind(null, id)}><Button variant="ghost" type="submit">Διαγραφή</Button></form>}>
-        {exercise.name}
+      <PageTitle action={<form action={deleteExercise.bind(null, id)}><Button variant="ghost" type="submit">{t("Διαγραφή")}</Button></form>}>
+        {exerciseName(exercise, lang)}
       </PageTitle>
-      {exercise.name_en && <p className="-mt-4 mb-3 text-sm text-zinc-500">{exercise.name_en}</p>}
+      {exercise.name_en && <p className="-mt-4 mb-3 text-sm text-zinc-500">{lang === "en" ? exercise.name : exercise.name_en}</p>}
       <div className="mb-4 flex flex-wrap gap-1.5">
-        {exercise.muscle_group && <Badge tone="emerald">{exercise.muscle_group}</Badge>}
-        {(exercise.secondary_muscles as string[] | null)?.map((m) => <Badge key={m}>{m}</Badge>)}
-        {exercise.equipment && <Badge>{exercise.equipment}</Badge>}
-        {levelLabel(exercise.level) && <Badge tone="sky">{levelLabel(exercise.level)}</Badge>}
-        {exercise.category && <Badge tone="amber">{exercise.category}</Badge>}
+        {exercise.muscle_group && <Badge tone="emerald">{t(exercise.muscle_group)}</Badge>}
+        {(exercise.secondary_muscles as string[] | null)?.map((m) => <Badge key={m}>{t(m)}</Badge>)}
+        {exercise.equipment && <Badge>{t(exercise.equipment)}</Badge>}
+        {levelLabel(exercise.level) && <Badge tone="sky">{t(levelLabel(exercise.level))}</Badge>}
+        {exercise.category && <Badge tone="amber">{t(exercise.category)}</Badge>}
       </div>
       <ErrorNote message={typeof error === "string" ? error : null} />
       <div className="grid gap-4 lg:grid-cols-2">
@@ -45,9 +48,9 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
           <YouTubeEmbed url={exercise.youtube_url} title={exercise.name} />
           {!youtubeId(exercise.youtube_url) && (
             <p className="text-sm text-zinc-500">
-              Δεν έχει μπει βίντεο ακόμα.{" "}
-              <a className="text-red-600 underline" href={youtubeSearchUrl(exercise.name, exercise.name_en)} target="_blank" rel="noreferrer">▶ Βρες βίντεο στο YouTube</a>
-              {" "}και επικόλλησε τον σύνδεσμο στη φόρμα.
+              {t("Δεν έχει μπει βίντεο ακόμα.")}{" "}
+              <a className="text-red-600 underline" href={youtubeSearchUrl(exercise.name, exercise.name_en)} target="_blank" rel="noreferrer">{t("▶ Βρες βίντεο στο YouTube")}</a>
+              {" "}{t("και επικόλλησε τον σύνδεσμο στη φόρμα.")}
             </p>
           )}
           {images.length > 0 && (
@@ -56,28 +59,32 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
                 <figure key={src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={`${exercise.name} ${i + 1}`} className="w-full rounded-lg border border-zinc-200 bg-white object-contain dark:border-zinc-800" loading="lazy" />
-                  <figcaption className="mt-1 text-center text-xs text-zinc-500">{i === 0 ? "Αρχική θέση" : "Τελική θέση"}</figcaption>
+                  <figcaption className="mt-1 text-center text-xs text-zinc-500">{t(i === 0 ? "Αρχική θέση" : "Τελική θέση")}</figcaption>
                 </figure>
               ))}
             </div>
           )}
-          {exercise.instructions && <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions}</p>}
-          {exercise.instructions_en && (
+          {lang === "en" && exercise.instructions_en ? (
+            <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions_en}</p>
+          ) : (
+            exercise.instructions && <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions}</p>
+          )}
+          {lang !== "en" && exercise.instructions_en && (
             <details className="mt-3 text-sm">
-              <summary className="cursor-pointer text-emerald-700 dark:text-emerald-400">Οδηγίες (αγγλικά)</summary>
+              <summary className="cursor-pointer text-emerald-700 dark:text-emerald-400">{t("Οδηγίες (αγγλικά)")}</summary>
               <p className="mt-2 whitespace-pre-line text-zinc-700 dark:text-zinc-300">{exercise.instructions_en}</p>
             </details>
           )}
           {programs.size > 0 && (
             <div className="mt-4 text-sm">
-              <p className="mb-1 text-zinc-500">Υπάρχει στα προγράμματα:</p>
+              <p className="mb-1 text-zinc-500">{t("Υπάρχει στα προγράμματα:")}</p>
               <ul className="list-inside list-disc">
-                {[...programs].map(([pid, name]) => <li key={pid}><Link className="underline" href={`/programs/${pid}`}>{name}</Link></li>)}
+                {[...programs].map(([pid, name]) => <li key={pid}><Link className="underline" href={`/programs/${pid}`}>{t(name)}</Link></li>)}
               </ul>
             </div>
           )}
         </Card>
-        <Card title="Επεξεργασία"><ExerciseForm action={updateExercise.bind(null, id)} exercise={exercise} /></Card>
+        <Card title={t("Επεξεργασία")}><ExerciseForm action={updateExercise.bind(null, id)} exercise={exercise} /></Card>
       </div>
     </>
   );

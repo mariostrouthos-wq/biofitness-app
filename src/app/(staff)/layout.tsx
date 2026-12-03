@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { requireStaff } from "@/lib/auth";
 import { signOut } from "@/app/login/actions";
+import { LangSwitch } from "@/components/lang-switch";
+import { getI18n } from "@/lib/i18n/server";
 
 const nav = [
   { href: "/", label: "Αρχική" },
@@ -22,31 +24,36 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
       <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <Link href="/" className="text-lg font-bold text-emerald-600">BioFitness</Link>
-          <nav className="flex flex-wrap gap-4 text-sm">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <Suspense fallback={null}>
-            <UserMenu />
+          <Suspense fallback={<div className="flex-1" />}>
+            <NavAndUser />
           </Suspense>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6">
-        <Suspense fallback={<p className="text-sm text-zinc-500">Φόρτωση…</p>}>{children}</Suspense>
+        <Suspense fallback={<p className="text-sm text-zinc-500">…</p>}>{children}</Suspense>
       </main>
     </div>
   );
 }
 
-async function UserMenu() {
+// Reads the language cookie, so it renders inside Suspense.
+async function NavAndUser() {
   const { profile } = await requireStaff();
+  const { t } = await getI18n();
   return (
-    <div className="ml-auto flex items-center gap-3 text-sm text-zinc-500">
-      <span>{profile.full_name || profile.email} · {profile.role === "admin" ? "Διαχειριστής" : "Προπονητής"}</span>
-      <form action={signOut}><button className="underline">Έξοδος</button></form>
-    </div>
+    <>
+      <nav className="flex flex-wrap gap-4 text-sm">
+        {nav.map((n) => (
+          <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
+            {t(n.label)}
+          </Link>
+        ))}
+      </nav>
+      <div className="ml-auto flex items-center gap-3 text-sm text-zinc-500">
+        <span>{profile.full_name || profile.email} · {profile.role === "admin" ? t("Διαχειριστής") : t("Προπονητής")}</span>
+        <LangSwitch />
+        <form action={signOut}><button className="underline">{t("Έξοδος")}</button></form>
+      </div>
+    </>
   );
 }

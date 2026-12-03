@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { num, str } from "@/lib/format";
+import { getI18n } from "@/lib/i18n/server";
 
 export async function createProgram(fd: FormData) {
   const { supabase } = await requireStaff();
@@ -16,7 +17,8 @@ export async function createProgram(fd: FormData) {
     .select("id")
     .single();
   if (error) fail("/programs", dbMessage(error));
-  await supabase.from("program_days").insert({ program_id: data.id, week: 1, day: 1, title: "Ημέρα 1" });
+  const { t } = await getI18n();
+  await supabase.from("program_days").insert({ program_id: data.id, week: 1, day: 1, title: t("Ημέρα {n}", { n: 1 }) });
   redirect(`/programs/${data.id}`);
 }
 
@@ -34,9 +36,10 @@ export async function addDay(programId: string, fd: FormData) {
   const back = `/programs/${programId}`;
   const week = num(fd, "week") ?? 1;
   const day = num(fd, "day") ?? 1;
+  const { t } = await getI18n();
   const { error } = await supabase
     .from("program_days")
-    .insert({ program_id: programId, week, day, title: str(fd, "title") ?? `Ημέρα ${day}` });
+    .insert({ program_id: programId, week, day, title: str(fd, "title") ?? t("Ημέρα {n}", { n: day }) });
   if (error) fail(back, dbMessage(error));
   revalidatePath(back);
   redirect(back);
@@ -166,9 +169,10 @@ export async function duplicateProgram(programId: string) {
   const { program_days, ...info } = src as typeof src & {
     program_days: { week: number; day: number; title: string | null; program_exercises: Record<string, unknown>[] }[];
   };
+  const { t } = await getI18n();
   const { data: copy, error } = await supabase
     .from("programs")
-    .insert({ ...info, name: `${info.name} (αντίγραφο)`, is_template: true })
+    .insert({ ...info, name: `${t(info.name)} ${t("(αντίγραφο)")}`, is_template: true })
     .select("id")
     .single();
   if (error || !copy) fail(back, error ? dbMessage(error) : "Αποτυχία αντιγραφής.");

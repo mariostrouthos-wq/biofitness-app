@@ -1,29 +1,31 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
-import { addDays, date, dayStartIso, euro, time, today } from "@/lib/format";
+import { addDays, dayStartIso, today } from "@/lib/format";
 import { Card, PageTitle, Table, Td } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 export default async function Dashboard() {
+  const { t, date, euro, time } = await getI18n();
   const { supabase } = await requireStaff();
-  const t = today();
-  const in7 = addDays(t, 7);
+  const day = today();
+  const in7 = addDays(day, 7);
 
   const [classes, expiring, balances, checkins] = await Promise.all([
     supabase
       .from("class_sessions")
       .select("id, title, starts_at, capacity, bookings(count)")
-      .gte("starts_at", dayStartIso(t))
-      .lt("starts_at", dayStartIso(addDays(t, 1)))
+      .gte("starts_at", dayStartIso(day))
+      .lt("starts_at", dayStartIso(addDays(day, 1)))
       .eq("bookings.status", "booked")
       .order("starts_at"),
     supabase
       .from("memberships")
       .select("id, ends_on, members(id, full_name), packages(name)")
-      .gte("ends_on", t)
+      .gte("ends_on", day)
       .lte("ends_on", in7)
       .order("ends_on"),
     supabase.from("member_balances").select("member_id, balance").gt("balance", 0).order("balance", { ascending: false }).limit(10),
-    supabase.from("attendance").select("id", { count: "exact", head: true }).gte("checked_in_at", dayStartIso(t)),
+    supabase.from("attendance").select("id", { count: "exact", head: true }).gte("checked_in_at", dayStartIso(day)),
   ]);
 
   const debtorIds = balances.data?.map((b) => b.member_id as string) ?? [];
@@ -34,10 +36,10 @@ export default async function Dashboard() {
 
   return (
     <>
-      <PageTitle>Σήμερα, {date(t)}</PageTitle>
+      <PageTitle>{t("Σήμερα, {date}", { date: date(day) })}</PageTitle>
       <div className="grid gap-4 md:grid-cols-2">
-        <Card title={`Μαθήματα σήμερα · ${checkins.count ?? 0} check-in`}>
-          <Table head={["Ώρα", "Μάθημα", "Κρατήσεις"]} empty={!classes.data?.length}>
+        <Card title={t("Μαθήματα σήμερα · {n} check-in", { n: checkins.count ?? 0 })}>
+          <Table head={[t("Ώρα"), t("Μάθημα"), t("Κρατήσεις")]} empty={!classes.data?.length}>
             {classes.data?.map((c) => (
               <tr key={c.id}>
                 <Td>{time(c.starts_at)}</Td>
@@ -47,8 +49,8 @@ export default async function Dashboard() {
             ))}
           </Table>
         </Card>
-        <Card title="Συνδρομές που λήγουν σε 7 ημέρες">
-          <Table head={["Μέλος", "Πακέτο", "Λήξη"]} empty={!expiring.data?.length}>
+        <Card title={t("Συνδρομές που λήγουν σε 7 ημέρες")}>
+          <Table head={[t("Μέλος"), t("Πακέτο"), t("Λήξη")]} empty={!expiring.data?.length}>
             {expiring.data?.map((m) => {
               const member = m.members as unknown as { id: string; full_name: string } | null;
               const pkg = m.packages as unknown as { name: string } | null;
@@ -62,8 +64,8 @@ export default async function Dashboard() {
             })}
           </Table>
         </Card>
-        <Card title="Οφειλές">
-          <Table head={["Μέλος", "Υπόλοιπο"]} empty={!balances.data?.length}>
+        <Card title={t("Οφειλές")}>
+          <Table head={[t("Μέλος"), t("Υπόλοιπο")]} empty={!balances.data?.length}>
             {balances.data?.map((b) => (
               <tr key={b.member_id}>
                 <Td><Link className="underline" href={`/members/${b.member_id}`}>{nameOf.get(b.member_id as string)}</Link></Td>

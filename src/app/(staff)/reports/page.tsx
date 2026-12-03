@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { addDays, date, euro, today } from "@/lib/format";
+import { addDays, today } from "@/lib/format";
 import { BarChart, HBarList, SplitBar } from "@/components/charts";
 import { Card, PageTitle, Table, Td } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 const MONTHS = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μάι", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
 const METHOD: Record<string, string> = { cash: "Μετρητά", card: "Κάρτα", bank: "Τράπεζα" };
@@ -41,6 +42,8 @@ function Kpi({ label, value, note, tone }: { label: string; value: string; note?
 }
 
 export default async function ReportsPage({ searchParams }: PageProps<"/reports">) {
+  const { t, date, euro, lang } = await getI18n();
+  const months = MONTHS.map((m) => t(m));
   const { supabase } = await requireAdmin();
   const sp = await searchParams;
   const now = today();
@@ -89,9 +92,9 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
   const newPrev = byMonth([...firstStart.values()].map((d) => ({ d, v: 1 })), year - 1);
   const active = members.filter((m) => m.status === "active");
   const genderParts = (list: Member[]) => [
-    { label: "Άνδρες", value: list.filter((m) => m.gender === "male").length, color: "var(--viz-1)" },
-    { label: "Γυναίκες", value: list.filter((m) => m.gender === "female").length, color: "var(--viz-2)" },
-    { label: "Άγνωστο", value: list.filter((m) => m.gender !== "male" && m.gender !== "female").length, color: "var(--viz-neutral)" },
+    { label: t("Άνδρες"), value: list.filter((m) => m.gender === "male").length, color: "var(--viz-1)" },
+    { label: t("Γυναίκες"), value: list.filter((m) => m.gender === "female").length, color: "var(--viz-2)" },
+    { label: t("Άγνωστο"), value: list.filter((m) => m.gender !== "male" && m.gender !== "female").length, color: "var(--viz-neutral)" },
   ];
 
   // Members with a running membership at the end of each of the last 24 months.
@@ -102,7 +105,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
     const iso = d.toISOString().slice(0, 10);
     const set = new Set<string>();
     for (const ms of memberships) if (ms.starts_on <= iso && (!ms.ends_on || ms.ends_on >= iso)) set.add(ms.member_id);
-    trendLabels.push(`${MONTHS[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`);
+    trendLabels.push(`${months[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`);
     trendValues.push(set.size);
   }
 
@@ -125,17 +128,17 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
     pk.set(k, { value: cur.value + Number(ms.price), count: cur.count + 1 });
   }
   const pkgRows = [...pk.entries()].sort((a, b) => b[1].value - a[1].value);
-  const pkgTop = pkgRows.slice(0, 9).map(([label, v]) => ({ label, value: v.value, sub: `${v.count} συνδρ.` }));
+  const pkgTop = pkgRows.slice(0, 9).map(([label, v]) => ({ label, value: v.value, sub: t("{n} συνδρ.", { n: v.count }) }));
   if (pkgRows.length > 9) {
     const rest = pkgRows.slice(9);
-    pkgTop.push({ label: "Άλλα", value: sum(rest.map((r) => r[1].value)), sub: `${sum(rest.map((r) => r[1].count))} συνδρ.` });
+    pkgTop.push({ label: t("Άλλα"), value: sum(rest.map((r) => r[1].value)), sub: t("{n} συνδρ.", { n: sum(rest.map((r) => r[1].count)) }) });
   }
   const soldY = sum(pkgRows.map((r) => r[1].count));
   const avgTicket = soldY ? sum(pkgRows.map((r) => r[1].value)) / soldY : 0;
 
   // Payment methods in the year
   const methods = ["cash", "card", "bank"].map((m, i) => ({
-    label: METHOD[m],
+    label: t(METHOD[m]),
     value: payments.filter((p) => p.method === m && Number(p.paid_on.slice(0, 4)) === year).length,
     color: ["var(--viz-1)", "var(--viz-2)", "var(--viz-3)"][i],
   }));
@@ -172,65 +175,67 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
           </nav>
         }
       >
-        Αναφορές {year}
+        {t("Αναφορές {year}", { year })}
       </PageTitle>
 
       <div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi
-          label={year === thisYear ? "Πωλήσεις φέτος" : `Πωλήσεις ${year}`}
+          label={year === thisYear ? t("Πωλήσεις φέτος") : t("Πωλήσεις {year}", { year })}
           value={euro(sum(salesY))}
-          note={growth === null ? undefined : `${growth >= 0 ? "▲" : "▼"} ${Math.abs(growth)}% από ${year - 1}${year === thisYear ? " (ίδιο διάστημα)" : ""}`}
+          note={growth === null ? undefined : `${growth >= 0 ? "▲" : "▼"} ${t("{pct}% από {year}", { pct: Math.abs(growth), year: year - 1 })}${year === thisYear ? " " + t("(ίδιο διάστημα)") : ""}`}
           tone={growth === null ? undefined : growth >= 0 ? "good" : "bad"}
         />
-        <Kpi label="Κέρδος (πωλήσεις − έξοδα)" value={euro(sum(salesY) - totalExp)} note={`Έξοδα ${euro(totalExp)}`} />
-        <Kpi label="Ενεργά μέλη" value={String(active.length)} note={`από ${members.length} συνολικά`} />
-        <Kpi label="Ανεξόφλητα" value={euro(totalOwing)} note={`${owing.length} μέλη χρωστούν`} tone={owing.length ? "bad" : undefined} />
-        <Kpi label={`Νέα μέλη ${year}`} value={String(sum(newY))} note={`${year - 1}: ${sum(newPrev)}`} />
-        <Kpi label="Συνδρομές που πουλήθηκαν" value={String(soldY)} note={`Μέση αξία ${euro(avgTicket)}`} />
-        <Kpi label="Ποσοστό ανανέωσης" value={renewalRate === null ? "—" : `${renewalRate}%`} note={`${renewed} από ${ended.length} που έληξαν`} />
-        <Kpi label="Λήξεις επόμενες 30 μέρες" value={String(expiring.length)} />
+        <Kpi label={t("Κέρδος (πωλήσεις − έξοδα)")} value={euro(sum(salesY) - totalExp)} note={t("Έξοδα {amount}", { amount: euro(totalExp) })} />
+        <Kpi label={t("Ενεργά μέλη")} value={String(active.length)} note={t("από {n} συνολικά", { n: members.length })} />
+        <Kpi label={t("Ανεξόφλητα")} value={euro(totalOwing)} note={t("{n} μέλη χρωστούν", { n: owing.length })} tone={owing.length ? "bad" : undefined} />
+        <Kpi label={t("Νέα μέλη {year}", { year })} value={String(sum(newY))} note={`${year - 1}: ${sum(newPrev)}`} />
+        <Kpi label={t("Συνδρομές που πουλήθηκαν")} value={String(soldY)} note={t("Μέση αξία {amount}", { amount: euro(avgTicket) })} />
+        <Kpi label={t("Ποσοστό ανανέωσης")} value={renewalRate === null ? "—" : `${renewalRate}%`} note={t("{n} από {total} που έληξαν", { n: renewed, total: ended.length })} />
+        <Kpi label={t("Λήξεις επόμενες 30 μέρες")} value={String(expiring.length)} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="Πωλήσεις ανά μήνα">
+        <Card title={t("Πωλήσεις ανά μήνα")}>
           <BarChart
-            labels={MONTHS}
+            lang={lang}
+            labels={months}
             bars={{ name: String(year), values: salesY, color: "var(--viz-1)" }}
             line={{ name: String(year - 1), values: salesPrev, color: "var(--viz-2)" }}
             format="euro"
           />
         </Card>
-        <Card title="Πωλήσεις ανά έτος">
-          <BarChart labels={yearsWithData.map(String)} bars={{ name: "Πωλήσεις", values: salesByYear, color: "var(--viz-1)" }} format="euro" />
+        <Card title={t("Πωλήσεις ανά έτος")}>
+          <BarChart lang={lang} labels={yearsWithData.map(String)} bars={{ name: t("Πωλήσεις"), values: salesByYear, color: "var(--viz-1)" }} format="euro" />
         </Card>
-        <Card title="Μέλη με ενεργή συνδρομή (τελευταίοι 24 μήνες)">
-          <BarChart labels={trendLabels} bars={{ name: "Μέλη", values: trendValues, color: "var(--viz-1)" }} />
+        <Card title={t("Μέλη με ενεργή συνδρομή (τελευταίοι 24 μήνες)")}>
+          <BarChart lang={lang} labels={trendLabels} bars={{ name: t("Μέλη"), values: trendValues, color: "var(--viz-1)" }} />
         </Card>
-        <Card title={`Νέα μέλη ανά μήνα (${year})`}>
+        <Card title={t("Νέα μέλη ανά μήνα ({year})", { year })}>
           <BarChart
-            labels={MONTHS}
+            lang={lang}
+            labels={months}
             bars={{ name: String(year), values: newY, color: "var(--viz-1)" }}
             line={{ name: String(year - 1), values: newPrev, color: "var(--viz-2)" }}
           />
-          <p className="mt-2 text-xs text-zinc-500">Νέο μέλος = η πρώτη του συνδρομή ξεκίνησε εκείνο τον μήνα.</p>
+          <p className="mt-2 text-xs text-zinc-500">{t("Νέο μέλος = η πρώτη του συνδρομή ξεκίνησε εκείνο τον μήνα.")}</p>
         </Card>
-        <Card title="Άνδρες / Γυναίκες">
-          <p className="mb-2 text-sm text-zinc-500">Ενεργά μέλη</p>
-          <SplitBar parts={genderParts(active)} />
-          <p className="mb-2 mt-5 text-sm text-zinc-500">Όλα τα μέλη</p>
-          <SplitBar parts={genderParts(members)} />
-          <p className="mb-2 mt-5 text-sm text-zinc-500">Πληρωμές {year} ανά τρόπο</p>
-          <SplitBar parts={methods} />
+        <Card title={t("Άνδρες / Γυναίκες")}>
+          <p className="mb-2 text-sm text-zinc-500">{t("Ενεργά μέλη")}</p>
+          <SplitBar lang={lang} parts={genderParts(active)} />
+          <p className="mb-2 mt-5 text-sm text-zinc-500">{t("Όλα τα μέλη")}</p>
+          <SplitBar lang={lang} parts={genderParts(members)} />
+          <p className="mb-2 mt-5 text-sm text-zinc-500">{t("Πληρωμές {year} ανά τρόπο", { year })}</p>
+          <SplitBar lang={lang} parts={methods} />
         </Card>
-        <Card title={`Πωλήσεις ανά πακέτο (${year})`}>
-          <HBarList rows={pkgTop} format="euro" />
+        <Card title={t("Πωλήσεις ανά πακέτο ({year})", { year })}>
+          <HBarList lang={lang} rows={pkgTop} format="euro" />
         </Card>
       </div>
 
       <div className="mt-4">
-        <Card title={`Έσοδα, έξοδα και κέρδος ανά μήνα (${year})`}>
-          <Table head={["Μήνας", "Πωλήσεις", "Έξοδα", "Κέρδος", `Πωλήσεις ${year - 1}`]}>
-            {MONTHS.map((m, i) => (
+        <Card title={t("Έσοδα, έξοδα και κέρδος ανά μήνα ({year})", { year })}>
+          <Table head={[t("Μήνας"), t("Πωλήσεις"), t("Έξοδα"), t("Κέρδος"), t("Πωλήσεις {year}", { year: year - 1 })]}>
+            {months.map((m, i) => (
               <tr key={m}>
                 <Td>{m}</Td>
                 <Td className="tabular-nums">{euro(salesY[i])}</Td>
@@ -240,7 +245,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
               </tr>
             ))}
             <tr className="font-semibold">
-              <Td>Σύνολο</Td>
+              <Td>{t("Σύνολο")}</Td>
               <Td className="tabular-nums">{euro(sum(salesY))}</Td>
               <Td className="tabular-nums">{euro(totalExp)}</Td>
               <Td className="tabular-nums">{euro(sum(salesY) - totalExp)}</Td>
@@ -251,8 +256,8 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card title="Μεγαλύτερες οφειλές">
-          <Table head={["Μέλος", "Οφειλή"]} empty={!owing.length}>
+        <Card title={t("Μεγαλύτερες οφειλές")}>
+          <Table head={[t("Μέλος"), t("Οφειλή")]} empty={!owing.length}>
             {owing.slice(0, 15).map((b) => (
               <tr key={b.member_id}>
                 <Td><Link className="underline" href={`/members/${b.member_id}`}>{nameOf.get(b.member_id) ?? "—"}</Link></Td>
@@ -261,8 +266,8 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
             ))}
           </Table>
         </Card>
-        <Card title="Λήγουν τις επόμενες 30 μέρες">
-          <Table head={["Μέλος", "Πακέτο", "Λήξη"]} empty={!expiring.length}>
+        <Card title={t("Λήγουν τις επόμενες 30 μέρες")}>
+          <Table head={[t("Μέλος"), t("Πακέτο"), t("Λήξη")]} empty={!expiring.length}>
             {expiring.map((ms) => (
               <tr key={ms.member_id}>
                 <Td><Link className="underline" href={`/members/${ms.member_id}`}>{nameOf.get(ms.member_id) ?? "—"}</Link></Td>

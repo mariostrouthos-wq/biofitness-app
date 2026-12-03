@@ -6,22 +6,25 @@ import { Badge, goals, levelLabel, levels } from "@/lib/library";
 import { addDay, addProgramExercise, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ExercisePicker } from "./exercise-picker";
 import { PrescriptionFields, prescriptionParts, type Prescription } from "./prescription";
+import { getI18n } from "@/lib/i18n/server";
+import { exerciseName } from "@/lib/i18n/core";
 
 type Row = Prescription & {
   id: string;
   position: number;
-  exercises: { id: string; name: string; youtube_url: string | null; image_urls: string[] | null };
+  exercises: { id: string; name: string; name_en: string | null; youtube_url: string | null; image_urls: string[] | null };
 };
 type Day = { id: string; week: number; day: number; title: string | null; program_exercises: Row[] };
 
 export default async function ProgramPage({ params, searchParams }: PageProps<"/programs/[id]">) {
+  const { t, lang } = await getI18n();
   const { id } = await params;
   const { error } = await searchParams;
   const { supabase } = await requireStaff();
 
   const { data: program } = await supabase
     .from("programs")
-    .select("id, name, description, is_template, library_key, level, goal, sport, condition, days_per_week, duration_weeks, notes, members(id, full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset, exercises(id, name, youtube_url, image_urls)))")
+    .select("id, name, description, is_template, library_key, level, goal, sport, condition, days_per_week, duration_weeks, notes, members(id, full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset, exercises(id, name, name_en, youtube_url, image_urls)))")
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
@@ -36,35 +39,35 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       <PageTitle
         action={
           <div className="flex gap-2">
-            <form action={duplicateProgram.bind(null, id)}><Button variant="ghost" type="submit">Αντίγραφο για προσαρμογή</Button></form>
-            <form action={deleteProgram.bind(null, id)}><Button variant="ghost" type="submit">Διαγραφή</Button></form>
+            <form action={duplicateProgram.bind(null, id)}><Button variant="ghost" type="submit">{t("Αντίγραφο για προσαρμογή")}</Button></form>
+            <form action={deleteProgram.bind(null, id)}><Button variant="ghost" type="submit">{t("Διαγραφή")}</Button></form>
           </div>
         }
       >
-        {program.name}
+        {t(program.name)}
       </PageTitle>
       <div className="-mt-3 mb-3 flex flex-wrap gap-1.5">
-        {levelLabel(program.level) && <Badge tone="sky">{levelLabel(program.level)}</Badge>}
-        {program.goal && <Badge tone="emerald">{program.goal}</Badge>}
-        {program.sport && <Badge>{program.sport}</Badge>}
-        {program.condition && <Badge tone="amber">{program.condition}</Badge>}
-        {program.days_per_week && <Badge>{program.days_per_week} φορές/εβδομάδα</Badge>}
-        {program.duration_weeks && <Badge>{program.duration_weeks} εβδομάδες</Badge>}
+        {levelLabel(program.level) && <Badge tone="sky">{t(levelLabel(program.level))}</Badge>}
+        {program.goal && <Badge tone="emerald">{t(program.goal)}</Badge>}
+        {program.sport && <Badge>{t(program.sport)}</Badge>}
+        {program.condition && <Badge tone="amber">{t(program.condition)}</Badge>}
+        {program.days_per_week && <Badge>{t("{n} φορές/εβδομάδα", { n: program.days_per_week })}</Badge>}
+        {program.duration_weeks && <Badge>{t("{n} εβδομάδες", { n: program.duration_weeks })}</Badge>}
       </div>
-      {program.description && <p className="mb-3 max-w-3xl text-sm text-zinc-700 dark:text-zinc-300">{program.description}</p>}
+      {program.description && <p className="mb-3 max-w-3xl text-sm text-zinc-700 dark:text-zinc-300">{t(program.description)}</p>}
       {program.notes && (
         <p className="mb-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          ⚠️ {program.notes}
+          ⚠️ {t(program.notes)}
         </p>
       )}
       {member && (
         <p className="-mt-4 mb-4 text-sm text-zinc-600">
-          Προσωπικό πρόγραμμα του <Link className="underline" href={`/members/${member.id}`}>{member.full_name}</Link>
+          {t("Προσωπικό πρόγραμμα του")} <Link className="underline" href={`/members/${member.id}`}>{member.full_name}</Link>
         </p>
       )}
       <ErrorNote message={typeof error === "string" ? error : null} />
       {!exercises?.length && (
-        <p className="mb-4 text-sm text-zinc-500">Προσθέστε πρώτα ασκήσεις στο <Link className="underline" href="/exercises">ασκησιολόγιο</Link>.</p>
+        <p className="mb-4 text-sm text-zinc-500">{t("Προσθέστε πρώτα ασκήσεις στο")} <Link className="underline" href="/exercises">{t("ασκησιολόγιο")}</Link>.</p>
       )}
 
       <div className="space-y-4">
@@ -73,8 +76,8 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
             key={d.id}
             title={
               <span className="flex items-center justify-between">
-                <span>Εβδομάδα {d.week} · {d.title ?? `Ημέρα ${d.day}`}</span>
-                <form action={deleteDay.bind(null, id, d.id)}><button className="text-xs font-normal text-red-600 underline">Διαγραφή ημέρας</button></form>
+                <span>{t("Εβδομάδα {n}", { n: d.week })} · {d.title ? t(d.title) : t("Ημέρα {n}", { n: d.day })}</span>
+                <form action={deleteDay.bind(null, id, d.id)}><button className="text-xs font-normal text-red-600 underline">{t("Διαγραφή ημέρας")}</button></form>
               </span>
             }
           >
@@ -89,70 +92,70 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={thumb} alt="" className="h-10 w-14 rounded object-cover" loading="lazy" />
                       )}
-                      {r.superset && <Badge tone="violet">Υπερσειρά {r.superset}</Badge>}
-                      <Link href={`/exercises/${r.exercises.id}`} className="font-medium underline">{r.exercises.name}</Link>
+                      {r.superset && <Badge tone="violet">{t("Υπερσειρά")} {r.superset}</Badge>}
+                      <Link href={`/exercises/${r.exercises.id}`} className="font-medium underline">{exerciseName(r.exercises, lang)}</Link>
                       {r.exercises.youtube_url && <a href={r.exercises.youtube_url} target="_blank" rel="noreferrer" className="text-xs text-red-600">▶ YouTube</a>}
-                      <span>{prescriptionParts(r).join(" · ")}</span>
-                      {r.note && <span className="text-zinc-500">{r.note}</span>}
+                      <span>{prescriptionParts(r, t).join(" · ")}</span>
+                      {r.note && <span className="text-zinc-500">{t(r.note)}</span>}
                       <span className="ml-auto flex items-center gap-2 text-xs">
-                        {i > 0 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, -1)}><button title="Πάνω" className="px-1 text-zinc-500 hover:text-zinc-900">↑</button></form>}
-                        {i < all.length - 1 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, 1)}><button title="Κάτω" className="px-1 text-zinc-500 hover:text-zinc-900">↓</button></form>}
-                        <form action={removeProgramExercise.bind(null, id, r.id)}><button className="text-red-600 underline">Αφαίρεση</button></form>
+                        {i > 0 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, -1)}><button title={t("Πάνω")} className="px-1 text-zinc-500 hover:text-zinc-900">↑</button></form>}
+                        {i < all.length - 1 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, 1)}><button title={t("Κάτω")} className="px-1 text-zinc-500 hover:text-zinc-900">↓</button></form>}
+                        <form action={removeProgramExercise.bind(null, id, r.id)}><button className="text-red-600 underline">{t("Αφαίρεση")}</button></form>
                       </span>
                     </div>
                     <details className="mt-1 pl-9">
-                      <summary className="cursor-pointer text-xs text-emerald-700 dark:text-emerald-400">Αλλαγή σετ, επαναλήψεων, χρόνου…</summary>
+                      <summary className="cursor-pointer text-xs text-emerald-700 dark:text-emerald-400">{t("Αλλαγή σετ, επαναλήψεων, χρόνου…")}</summary>
                       <form action={updateProgramExercise.bind(null, id, r.id)} className="mt-2 grid gap-2 sm:grid-cols-4 sm:items-end">
                         <PrescriptionFields value={r} />
-                        <Button type="submit">Αποθήκευση</Button>
+                        <Button type="submit">{t("Αποθήκευση")}</Button>
                       </form>
                     </details>
                   </li>
                 );
               })}
-              {!d.program_exercises.length && <li className="py-2 text-zinc-500">Καμία άσκηση ακόμα.</li>}
+              {!d.program_exercises.length && <li className="py-2 text-zinc-500">{t("Καμία άσκηση ακόμα.")}</li>}
             </ol>
             <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
-              <div className="sm:col-span-4"><ExercisePicker options={exercises ?? []} /></div>
+              <div className="sm:col-span-4"><ExercisePicker options={(exercises ?? []).map((e) => ({ ...e, name: exerciseName(e, lang), name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }))} label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} /></div>
               <PrescriptionFields />
-              <Button type="submit">Προσθήκη άσκησης</Button>
+              <Button type="submit">{t("Προσθήκη άσκησης")}</Button>
             </form>
           </Card>
         ))}
       </div>
 
       <div className="mt-4">
-        <Card title="Νέα ημέρα">
+        <Card title={t("Νέα ημέρα")}>
           <form action={addDay.bind(null, id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
-            <Field label="Εβδομάδα" name="week" type="number" min={1} defaultValue={last?.week ?? 1} />
-            <Field label="Ημέρα" name="day" type="number" min={1} defaultValue={(last?.day ?? 0) + 1} />
-            <Field label="Τίτλος" name="title" placeholder="π.χ. Πόδια" />
-            <Button type="submit">Προσθήκη ημέρας</Button>
+            <Field label={t("Εβδομάδα")} name="week" type="number" min={1} defaultValue={last?.week ?? 1} />
+            <Field label={t("Ημέρα")} name="day" type="number" min={1} defaultValue={(last?.day ?? 0) + 1} />
+            <Field label={t("Τίτλος")} name="title" placeholder={t("π.χ. Πόδια")} />
+            <Button type="submit">{t("Προσθήκη ημέρας")}</Button>
           </form>
         </Card>
       </div>
 
       <details className="mt-4">
-        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">Στοιχεία προγράμματος</summary>
+        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("Στοιχεία προγράμματος")}</summary>
         <div className="mt-3">
           <Card>
             <form action={updateProgramInfo.bind(null, id)} className="grid gap-3 sm:grid-cols-3">
-              <div className="sm:col-span-3"><Field label="Όνομα *" name="name" required defaultValue={program.name} /></div>
-              <Select label="Επίπεδο" name="level" defaultValue={program.level ?? ""}>
+              <div className="sm:col-span-3"><Field label={t("Όνομα *")} name="name" required defaultValue={program.name} /></div>
+              <Select label={t("Επίπεδο")} name="level" defaultValue={program.level ?? ""}>
                 <option value="">—</option>
-                {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
               </Select>
-              <Select label="Στόχος" name="goal" defaultValue={program.goal ?? ""}>
+              <Select label={t("Στόχος")} name="goal" defaultValue={program.goal ?? ""}>
                 <option value="">—</option>
-                {goals.map((g) => <option key={g}>{g}</option>)}
+                {goals.map((g) => <option key={g} value={g}>{t(g)}</option>)}
               </Select>
-              <Field label="Άθλημα" name="sport" defaultValue={program.sport ?? ""} placeholder="π.χ. Ποδόσφαιρο" />
-              <Field label="Πάθηση / ομάδα" name="condition" defaultValue={program.condition ?? ""} placeholder="π.χ. Πόνος μέσης" />
-              <Field label="Φορές την εβδομάδα" name="days_per_week" type="number" min={1} max={7} defaultValue={program.days_per_week ?? ""} />
-              <Field label="Διάρκεια (εβδομάδες)" name="duration_weeks" type="number" min={1} defaultValue={program.duration_weeks ?? ""} />
-              <div className="sm:col-span-3"><TextArea label="Περιγραφή" name="description" rows={2} defaultValue={program.description ?? ""} /></div>
-              <div className="sm:col-span-3"><TextArea label="Σημειώσεις ασφαλείας" name="notes" rows={2} defaultValue={program.notes ?? ""} /></div>
-              <div><Button type="submit">Αποθήκευση</Button></div>
+              <Field label={t("Άθλημα")} name="sport" defaultValue={program.sport ?? ""} placeholder={t("π.χ. Ποδόσφαιρο")} />
+              <Field label={t("Πάθηση / ομάδα")} name="condition" defaultValue={program.condition ?? ""} placeholder={t("π.χ. Πόνος μέσης")} />
+              <Field label={t("Φορές την εβδομάδα")} name="days_per_week" type="number" min={1} max={7} defaultValue={program.days_per_week ?? ""} />
+              <Field label={t("Διάρκεια (εβδομάδες)")} name="duration_weeks" type="number" min={1} defaultValue={program.duration_weeks ?? ""} />
+              <div className="sm:col-span-3"><TextArea label={t("Περιγραφή")} name="description" rows={2} defaultValue={program.description ?? ""} /></div>
+              <div className="sm:col-span-3"><TextArea label={t("Σημειώσεις ασφαλείας")} name="notes" rows={2} defaultValue={program.notes ?? ""} /></div>
+              <div><Button type="submit">{t("Αποθήκευση")}</Button></div>
             </form>
           </Card>
         </div>

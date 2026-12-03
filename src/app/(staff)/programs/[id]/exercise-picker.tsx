@@ -6,7 +6,15 @@ import { fold } from "@/lib/fold";
 type Option = { id: string; name: string; name_en: string | null; muscle_group: string | null; equipment: string | null };
 
 /** Searchable exercise picker (Greek without accents or English). Submits the chosen id as `exercise_id`. */
-export function ExercisePicker({ options }: { options: Option[] }) {
+export function ExercisePicker({
+  options,
+  label = "Άσκηση",
+  placeholder = "Γράψε π.χ. πιεσεις, squat, πλατη…",
+}: {
+  options: Option[];
+  label?: string;
+  placeholder?: string;
+}) {
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState<Option | null>(null);
   const [open, setOpen] = useState(false);
@@ -19,14 +27,14 @@ export function ExercisePicker({ options }: { options: Option[] }) {
 
   return (
     <label className="relative flex flex-col gap-1 text-sm">
-      <span className="text-zinc-600 dark:text-zinc-400">Άσκηση</span>
+      <span className="text-zinc-600 dark:text-zinc-400">{label}</span>
       <input type="hidden" name="exercise_id" value={chosen?.id ?? ""} />
       <input
         value={chosen ? chosen.name : query}
         onChange={(e) => { setChosen(null); setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        placeholder="Γράψε π.χ. πιεσεις, squat, πλατη…"
+        placeholder={placeholder}
         required={!chosen}
         className="rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
       />

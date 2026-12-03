@@ -3,6 +3,7 @@ import { requireStaff } from "@/lib/auth";
 import { Badge, fold, goals, levelLabel, levels } from "@/lib/library";
 import { Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
 import { createProgram } from "./actions";
+import { getI18n } from "@/lib/i18n/server";
 
 type Program = {
   id: string;
@@ -26,6 +27,7 @@ const SECTIONS = [
 ];
 
 export default async function ProgramsPage({ searchParams }: PageProps<"/programs">) {
+  const { t } = await getI18n();
   const { supabase } = await requireStaff();
   const sp = await searchParams;
   const q = one(sp.q);
@@ -41,7 +43,9 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
 
   const terms = fold(q).split(/\s+/).filter(Boolean);
   const filtered = all.filter((p) => {
-    const hay = fold([p.name, p.description, p.goal, p.sport, p.condition, levelLabel(p.level)].filter(Boolean).join(" "));
+    // Search matches both the Greek text and its English translation.
+    const fields = [p.name, p.description, p.goal, p.sport, p.condition, levelLabel(p.level)].filter(Boolean) as string[];
+    const hay = fold([...fields, ...fields.map((f) => t(f))].join(" "));
     return (
       terms.every((t) => hay.includes(t)) &&
       (!level || p.level === level) &&
@@ -53,29 +57,29 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
 
   return (
     <>
-      <PageTitle>Προγράμματα</PageTitle>
+      <PageTitle>{t("Προγράμματα")}</PageTitle>
       <ErrorNote message={one(sp.error) || null} />
 
       <form className="mb-4 flex flex-wrap gap-2">
-        <input name="q" defaultValue={q} placeholder="Αναζήτηση: π.χ. ποδόσφαιρο, μέση, εγκυμοσύνη, αρχάριος…" className="min-w-64 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
+        <input name="q" defaultValue={q} placeholder={t("Αναζήτηση: π.χ. ποδόσφαιρο, μέση, εγκυμοσύνη, αρχάριος…")} className="min-w-64 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
         <select name="kind" defaultValue={kind} className={select}>
-          <option value="">Όλα</option>
-          {SECTIONS.map((s) => <option key={s.key} value={s.key}>{s.title}</option>)}
+          <option value="">{t("Όλα")}</option>
+          {SECTIONS.map((s) => <option key={s.key} value={s.key}>{t(s.title)}</option>)}
         </select>
         <select name="level" defaultValue={level} className={select}>
-          <option value="">Κάθε επίπεδο</option>
-          {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          <option value="">{t("Κάθε επίπεδο")}</option>
+          {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
         </select>
         <select name="goal" defaultValue={goal} className={select}>
-          <option value="">Κάθε στόχος</option>
-          {goals.map((g) => <option key={g}>{g}</option>)}
+          <option value="">{t("Κάθε στόχος")}</option>
+          {goals.map((g) => <option key={g} value={g}>{t(g)}</option>)}
         </select>
-        <button className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">Αναζήτηση</button>
-        {(q || level || goal || kind) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">Καθαρισμός</Link>}
+        <button className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">{t("Αναζήτηση")}</button>
+        {(q || level || goal || kind) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>}
       </form>
 
       <p className="mb-4 text-sm text-zinc-500">
-        Ανάθεση σε μέλος γίνεται από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.
+        {t("Ανάθεση σε μέλος γίνεται από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.")}
       </p>
 
       {SECTIONS.map((s) => {
@@ -83,23 +87,23 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
         if (!list.length) return null;
         return (
           <section key={s.key} className="mb-6">
-            <h2 className="mb-3 text-lg font-semibold">{s.title} <span className="text-sm font-normal text-zinc-400">{list.length}</span></h2>
+            <h2 className="mb-3 text-lg font-semibold">{t(s.title)} <span className="text-sm font-normal text-zinc-400">{list.length}</span></h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((p) => (
                 <Link key={p.id} href={`/programs/${p.id}`} className="flex flex-col rounded-xl border border-zinc-200 bg-white p-4 hover:shadow dark:border-zinc-800 dark:bg-zinc-900">
-                  <p className="font-medium leading-snug">{p.name}</p>
+                  <p className="font-medium leading-snug">{t(p.name)}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
-                    {levelLabel(p.level) && <Badge tone="sky">{levelLabel(p.level)}</Badge>}
-                    {p.goal && <Badge tone="emerald">{p.goal}</Badge>}
-                    {p.sport && <Badge>{p.sport}</Badge>}
-                    {p.condition && <Badge tone="amber">{p.condition}</Badge>}
+                    {levelLabel(p.level) && <Badge tone="sky">{t(levelLabel(p.level))}</Badge>}
+                    {p.goal && <Badge tone="emerald">{t(p.goal)}</Badge>}
+                    {p.sport && <Badge>{t(p.sport)}</Badge>}
+                    {p.condition && <Badge tone="amber">{t(p.condition)}</Badge>}
                   </div>
-                  {p.description && <p className="mt-2 line-clamp-3 text-sm text-zinc-600 dark:text-zinc-400">{p.description}</p>}
+                  {p.description && <p className="mt-2 line-clamp-3 text-sm text-zinc-600 dark:text-zinc-400">{t(p.description)}</p>}
                   <p className="mt-auto pt-2 text-xs text-zinc-500">
-                    {p.days_per_week ? `${p.days_per_week} φορές/εβδ. · ` : ""}
-                    {p.program_days[0]?.count ?? 0} {p.program_days[0]?.count === 1 ? "ημέρα" : "ημέρες"}
-                    {p.duration_weeks ? ` · ${p.duration_weeks} εβδομάδες` : ""}
-                    {p.library_key ? " · έτοιμο" : ""}
+                    {p.days_per_week ? t("{n} φορές/εβδ. · ", { n: p.days_per_week }) : ""}
+                    {p.program_days[0]?.count ?? 0} {p.program_days[0]?.count === 1 ? t("ημέρα") : t("ημέρες")}
+                    {p.duration_weeks ? " · " + t("{n} εβδομάδες", { n: p.duration_weeks }) : ""}
+                    {p.library_key ? " · " + t("έτοιμο") : ""}
                   </p>
                 </Link>
               ))}
@@ -107,16 +111,16 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
           </section>
         );
       })}
-      {!filtered.length && <p className="text-sm text-zinc-500">Δεν βρέθηκαν προγράμματα.</p>}
+      {!filtered.length && <p className="text-sm text-zinc-500">{t("Δεν βρέθηκαν προγράμματα.")}</p>}
 
       <details className="mt-2">
-        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">+ Νέο δικό μου πρόγραμμα</summary>
+        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("+ Νέο δικό μου πρόγραμμα")}</summary>
         <div className="mt-3">
           <Card>
             <form action={createProgram} className="grid gap-3 sm:grid-cols-4 sm:items-end">
-              <Field label="Όνομα" name="name" required placeholder="π.χ. Full body αρχάριοι" />
-              <div className="sm:col-span-2"><Field label="Περιγραφή" name="description" /></div>
-              <Button type="submit">Δημιουργία</Button>
+              <Field label={t("Όνομα")} name="name" required placeholder={t("π.χ. Full body αρχάριοι")} />
+              <div className="sm:col-span-2"><Field label={t("Περιγραφή")} name="description" /></div>
+              <Button type="submit">{t("Δημιουργία")}</Button>
             </form>
           </Card>
         </div>

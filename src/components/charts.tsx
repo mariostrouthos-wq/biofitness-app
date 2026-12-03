@@ -8,12 +8,14 @@ import { useState } from "react";
  * mode are stepped separately. Text always uses text colours, never series colours.
  */
 
-const fmtEuro = (n: number) =>
-  new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
-const fmtNum = (n: number) => new Intl.NumberFormat("el-GR").format(n);
+export type Lang = "el" | "en";
+const loc = (lang: Lang) => (lang === "en" ? "en-IE" : "el-GR");
+const fmtEuro = (n: number, lang: Lang = "el") =>
+  new Intl.NumberFormat(loc(lang), { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+const fmtNum = (n: number, lang: Lang = "el") => new Intl.NumberFormat(loc(lang)).format(n);
 
 export type Fmt = "euro" | "number";
-const fmt = (f: Fmt) => (f === "euro" ? fmtEuro : fmtNum);
+const fmt = (f: Fmt, lang: Lang) => (n: number) => (f === "euro" ? fmtEuro(n, lang) : fmtNum(n, lang));
 
 function niceMax(v: number) {
   if (v <= 0) return 1;
@@ -22,8 +24,8 @@ function niceMax(v: number) {
   return 10 * p;
 }
 
-function compact(n: number, f: Fmt) {
-  const s = n >= 100000 ? `${fmtNum(Math.round(n / 1000))}χιλ.` : fmtNum(n);
+function compact(n: number, f: Fmt, lang: Lang) {
+  const s = n >= 100000 ? `${fmtNum(Math.round(n / 1000), lang)}${lang === "en" ? "k" : "χιλ."}` : fmtNum(n, lang);
   return f === "euro" ? `${s} €` : s;
 }
 
@@ -38,12 +40,14 @@ export function BarChart({
   line,
   format = "number",
   height = 220,
+  lang = "el",
 }: {
   labels: string[];
   bars: Series;
   line?: Series;
   format?: Fmt;
   height?: number;
+  lang?: Lang;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const W = 640;
@@ -57,7 +61,7 @@ export function BarChart({
   const bw = Math.max(2, Math.min(36, step - 2));
   const y = (v: number) => pad.t + ih - (v / max) * ih;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => t * max);
-  const f = fmt(format);
+  const f = fmt(format, lang);
 
   return (
     <div className="relative">
@@ -71,7 +75,7 @@ export function BarChart({
         {ticks.map((t) => (
           <g key={t}>
             <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="var(--viz-grid)" strokeWidth={1} />
-            <text x={pad.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--viz-text-2)">{compact(t, format)}</text>
+            <text x={pad.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--viz-text-2)">{compact(t, format, lang)}</text>
           </g>
         ))}
         {bars.values.map((v, i) => {
@@ -122,10 +126,10 @@ export function BarChart({
 }
 
 /** Ranked horizontal bars (one series), value labels at the bar end. */
-export function HBarList({ rows, format = "number", color = "var(--viz-1)" }: { rows: { label: string; value: number; sub?: string }[]; format?: Fmt; color?: string }) {
+export function HBarList({ rows, format = "number", color = "var(--viz-1)", lang = "el" }: { rows: { label: string; value: number; sub?: string }[]; format?: Fmt; color?: string; lang?: Lang }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
-  const f = fmt(format);
-  if (!rows.length) return <p className="text-sm text-zinc-500">Δεν υπάρχουν δεδομένα.</p>;
+  const f = fmt(format, lang);
+  if (!rows.length) return <p className="text-sm text-zinc-500">{lang === "en" ? "No data." : "Δεν υπάρχουν δεδομένα."}</p>;
   return (
     <ul className="space-y-2">
       {rows.map((r) => (
@@ -144,20 +148,20 @@ export function HBarList({ rows, format = "number", color = "var(--viz-1)" }: { 
 }
 
 /** One 100% stacked bar with a legend that carries name, count and share. */
-export function SplitBar({ parts }: { parts: { label: string; value: number; color: string }[] }) {
+export function SplitBar({ parts, lang = "el" }: { parts: { label: string; value: number; color: string }[]; lang?: Lang }) {
   const total = parts.reduce((s, p) => s + p.value, 0) || 1;
   return (
     <div>
       <div className="flex h-4 w-full gap-[2px] overflow-hidden rounded">
         {parts.filter((p) => p.value > 0).map((p) => (
-          <div key={p.label} title={`${p.label}: ${fmtNum(p.value)} (${Math.round((p.value / total) * 100)}%)`} style={{ width: `${(p.value / total) * 100}%`, background: p.color }} />
+          <div key={p.label} title={`${p.label}: ${fmtNum(p.value, lang)} (${Math.round((p.value / total) * 100)}%)`} style={{ width: `${(p.value / total) * 100}%`, background: p.color }} />
         ))}
       </div>
       <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         {parts.map((p) => (
           <li key={p.label} className="flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
             <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: p.color }} />
-            {p.label}: <b className="tabular-nums">{fmtNum(p.value)}</b>
+            {p.label}: <b className="tabular-nums">{fmtNum(p.value, lang)}</b>
             <span className="text-zinc-500">({Math.round((p.value / total) * 100)}%)</span>
           </li>
         ))}

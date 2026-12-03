@@ -2,8 +2,10 @@ import { requireStaff } from "@/lib/auth";
 import { createMember } from "../actions";
 import { MemberForm } from "../member-form";
 import { Card, ErrorNote, PageTitle } from "@/components/ui";
+import { getI18n } from "@/lib/i18n/server";
 
 export default async function NewMemberPage({ searchParams }: PageProps<"/members/new">) {
+  const { t } = await getI18n();
   const { supabase } = await requireStaff();
   const { error } = await searchParams;
   const [{ data: trainers }, { data: locations }] = await Promise.all([
@@ -12,7 +14,7 @@ export default async function NewMemberPage({ searchParams }: PageProps<"/member
   ]);
   return (
     <>
-      <PageTitle>Νέο μέλος</PageTitle>
+      <PageTitle>{t("Νέο μέλος")}</PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
       <Card><MemberForm action={createMember} trainers={trainers ?? []} locations={locations ?? []} /></Card>
     </>

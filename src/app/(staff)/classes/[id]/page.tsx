@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
-import { dateTime } from "@/lib/format";
 import { Button, Card, ErrorNote, PageTitle, Select, Table, Td } from "@/components/ui";
 import { bookMember, deleteClass, setBookingStatus } from "../actions";
+import { getI18n } from "@/lib/i18n/server";
 
 const statusLabel = { booked: "Κράτηση", waitlisted: "Λίστα αναμονής", attended: "Ήρθε", cancelled: "Ακυρώθηκε", no_show: "Δεν ήρθε" } as const;
 
 export default async function ClassPage({ params, searchParams }: PageProps<"/classes/[id]">) {
+  const { t, dateTime } = await getI18n();
   const { id } = await params;
   const { error } = await searchParams;
   const { supabase } = await requireStaff();
@@ -27,39 +28,39 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
       <PageTitle
         action={
           <form action={deleteClass.bind(null, id)}>
-            <Button variant="ghost" type="submit">Διαγραφή μαθήματος</Button>
+            <Button variant="ghost" type="submit">{t("Διαγραφή μαθήματος")}</Button>
           </form>
         }
       >
         {c.title} · {dateTime(c.starts_at)}
       </PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
-      <Card title={`Κρατήσεις ${active}/${c.capacity}`}>
+      <Card title={t("Κρατήσεις {n}/{max}", { n: active, max: c.capacity })}>
         <form action={bookMember.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
           <div className="flex-1">
-            <Select label="Προσθήκη μέλους" name="member_id" required>
+            <Select label={t("Προσθήκη μέλους")} name="member_id" required>
               {members?.map((m) => <option key={m.id} value={m.id}>{m.full_name}</option>)}
             </Select>
           </div>
-          <Button type="submit">Κράτηση</Button>
+          <Button type="submit">{t("Κράτηση")}</Button>
         </form>
-        <Table head={["Μέλος", "Κατάσταση", ""]} empty={!bookings.length}>
+        <Table head={[t("Μέλος"), t("Κατάσταση"), ""]} empty={!bookings.length}>
           {bookings.map((b) => (
             <tr key={b.id}>
               <Td>{b.members.full_name}</Td>
-              <Td>{statusLabel[b.status]}</Td>
+              <Td>{t(statusLabel[b.status])}</Td>
               <Td>
                 <div className="flex gap-3 text-xs">
                   {b.status !== "attended" && b.status !== "waitlisted" && (
-                    <form action={setBookingStatus.bind(null, id, b.id, "attended")}><button className="text-emerald-700 underline">Ήρθε</button></form>
+                    <form action={setBookingStatus.bind(null, id, b.id, "attended")}><button className="text-emerald-700 underline">{t("Ήρθε")}</button></form>
                   )}
                   {b.status === "waitlisted" && (
-                    <form action={setBookingStatus.bind(null, id, b.id, "cancelled")}><button className="text-red-600 underline">Αφαίρεση</button></form>
+                    <form action={setBookingStatus.bind(null, id, b.id, "cancelled")}><button className="text-red-600 underline">{t("Αφαίρεση")}</button></form>
                   )}
                   {b.status === "booked" && (
                     <>
-                      <form action={setBookingStatus.bind(null, id, b.id, "no_show")}><button className="underline">Δεν ήρθε</button></form>
-                      <form action={setBookingStatus.bind(null, id, b.id, "cancelled")}><button className="text-red-600 underline">Ακύρωση</button></form>
+                      <form action={setBookingStatus.bind(null, id, b.id, "no_show")}><button className="underline">{t("Δεν ήρθε")}</button></form>
+                      <form action={setBookingStatus.bind(null, id, b.id, "cancelled")}><button className="text-red-600 underline">{t("Ακύρωση")}</button></form>
                     </>
                   )}
                 </div>
