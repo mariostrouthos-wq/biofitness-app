@@ -6,6 +6,7 @@ import { Button, ErrorNote, Field } from "@/components/ui";
 import { LangSwitch } from "@/components/lang-switch";
 import { HashSession } from "./hash-session";
 import { getI18n } from "@/lib/i18n/server";
+import { Logo } from "@/components/logo";
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -25,7 +26,12 @@ async function LoginForm({ searchParams }: { searchParams: PageProps<"/login">["
   const { t } = await getI18n();
   const email = (await cookies()).get("otp_email")?.value;
   const err = <ErrorNote message={typeof error === "string" ? error : null} />;
-  const title = <h1 className="text-center text-2xl font-semibold text-emerald-600">BioFitness</h1>;
+  const title = (
+    <h1 className="flex justify-center">
+      <span className="sr-only">BioFitness</span>
+      <Logo height={56} />
+    </h1>
+  );
 
   let body;
   if (staff) {
