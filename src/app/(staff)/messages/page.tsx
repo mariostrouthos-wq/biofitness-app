@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin, requireStaff } from "@/lib/auth";
@@ -5,6 +6,7 @@ import { dbMessage, fail } from "@/lib/actions";
 import { num, str } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea } from "@/components/ui";
+import { WhatsAppLink } from "@/components/whatsapp";
 
 const triggers = {
   birthday: { label: "Γενέθλια", offset: "Ημέρες πριν (0 = ανήμερα)" },
@@ -57,6 +59,14 @@ async function deleteRule(id: string) {
   revalidatePath("/messages");
 }
 
+async function markWhatsAppRead() {
+  "use server";
+  const { supabase } = await requireStaff();
+  const { error } = await supabase.from("whatsapp_inbound").update({ read_at: new Date().toISOString() }).is("read_at", null);
+  if (error) fail("/messages", dbMessage(error));
+  revalidatePath("/messages");
+}
+
 async function runNow() {
   "use server";
   const { supabase } = await requireAdmin();
@@ -72,14 +82,20 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
   const isAdmin = profile.role === "admin";
   const { t, dateTime } = await getI18n();
 
-  const [{ data: rules }, { data: outbox }] = await Promise.all([
+  const [{ data: rules }, { data: outbox }, { data: replies }] = await Promise.all([
     supabase.from("message_rules").select("*").order("created_at"),
     supabase
       .from("message_outbox")
       .select("id, channel, recipient, body, status, error, created_at, sent_at, members(full_name)")
       .order("created_at", { ascending: false })
       .limit(50),
+    supabase
+      .from("whatsapp_inbound")
+      .select("id, from_number, from_name, body, received_at, read_at, member_id, members(full_name)")
+      .order("received_at", { ascending: false })
+      .limit(30),
   ]);
+  const unread = replies?.filter((r) => !r.read_at).length ?? 0;
 
   return (
     <>
@@ -87,6 +103,36 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
       <ErrorNote message={typeof error === "string" ? error : null} />
       {typeof queued === "string" && (
         <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Μπήκαν {n} νέα μηνύματα στην ουρά.", { n: queued })}</p>
+      )}
+
+      {!!replies?.length && (
+        <div className="mb-4">
+          <Card
+            title={
+              <span className="flex flex-wrap items-center justify-between gap-2">
+                <span>{t("Απαντήσεις στο WhatsApp")}{unread > 0 && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-xs text-white">{t("{n} νέες", { n: unread })}</span>}</span>
+                {unread > 0 && <form action={markWhatsAppRead}><button className="text-xs font-normal underline">{t("Σήμανση ως διαβασμένες")}</button></form>}
+              </span>
+            }
+          >
+            <Table head={[t("Ώρα"), t("Από"), t("Μήνυμα"), ""]} empty={false}>
+              {replies.map((r) => {
+                const member = r.members as unknown as { full_name: string } | null;
+                return (
+                  <tr key={r.id} className={r.read_at ? "" : "font-medium"}>
+                    <Td className="text-xs whitespace-nowrap">{dateTime(r.received_at)}</Td>
+                    <Td>
+                      {member ? <Link className="underline" href={`/members/${r.member_id}`}>{member.full_name}</Link> : (r.from_name ?? t("Άγνωστος"))}
+                      <span className="block text-xs text-zinc-500">+{r.from_number}</span>
+                    </Td>
+                    <Td className="max-w-md whitespace-pre-line text-sm">{r.body}</Td>
+                    <Td><WhatsAppLink phone={"+" + r.from_number} title={t("Απάντηση στο WhatsApp")} /></Td>
+                  </tr>
+                );
+              })}
+            </Table>
+          </Card>
+        </div>
       )}
 
       <div className="mb-4">

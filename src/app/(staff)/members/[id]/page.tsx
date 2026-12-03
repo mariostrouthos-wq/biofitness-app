@@ -31,7 +31,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
   const { data: member } = await supabase.from("members").select("*").eq("id", id).maybeSingle();
   if (!member) notFound();
 
-  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat] = await Promise.all([
+  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat, waReplies] = await Promise.all([
     supabase.from("profiles").select("id, full_name, email").in("role", ["admin", "trainer"]),
     supabase.from("packages").select("id, name, price").eq("active", true).order("name"),
     supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, price, packages(name)").eq("member_id", id).order("starts_on", { ascending: false }),
@@ -44,6 +44,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
     supabase.from("workout_sessions").select("id, title, performed_on, note, workout_logs(id)").eq("member_id", id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(8),
     supabase.from("messages").select("id, sender_id, body, created_at").eq("member_id", id).order("created_at", { ascending: false }).limit(30),
+    supabase.from("whatsapp_inbound").select("id, body, received_at").eq("member_id", id).order("received_at", { ascending: false }).limit(5),
   ]);
 
   const owed = Number(balance.data?.balance ?? 0);
@@ -250,6 +251,16 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             />
           ) : (
             <p className="text-sm text-zinc-500">{t("Προσθέστε κινητό τηλέφωνο (με +357) για να του στείλετε WhatsApp.")}</p>
+          )}
+          {!!waReplies.data?.length && (
+            <div className="mt-4 border-t border-zinc-200 pt-3 text-sm dark:border-zinc-800">
+              <p className="mb-1 text-zinc-500">{t("Απαντήσεις του στα αυτόματα μηνύματα")}</p>
+              <ul className="space-y-1">
+                {waReplies.data.map((r) => (
+                  <li key={r.id}><span className="text-xs text-zinc-500">{dateTime(r.received_at)}</span> · <span className="whitespace-pre-line">{r.body}</span></li>
+                ))}
+              </ul>
+            </div>
           )}
         </Card>
 

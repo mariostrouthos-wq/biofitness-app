@@ -4,7 +4,8 @@
 // Κάθε κανάλι ενεργοποιείται μόλις οριστούν τα secrets του:
 //   email     RESEND_API_KEY, EMAIL_FROM
 //   sms       TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM
-//   whatsapp  WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_TEMPLATE (εγκεκριμένο πρότυπο με μία παράμετρο {{1}})
+//   whatsapp  WHATSAPP_TOKEN, WHATSAPP_PHONE_ID. Στέλνει τα εγκεκριμένα πρότυπα της Meta (WA_TEMPLATES πιο κάτω)
+//             ανάλογα με την αφορμή του κανόνα. Προαιρετικά WHATSAPP_LANG (προεπιλογή "el").
 //   viber     VIBER_TOKEN (Viber bot, ο πελάτης πρέπει να έχει κάνει subscribe)
 //   telegram  TELEGRAM_BOT_TOKEN (ο πελάτης πρέπει να έχει πατήσει Start)
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -16,6 +17,25 @@ type Msg = {
   subject: string | null;
   body: string;
   attempts: number;
+  vars: Record<string, string> | null;
+  message_rules: { trigger: string } | null;
+};
+
+// Εγκεκριμένα πρότυπα WhatsApp (WhatsApp Manager > Πρότυπα μηνυμάτων) ανά αφορμή κανόνα,
+// με τις τιμές που μπαίνουν στα {{1}}, {{2}} με τη σειρά.
+const WA_TEMPLATES: Record<string, { name: string; params: string[] }> = {
+  membership_expiring: { name: "biofitness_expiry", params: ["first_name", "end_date"] },
+  balance_due: { name: "biofitness_balance", params: ["first_name", "balance"] },
+  birthday: { name: "biofitness_birthday", params: ["first_name"] },
+};
+
+/** WhatsApp number: digits with country code; Cyprus (+357) when none. */
+const waNumber = (phone: string) => {
+  let s = phone.replace(/[^\d+]/g, "");
+  if (s.startsWith("+")) s = s.slice(1);
+  else if (s.startsWith("00")) s = s.slice(2);
+  else if (/^[29]\d{7}$/.test(s)) s = "357" + s;
+  return s.replace(/\D/g, "");
 };
 
 class NotConfigured extends Error {}
@@ -49,18 +69,23 @@ const senders: Record<Msg["channel"], (m: Msg) => Promise<void>> = {
     }));
   },
   async whatsapp(m) {
-    need("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID", "WHATSAPP_TEMPLATE");
-    await ok(await fetch(`https://graph.facebook.com/v21.0/${env("WHATSAPP_PHONE_ID")}/messages`, {
+    need("WHATSAPP_TOKEN", "WHATSAPP_PHONE_ID");
+    const trigger = m.message_rules?.trigger ?? "";
+    const tpl = WA_TEMPLATES[trigger];
+    if (!tpl) throw new NotConfigured(`Δεν υπάρχει εγκεκριμένο πρότυπο WhatsApp για αυτή την αφορμή (${trigger || "χωρίς κανόνα"})`);
+    // Template parameters can't hold new lines, tabs or more than 4 spaces in a row
+    const text = (k: string) => String(m.vars?.[k] ?? "").replace(/\s+/g, " ").trim() || "-";
+    await ok(await fetch(`https://graph.facebook.com/v23.0/${env("WHATSAPP_PHONE_ID")}/messages`, {
       method: "POST",
       headers: { Authorization: `Bearer ${env("WHATSAPP_TOKEN")}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         messaging_product: "whatsapp",
-        to: m.recipient!.replace(/[^\d]/g, ""),
+        to: waNumber(m.recipient!),
         type: "template",
         template: {
-          name: env("WHATSAPP_TEMPLATE"),
-          language: { code: "el" },
-          components: [{ type: "body", parameters: [{ type: "text", text: m.body }] }],
+          name: tpl.name,
+          language: { code: env("WHATSAPP_LANG") || "el" },
+          components: [{ type: "body", parameters: tpl.params.map((k) => ({ type: "text", text: text(k) })) }],
         },
       }),
     }));
@@ -97,7 +122,7 @@ Deno.serve(async (req) => {
   const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
   const { data: batch, error } = await db
     .from("message_outbox")
-    .select("id, channel, recipient, subject, body, attempts")
+    .select("id, channel, recipient, subject, body, attempts, vars, message_rules(trigger)")
     .eq("status", "pending")
     .order("created_at")
     .limit(50);
