@@ -25,8 +25,8 @@ async function importMembers(fd: FormData) {
     fail(back, "Δεν βρέθηκε στήλη ονόματος. Η πρώτη γραμμή πρέπει να έχει επικεφαλίδες, π.χ. «Όνομα», «Επώνυμο», «Email», «Τηλέφωνο».");
   }
 
-  // Skip people who already exist (same email, or same name when there is no email)
-  const { data: existing } = await supabase.from("members").select("full_name, email, card_number");
+  // Skip people who already exist
+  const { data: existing } = await supabase.from("members").select("full_name, email, phone, card_number");
   const cards = new Set(existing?.map((m) => m.card_number).filter(Boolean));
   // A card number already in use stays empty, so the import never fails on the unique index
   const seenCards = new Set<string>();
@@ -34,9 +34,11 @@ async function importMembers(fd: FormData) {
     if (m.card_number && (cards.has(m.card_number) || seenCards.has(m.card_number))) m.card_number = null;
     else if (m.card_number) seenCards.add(m.card_number);
   }
-  const emails = new Set(existing?.map((m) => m.email?.toLowerCase()).filter(Boolean));
-  const names = new Set(existing?.map((m) => m.full_name.toLowerCase()));
-  const fresh = members.filter((m) => (m.email ? !emails.has(m.email) : !names.has(m.full_name.toLowerCase())));
+  // Same person = same name and same email or phone (families often share an email)
+  const keyOf = (m: { full_name: string; email: string | null; phone: string | null }) =>
+    `${m.full_name.trim().toLowerCase()}|${m.email?.toLowerCase() ?? m.phone ?? ""}`;
+  const known = new Set(existing?.map(keyOf));
+  const fresh = members.filter((m) => !known.has(keyOf(m)));
 
   if (fresh.length) {
     const { error } = await supabase.from("members").insert(fresh);

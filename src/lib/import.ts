@@ -138,12 +138,15 @@ export function rowsToMembers(rows: string[][]): { members: ImportRow[]; skipped
   const seen = new Set<string>();
   for (const r of data) {
     const full = get(r, "full") || [get(r, "first"), get(r, "last")].filter(Boolean).join(" ");
-    const email = get(r, "email").toLowerCase() || null;
+    const rawEmail = get(r, "email").toLowerCase();
+    const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rawEmail) ? rawEmail : null;
+    const phone = cleanPhone(get(r, "phone"));
     if (!full.trim()) {
       skipped++;
       continue;
     }
-    const key = email ?? full.toLowerCase();
+    // Same person = same name and same email/phone (families often share one email)
+    const key = `${full.replace(/\s+/g, " ").trim().toLowerCase()}|${email ?? phone ?? ""}`;
     if (seen.has(key)) {
       skipped++;
       continue;
@@ -151,12 +154,12 @@ export function rowsToMembers(rows: string[][]): { members: ImportRow[]; skipped
     seen.add(key);
     members.push({
       full_name: full.replace(/\s+/g, " ").trim(),
-      email: email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null,
-      phone: cleanPhone(get(r, "phone")),
+      email,
+      phone,
       birth_date: toIsoDate(get(r, "birth")),
       notes: extraNotes(get(r, "notes"), get(r, "code"), get(r, "balance"), get(r, "expiry")),
       address: get(r, "address") || null,
-      card_number: get(r, "card") || null,
+      card_number: /^0*$/.test(get(r, "card")) ? null : get(r, "card"),
     });
   }
   return { members, skipped, columns };
