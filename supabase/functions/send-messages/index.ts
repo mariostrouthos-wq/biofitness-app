@@ -5,7 +5,7 @@
 //   email     RESEND_API_KEY, EMAIL_FROM
 //   sms       TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM
 //   whatsapp  WHATSAPP_TOKEN, WHATSAPP_PHONE_ID. Στέλνει τα εγκεκριμένα πρότυπα της Meta (WA_TEMPLATES πιο κάτω)
-//             ανάλογα με την αφορμή του κανόνα. Προαιρετικά WHATSAPP_LANG (προεπιλογή "el").
+//             ανάλογα με την αφορμή του κανόνα. Προαιρετικά WHATSAPP_LANG (προεπιλογή "en", η γλώσσα των προτύπων).
 //   viber     VIBER_TOKEN (Viber bot, ο πελάτης πρέπει να έχει κάνει subscribe)
 //   telegram  TELEGRAM_BOT_TOKEN (ο πελάτης πρέπει να έχει πατήσει Start)
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -84,7 +84,7 @@ const senders: Record<Msg["channel"], (m: Msg) => Promise<void>> = {
         type: "template",
         template: {
           name: tpl.name,
-          language: { code: env("WHATSAPP_LANG") || "el" },
+          language: { code: env("WHATSAPP_LANG") || "en" },
           components: [{ type: "body", parameters: tpl.params.map((k) => ({ type: "text", text: text(k) })) }],
         },
       }),
