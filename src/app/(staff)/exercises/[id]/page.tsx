@@ -22,6 +22,7 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
     .select("program_days!inner(programs!inner(id, name, is_template))")
     .eq("exercise_id", id)
     .limit(200);
+  const images = (exercise.image_urls as string[] | null) ?? [];
   const programs = new Map<string, string>();
   for (const r of (usedIn ?? []) as unknown as { program_days: { programs: { id: string; name: string; is_template: boolean } } }[]) {
     const p = r.program_days.programs;
@@ -52,7 +53,28 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
               {" "}{t("και επικόλλησε τον σύνδεσμο στη φόρμα.")}
             </p>
           )}
-          {exercise.instructions && <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions}</p>}
+          {images.length > 0 && (
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {images.slice(0, 2).map((src, i) => (
+                <figure key={src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`${exercise.name} ${i + 1}`} className="w-full rounded-lg border border-zinc-200 bg-white object-contain dark:border-zinc-800" loading="lazy" />
+                  <figcaption className="mt-1 text-center text-xs text-zinc-500">{t(i === 0 ? "Αρχική θέση" : "Τελική θέση")}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {lang === "en" && exercise.instructions_en ? (
+            <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions_en}</p>
+          ) : (
+            exercise.instructions && <p className="mt-3 whitespace-pre-line text-sm">{exercise.instructions}</p>
+          )}
+          {lang !== "en" && exercise.instructions_en && (
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer text-emerald-700 dark:text-emerald-400">{t("Οδηγίες (αγγλικά)")}</summary>
+              <p className="mt-2 whitespace-pre-line text-zinc-700 dark:text-zinc-300">{exercise.instructions_en}</p>
+            </details>
+          )}
           {programs.size > 0 && (
             <div className="mt-4 text-sm">
               <p className="mb-1 text-zinc-500">{t("Υπάρχει στα προγράμματα:")}</p>

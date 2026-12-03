@@ -2,19 +2,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
-import { Badge, goals, levelLabel, levels, muscleGroups } from "@/lib/library";
-import { addDay, addProgramExercise, deleteDay, deleteProgram, duplicateProgram, removeProgramExercise, updateProgramInfo } from "../actions";
+import { Badge, goals, levelLabel, levels } from "@/lib/library";
+import { addDay, addProgramExercise, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateProgramExercise, updateProgramInfo } from "../actions";
+import { ExercisePicker } from "./exercise-picker";
+import { PrescriptionFields, prescriptionParts, type Prescription } from "./prescription";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
 
-type Row = {
+type Row = Prescription & {
   id: string;
   position: number;
-  sets: number | null;
-  reps: string | null;
-  rest_seconds: number | null;
-  note: string | null;
-  exercises: { id: string; name: string; name_en: string | null; youtube_url: string | null };
+  exercises: { id: string; name: string; name_en: string | null; youtube_url: string | null; image_urls: string[] | null };
 };
 type Day = { id: string; week: number; day: number; title: string | null; program_exercises: Row[] };
 
@@ -26,17 +24,11 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
   const { data: program } = await supabase
     .from("programs")
-    .select("id, name, description, is_template, library_key, level, goal, sport, condition, days_per_week, duration_weeks, notes, members(id, full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, exercises(id, name, name_en, youtube_url)))")
+    .select("id, name, description, is_template, library_key, level, goal, sport, condition, days_per_week, duration_weeks, notes, members(id, full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset, exercises(id, name, name_en, youtube_url, image_urls)))")
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
-  const { data: exercises } = await supabase.from("exercises").select("id, name, name_en, muscle_group").order(lang === "en" ? "name_en" : "name").range(0, 4999);
-  const byGroup = new Map<string, { id: string; name: string; name_en: string | null }[]>();
-  for (const e of exercises ?? []) {
-    const g = e.muscle_group ?? t("Άλλες");
-    byGroup.set(g, [...(byGroup.get(g) ?? []), e]);
-  }
-  const groupOrder = [...new Set([...muscleGroups, ...byGroup.keys()])].filter((g) => byGroup.has(g));
+  const { data: exercises } = await supabase.from("exercises").select("id, name, name_en, muscle_group, equipment").order("name").range(0, 4999);
 
   const member = program.members as unknown as { id: string; full_name: string } | null;
   const days = (program.program_days as unknown as Day[]).sort((a, b) => a.week - b.week || a.day - b.day);
@@ -90,33 +82,43 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
             }
           >
             <ol className="mb-4 divide-y divide-zinc-100 text-sm dark:divide-zinc-800">
-              {d.program_exercises.sort((a, b) => a.position - b.position).map((r, i) => (
-                <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
-                  <span className="w-6 text-zinc-400">{i + 1}.</span>
-                  <Link href={`/exercises/${r.exercises.id}`} className="font-medium underline">{exerciseName(r.exercises, lang)}</Link>
-                  {r.exercises.youtube_url && <a href={r.exercises.youtube_url} target="_blank" rel="noreferrer" className="text-xs text-red-600">▶ YouTube</a>}
-                  <span>{r.sets ?? "—"} × {r.reps ? t(r.reps) : "—"}</span>
-                  {r.rest_seconds != null && <span className="text-zinc-500">{t("διάλειμμα")} {r.rest_seconds}″</span>}
-                  {r.note && <span className="text-zinc-500">{t(r.note)}</span>}
-                  <form action={removeProgramExercise.bind(null, id, r.id)} className="ml-auto"><button className="text-xs text-red-600 underline">{t("Αφαίρεση")}</button></form>
-                </li>
-              ))}
+              {d.program_exercises.sort((x, y) => x.position - y.position).map((r, i, all) => {
+                const thumb = r.exercises.image_urls?.[0];
+                return (
+                  <li key={r.id} className={`py-2 ${r.superset ? "border-l-2 border-l-violet-400 pl-2" : ""}`}>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="w-6 text-zinc-400">{i + 1}.</span>
+                      {thumb && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={thumb} alt="" className="h-10 w-14 rounded object-cover" loading="lazy" />
+                      )}
+                      {r.superset && <Badge tone="violet">{t("Υπερσειρά")} {r.superset}</Badge>}
+                      <Link href={`/exercises/${r.exercises.id}`} className="font-medium underline">{exerciseName(r.exercises, lang)}</Link>
+                      {r.exercises.youtube_url && <a href={r.exercises.youtube_url} target="_blank" rel="noreferrer" className="text-xs text-red-600">▶ YouTube</a>}
+                      <span>{prescriptionParts(r, t).join(" · ")}</span>
+                      {r.note && <span className="text-zinc-500">{t(r.note)}</span>}
+                      <span className="ml-auto flex items-center gap-2 text-xs">
+                        {i > 0 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, -1)}><button title={t("Πάνω")} className="px-1 text-zinc-500 hover:text-zinc-900">↑</button></form>}
+                        {i < all.length - 1 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, 1)}><button title={t("Κάτω")} className="px-1 text-zinc-500 hover:text-zinc-900">↓</button></form>}
+                        <form action={removeProgramExercise.bind(null, id, r.id)}><button className="text-red-600 underline">{t("Αφαίρεση")}</button></form>
+                      </span>
+                    </div>
+                    <details className="mt-1 pl-9">
+                      <summary className="cursor-pointer text-xs text-emerald-700 dark:text-emerald-400">{t("Αλλαγή σετ, επαναλήψεων, χρόνου…")}</summary>
+                      <form action={updateProgramExercise.bind(null, id, r.id)} className="mt-2 grid gap-2 sm:grid-cols-4 sm:items-end">
+                        <PrescriptionFields value={r} />
+                        <Button type="submit">{t("Αποθήκευση")}</Button>
+                      </form>
+                    </details>
+                  </li>
+                );
+              })}
               {!d.program_exercises.length && <li className="py-2 text-zinc-500">{t("Καμία άσκηση ακόμα.")}</li>}
             </ol>
-            <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-6 sm:items-end">
-              <div className="sm:col-span-2">
-                <Select label={t("Άσκηση")} name="exercise_id" required>
-                  {groupOrder.map((g) => (
-                    <optgroup key={g} label={t(g)}>
-                      {byGroup.get(g)!.map((e) => <option key={e.id} value={e.id}>{exerciseName(e, lang)}</option>)}
-                    </optgroup>
-                  ))}
-                </Select>
-              </div>
-              <Field label={t("Σετ")} name="sets" type="number" min={1} defaultValue={3} />
-              <Field label={t("Επαναλήψεις")} name="reps" defaultValue="10" placeholder={t("π.χ. 8-12")} />
-              <Field label={t("Διάλειμμα (″)")} name="rest_seconds" type="number" min={0} defaultValue={60} />
-              <Button type="submit">{t("Προσθήκη")}</Button>
+            <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
+              <div className="sm:col-span-4"><ExercisePicker options={(exercises ?? []).map((e) => ({ ...e, name: exerciseName(e, lang), name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }))} label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} /></div>
+              <PrescriptionFields />
+              <Button type="submit">{t("Προσθήκη άσκησης")}</Button>
             </form>
           </Card>
         ))}

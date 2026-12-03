@@ -24,7 +24,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
 
   let query = supabase
     .from("exercises")
-    .select("id, name, name_en, muscle_group, equipment, level, category, youtube_url", { count: "exact" })
+    .select("id, name, name_en, muscle_group, equipment, level, category, youtube_url, image_urls", { count: "exact" })
     .order("name");
   for (const t of searchTerms(search)) query = query.like("search", `%${t}%`);
   if (group) {
@@ -101,7 +101,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {exercises?.map((e) => (
           <Link key={e.id} href={`/exercises/${e.id}`} className="flex flex-col rounded-xl border border-zinc-200 bg-white p-3 hover:shadow dark:border-zinc-800 dark:bg-zinc-900">
-            <YouTubeThumb url={e.youtube_url} title={e.name} />
+            <YouTubeThumb url={e.youtube_url} title={e.name} image={(e.image_urls as string[] | null)?.[0]} />
             <p className="mt-2 font-medium leading-snug">{exerciseName(e, lang)}</p>
             {e.name_en && <p className="text-xs text-zinc-500">{lang === "en" ? e.name : e.name_en}</p>}
             <div className="mt-2 flex flex-wrap gap-1">

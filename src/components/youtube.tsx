@@ -17,9 +17,14 @@ export function YouTubeEmbed({ url, title }: { url: string | null; title: string
   );
 }
 
-export async function YouTubeThumb({ url, title }: { url: string | null; title: string }) {
+export async function YouTubeThumb({ url, title, image }: { url: string | null; title: string; image?: string | null }) {
   const id = youtubeId(url);
   const { t } = await getI18n();
+  if (!id && image)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={image} alt={title} className="aspect-video w-full rounded-lg bg-white object-contain" loading="lazy" />
+    );
   if (!id) return <div className="flex aspect-video items-center justify-center rounded-lg bg-zinc-100 text-xs text-zinc-400 dark:bg-zinc-800">{t("Χωρίς βίντεο")}</div>;
   return (
     // eslint-disable-next-line @next/next/no-img-element
