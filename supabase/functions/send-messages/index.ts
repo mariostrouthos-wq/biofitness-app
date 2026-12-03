@@ -1,5 +1,5 @@
 // Supabase Edge Function: στέλνει τα μηνύματα της ουράς (message_outbox).
-// Ανέβασμα: supabase functions deploy send-messages --no-verify-jwt  (προστατεύεται με CRON_SECRET)
+// Ανέβασμα: supabase functions deploy send-messages --no-verify-jwt  (προστατεύεται με το μυστικό του pg_cron, δείτε supabase/cron.sql)
 // Καλείται κάθε λίγα λεπτά από pg_cron (δείτε supabase/cron.sql).
 // Κάθε κανάλι ενεργοποιείται μόλις οριστούν τα secrets του:
 //   email     RESEND_API_KEY, EMAIL_FROM
@@ -115,11 +115,14 @@ const senders: Record<Msg["channel"], (m: Msg) => Promise<void>> = {
 };
 
 Deno.serve(async (req) => {
-  if (req.headers.get("Authorization") !== `Bearer ${env("CRON_SECRET")}` || !env("CRON_SECRET")) {
-    return new Response("Unauthorized", { status: 401 });
-  }
-
   const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
+
+  // Only pg_cron may call this: it sends the secret the database keeps in private.settings
+  // (or CRON_SECRET, if one is set as a function secret).
+  const given = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
+  const allowed = given !== "" && (given === env("CRON_SECRET") ||
+    (await db.rpc("cron_secret_ok", { secret: given })).data === true);
+  if (!allowed) return new Response("Unauthorized", { status: 401 });
   const { data: batch, error } = await db
     .from("message_outbox")
     .select("id, channel, recipient, subject, body, attempts, vars, message_rules(trigger)")

@@ -1,10 +1,10 @@
 // Supabase Edge Function: δέχεται τα μηνύματα που στέλνουν τα μέλη στο νούμερο WhatsApp της εφαρμογής.
 // Ανέβασμα: supabase functions deploy whatsapp-webhook --no-verify-jwt
 // Στη Meta (WhatsApp > Configuration > Webhook):
-//   Callback URL  https://<PROJECT_REF>.supabase.co/functions/v1/whatsapp-webhook
-//   Verify token  η τιμή του secret WHATSAPP_VERIFY_TOKEN
+//   Callback URL  https://myjknwmcjzjrjjihnzjj.supabase.co/functions/v1/whatsapp-webhook
+//   Verify token  biofitness-whatsapp (ή η τιμή του secret WHATSAPP_VERIFY_TOKEN, αν οριστεί)
 //   Πεδίο         messages (Subscribe)
-// Secrets: WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET (App settings > Basic > App secret, για έλεγχο υπογραφής)
+// Secrets: WHATSAPP_APP_SECRET (App settings > Basic > App secret, για έλεγχο υπογραφής)
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -52,8 +52,10 @@ Deno.serve(async (req) => {
 
   // Meta checks the webhook once when it is saved
   if (req.method === "GET") {
-    const ok = url.searchParams.get("hub.mode") === "subscribe" && env("WHATSAPP_VERIFY_TOKEN") &&
-      url.searchParams.get("hub.verify_token") === env("WHATSAPP_VERIFY_TOKEN");
+    // The verify token only confirms the address when it is saved in Meta; it is not a password.
+    // Every message is checked against the app secret below.
+    const ok = url.searchParams.get("hub.mode") === "subscribe" &&
+      url.searchParams.get("hub.verify_token") === (env("WHATSAPP_VERIFY_TOKEN") || "biofitness-whatsapp");
     return ok ? new Response(url.searchParams.get("hub.challenge") ?? "") : new Response("Forbidden", { status: 403 });
   }
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
