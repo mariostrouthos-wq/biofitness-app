@@ -14,7 +14,7 @@ export type Vars = Record<string, string | number | null | undefined>;
 export type T = (text: string | null | undefined, vars?: Vars) => string;
 
 // Error messages that end with a detail from the database, e.g. "Κάτι πήγε στραβά: …".
-const PREFIXES = ["Κάτι πήγε στραβά: "];
+const PREFIXES = ["Κάτι πήγε στραβά: ", "Δεν στάλθηκε η πρόσκληση: ", "Δεν στάλθηκε ο κωδικός: "];
 
 function lookup(text: string, lang: Lang) {
   if (lang === "el") return text;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { today } from "@/lib/format";
-import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea } from "@/components/ui";
 import { MemberForm } from "../member-form";
 import { getI18n } from "@/lib/i18n/server";
 import {
@@ -12,6 +12,8 @@ import {
   assignProgram,
   checkIn,
   deletePayment,
+  inviteMember,
+  sendStaffMessage,
   updateMember,
 } from "../actions";
 
@@ -20,13 +22,13 @@ const methodLabel = { cash: "Μετρητά", card: "Κάρτα", bank: "Τρά�
 export default async function MemberPage({ params, searchParams }: PageProps<"/members/[id]">) {
   const { t, date, dateTime, euro } = await getI18n();
   const { id } = await params;
-  const { error, checkedin, saved } = await searchParams;
+  const { error, checkedin, saved, invited } = await searchParams;
   const { supabase, profile } = await requireStaff();
 
   const { data: member } = await supabase.from("members").select("*").eq("id", id).maybeSingle();
   if (!member) notFound();
 
-  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations] = await Promise.all([
+  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat] = await Promise.all([
     supabase.from("profiles").select("id, full_name, email").in("role", ["admin", "trainer"]),
     supabase.from("packages").select("id, name, price").eq("active", true).order("name"),
     supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, price, packages(name)").eq("member_id", id).order("starts_on", { ascending: false }),
@@ -37,6 +39,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("programs").select("id, name, created_at").eq("member_id", id).order("created_at", { ascending: false }),
     supabase.from("programs").select("id, name").eq("is_template", true).order("name"),
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
+    supabase.from("workout_sessions").select("id, title, performed_on, note, workout_logs(id)").eq("member_id", id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(8),
+    supabase.from("messages").select("id, sender_id, body, created_at").eq("member_id", id).order("created_at", { ascending: false }).limit(30),
   ]);
 
   const owed = Number(balance.data?.balance ?? 0);
@@ -56,6 +60,19 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
       <ErrorNote message={typeof error === "string" ? error : null} />
       {checkedin && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Καταγράφηκε η παρουσία.")}</p>}
       {saved && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Αποθηκεύτηκε.")}</p>}
+      {invited && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Η πρόσκληση στάλθηκε στο {email}.", { email: member.email })}</p>}
+      <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <span>📱 {member.profile_id ? t("Έχει λογαριασμό στην εφαρμογή.") : t("Δεν έχει μπει ακόμα στην εφαρμογή.")}</span>
+        {member.email ? (
+          <form action={inviteMember.bind(null, id)}>
+            <button className="font-medium text-emerald-700 underline dark:text-emerald-400">
+              {member.profile_id ? t("Αποστολή νέου κωδικού εισόδου") : t("Αποστολή πρόσκλησης στο {email}", { email: member.email })}
+            </button>
+          </form>
+        ) : (
+          <span className="text-zinc-500">{t("Προσθέστε email για να του στείλετε πρόσκληση.")}</span>
+        )}
+      </div>
 
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
         <Card title={t("Συνδρομή")}>
@@ -173,6 +190,42 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             ))}
           </Table>
         </Card>
+
+        <Card title={t("Προπονήσεις στην εφαρμογή")}>
+          <ul className="space-y-1 text-sm">
+            {workouts.data?.map((w) => (
+              <li key={w.id}>
+                <span className="font-medium">{w.title ?? t("Προπόνηση")}</span>{" "}
+                <span className="text-zinc-500">· {date(w.performed_on)} · {t("{n} σετ", { n: (w.workout_logs as unknown[]).length })}</span>
+                {w.note && <p className="text-zinc-600 italic dark:text-zinc-400">“{w.note}”</p>}
+              </li>
+            ))}
+            {!workouts.data?.length && <li className="text-zinc-500">{t("Δεν έχει καταγράψει προπόνηση ακόμα.")}</li>}
+          </ul>
+        </Card>
+
+        <div id="chat">
+          <Card title={t("Μηνύματα με το μέλος")}>
+            <ul className="mb-3 max-h-80 space-y-2 overflow-auto text-sm">
+              {[...(chat.data ?? [])].reverse().map((m) => {
+                const fromMember = m.sender_id === member.profile_id;
+                return (
+                  <li key={m.id} className={`flex ${fromMember ? "justify-start" : "justify-end"}`}>
+                    <div className={`max-w-[85%] rounded-xl px-3 py-1.5 ${fromMember ? "bg-zinc-100 dark:bg-zinc-800" : "bg-emerald-600 text-white"}`}>
+                      <p className="whitespace-pre-line">{m.body}</p>
+                      <p className={`text-[10px] ${fromMember ? "text-zinc-500" : "text-emerald-100"}`}>{dateTime(m.created_at)}</p>
+                    </div>
+                  </li>
+                );
+              })}
+              {!chat.data?.length && <li className="text-zinc-500">{t("Δεν υπάρχουν μηνύματα ακόμα.")}</li>}
+            </ul>
+            <form action={sendStaffMessage.bind(null, id)} className="flex items-end gap-2">
+              <div className="flex-1"><TextArea label={t("Νέο μήνυμα")} name="body" rows={2} required /></div>
+              <Button type="submit">{t("Αποστολή")}</Button>
+            </form>
+          </Card>
+        </div>
 
         <div className="lg:col-span-2">
           <Card title={t("Στοιχεία μέλους")}>
