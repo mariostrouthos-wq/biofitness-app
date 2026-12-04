@@ -26,8 +26,8 @@ export function searchTerms(q: string) {
   return fold(q).replace(/[%_*,()\\"]/g, " ").split(/\s+/).filter(Boolean).slice(0, 6);
 }
 
-/** Ready-made post-surgery protocols (Mass General Brigham), stored with library keys "mgh-…". */
-export const isRehabProtocol = (libraryKey: string | null | undefined) => !!libraryKey?.startsWith("mgh-");
+/** Ready-made post-surgery protocols (Mass General Brigham), stored with library keys "rehab-…". */
+export const isRehabProtocol = (libraryKey: string | null | undefined) => !!libraryKey?.startsWith("rehab-");
 
 /** Text with line breaks kept and web addresses turned into links (used for program descriptions and sources). */
 export function LinkedText({ text, className }: { text: string; className?: string }) {

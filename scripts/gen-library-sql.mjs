@@ -2,7 +2,7 @@
 // και τις αγγλικές μεταφράσεις των πρωτοκόλλων αποκατάστασης στο src/lib/i18n/en-rehab.ts.
 // Χρήση: node scripts/gen-library-sql.mjs
 // Το SQL μπορεί να εκτελεστεί ξανά: ασκήσεις/προγράμματα που υπάρχουν ήδη παραλείπονται.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { programs as basePrograms } from "../supabase/seed/programs.mjs";
 import { rehabPrograms, rehabEn } from "../supabase/seed/rehab.mjs";
 
@@ -13,19 +13,34 @@ const LEVEL = { b: "beginner", i: "intermediate", a: "advanced" };
 const q = (v) => (v === null || v === undefined || v === "" ? "null" : `'${String(v).replace(/'/g, "''")}'`);
 const arr = (xs) => (xs.length ? `array[${xs.map(q).join(", ")}]` : "'{}'::text[]");
 
-const exercises = readFileSync(new URL("exercises.txt", root), "utf8")
+// Βασικό ασκησιολόγιο + επιπλέον ασκήσεις των πρωτοκόλλων αποκατάστασης (supabase/seed/rehab/exercises-*.txt)
+const exerciseFiles = [
+  new URL("exercises.txt", root),
+  ...readdirSync(new URL("rehab/", root))
+    .filter((f) => /^exercises-.*\.txt$/.test(f))
+    .sort()
+    .map((f) => new URL(`rehab/${f}`, root)),
+];
+const exercises = exerciseFiles
+  .map((u) => readFileSync(u, "utf8"))
+  .join("\n")
   .split("\n")
   .filter((l) => l.trim() && !l.startsWith("#"))
   .map((l, i) => {
     const f = l.split("|").map((s) => s.trim());
-    if (f.length !== 8) throw new Error(`exercises.txt γραμμή ${i + 1}: ${f.length} πεδία`);
+    if (f.length !== 8) throw new Error(`Ασκήσεις: ${f.length} πεδία αντί για 8 στη γραμμή «${l.slice(0, 60)}»`);
     const [en, el, group, sec, equip, lvl, cat, instr] = f;
     if (!LEVEL[lvl]) throw new Error(`Άγνωστο επίπεδο ${lvl} στο ${en}`);
     return { en, el, group, sec: sec ? sec.split(",").map((s) => s.trim()).filter(Boolean) : [], equip, level: LEVEL[lvl], cat, instr };
   });
 
 const keys = new Set(exercises.map((e) => e.en.toLowerCase()));
-if (keys.size !== exercises.length) throw new Error("Διπλό name_en στο exercises.txt");
+if (keys.size !== exercises.length) {
+  const seenEx = new Set();
+  const dups = exercises.filter((e) => seenEx.size === seenEx.add(e.en.toLowerCase()).size).map((e) => e.en);
+  throw new Error(`Διπλό name_en: ${dups.join(", ")}`);
+}
+const CHECK = process.argv.includes("--check");
 
 const out = [
   "-- ΠΑΡΑΓΕΤΑΙ ΑΥΤΟΜΑΤΑ από scripts/gen-library-sql.mjs. Μην το επεξεργάζεστε με το χέρι.",
@@ -66,6 +81,10 @@ for (const p of programs) {
   );
 }
 
+if (CHECK) {
+  console.log(`ΕΛΕΓΧΟΣ OK: ${exercises.length} ασκήσεις, ${programs.length} προγράμματα (δεν γράφτηκε τίποτα)`);
+  process.exit(0);
+}
 writeFileSync(new URL("library.sql", root), out.join("\n"));
 
 const enRehab = [

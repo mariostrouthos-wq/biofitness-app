@@ -23,7 +23,7 @@ const one = (v: string | string[] | undefined) => (typeof v === "string" && v.tr
 const SECTIONS = [
   { key: "general", title: "Γενικά προγράμματα", test: (p: Program) => !p.sport && !p.condition },
   { key: "sport", title: "Ανά άθλημα", test: (p: Program) => !!p.sport },
-  { key: "rehab", title: "Πρωτόκολλα αποκατάστασης μετά από χειρουργείο (Mass General Brigham)", test: (p: Program) => isRehabProtocol(p.library_key) },
+  { key: "rehab", title: "Πρωτόκολλα αποκατάστασης (Mass General Brigham, Brigham and Women's, UW Health)", test: (p: Program) => isRehabProtocol(p.library_key) },
   { key: "condition", title: "Ειδικές ανάγκες, παθήσεις και ηλικίες", test: (p: Program) => !p.sport && !!p.condition && !isRehabProtocol(p.library_key) },
 ];
 

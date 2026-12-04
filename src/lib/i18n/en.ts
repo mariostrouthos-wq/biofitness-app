@@ -222,7 +222,7 @@ export const en: Record<string, string> = {
   "Ανά άθλημα": "By sport",
   "Ειδικές ανάγκες, παθήσεις και ηλικίες": "Special needs, conditions and age groups",
   "Αναζήτηση: π.χ. ποδόσφαιρο, μέση, χιαστός, εγκυμοσύνη, αρχάριος…": "Search: e.g. football, back pain, ACL, pregnancy, beginner…",
-  "Πρωτόκολλα αποκατάστασης μετά από χειρουργείο (Mass General Brigham)": "Post-surgery rehab protocols (Mass General Brigham)",
+  "Πρωτόκολλα αποκατάστασης (Mass General Brigham, Brigham and Women's, UW Health)": "Rehab protocols (Mass General Brigham, Brigham and Women's, UW Health)",
   "φάσεις": "phases",
   "Κάθε στόχος": "Any goal",
   "Ανάθεση σε μέλος γίνεται από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.":

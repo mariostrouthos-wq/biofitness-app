@@ -1,10 +1,13 @@
-// Πρωτόκολλα μετεγχειρητικής αποκατάστασης βασισμένα στα δημοσιευμένα πρωτόκολλα φυσικοθεραπείας
-// του Mass General Brigham Sports Medicine (Massachusetts General Hospital, Βοστώνη).
+// Πρωτόκολλα αποκατάστασης βασισμένα σε δημοσιευμένα πρωτόκολλα φυσικοθεραπείας πανεπιστημιακών νοσοκομείων
+// (Mass General Brigham / Massachusetts General Hospital, Brigham and Women's, UW Health).
 // Είναι ΠΕΡΙΛΗΨΗ με δικά μας λόγια, όχι αυτούσιο κείμενο. Κάθε πρόγραμμα έχει σύνδεσμο στο πρωτότυπο PDF.
+// Τα πρώτα 7 είναι γραμμένα εδώ. Τα υπόλοιπα είναι ένα JSON ανά πρωτόκολλο στο supabase/seed/rehab/ (μορφή: rehab/README.md).
 //
 // Κάθε φάση του πρωτοκόλλου είναι μία «ημέρα» του προγράμματος, με week = εβδομάδα έναρξης της φάσης.
 // Τα κείμενα γράφονται με b(ελληνικά, αγγλικά): το generator γράφει τα αγγλικά στο src/lib/i18n/en-rehab.ts.
 // Ασκήσεις: [name_en από exercises.txt, σετ, επαναλήψεις, διάλειμμα σε δευτερόλεπτα, σημείωση]
+
+import { readdirSync, readFileSync } from "node:fs";
 
 export const rehabEn = {};
 const b = (el, en) => {
@@ -14,11 +17,13 @@ const b = (el, en) => {
 };
 
 const PDF = "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/";
-const source = (title, rev, file) =>
+const sourceLine = (org, title, rev, url) =>
   b(
-    `Πηγή: Mass General Brigham Sports Medicine (Massachusetts General Hospital), «${title}», αναθεώρηση ${rev}. ${PDF}${file}`,
-    `Source: Mass General Brigham Sports Medicine (Massachusetts General Hospital), "${title}", revised ${rev}. ${PDF}${file}`,
+    `Πηγή: ${org}, «${title}»${rev ? `, αναθεώρηση ${rev}` : ""}. ${url}`,
+    `Source: ${org}, "${title}"${rev ? `, revised ${rev}` : ""}. ${url}`,
   );
+const source = (title, rev, file) =>
+  sourceLine("Mass General Brigham Sports Medicine (Massachusetts General Hospital)", title, rev, PDF + file);
 
 const NOTES = b(
   "Πρωτόκολλο μετά από χειρουργείο: εφαρμόζεται μόνο με έγκριση του χειρουργού και σε συνεργασία με φυσικοθεραπευτή, που μπορεί να το αλλάξει ανάλογα με την επέμβαση. " +
@@ -29,11 +34,29 @@ const NOTES = b(
     "Stop and tell the doctor about increasing pain, swelling, fever or a feeling of instability.",
 );
 
+const NOTES_CONSERVATIVE = b(
+  "Πρόγραμμα αποκατάστασης χωρίς χειρουργείο: ξεκινά μετά από διάγνωση γιατρού ή φυσικοθεραπευτή, που μπορεί να το προσαρμόσει. " +
+    "Οι εβδομάδες είναι ενδεικτικές: περνάμε στην επόμενη φάση μόνο όταν πληρούνται τα κριτήρια της φάσης. " +
+    "Σταματήστε και ενημερώστε τον γιατρό σε αυξανόμενο πόνο, πρήξιμο, μούδιασμα ή αδυναμία.",
+  "Non-surgical rehab program: start after a diagnosis from a doctor or physiotherapist, who may adjust it. " +
+    "Weeks are a guide: move to the next phase only when that phase's criteria are met. " +
+    "Stop and tell the doctor about increasing pain, swelling, numbness or weakness.",
+);
+
 const desc = (summary, phases, src) =>
   b(
     `${summary[0]}\n\nΦάσεις και κριτήρια:\n${phases.map((p) => `• ${p[0]}`).join("\n")}\n\n${src}`,
     `${summary[1]}\n\nPhases and criteria:\n${phases.map((p) => `• ${p[1]}`).join("\n")}\n\n${rehabEn[src]}`,
   );
+
+// Περιοχές σώματος (condition) για τα πρωτόκολλα, με αγγλικά
+export const CONDITIONS = {
+  "Γόνατο": "Knee", "Ώμος": "Shoulder", "Ισχίο": "Hip", "Αστράγαλος": "Ankle", "Πόδι": "Foot",
+  "Αγκώνας": "Elbow", "Καρπός / χέρι": "Wrist / hand", "Οπίσθιοι μηριαίοι": "Hamstrings",
+  "Οσφυϊκή μοίρα": "Lower back", "Αυχενική μοίρα": "Neck", "Κνήμη": "Lower leg",
+  "Γνάθος (ΚΓΔ)": "Jaw (TMJ)", "Ακρωτηριασμός": "Amputation", "Ρευματολογικά": "Rheumatology",
+};
+for (const [el, en] of Object.entries(CONDITIONS)) b(el, en);
 
 // Συχνά κείμενα
 const perLeg = (n) => b(`${n} ανά πόδι`, `${n} per leg`);
@@ -48,7 +71,7 @@ const lowBox = b("χαμηλό ύψος", "low height");
 export const rehabPrograms = [
   // ------------------------------------------------------------ ACL
   {
-    key: "mgh-acl-reconstruction",
+    key: "rehab-mgb-acl-reconstruction",
     name: b("Αποκατάσταση μετά από χειρουργείο πρόσθιου χιαστού (ACL)", "Rehab after ACL reconstruction"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Γόνατο", days_per_week: 3, duration_weeks: 36,
     description: desc(
@@ -150,7 +173,7 @@ export const rehabPrograms = [
 
   // ------------------------------------------------------------ Μηνίσκος
   {
-    key: "mgh-meniscus-repair",
+    key: "rehab-mgb-meniscus-repair",
     name: b("Αποκατάσταση μετά από συρραφή μηνίσκου", "Rehab after meniscus repair"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Γόνατο", days_per_week: 3, duration_weeks: 26,
     description: desc(
@@ -238,7 +261,7 @@ export const rehabPrograms = [
 
   // ------------------------------------------------------------ Στροφικό πέταλο
   {
-    key: "mgh-rotator-cuff-repair",
+    key: "rehab-mgb-rotator-cuff-repair",
     name: b("Αποκατάσταση μετά από συρραφή στροφικού πετάλου (μικρή-μέτρια ρήξη)", "Rehab after rotator cuff repair (small to medium tear)"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Ώμος", days_per_week: 3, duration_weeks: 24,
     description: desc(
@@ -324,7 +347,7 @@ export const rehabPrograms = [
 
   // ------------------------------------------------------------ Αχίλλειος
   {
-    key: "mgh-achilles-repair",
+    key: "rehab-mgb-achilles-repair",
     name: b("Αποκατάσταση μετά από συρραφή αχίλλειου τένοντα", "Rehab after Achilles tendon repair"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Αστράγαλος", days_per_week: 3, duration_weeks: 30,
     description: desc(
@@ -417,7 +440,7 @@ export const rehabPrograms = [
 
   // ------------------------------------------------------------ Ισχίο
   {
-    key: "mgh-hip-arthroscopy",
+    key: "rehab-mgb-hip-arthroscopy",
     name: b("Αποκατάσταση μετά από αρθροσκόπηση ισχίου (επιχείλιος, FAI)", "Rehab after hip arthroscopy (labrum, FAI)"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Ισχίο", days_per_week: 3, duration_weeks: 20,
     description: desc(
@@ -496,7 +519,7 @@ export const rehabPrograms = [
 
   // ------------------------------------------------------------ Οπίσθιοι μηριαίοι
   {
-    key: "mgh-proximal-hamstring-repair",
+    key: "rehab-mgb-proximal-hamstring-repair",
     name: b("Αποκατάσταση μετά από συρραφή κεντρικού τένοντα οπίσθιων μηριαίων", "Rehab after proximal hamstring tendon repair"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Οπίσθιοι μηριαίοι", days_per_week: 3, duration_weeks: 24,
     description: desc(
@@ -575,7 +598,7 @@ export const rehabPrograms = [
 
   // ------------------------------------------------------------ Κάταγμα αστραγάλου
   {
-    key: "mgh-ankle-fracture-orif",
+    key: "rehab-mgb-ankle-fracture-orif",
     name: b("Αποκατάσταση μετά από κάταγμα αστραγάλου με οστεοσύνθεση (ORIF)", "Rehab after ankle fracture with ORIF"),
     level: "beginner", goal: "Υγεία & αποκατάσταση", condition: "Αστράγαλος", days_per_week: 3, duration_weeks: 24,
     description: desc(
@@ -649,5 +672,55 @@ export const rehabPrograms = [
       ] },
     ],
   },
+  ...loadJsonProtocols(),
 ];
 
+// ------------------------------------------------------------ JSON πρωτόκολλα (supabase/seed/rehab/*.json)
+function loadJsonProtocols() {
+  const dir = new URL("./rehab/", import.meta.url);
+  const pair = (v, where) => {
+    if (typeof v === "string" && !/[α-ωά-ώΑ-Ω]/.test(v)) return v; // αριθμοί/σύμβολα χωρίς μετάφραση
+    if (!Array.isArray(v) || v.length !== 2 || typeof v[0] !== "string" || typeof v[1] !== "string")
+      throw new Error(`${where}: αναμένεται ["ελληνικά", "english"], βρέθηκε ${JSON.stringify(v)}`);
+    return b(v[0], v[1]);
+  };
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => {
+      const j = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+      const w = `rehab/${f}`;
+      if (!/^rehab-(mgb|bwh|uwh)-[a-z0-9-]+$/.test(j.key ?? "")) throw new Error(`${w}: λάθος key ${j.key}`);
+      if (!CONDITIONS[j.condition]) throw new Error(`${w}: άγνωστο condition ${j.condition}`);
+      if (!j.url?.startsWith("https://")) throw new Error(`${w}: λείπει url`);
+      if (!Array.isArray(j.phases) || !j.phases.length) throw new Error(`${w}: λείπουν phases`);
+      const src = sourceLine(j.org, j.source_title, j.revised, j.url);
+      const phases = j.phases.map((ph, i) => pair(ph.criteria, `${w} phase ${i + 1} criteria`));
+      return {
+        key: j.key,
+        name: pair(j.name, `${w} name`),
+        level: "beginner",
+        goal: "Υγεία & αποκατάσταση",
+        condition: j.condition,
+        days_per_week: j.days_per_week ?? 3,
+        duration_weeks: j.duration_weeks ?? null,
+        description: desc(j.summary, phases.map((el) => [el, rehabEn[el]]), src),
+        notes: j.surgical === false ? NOTES_CONSERVATIVE : NOTES,
+        days: j.phases.map((ph, i) => {
+          if (!Number.isInteger(ph.week) || ph.week < 1) throw new Error(`${w} phase ${i + 1}: λάθος week`);
+          if (!ph.items?.length) throw new Error(`${w} phase ${i + 1}: χωρίς ασκήσεις`);
+          return {
+            week: ph.week,
+            title: pair(ph.title, `${w} phase ${i + 1} title`),
+            items: ph.items.map(([ex, sets, reps, rest, note], k) => [
+              ex,
+              sets ?? null,
+              reps == null ? null : pair(String(reps) === reps ? reps : String(reps), `${w} phase ${i + 1} item ${k + 1} reps`),
+              rest ?? null,
+              note == null ? null : pair(note, `${w} phase ${i + 1} item ${k + 1} note`),
+            ]),
+          };
+        }),
+      };
+    });
+}
