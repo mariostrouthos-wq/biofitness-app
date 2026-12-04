@@ -1,0 +1,74 @@
+import type { Condition, EquipmentKey, Region } from "./pools";
+
+export type Goal = "hyp" | "str" | "fat" | "fit" | "end" | "pow" | "ath" | "mob" | "health";
+export type Level = "b" | "i" | "a" | "e";
+export type InjuryStatus = "active" | "chronic" | "healed";
+export type Injury = { region: Region; status: InjuryStatus; surgery?: boolean; pain?: number | null };
+
+/** Everything the engine reads about a person. Only goal, days and minutes are required. */
+export type Profile = {
+  sex?: "m" | "f" | null;
+  age?: number | null;
+  height_cm?: number | null;
+  weight_kg?: number | null;
+  years_training?: number | null;
+  level?: Level | null;
+  goal: Goal;
+  goal2?: Goal | null;
+  target_date?: string | null;
+  sport?: string | null;
+  season?: "off" | "pre" | "in" | null;
+  days: number;
+  minutes: number;
+  place: "gym" | "home" | "outdoor";
+  equipment: EquipmentKey[];
+  injuries: Injury[];
+  conditions: Condition[];
+  parq_yes?: boolean;
+  cleared?: boolean;
+  sleep_hours?: number | null;
+  stress?: number | null;
+  job?: "sedentary" | "active" | null;
+  never?: string[];
+  favorites?: string[];
+  style?: "normal" | "supersets" | "circuit";
+};
+
+/** A sentence in Greek with {placeholders}. ex = values that are exercise keys (name_en), tv = values that are Greek words to translate. */
+export type Msg = { k: string; v?: Record<string, string | number>; tv?: Record<string, string>; ex?: Record<string, string> };
+
+export type Role = "warm" | "power" | "plyo" | "main" | "sec" | "acc" | "iso" | "core" | "bal" | "mob" | "cond" | "cool";
+
+export type Item = {
+  ex: string;
+  role: Role;
+  sets: number | null;
+  reps: string | null;
+  rest: number | null;
+  load: string | null;
+  tempo: string | null;
+  duration: string | null;
+  distance: string | null;
+  superset: string | null;
+  note: string | null;
+  why: Msg | null;
+};
+
+export type Day = { title: string; items: Item[]; muscles: string[] };
+
+export type Result = {
+  version: string;
+  seed: number;
+  name: Msg;
+  level: Level;
+  goal: Goal;
+  days_per_week: number;
+  weeks: number;
+  days: Day[];
+  reasons: Msg[];
+  progression: Msg[];
+  warnings: Msg[];
+  needsClearance: boolean;
+  weeklySets: Record<string, number>;
+  rehab: Region[];
+};
