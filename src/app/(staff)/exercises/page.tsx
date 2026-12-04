@@ -37,14 +37,15 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
 
   const [{ data: exercises, count }, { data: facets }] = await Promise.all([
     query.range((page - 1) * PER_PAGE, page * PER_PAGE - 1),
-    supabase.from("exercises").select("muscle_group, equipment").range(0, 4999),
+    supabase.rpc("exercise_facets"),
   ]);
 
   const groupCount = new Map<string, number>();
   const equipCount = new Map<string, number>();
-  for (const f of facets ?? []) {
-    if (f.muscle_group) groupCount.set(f.muscle_group, (groupCount.get(f.muscle_group) ?? 0) + 1);
-    if (f.equipment) equipCount.set(f.equipment, (equipCount.get(f.equipment) ?? 0) + 1);
+  let all = 0;
+  for (const f of (facets ?? []) as { kind: string; value: string | null; n: number }[]) {
+    if (f.kind === "all") all = Number(f.n);
+    else if (f.value) (f.kind === "group" ? groupCount : equipCount).set(f.value, Number(f.n));
   }
   const groups = [...new Set([...muscleGroups, ...groupCount.keys()])].filter((g) => groupCount.has(g));
   const equipmentList = [...equipCount.entries()].sort((a, b) => b[1] - a[1]).map(([e]) => e);
@@ -87,7 +88,7 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
 
       <nav className="mb-4 flex flex-wrap gap-1.5" aria-label={t("Μυϊκές ομάδες")}>
         <Link href={params({ group: "", page: "" })} className={`rounded-full px-3 py-1 text-sm ${!group ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "border border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"}`}>
-          {t("Όλες")} ({facets?.length ?? 0})
+          {t("Όλες")} ({all})
         </Link>
         {groups.map((g) => (
           <Link key={g} href={params({ group: g === group ? "" : g, page: "" })} className={`rounded-full px-3 py-1 text-sm ${g === group ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "border border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}>
