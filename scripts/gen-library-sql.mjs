@@ -1,8 +1,12 @@
-// Παράγει το supabase/seed/library.sql από τα exercises.txt και programs.mjs.
+// Παράγει το supabase/seed/library.sql από τα exercises.txt, programs.mjs και rehab.mjs,
+// και τις αγγλικές μεταφράσεις των πρωτοκόλλων αποκατάστασης στο src/lib/i18n/en-rehab.ts.
 // Χρήση: node scripts/gen-library-sql.mjs
 // Το SQL μπορεί να εκτελεστεί ξανά: ασκήσεις/προγράμματα που υπάρχουν ήδη παραλείπονται.
 import { readFileSync, writeFileSync } from "node:fs";
-import { programs } from "../supabase/seed/programs.mjs";
+import { programs as basePrograms } from "../supabase/seed/programs.mjs";
+import { rehabPrograms, rehabEn } from "../supabase/seed/rehab.mjs";
+
+const programs = [...basePrograms, ...rehabPrograms];
 
 const root = new URL("../supabase/seed/", import.meta.url);
 const LEVEL = { b: "beginner", i: "intermediate", a: "advanced" };
@@ -46,7 +50,7 @@ for (const p of programs) {
   ];
   const selects = [];
   p.days.forEach((d, di) => {
-    ctes.push(`d${di} as (insert into public.program_days (program_id, week, day, title) select id, 1, ${di + 1}, ${q(d.title)} from p returning id)`);
+    ctes.push(`d${di} as (insert into public.program_days (program_id, week, day, title) select id, ${d.week ?? 1}, ${di + 1}, ${q(d.title)} from p returning id)`);
     const rows = d.items.map(([key, sets, reps, rest, note], pos) => {
       if (!keys.has(key.toLowerCase())) throw new Error(`Πρόγραμμα ${p.key}: άγνωστη άσκηση "${key}"`);
       return `(${q(key)}, ${pos}, ${sets ?? "null"}, ${q(reps)}, ${rest ?? "null"}, ${q(note)})`;
@@ -63,4 +67,13 @@ for (const p of programs) {
 }
 
 writeFileSync(new URL("library.sql", root), out.join("\n"));
+
+const enRehab = [
+  "// ΠΑΡΑΓΕΤΑΙ ΑΥΤΟΜΑΤΑ από scripts/gen-library-sql.mjs (πηγή: supabase/seed/rehab.mjs). Μην το επεξεργάζεστε με το χέρι.",
+  "export const enRehab: Record<string, string> = {",
+  ...Object.entries(rehabEn).map(([el, en]) => `  ${JSON.stringify(el)}: ${JSON.stringify(en)},`),
+  "};",
+  "",
+];
+writeFileSync(new URL("../src/lib/i18n/en-rehab.ts", import.meta.url), enRehab.join("\n"));
 console.log(`OK: ${exercises.length} ασκήσεις, ${programs.length} προγράμματα`);

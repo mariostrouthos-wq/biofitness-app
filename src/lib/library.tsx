@@ -26,6 +26,27 @@ export function searchTerms(q: string) {
   return fold(q).replace(/[%_*,()\\"]/g, " ").split(/\s+/).filter(Boolean).slice(0, 6);
 }
 
+/** Ready-made post-surgery protocols (Mass General Brigham), stored with library keys "mgh-…". */
+export const isRehabProtocol = (libraryKey: string | null | undefined) => !!libraryKey?.startsWith("mgh-");
+
+/** Text with line breaks kept and web addresses turned into links (used for program descriptions and sources). */
+export function LinkedText({ text, className }: { text: string; className?: string }) {
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+  return (
+    <p className={`whitespace-pre-line ${className ?? ""}`}>
+      {parts.map((part, i) =>
+        i % 2 ? (
+          <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all text-emerald-700 underline dark:text-emerald-400">
+            {part}
+          </a>
+        ) : (
+          part
+        ),
+      )}
+    </p>
+  );
+}
+
 export const youtubeSearchUrl = (name: string, nameEn?: string | null) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(`${nameEn || name} exercise technique`)}`;
 
