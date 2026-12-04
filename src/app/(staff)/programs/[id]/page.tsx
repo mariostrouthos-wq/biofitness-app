@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
-import { Badge, LinkedText, goals, levelLabel, programLevels } from "@/lib/library";
+import { Badge, LinkedText, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
 import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
@@ -39,6 +39,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   const last = days.at(-1);
   const weeks = [...new Set(days.map((d) => d.week))];
   const nextWeek = (weeks.at(-1) ?? 0) + 1;
+  const isRehab = isRehabProtocol(program.library_key);
 
   return (
     <>
@@ -87,6 +88,36 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       {member && (
         <p className="-mt-4 mb-4 text-sm text-zinc-600">
           {t("Προσωπικό πρόγραμμα του")} <Link className="underline" href={`/members/${member.id}`}>{member.full_name}</Link>
+        </p>
+      )}
+      <details className="mb-4">
+        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("Στοιχεία προγράμματος (όνομα, ημέρες/εβδομάδα, διάρκεια…)")}</summary>
+        <div className="mt-3">
+          <Card>
+            <form action={updateProgramInfo.bind(null, id)} className="grid gap-3 sm:grid-cols-3">
+              <div className="sm:col-span-3"><Field label={t("Όνομα *")} name="name" required defaultValue={program.name} /></div>
+              <Select label={t("Επίπεδο")} name="level" defaultValue={program.level ?? ""}>
+                <option value="">—</option>
+                {Object.entries(programLevels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
+              </Select>
+              <Select label={t("Στόχος")} name="goal" defaultValue={program.goal ?? ""}>
+                <option value="">—</option>
+                {goals.map((g) => <option key={g} value={g}>{t(g)}</option>)}
+              </Select>
+              <Field label={t("Άθλημα")} name="sport" defaultValue={program.sport ?? ""} placeholder={t("π.χ. Ποδόσφαιρο")} />
+              <Field label={t("Πάθηση / ομάδα")} name="condition" defaultValue={program.condition ?? ""} placeholder={t("π.χ. Πόνος μέσης")} />
+              <Field label={t("Φορές την εβδομάδα")} name="days_per_week" type="number" min={1} max={7} defaultValue={program.days_per_week ?? ""} />
+              <Field label={t("Διάρκεια (εβδομάδες)")} name="duration_weeks" type="number" min={1} defaultValue={program.duration_weeks ?? ""} />
+              <div className="sm:col-span-3"><TextArea label={t("Περιγραφή")} name="description" rows={2} defaultValue={program.description ?? ""} /></div>
+              <div className="sm:col-span-3"><TextArea label={t("Σημειώσεις ασφαλείας")} name="notes" rows={2} defaultValue={program.notes ?? ""} /></div>
+              <div><Button type="submit">{t("Αποθήκευση")}</Button></div>
+            </form>
+          </Card>
+        </div>
+      </details>
+      {!!days.length && (program.days_per_week || program.duration_weeks) && !isRehab && (
+        <p className="mb-3 max-w-3xl rounded-lg bg-zinc-100 px-3 py-2 text-sm text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+          {t("Πλάνο: {d} ημέρες την εβδομάδα για {w} εβδομάδες. Ο ασκούμενος κάνει τις ημέρες με τη σειρά και μετά ξαναρχίζει από την πρώτη.", { d: program.days_per_week ?? days.filter((x) => x.week === 1).length, w: program.duration_weeks ?? "—" })}
         </p>
       )}
       <ErrorNote message={typeof error === "string" ? error : null} />
@@ -194,31 +225,6 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         </div>
       )}
 
-      <details className="mt-4">
-        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("Στοιχεία προγράμματος")}</summary>
-        <div className="mt-3">
-          <Card>
-            <form action={updateProgramInfo.bind(null, id)} className="grid gap-3 sm:grid-cols-3">
-              <div className="sm:col-span-3"><Field label={t("Όνομα *")} name="name" required defaultValue={program.name} /></div>
-              <Select label={t("Επίπεδο")} name="level" defaultValue={program.level ?? ""}>
-                <option value="">—</option>
-                {Object.entries(programLevels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
-              </Select>
-              <Select label={t("Στόχος")} name="goal" defaultValue={program.goal ?? ""}>
-                <option value="">—</option>
-                {goals.map((g) => <option key={g} value={g}>{t(g)}</option>)}
-              </Select>
-              <Field label={t("Άθλημα")} name="sport" defaultValue={program.sport ?? ""} placeholder={t("π.χ. Ποδόσφαιρο")} />
-              <Field label={t("Πάθηση / ομάδα")} name="condition" defaultValue={program.condition ?? ""} placeholder={t("π.χ. Πόνος μέσης")} />
-              <Field label={t("Φορές την εβδομάδα")} name="days_per_week" type="number" min={1} max={7} defaultValue={program.days_per_week ?? ""} />
-              <Field label={t("Διάρκεια (εβδομάδες)")} name="duration_weeks" type="number" min={1} defaultValue={program.duration_weeks ?? ""} />
-              <div className="sm:col-span-3"><TextArea label={t("Περιγραφή")} name="description" rows={2} defaultValue={program.description ?? ""} /></div>
-              <div className="sm:col-span-3"><TextArea label={t("Σημειώσεις ασφαλείας")} name="notes" rows={2} defaultValue={program.notes ?? ""} /></div>
-              <div><Button type="submit">{t("Αποθήκευση")}</Button></div>
-            </form>
-          </Card>
-        </div>
-      </details>
     </>
   );
 }

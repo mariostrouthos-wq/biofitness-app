@@ -7,21 +7,50 @@ import { dbMessage, fail } from "@/lib/actions";
 import { num, str } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
-import { fold, searchTerms } from "@/lib/library";
+import { fold, programLevels, searchTerms } from "@/lib/library";
 
 export async function createProgram(fd: FormData) {
   const { supabase } = await requireStaff();
+  const memberId = str(fd, "member_id");
+  const back = memberId ? `/members/${memberId}` : "/programs";
   const name = str(fd, "name");
-  if (!name) fail("/programs", "Δώστε όνομα στο πρόγραμμα.");
+  if (!name) fail(back, "Δώστε όνομα στο πρόγραμμα.");
+  const perWeek = Math.min(Math.max(num(fd, "days_per_week") ?? 3, 1), 7);
+  const level = str(fd, "level");
   const { data, error } = await supabase
     .from("programs")
-    .insert({ name, description: str(fd, "description"), is_template: true })
+    .insert({
+      name,
+      description: str(fd, "description"),
+      level: level && level in programLevels ? level : null,
+      goal: str(fd, "goal"),
+      days_per_week: perWeek,
+      duration_weeks: num(fd, "duration_weeks"),
+      member_id: memberId,
+      is_template: !memberId,
+    })
     .select("id")
     .single();
-  if (error) fail("/programs", dbMessage(error));
+  if (error) fail(back, dbMessage(error));
   const { t } = await getI18n();
-  await supabase.from("program_days").insert({ program_id: data.id, week: 1, day: 1, title: t("Ημέρα {n}", { n: 1 }) });
+  const titles = (str(fd, "day_titles") ?? "").split(",").map((x) => x.trim());
+  const { error: daysError } = await supabase.from("program_days").insert(
+    Array.from({ length: perWeek }, (_, i) => ({ program_id: data.id, week: 1, day: i + 1, title: titles[i] || t("Ημέρα {n}", { n: i + 1 }) })),
+  );
+  if (daysError) fail(`/programs/${data.id}`, dbMessage(daysError));
+  if (memberId) revalidatePath(`/members/${memberId}`);
   redirect(`/programs/${data.id}`);
+}
+
+/** Adds the days still missing from week 1 when "days per week" goes up. */
+async function fillWeekOne(supabase: Awaited<ReturnType<typeof requireStaff>>["supabase"], programId: string, perWeek: number) {
+  const { data: existing } = await supabase.from("program_days").select("day").eq("program_id", programId).eq("week", 1);
+  const have = new Set((existing ?? []).map((d) => d.day));
+  const { t } = await getI18n();
+  const missing = Array.from({ length: perWeek }, (_, i) => i + 1).filter((n) => !have.has(n));
+  if (missing.length) {
+    await supabase.from("program_days").insert(missing.map((n) => ({ program_id: programId, week: 1, day: n, title: t("Ημέρα {n}", { n }) })));
+  }
 }
 
 export async function deleteProgram(id: string) {
@@ -138,6 +167,8 @@ export async function updateProgramInfo(programId: string, fd: FormData) {
   const name = str(fd, "name");
   if (!name) fail(back, "Δώστε όνομα στο πρόγραμμα.");
   const level = str(fd, "level");
+  const perWeek = num(fd, "days_per_week");
+  const { data: before } = await supabase.from("programs").select("days_per_week").eq("id", programId).single();
   const { error } = await supabase
     .from("programs")
     .update({
@@ -147,12 +178,14 @@ export async function updateProgramInfo(programId: string, fd: FormData) {
       goal: str(fd, "goal"),
       sport: str(fd, "sport"),
       condition: str(fd, "condition"),
-      days_per_week: num(fd, "days_per_week"),
+      days_per_week: perWeek,
       duration_weeks: num(fd, "duration_weeks"),
       notes: str(fd, "notes"),
     })
     .eq("id", programId);
   if (error) fail(back, dbMessage(error));
+  // More days per week than before: add the empty days to week 1 so they are ready to fill.
+  if (perWeek && perWeek <= 7 && perWeek > (before?.days_per_week ?? 0)) await fillWeekOne(supabase, programId, perWeek);
   revalidatePath(back);
   revalidatePath("/programs");
   redirect(back);

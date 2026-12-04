@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { Badge, fold, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
-import { Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
-import { createProgram } from "./actions";
+import { ErrorNote, PageTitle } from "@/components/ui";
+import { NewProgramForm } from "./new-program-form";
 import { getI18n } from "@/lib/i18n/server";
 
 type Program = {
@@ -76,6 +76,11 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
     <>
       <PageTitle>{t("Προγράμματα")}</PageTitle>
       <ErrorNote message={one(sp.error) || null} />
+
+      <details className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30" open={!!one(sp.new)}>
+        <summary className="cursor-pointer font-semibold text-emerald-700 dark:text-emerald-400">{t("+ Νέο πρόγραμμα")}</summary>
+        <div className="mt-3"><NewProgramForm /></div>
+      </details>
 
       <form className="mb-4 flex flex-wrap gap-2">
         <input name="q" defaultValue={q} placeholder={t("Αναζήτηση: π.χ. ποδόσφαιρο, μέση, χιαστός, εγκυμοσύνη, αρχάριος…")} className="min-w-64 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
@@ -154,18 +159,6 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
       })}
       {!filtered.length && <p className="text-sm text-zinc-500">{t("Δεν βρέθηκαν προγράμματα.")}</p>}
 
-      <details className="mt-2">
-        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("+ Νέο δικό μου πρόγραμμα")}</summary>
-        <div className="mt-3">
-          <Card>
-            <form action={createProgram} className="grid gap-3 sm:grid-cols-4 sm:items-end">
-              <Field label={t("Όνομα")} name="name" required placeholder={t("π.χ. Full body αρχάριοι")} />
-              <div className="sm:col-span-2"><Field label={t("Περιγραφή")} name="description" /></div>
-              <Button type="submit">{t("Δημιουργία")}</Button>
-            </form>
-          </Card>
-        </div>
-      </details>
     </>
   );
 }
