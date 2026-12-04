@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
 import { Badge, LinkedText, goals, levelLabel, programLevels } from "@/lib/library";
-import { addDay, addProgramExercise, assignTemplate, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateProgramExercise, updateProgramInfo } from "../actions";
+import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
+import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
 import { PrescriptionFields, prescriptionParts, type Prescription } from "./prescription";
 import { getI18n } from "@/lib/i18n/server";
@@ -36,6 +37,8 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   const member = program.members as unknown as { id: string; full_name: string } | null;
   const days = (program.program_days as unknown as Day[]).sort((a, b) => a.week - b.week || a.day - b.day);
   const last = days.at(-1);
+  const weeks = [...new Set(days.map((d) => d.week))];
+  const nextWeek = (weeks.at(-1) ?? 0) + 1;
 
   return (
     <>
@@ -43,7 +46,14 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         action={
           <div className="flex gap-2">
             <form action={duplicateProgram.bind(null, id)}><Button variant="ghost" type="submit">{t("Αντίγραφο για προσαρμογή")}</Button></form>
-            <form action={deleteProgram.bind(null, id)}><Button variant="ghost" type="submit">{t("Διαγραφή")}</Button></form>
+            <form action={deleteProgram.bind(null, id)}>
+              <ConfirmButton
+                message={t("Να διαγραφεί οριστικά το πρόγραμμα «{name}» με όλες τις ημέρες και τις ασκήσεις του;", { name: t(program.name) })}
+                className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
+              >
+                {t("Διαγραφή")}
+              </ConfirmButton>
+            </form>
           </div>
         }
       >
@@ -91,10 +101,29 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
             title={
               <span className="flex items-center justify-between">
                 <span>{t("Εβδομάδα {n}", { n: d.week })} · {d.title ? t(d.title) : t("Ημέρα {n}", { n: d.day })}</span>
-                <form action={deleteDay.bind(null, id, d.id)}><button className="text-xs font-normal text-red-600 underline">{t("Διαγραφή ημέρας")}</button></form>
+                <form action={deleteDay.bind(null, id, d.id)}>
+                  <ConfirmButton message={t("Να διαγραφεί η ημέρα με όλες τις ασκήσεις της;")} className="text-xs font-normal text-red-600 underline">{t("Διαγραφή ημέρας")}</ConfirmButton>
+                </form>
               </span>
             }
           >
+            <details className="mb-3">
+              <summary className="cursor-pointer text-xs text-emerald-700 dark:text-emerald-400">{t("Μετονομασία ή αντιγραφή ημέρας")}</summary>
+              <div className="mt-2 space-y-3 rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950">
+                <form action={updateDay.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
+                  <Field label={t("Εβδομάδα")} name="week" type="number" min={1} required defaultValue={d.week} />
+                  <Field label={t("Ημέρα")} name="day" type="number" min={1} required defaultValue={d.day} />
+                  <Field label={t("Τίτλος")} name="title" defaultValue={d.title ?? ""} placeholder={t("π.χ. Πόδια")} />
+                  <Button type="submit">{t("Αποθήκευση")}</Button>
+                </form>
+                <form action={copyDay.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
+                  <Field label={t("Αντιγραφή στην εβδομάδα")} name="week" type="number" min={1} required defaultValue={d.week + 1} />
+                  <Field label={t("Ημέρα")} name="day" type="number" min={1} required defaultValue={d.day} />
+                  <Field label={t("Νέος τίτλος (προαιρετικά)")} name="title" placeholder={d.title ? t(d.title) : ""} />
+                  <Button type="submit" variant="ghost">{t("Αντιγραφή ημέρας")}</Button>
+                </form>
+              </div>
+            </details>
             <ol className="mb-4 divide-y divide-zinc-100 text-sm dark:divide-zinc-800">
               {d.program_exercises.sort((x, y) => x.position - y.position).map((r, i, all) => {
                 const thumb = r.exercises.image_urls?.[0];
@@ -148,6 +177,22 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
           </form>
         </Card>
       </div>
+
+      {weeks.length > 0 && (
+        <div className="mt-4">
+          <Card title={t("Αντιγραφή εβδομάδας")}>
+            <p className="mb-3 text-sm text-zinc-500">{t("Αντιγράφει όλες τις ημέρες μιας εβδομάδας με τις ασκήσεις, τα σετ και τις επαναλήψεις τους σε νέα εβδομάδα. Μετά αλλάζεις μόνο ό,τι προχωράει (π.χ. κιλά, επαναλήψεις).")}</p>
+            <form action={copyWeek.bind(null, id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
+              <Select label={t("Από την εβδομάδα")} name="from_week" defaultValue={weeks.at(-1)}>
+                {weeks.map((w) => <option key={w} value={w}>{t("Εβδομάδα {n}", { n: w })}</option>)}
+              </Select>
+              <Field label={t("Στην εβδομάδα")} name="to_week" type="number" min={1} required defaultValue={nextWeek} />
+              <div className="hidden sm:block" />
+              <Button type="submit">{t("Αντιγραφή εβδομάδας")}</Button>
+            </form>
+          </Card>
+        </div>
+      )}
 
       <details className="mt-4">
         <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("Στοιχεία προγράμματος")}</summary>

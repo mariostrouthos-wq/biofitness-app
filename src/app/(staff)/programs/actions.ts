@@ -196,6 +196,102 @@ export async function duplicateProgram(programId: string) {
   redirect(`/programs/${copy.id}`);
 }
 
+const PRESCRIPTION_COLUMNS = "exercise_id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset";
+
+/** Changes a day's week, number and title. */
+export async function updateDay(programId: string, dayId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const week = num(fd, "week");
+  const day = num(fd, "day");
+  if (!week || !day || week < 1 || day < 1) fail(back, "Η εβδομάδα και η ημέρα πρέπει να είναι από 1 και πάνω.");
+  const { data: taken } = await supabase
+    .from("program_days")
+    .select("id")
+    .eq("program_id", programId)
+    .eq("week", week)
+    .eq("day", day)
+    .neq("id", dayId)
+    .maybeSingle();
+  if (taken) fail(back, "Υπάρχει ήδη ημέρα με αυτή την εβδομάδα και αριθμό.");
+  const { error } = await supabase.from("program_days").update({ week, day, title: str(fd, "title") }).eq("id", dayId);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}
+
+/** Copies one day, with all its exercises and prescriptions, to another week/day of the same program. */
+export async function copyDay(programId: string, dayId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const week = num(fd, "week");
+  const day = num(fd, "day");
+  if (!week || !day || week < 1 || day < 1) fail(back, "Η εβδομάδα και η ημέρα πρέπει να είναι από 1 και πάνω.");
+  const { data: taken } = await supabase
+    .from("program_days")
+    .select("id")
+    .eq("program_id", programId)
+    .eq("week", week)
+    .eq("day", day)
+    .maybeSingle();
+  if (taken) fail(back, "Υπάρχει ήδη ημέρα με αυτή την εβδομάδα και αριθμό.");
+  const { data: src } = await supabase
+    .from("program_days")
+    .select(`title, program_exercises(${PRESCRIPTION_COLUMNS})`)
+    .eq("id", dayId)
+    .single();
+  if (!src) fail(back, "Η ημέρα δεν βρέθηκε.");
+  await insertDay(supabase, back, programId, week, day, str(fd, "title") ?? src.title, src.program_exercises as Record<string, unknown>[]);
+  revalidatePath(back);
+  redirect(back);
+}
+
+/** Copies every day of one week (exercises included) into another, empty week of the same program. */
+export async function copyWeek(programId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${programId}`;
+  const from = num(fd, "from_week");
+  const to = num(fd, "to_week");
+  if (!from || !to || to < 1) fail(back, "Διάλεξε από ποια σε ποια εβδομάδα.");
+  if (from === to) fail(back, "Διάλεξε διαφορετική εβδομάδα προορισμού.");
+  const { data: days } = await supabase
+    .from("program_days")
+    .select(`week, day, title, program_exercises(${PRESCRIPTION_COLUMNS})`)
+    .eq("program_id", programId)
+    .in("week", [from, to]);
+  const source = (days ?? []).filter((d) => d.week === from);
+  if (!source.length) fail(back, "Η εβδομάδα που διάλεξες δεν έχει ημέρες.");
+  if ((days ?? []).some((d) => d.week === to)) fail(back, "Η εβδομάδα προορισμού έχει ήδη ημέρες. Διάλεξε κενή εβδομάδα.");
+  for (const d of source.sort((a, b) => a.day - b.day)) {
+    await insertDay(supabase, back, programId, to, d.day, d.title, d.program_exercises as Record<string, unknown>[]);
+  }
+  revalidatePath(back);
+  redirect(back);
+}
+
+async function insertDay(
+  supabase: Awaited<ReturnType<typeof requireStaff>>["supabase"],
+  back: string,
+  programId: string,
+  week: number,
+  day: number,
+  title: string | null,
+  exercises: Record<string, unknown>[],
+) {
+  const { data: created, error } = await supabase
+    .from("program_days")
+    .insert({ program_id: programId, week, day, title })
+    .select("id")
+    .single();
+  if (error || !created) fail(back, error ? dbMessage(error) : "Αποτυχία αντιγραφής ημέρας.");
+  if (exercises.length) {
+    const { error: exError } = await supabase
+      .from("program_exercises")
+      .insert(exercises.map((r) => ({ ...r, program_day_id: created.id })));
+    if (exError) fail(back, dbMessage(exError));
+  }
+}
+
 /** Gives a member their own copy of a ready-made program (from the program page). */
 export async function assignTemplate(templateId: string, fd: FormData) {
   const { supabase } = await requireStaff();
