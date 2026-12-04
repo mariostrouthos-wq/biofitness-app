@@ -1,14 +1,14 @@
-// Personalised program engine, v1.
-// Pure function: profile + list of exercises that exist → program with a reason for each choice.
+// Personalised program engine.
+// Pure function: profile + list of exercises that exist (+ optional tagged library) → program with a reason for each choice.
 // No database, no screens, so the same code can run in BioFitness and later in Anatomy 3D.
 // Text is Greek with {placeholders} (Msg); the app translates it with t().
 import {
   ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, POOLS, POOL_MUSCLES, REGION_LABEL, stress,
   type Condition, type Pool, type PoolItem, type Region,
 } from "./pools";
-import type { Day, Goal, Item, Level, Msg, Profile, Result, Role } from "./types";
+import type { Day, Goal, Item, LibraryEntry, Level, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "1.0.0";
+export const ENGINE_VERSION = "1.1.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -100,8 +100,12 @@ const BALLISTIC: Record<string, string> = {
   "Lateral Bound": "5 ανά πλευρά", "Medicine Ball Chest Pass": "8", "Medicine Ball Rotational Throw": "6 ανά πλευρά", "Nordic Hamstring Curl": "4-6", "Glute Ham Raise": "6-8",
 };
 
-function adapt(ex: string, r: Rx, li: number): Rx & { distance?: string | null } {
+/** ex = the exercise; rule = the name whose rules apply (a library variant uses its model exercise). */
+function adapt(ex: string, r: Rx, li: number, rule = ex): Rx & { distance?: string | null } {
   const out: Rx & { distance?: string | null } = { ...r };
+  const variant = rule !== ex;
+  const variantName = ex;
+  ex = rule;
   if (BALLISTIC[ex] && !r.duration) {
     out.reps = BALLISTIC[ex];
     if (out.load?.startsWith("RIR")) out.load = null;
@@ -110,9 +114,9 @@ function adapt(ex: string, r: Rx, li: number): Rx & { distance?: string | null }
   if (TIMED[ex]) { out.duration = by(li, TIMED[ex]); out.reps = null; }
   else if (CARRY[ex]) { out.distance = CARRY[ex]; out.reps = null; }
   if (out.reps && /^[\d-]+$/.test(out.reps)) {
-    if (UNI_LEG.has(ex)) out.reps = `${out.reps} ανά πόδι`;
-    else if (UNI_SIDE.has(ex)) out.reps = `${out.reps} ανά πλευρά`;
-    else if (UNI_ARM.has(ex)) out.reps = `${out.reps} ανά χέρι`;
+    if (UNI_LEG.has(ex) || (variant && /single-leg|one-leg|pistol/i.test(variantName))) out.reps = `${out.reps} ανά πόδι`;
+    else if (UNI_SIDE.has(ex) || (variant && /alternating/i.test(variantName))) out.reps = `${out.reps} ανά πλευρά`;
+    else if (UNI_ARM.has(ex) || (variant && /single-arm|one-arm/i.test(variantName))) out.reps = `${out.reps} ανά χέρι`;
   }
   if (out.duration && UNI_SIDE.has(ex)) out.duration = `${out.duration} ανά πλευρά`;
   if ((out.duration || out.distance) && out.load?.startsWith("RIR")) out.load = null;
@@ -134,6 +138,18 @@ const T: Record<string, { title: string; focus: "lower" | "upper" | "full"; slot
   PULL: { title: "Έλξη (πλάτη, δικέφαλα)", focus: "upper", slots: [["vpull", "main"], ["hpull", "main"], ["hpull", "sec"], ["rear", "iso"], ["biceps", "iso"], ["latIso", "iso"], ["coreFlex", "core"], ["biceps", "iso"], ["traps", "iso"]] },
   LEGS: { title: "Πόδια", focus: "lower", slots: [["squat", "main"], ["hinge", "sec"], ["lunge", "acc"], ["coreAntiRot", "core"], ["quadIso", "iso"], ["hamCurl", "iso"], ["calf", "iso"], ["glute", "acc"], ["abd", "iso"]] },
 };
+type LibItem = PoolItem & { w: number };
+
+/** Joint stress of a library variant: its model exercise's, raised by what the name says (jumps, overhead, behind the neck, deep range). */
+export function libraryStress(e: LibraryEntry, r: Region): number {
+  let s = e.m ? stress(e.m, r) : 0;
+  const f = e.f ?? "";
+  if (f.includes("J") && (r === "knee" || r === "ankle" || r === "hip")) s = 3;
+  if (f.includes("O") && r === "shoulder") s = 3;
+  if (f.includes("N") && (r === "shoulder" || r === "neck")) s = Math.max(s, r === "neck" ? 2 : 3);
+  if (f.includes("D") && (r === "knee" || r === "hip" || r === "lowback") && s > 0) s = Math.min(s + 1, 3);
+  return s;
+}
 const ROLE_ORDER: Record<Role, number> = { warm: 0, power: 1, plyo: 2, main: 3, sec: 4, acc: 5, iso: 6, bal: 7, core: 8, mob: 9, cond: 10, cool: 11 };
 
 function split(days: number, goal: Goal, gentle: boolean): { keys: string[]; why: Msg } {
@@ -155,13 +171,17 @@ export type GenerateInput = {
   profile: Profile;
   /** Exercises that exist (name_en, any case). Leave out to allow every exercise. */
   catalog?: Iterable<string>;
+  /** Exercises known NOT to exist (name_en, any case): left out even if the library lists them. */
+  missing?: Iterable<string>;
+  /** Tagged exercise library (src/lib/engine/library.json). Leave out to use only the hand-picked groups. */
+  library?: readonly LibraryEntry[];
   /** 0 = the best match; 1, 2, … = "another suggestion". */
   variant?: number;
   /** Today's date (YYYY-MM-DD), for the target date. */
   today?: string;
 };
 
-export function generate({ profile: p, catalog, variant = 0, today }: GenerateInput): Result {
+export function generate({ profile: p, catalog, missing, library, variant = 0, today }: GenerateInput): Result {
   const reasons: Msg[] = [];
   const warnings: Msg[] = [];
   const seed = (hash(JSON.stringify(p)) + variant * 7919) >>> 0;
@@ -198,7 +218,27 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
   const tokens = new Set<string>(p.place === "gym" ? ALL_TOKENS : ["BW", ...p.equipment.flatMap((e) => [...(EQUIPMENT[e] ?? [])])]);
   const fits = (req: string[]) => req.every((t) => t.split("|").some((x) => tokens.has(x)));
   const known = catalog ? new Set([...catalog].map((n) => n.toLowerCase())) : null;
-  const exists = (n: string) => !known || known.has(n.toLowerCase());
+  const absent = new Set([...(missing ?? [])].map((n) => n.toLowerCase()));
+  const exists = (n: string) => !absent.has(n.toLowerCase()) && (!known || known.has(n.toLowerCase()));
+
+  // Library variants, per group, after the hand-picked exercises (fewer modifiers first).
+  const curated = new Set(Object.values(POOLS).flatMap((l) => (l as PoolItem[]).map((x) => x.name.toLowerCase())));
+  const lib = new Map<string, LibraryEntry>();
+  const extras = new Map<Pool, LibItem[]>();
+  for (const e of library ?? []) {
+    if (curated.has(e.n.toLowerCase()) || lib.has(e.n)) continue;
+    lib.set(e.n, e);
+    for (const pool of e.p) {
+      if (!(pool in POOLS)) continue;
+      const list = extras.get(pool as Pool) ?? [];
+      list.push({ name: e.n, lvl: e.l, req: e.r.split(" "), w: e.w });
+      extras.set(pool as Pool, list);
+    }
+  }
+  for (const list of extras.values()) list.sort((a, b) => a.w - b.w || a.name.localeCompare(b.name));
+  /** Joint stress of any exercise: hand-picked value, or the model exercise's raised by what the name says. */
+  const stressOf = (name: string, r: Region) => { const e = lib.get(name); return e ? libraryStress(e, r) : stress(name, r); };
+  const ruleName = (name: string) => lib.get(name)?.m ?? name;
   const never = new Set((p.never ?? []).map((n) => n.toLowerCase()));
   const favorites = new Set((p.favorites ?? []).map((n) => n.toLowerCase()));
 
@@ -212,8 +252,8 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
       undefined, { tv: { region: label, hint: REGION_HINT[inj.region] } },
     ));
     if ((inj.pain ?? 0) >= 7) warnings.push(m("Πόνος {pain}/10 ({region}): πρώτα αξιολόγηση από φυσικοθεραπευτή ή γιατρό.", { pain: inj.pain! }, { tv: { region: label } }));
-    for (const list of Object.values(POOLS)) for (const x of list) {
-      if (stress(x.name, inj.region) >= limit && !avoid.has(x.name)) avoid.set(x.name, m("{region}", undefined, { tv: { region: label } }));
+    for (const list of [...Object.values(POOLS), ...extras.values()]) for (const x of list as PoolItem[]) {
+      if (stressOf(x.name, inj.region) >= limit && !avoid.has(x.name)) avoid.set(x.name, m("{region}", undefined, { tv: { region: label } }));
     }
   }
   const rehab = (p.injuries ?? []).filter((i) => i.surgery && i.status !== "healed").map((i) => i.region);
@@ -221,11 +261,20 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
   for (const c of cond) for (const n of CONDITION_AVOID[c] ?? []) if (!avoid.has(n)) avoid.set(n, m("{condition}", undefined, { tv: { condition: CONDITION_LABEL[c] } }));
   if (youth && (age ?? 99) < 16) for (const n of ["Hang Snatch", "Power Snatch", "Depth Jump"]) avoid.set(n, m("ηλικία"));
   if (senior) for (const n of ["Depth Jump", "Hurdle Hops", "Tuck Jump", "Hang Snatch", "Power Snatch", "Single-Leg Lateral Hop"]) if (!avoid.has(n)) avoid.set(n, m("ηλικία"));
+  // Library variants: the model exercise's exclusions apply, and the name adds its own (impact, lying on the back, spinal flexion).
+  const FLAG_AVOID: Partial<Record<Condition, string>> = { pregnancy: "JSF", postpartum: "J", heart: "J", osteoporosis: "JF" };
+  for (const e of lib.values()) {
+    if (avoid.has(e.n)) continue;
+    if (e.m && avoid.has(e.m)) { avoid.set(e.n, avoid.get(e.m)!); continue; }
+    for (const c of cond) if ([...(FLAG_AVOID[c] ?? "")].some((f) => e.f?.includes(f))) { avoid.set(e.n, m("{condition}", undefined, { tv: { condition: CONDITION_LABEL[c] } })); break; }
+    if (!avoid.has(e.n) && (senior || (youth && (age ?? 99) < 16)) && e.f?.includes("J") && e.l >= 2) avoid.set(e.n, m("ηλικία"));
+  }
 
   // ---- 4. choose an exercise for a slot
   const used = new Set<string>();
   let variety = seed;
-  const candidates = (pool: Pool) => (POOLS[pool] as PoolItem[]).filter((x) => x.lvl <= exLvl && fits(x.req) && exists(x.name) && !never.has(x.name.toLowerCase()));
+  const allowed = (x: PoolItem) => x.lvl <= exLvl && fits(x.req) && exists(x.name) && !never.has(x.name.toLowerCase());
+  const candidates = (pool: Pool) => [...(POOLS[pool] as PoolItem[]).filter(allowed), ...(extras.get(pool) ?? []).filter(allowed)];
   function choose(pool: Pool, today: Set<string>, depth = 0): { name: string; pool: Pool; why: Msg | null } | null {
     const all = candidates(pool);
     const ok = all.filter((x) => !avoid.has(x.name) && !today.has(x.name));
@@ -242,9 +291,12 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
     else {
       const fresh = ok.filter((x) => !used.has(x.name));
       const list = fresh.length ? fresh : ok;
-      const top = Math.min(variant > 0 ? 3 : 1, list.length);
+      // "Another suggestion": the first 3 hand-picked exercises and up to 6 simple library variants.
+      const own = list.filter((x) => !lib.has(x.name)).slice(0, 3);
+      const more = list.filter((x) => (lib.get(x.name)?.w ?? 9) <= 1).slice(0, 6);
+      const pickFrom = variant > 0 && own.length + more.length ? [...own, ...more] : list;
       variety = (Math.imul(variety, 1103515245) + 12345) >>> 0;
-      pickIt = list[variant > 0 ? variety % top : 0];
+      pickIt = pickFrom[variant > 0 ? variety % pickFrom.length : 0];
     }
     // Why: the usual first choice was left out for a health reason.
     const usual = all.find((x) => !used.has(x.name));
@@ -282,7 +334,7 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
 
   // ---- 7. dose for one exercise
   function dose(ex: string, role: Role): Omit<Item, "ex" | "role" | "superset" | "why"> {
-    const r = adapt(ex, baseRx(p.goal, role, li), li);
+    const r = adapt(ex, baseRx(p.goal, role, li), li, ruleName(ex));
     let sets = r.sets;
     if (volume < 1 && sets > 1) sets = Math.max(role === "main" ? 2 : 1, Math.round(sets * volume));
     let reps = r.reps ?? null;

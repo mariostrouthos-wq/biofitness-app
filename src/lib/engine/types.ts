@@ -34,6 +34,14 @@ export type Profile = {
   style?: "normal" | "supersets" | "circuit";
 };
 
+/**
+ * One tagged exercise of the library (src/lib/engine/library.json, made by scripts/gen-engine-library.mjs).
+ * n = name_en, p = engine groups, l = level 0-2, r = equipment tokens ("DB BN", "|" = any of), w = number of modifiers in the name,
+ * m = model exercise whose joint stress and health rules apply, f = flags from the name (J impact, O overhead, S lying on the back,
+ * F spinal flexion, N behind the neck, D deep range).
+ */
+export type LibraryEntry = { n: string; p: string[]; l: number; r: string; w: number; m?: string; f?: string };
+
 /** A sentence in Greek with {placeholders}. ex = values that are exercise keys (name_en), tv = values that are Greek words to translate. */
 export type Msg = { k: string; v?: Record<string, string | number>; tv?: Record<string, string>; ex?: Record<string, string> };
 
