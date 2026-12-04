@@ -3,8 +3,8 @@ import type { T } from "@/lib/i18n/core";
 import { CONDITIONS, CONDITION_LABEL, EQUIPMENT, GOAL_LABEL, LEVEL_LABEL, REGIONS, REGION_LABEL, type Goal, type Level } from "@/lib/engine";
 
 const EQUIPMENT_LABEL: Record<keyof typeof EQUIPMENT, string> = {
-  barbell: "Μπάρα & rack", dumbbells: "Αλτήρες", bench: "Πάγκος", kettlebell: "Kettlebell", bands: "Λάστιχα", pullup: "Μονόζυγο", dip: "Δίζυγο",
-  machines: "Μηχανήματα", cables: "Τροχαλίες", cardio: "Καρδιο μηχανήματα", box: "Κουτί / step", medball: "Medicine ball", ball: "Μπάλα γυμναστικής",
+  barbell: "Μπάρα & rack", dumbbells: "Αλτήρες", bench: "Πάγκος", kettlebell: "Kettlebell", bands: "Λάστιχα αντίστασης", pullup: "Μονόζυγο", dip: "Δίζυγο",
+  machines: "Μηχανήματα", cables: "Τροχαλίες", cardio: "Καρδιο μηχανήματα", box: "Κουτί πλειομετρικών / step", medball: "Medicine ball", ball: "Μπάλα σταθεροποίησης (Swiss ball)",
   trx: "TRX", rope: "Σχοινάκι", wheel: "Ροδάκι κοιλιακών",
 };
 
@@ -17,13 +17,13 @@ export function generatorLabels(t: T) {
     conditions: CONDITIONS.map((k) => ({ value: k, label: t(CONDITION_LABEL[k]) })),
     s: {
       basics: t("Βασικά"), age: t("Ηλικία"), sex: t("Φύλο"), male: t("Άνδρας"), female: t("Γυναίκα"), height: t("Ύψος (cm)"), weight: t("Βάρος (kg)"),
-      goalSection: t("Στόχος και εμπειρία"), goal: t("Κύριος στόχος"), level: t("Επίπεδο"), levelAuto: t("Από τα χρόνια προπόνησης"), years: t("Χρόνια προπόνησης"),
+      goalSection: t("Στόχος και εμπειρία"), goal: t("Κύριος στόχος"), level: t("Επίπεδο"), levelAuto: t("Από την προπονητική ηλικία"), years: t("Προπονητική ηλικία (χρόνια)"),
       targetDate: t("Ημερομηνία-στόχος (προαιρετικά)"), sport: t("Άθλημα (προαιρετικά)"),
       time: t("Διαθεσιμότητα"), days: t("Ημέρες την εβδομάδα"), minutes: t("Λεπτά ανά προπόνηση"),
-      place: t("Χώρος"), gym: t("Γυμναστήριο"), home: t("Σπίτι"), outdoor: t("Έξω"), equipment: t("Διαθέσιμος εξοπλισμός"), gymAll: t("Στο γυμναστήριο θεωρούμε ότι υπάρχει όλος ο εξοπλισμός."),
+      place: t("Χώρος προπόνησης"), gym: t("Γυμναστήριο"), home: t("Σπίτι"), outdoor: t("Έξω"), equipment: t("Διαθέσιμος εξοπλισμός"), gymAll: t("Στο γυμναστήριο θεωρούμε ότι υπάρχει όλος ο εξοπλισμός."),
       health: t("Υγεία και τραυματισμοί"), parq: t("Απάντησε «ναι» σε κάποια ερώτηση του PAR-Q+ (καρδιά, πόνος στο στήθος, ζάλη, φάρμακα για πίεση);"),
       cleared: t("Έχει ιατρική έγκριση για άσκηση"), region: t("Περιοχή"), status: t("Κατάσταση"), none: t("Κανένα"),
-      active: t("Ενεργός τραυματισμός"), chronic: t("Χρόνιο / παλιό"), healed: t("Ιάθηκε"), pain: t("Πόνος 0-10"), surgery: t("Χειρουργείο"),
+      active: t("Οξύς / ενεργός τραυματισμός"), chronic: t("Χρόνιος / παλιός τραυματισμός"), healed: t("Αποκαταστάθηκε"), pain: t("Πόνος (NPRS 0-10)"), surgery: t("Χειρουργείο"),
       conditions: t("Παθήσεις"), consent: t("Το μέλος συμφωνεί να αποθηκευτούν τα στοιχεία υγείας του για τη δημιουργία του προγράμματος."),
       lifestyle: t("Τρόπος ζωής"), sleep: t("Ώρες ύπνου"), stress: t("Στρες 1-5"), job: t("Εργασία"), sedentary: t("Καθιστική"), activeJob: t("Χειρωνακτική / όρθια"),
       prefs: t("Προτιμήσεις"), style: t("Μορφή προπόνησης"), normal: t("Κανονικά σετ"), supersets: t("Υπερσειρές"), circuit: t("Κυκλική"),

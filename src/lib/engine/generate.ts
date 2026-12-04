@@ -35,8 +35,8 @@ const by = <T,>(li: number, arr: T[]) => arr[Math.min(li, arr.length - 1)];
 function baseRx(goal: Goal, role: Role, li: number): Rx {
   const iso: Rx = { sets: by(li, [2, 2, 3, 3]), reps: "12-15", rest: 60, load: "RIR 1-2" };
   const core: Rx = { sets: by(li, [2, 3, 3, 3]), reps: "10-12", rest: 45 };
-  const power: Rx = { sets: by(li, [3, 4, 5, 5]), reps: "3", rest: by(li, [120, 150, 180, 180]), load: "εκρηκτικά" };
-  const plyo: Rx = { sets: 3, reps: "5", rest: 90, load: "εκρηκτικά" };
+  const power: Rx = { sets: by(li, [3, 4, 5, 5]), reps: "3", rest: by(li, [120, 150, 180, 180]), load: "εκρηκτικά, μέγιστη πρόθεση ταχύτητας" };
+  const plyo: Rx = { sets: 3, reps: "5", rest: 90, load: "εκρηκτικά, μέγιστη πρόθεση ταχύτητας" };
   if (role === "power") return power;
   if (role === "plyo") return plyo;
   if (role === "core") return goal === "end" ? { ...core, reps: "15", rest: 30 } : core;
@@ -175,20 +175,20 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
   const lowIntensity = needsClearance || cond.has("heart") || cond.has("pregnancy");
   if (needsClearance) warnings.push(m("Μόνο με ιατρική έγκριση: ξεκινήστε όταν ο γιατρός δώσει το «εντάξει». Μέχρι τότε η ένταση μένει χαμηλή (RPE 5-6)."));
   if (cond.has("heart")) reasons.push(m("Καρδιοπάθεια: χαμηλή-μέτρια ένταση, χωρίς διαλείμματα υψηλής έντασης και χωρίς άλματα."));
-  if (cond.has("hypertension")) reasons.push(m("Υπέρταση: τουλάχιστον 8 επαναλήψεις, ένταση έως RPE 7, συνεχής αναπνοή χωρίς κράτημα."));
-  if (cond.has("diabetes")) warnings.push(m("Διαβήτης: μέτρηση σακχάρου πριν και μετά την προπόνηση, και κάτι γλυκό διαθέσιμο."));
-  if (cond.has("asthma")) warnings.push(m("Άσθμα: μεγαλύτερο ζέσταμα και το εισπνεόμενο φάρμακο κοντά."));
-  if (cond.has("osteoporosis")) reasons.push(m("Οστεοπόρωση: χωρίς κάμψεις της μέσης με φορτίο, με ασκήσεις ισορροπίας και προοδευτικά βάρη για τα οστά."));
-  if (cond.has("pregnancy")) reasons.push(m("Εγκυμοσύνη: χωρίς ασκήσεις ανάσκελα, άλματα και μεγάλα φορτία, ένταση έως RPE 6."));
-  if (cond.has("postpartum")) reasons.push(m("Μετά τον τοκετό: χωρίς άλματα και ασκήσεις που πιέζουν την κοιλιά, με σταδιακή επιστροφή."));
-  if (senior) reasons.push(m("Ηλικία {age}: περισσότερη ισορροπία, ελαφριά και γρήγορα βάρη για ισχύ, και ήπιες ασκήσεις.", { age: age! }));
+  if (cond.has("hypertension")) reasons.push(m("Υπέρταση: τουλάχιστον 8 επαναλήψεις, ένταση έως RPE 7, συνεχής αναπνοή χωρίς κράτημα (Valsalva)."));
+  if (cond.has("diabetes")) warnings.push(m("Διαβήτης: μέτρηση γλυκόζης πριν και μετά την προπόνηση, και γρήγοροι υδατάνθρακες διαθέσιμοι."));
+  if (cond.has("asthma")) warnings.push(m("Άσθμα: μεγαλύτερο ζέσταμα και το βρογχοδιασταλτικό (εισπνεόμενο ανακουφιστικό) κοντά."));
+  if (cond.has("osteoporosis")) reasons.push(m("Οστεοπόρωση: χωρίς κάμψη της σπονδυλικής στήλης υπό φορτίο, με ασκήσεις ισορροπίας και προοδευτική επιβάρυνση για την οστική πυκνότητα."));
+  if (cond.has("pregnancy")) reasons.push(m("Εγκυμοσύνη: χωρίς ασκήσεις σε ύπτια θέση, άλματα και μεγάλα φορτία, ένταση έως RPE 6."));
+  if (cond.has("postpartum")) reasons.push(m("Μετά τον τοκετό: χωρίς άλματα και ασκήσεις που αυξάνουν την ενδοκοιλιακή πίεση, με σταδιακή επιστροφή."));
+  if (senior) reasons.push(m("Ηλικία {age}: περισσότερη προπόνηση ισορροπίας, ισχύς με ελαφρύ φορτίο και μέγιστη ταχύτητα, και ασκήσεις χαμηλής κρούσης.", { age: age! }));
   if (youth) warnings.push(m("Για ανηλίκους: πάντα με επίβλεψη προπονητή, έμφαση στην τεχνική και όχι στο μέγιστο βάρος."));
 
   // ---- 2. level
   let level: Level = p.level ?? "b";
   if (!p.level && p.years_training != null) {
     level = p.years_training < 0.5 ? "b" : p.years_training < 2 ? "i" : "a";
-    reasons.push(m("Επίπεδο από τα χρόνια προπόνησης ({y}): {level}.", { y: p.years_training }, { tv: { level: LEVEL_LABEL[level] } }));
+    reasons.push(m("Επίπεδο από την προπονητική ηλικία ({y} χρόνια): {level}.", { y: p.years_training }, { tv: { level: LEVEL_LABEL[level] } }));
   }
   if (lowIntensity && LV.indexOf(level) > 1) level = "i";
   const li = LV.indexOf(level);
@@ -278,7 +278,7 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
   const highStress = p.stress != null && p.stress >= 4;
   const volume = poorSleep || highStress ? 0.8 : 1;
   if (volume < 1) reasons.push(m(poorSleep && highStress ? "Λίγος ύπνος και πολύ στρες: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη." : poorSleep ? "Λιγότερες από 6 ώρες ύπνου: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη." : "Πολύ στρες: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη."));
-  if (p.job === "sedentary") reasons.push(m("Καθιστική εργασία: ασκήσεις για τη στάση του σώματος (πίσω ώμοι, γλουτοί, κινητικότητα θώρακα)."));
+  if (p.job === "sedentary") reasons.push(m("Καθιστική εργασία: ασκήσεις στάσης σώματος (οπίσθιοι δελτοειδείς, γλουτοί, κινητικότητα θωρακικής μοίρας)."));
 
   // ---- 7. dose for one exercise
   function dose(ex: string, role: Role): Omit<Item, "ex" | "role" | "superset" | "why"> {
@@ -296,7 +296,7 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
       }
       if (senior && role === "main" && p.goal !== "str") load = load ?? "RPE 6-7";
     }
-    if (role === "power" && (senior || youth)) load = "ελαφρύ βάρος, γρήγορη εκτέλεση";
+    if (role === "power" && (senior || youth)) load = "ελαφρύ φορτίο, μέγιστη ταχύτητα";
     return { sets, reps, rest: r.rest, load, tempo: null, duration: r.duration ?? null, distance: r.distance ?? null, note: null };
   }
 
@@ -418,21 +418,21 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
   const progression: Msg[] = [];
   const block = li >= 2 || (!!p.target_date && weeks >= 6);
   if (lowIntensity || gentle) {
-    progression.push(m("Εβδ. 1-2: εκμάθηση τεχνικής με άνετο βάρος."), m("Κάθε εβδομάδα +1 επανάληψη· όταν βγαίνει το πάνω όριο άνετα, λίγο περισσότερο βάρος, χωρίς να ξεπερνιέται η ένταση στόχος."), m("Κάθε 4η εβδομάδα πιο ελαφριά (1 σετ λιγότερο)."));
+    progression.push(m("Εβδ. 1-2: εκμάθηση τεχνικής με άνετο βάρος."), m("Κάθε εβδομάδα +1 επανάληψη· όταν βγαίνει το πάνω όριο άνετα, λίγο περισσότερο βάρος, χωρίς να ξεπερνιέται η ένταση στόχος."), m("Αποφόρτιση κάθε 4η εβδομάδα (1 σετ λιγότερο ανά άσκηση)."));
   } else if (block) {
     const a = Math.max(Math.round(weeks * 0.5), 2);
     const b2 = weeks - 1;
     progression.push(
-      m("Εβδ. 1-{a}: μπλοκ όγκου, περισσότερα σετ με RIR 2-3.", { a }),
+      m("Εβδ. 1-{a}: μπλοκ συσσώρευσης (όγκου), περισσότερα σετ με RIR 2-3.", { a }),
       m("Εβδ. {from}-{to}: μπλοκ έντασης, λιγότερα σετ, βαρύτερα, RIR 1-2.", { from: a + 1, to: b2 }),
       m(p.target_date ? "Εβδ. {w}: αποφόρτιση πριν από την ημερομηνία-στόχο (−40% όγκος, ίδια ένταση)." : "Εβδ. {w}: αποφόρτιση (−40% όγκος) και επαναξιολόγηση.", { w: weeks }),
     );
   } else if (li === 1) {
-    progression.push(m("Κυματοειδής πρόοδος: η πρώτη φορά της εβδομάδας για κάθε κίνηση βαριά (κάτω όριο επαναλήψεων), η δεύτερη πιο ελαφριά (πάνω όριο)."), m("+2,5% βάρος όταν όλα τα σετ βγαίνουν με το RIR στόχο."), m("Αποφόρτιση κάθε 5η εβδομάδα (−40% όγκος)."));
+    progression.push(m("Κυματοειδής περιοδισμός (DUP): η πρώτη φορά της εβδομάδας για κάθε κίνηση βαριά (κάτω όριο επαναλήψεων), η δεύτερη πιο ελαφριά (πάνω όριο)."), m("+2,5% βάρος όταν όλα τα σετ βγαίνουν με το RIR στόχο."), m("Αποφόρτιση κάθε 5η εβδομάδα (−40% όγκος)."));
   } else {
-    progression.push(m("Γραμμική πρόοδος: κάθε εβδομάδα +1-2 επαναλήψεις· όταν φτάσεις το πάνω όριο σε όλα τα σετ, +2,5-5% βάρος."), m("Εβδ. 1-2: εκμάθηση τεχνικής με RIR 3-4."), m("Πιο ελαφριά εβδομάδα κάθε 6η εβδομάδα (1 σετ λιγότερο)."));
+    progression.push(m("Γραμμική πρόοδος: κάθε εβδομάδα +1-2 επαναλήψεις· όταν φτάσεις το πάνω όριο σε όλα τα σετ, +2,5-5% βάρος."), m("Εβδ. 1-2: εκμάθηση τεχνικής με RIR 3-4."), m("Αποφόρτιση κάθε 6η εβδομάδα (1 σετ λιγότερο ανά άσκηση)."));
   }
-  if (cardioUse) progression.push(m(p.goal === "end" ? "Καρδιο: +5′ κάθε 2 εβδομάδες, 80% χαλαρά και 20% έντονα." : "Καρδιο: +2′ ή +1 γύρος διαλειμμάτων κάθε εβδομάδα."));
+  if (cardioUse) progression.push(m(p.goal === "end" ? "Καρδιο: +5′ κάθε 2 εβδομάδες, 80% χαμηλή και 20% υψηλή ένταση (πολωμένη προπόνηση)." : "Καρδιο: +2′ ή +1 γύρος διαλειμμάτων κάθε εβδομάδα."));
   if (p.goal === "fat") progression.push(m("Διατροφή: μικρό έλλειμμα θερμίδων και πρωτεΐνη 1,6-2 g/kg. Στόχος −0,5 έως −1% σωματικού βάρους την εβδομάδα."));
 
   return {
@@ -456,12 +456,12 @@ export function generate({ profile: p, catalog, variant = 0, today }: GenerateIn
 const REGION_HINT: Record<Region, string> = {
   knee: "Χωρίς άλματα και βαθιά κάμψη του γονάτου υπό φορτίο.",
   shoulder: "Χωρίς πιέσεις πάνω από το κεφάλι και βυθίσεις.",
-  lowback: "Χωρίς αξονικό φορτίο στη σπονδυλική στήλη και κάμψεις της μέσης με βάρος.",
-  neck: "Χωρίς φορτίο στον αυχένα και κάμψεις του κεφαλιού.",
-  hip: "Χωρίς ακραίο εύρος του ισχίου και άλματα.",
-  ankle: "Χωρίς άλματα, τρέξιμο και ασκήσεις στο ένα πόδι με βάρος.",
-  elbow: "Χωρίς βαριές εκτάσεις και βυθίσεις.",
-  wrist: "Χωρίς στήριξη με τεντωμένο καρπό και ολυμπιακές άρσεις.",
+  lowback: "Χωρίς αξονική φόρτιση της σπονδυλικής στήλης και κάμψη της οσφύος υπό φορτίο.",
+  neck: "Χωρίς φόρτιση της αυχενικής μοίρας και κάμψη του αυχένα (τύπου κοιλιακών).",
+  hip: "Χωρίς ακραίο εύρος κίνησης του ισχίου και άλματα.",
+  ankle: "Χωρίς άλματα, τρέξιμο και μονοποδικές ασκήσεις με φορτίο.",
+  elbow: "Χωρίς βαριά έκταση του αγκώνα και βυθίσεις.",
+  wrist: "Χωρίς στήριξη βάρους σε ραχιαία κάμψη του καρπού και ολυμπιακές άρσεις.",
 };
 
 /** Merges the placeholders of a reason (e.g. the injured region) into the sentence that quotes it. */
