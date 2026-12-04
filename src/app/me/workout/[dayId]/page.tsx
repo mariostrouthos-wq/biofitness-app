@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, requireMember } from "@/lib/member";
+import { nextLoad, render } from "@/lib/engine";
+import { historyByExercise, type LogRow } from "@/lib/progress";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../../not-linked";
 import { ExerciseInfo } from "../../exercise-info";
@@ -24,13 +26,15 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
   const { data: logs } = exerciseIds.length
     ? await supabase
         .from("workout_logs")
-        .select("exercise_id, set_number, reps, weight_kg, duration_seconds, performed_on, created_at")
+        // "*": the pain column may not exist yet (migration 20261205000100).
+        .select("*")
         .eq("member_id", member.id)
         .in("exercise_id", exerciseIds)
         .order("performed_on", { ascending: false })
         .order("created_at", { ascending: false })
         .limit(500)
     : { data: [] };
+  const history = historyByExercise((logs ?? []) as LogRow[]);
   const lastDate = new Map<string, string>();
   const lastSet = new Map<string, { reps: number | null; weight_kg: number | null; duration_seconds: number | null }>();
   for (const l of logs ?? []) {
@@ -52,6 +56,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
         {day.program_exercises.map((r, i) => {
           const sets = Math.min(Math.max(r.sets ?? 1, 1), 10);
           const timed = !!r.duration && !r.reps;
+          const tip = timed ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
           return (
             <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <ExerciseInfo row={r} index={i + 1} />
@@ -85,6 +90,11 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                 </tbody>
               </table>
               {lastDate.has(r.exercises.id) && <p className="mt-1 text-xs text-zinc-400">{t("Οι γκρι αριθμοί είναι της προηγούμενης φοράς.")}</p>}
+              {tip && <p className={`mt-2 rounded-lg px-3 py-2 text-sm ${tip.action === "pain" || tip.action === "down" ? "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>💡 {render(tip.msg, t)}</p>}
+              <label className="mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                <input type="checkbox" name={`pain:${r.id}`} className="h-4 w-4" />
+                {t("Ένιωσα πόνο σε αυτή την άσκηση")}
+              </label>
             </section>
           );
         })}

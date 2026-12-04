@@ -9,7 +9,7 @@ import { getI18n } from "@/lib/i18n/server";
 import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
-  generate, hasHealthData, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
+  expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
 } from "@/lib/engine";
 import LIBRARY from "@/lib/engine/library.json";
 import { prescriptionParts } from "../../../programs/[id]/prescription";
@@ -34,6 +34,7 @@ export type Preview = {
   warnings: string[];
   reasons: string[];
   progression: string[];
+  phases: string[];
   weeklySets: [string, number][];
   rehab: { region: string; programs: { id: string; name: string }[] }[];
   days: { title: string; muscles: string[]; items: { name: string; dose: string; superset: string | null; why: string | null; warm: boolean }[] }[];
@@ -84,6 +85,7 @@ export async function previewProgram(raw: unknown, variant: number): Promise<Pre
     warnings: result.warnings.map(r),
     reasons: result.reasons.map(r),
     progression: result.progression.map(r),
+    phases: phaseSummary(result).map(r),
     weeklySets: Object.entries(result.weeklySets).sort((a, b) => b[1] - a[1]).map(([k, v]) => [t(k), v]),
     rehab,
     days: result.days.map((d) => ({
@@ -161,16 +163,24 @@ async function insertProgram(supabase: Supabase, memberId: string, result: Resul
     duration_weeks: result.weeks,
   }).select("id").single();
   if (error) return { error: dbMessage(error) };
-  for (const [i, d] of result.days.entries()) {
-    const { data: day, error: dayError } = await supabase.from("program_days").insert({ program_id: program.id, week: 1, day: i + 1, title: d.title }).select("id").single();
-    if (dayError) return { error: dbMessage(dayError) };
-    const rows = d.items.flatMap((x) => {
+  // Every week of the program, with its progression and deloads. Two inserts in all, however many weeks.
+  const weeks = expandWeeks(result);
+  const { data: days, error: dayError } = await supabase
+    .from("program_days")
+    .insert(weeks.flatMap((w) => w.days.map((d, i) => ({ program_id: program.id, week: w.week, day: i + 1, title: d.title }))))
+    .select("id, week, day");
+  if (dayError || !days) return { error: dayError ? dbMessage(dayError) : el("Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.") };
+  const dayId = new Map(days.map((d) => [`${d.week}:${d.day}`, d.id]));
+  const rows = weeks.flatMap((w) => w.days.flatMap((d, i) =>
+    d.items.flatMap((x) => {
       const e = exercises.get(x.ex.toLowerCase());
       if (!e) return [];
       const note = [x.note, x.why ? r(x.why) : null].filter(Boolean).join(" · ") || null;
-      return [{ program_day_id: day.id, exercise_id: e.id, ...dose(x), note }];
-    }).map((row, position) => ({ ...row, position }));
-    const { error: exError } = await supabase.from("program_exercises").insert(rows);
+      return [{ program_day_id: dayId.get(`${w.week}:${i + 1}`)!, exercise_id: e.id, ...dose(x), note }];
+    }).map((row, position) => ({ ...row, position })),
+  ));
+  for (let i = 0; i < rows.length; i += 1000) {
+    const { error: exError } = await supabase.from("program_exercises").insert(rows.slice(i, i + 1000));
     if (exError) return { error: dbMessage(exError) };
   }
   return { id: program.id };

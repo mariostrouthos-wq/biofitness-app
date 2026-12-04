@@ -1,0 +1,80 @@
+import { Card } from "@/components/ui";
+import { createClient } from "@/lib/supabase/server";
+import { getI18n } from "@/lib/i18n/server";
+import { exerciseName } from "@/lib/i18n/core";
+import { currentPlan, nextDay } from "@/lib/member";
+import { today } from "@/lib/format";
+import { attendance, easierVariants, nextLoad, render, type LibraryEntry, type Suggestion } from "@/lib/engine";
+import LIBRARY from "@/lib/engine/library.json";
+import { historyByExercise, type LogRow } from "@/lib/progress";
+
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+const TONE: Record<Suggestion["action"], string> = {
+  up: "text-emerald-700 dark:text-emerald-400",
+  reps: "text-emerald-700 dark:text-emerald-400",
+  hold: "text-zinc-600 dark:text-zinc-400",
+  down: "text-amber-700 dark:text-amber-400",
+  pain: "text-red-700 dark:text-red-400",
+};
+
+/** Automatic adjustment for the staff: next load per exercise of the current program, pain reports, attendance. */
+export async function ProgressPanel({ supabase, memberId }: { supabase: Supabase; memberId: string }) {
+  const { t, lang } = await getI18n();
+  const plan = await currentPlan(supabase, memberId);
+  if (!plan?.days.length) return null;
+  const since = new Date(Date.parse(today()) - 90 * 86400000).toISOString().slice(0, 10);
+  const [{ data: logs }, { data: sessions }] = await Promise.all([
+    // "*": the pain column may not exist yet (migration 20261205000100).
+    supabase.from("workout_logs").select("*").eq("member_id", memberId).gte("performed_on", since)
+      .order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(3000),
+    supabase.from("workout_sessions").select("program_day_id, performed_on").eq("member_id", memberId).gte("performed_on", since)
+      .order("performed_on", { ascending: false }).order("created_at", { ascending: false }),
+  ]);
+  const history = historyByExercise((logs ?? []) as LogRow[]);
+
+  // Each exercise once, with its prescription from the member's next workout onwards.
+  const next = nextDay(plan, sessions?.[0]?.program_day_id ?? null);
+  const start = Math.max(plan.days.findIndex((d) => d.id === next?.id), 0);
+  const ordered = [...plan.days.slice(start), ...plan.days.slice(0, start)];
+  const seen = new Set<string>();
+  const rows: { id: string; name: string; nameEn: string; tip: Suggestion }[] = [];
+  for (const d of ordered) for (const r of d.program_exercises) {
+    if (seen.has(r.exercises.id)) continue;
+    seen.add(r.exercises.id);
+    const tip = r.duration && !r.reps ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
+    if (tip) rows.push({ id: r.exercises.id, name: exerciseName(r.exercises, lang), nameEn: r.exercises.name_en ?? "", tip });
+  }
+
+  // Easier variants for the exercises that hurt, with their names in the visitor's language.
+  const easier = new Map(rows.filter((x) => x.tip.action === "pain").map((x) => [x.id, easierVariants(x.nameEn, 3, LIBRARY as LibraryEntry[])]));
+  const wanted = [...new Set([...easier.values()].flat())];
+  const { data: found } = wanted.length ? await supabase.from("exercises").select("name, name_en").in("name_en", wanted) : { data: [] };
+  const label = new Map((found ?? []).map((e) => [e.name_en!, exerciseName(e, lang)]));
+
+  const days = plan.days_per_week ?? new Set(plan.days.map((d) => d.day)).size;
+  const absent = attendance(days, (sessions ?? []).map((s) => s.performed_on), today());
+  if (!rows.length && !absent) return null;
+  const order: Suggestion["action"][] = ["pain", "down", "up", "reps", "hold"];
+  rows.sort((a, b) => order.indexOf(a.tip.action) - order.indexOf(b.tip.action));
+
+  return (
+    <Card title={t("Πρόοδος και προτάσεις")}>
+      <p className="mb-3 text-xs text-zinc-500">{t("Από όσα καταγράφει το μέλος στο {plan}. Το μέλος βλέπει την ίδια πρόταση στην προπόνησή του.", { plan: t(plan.name) })}</p>
+      {absent && <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">{render(absent, t)}</p>}
+      <ul className="space-y-2 text-sm">
+        {rows.map((x) => (
+          <li key={x.id}>
+            <span className="font-medium">{x.name}</span>
+            <span className={`block ${TONE[x.tip.action]}`}>{render(x.tip.msg, t)}</span>
+            {!!easier.get(x.id)?.filter((n) => label.has(n)).length && (
+              <span className="block text-xs text-zinc-500">
+                {t("Ευκολότερες παραλλαγές")}: {easier.get(x.id)!.filter((n) => label.has(n)).map((n) => label.get(n)).join(", ")}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}

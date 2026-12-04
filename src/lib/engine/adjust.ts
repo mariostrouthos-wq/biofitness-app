@@ -1,0 +1,87 @@
+// Automatic adjustment from what the member logged: next load per exercise, attendance, easier variants after pain.
+// Pure functions: the apps read the logs and show the suggestions.
+import { POOLS, type PoolItem } from "./pools";
+import type { LibraryEntry, Msg } from "./types";
+
+export type SetLog = { reps: number | null; kg: number | null; secs: number | null };
+/** One session of one exercise. pain = the member reported pain in it. */
+export type SessionLog = { date: string; sets: SetLog[]; pain?: boolean };
+export type Action = "up" | "reps" | "hold" | "down" | "pain";
+export type Suggestion = { action: Action; kg: number | null; msg: Msg };
+
+const range = (reps: string | null) => {
+  const m = reps?.match(/^(\d+)(?:-(\d+))?/);
+  return m ? { lo: +m[1], hi: +(m[2] ?? m[1]) } : null;
+};
+/** Rounded to 0.5 kg. */
+const round = (kg: number) => Math.round(kg * 2) / 2;
+const topKg = (s: SessionLog) => Math.max(0, ...s.sets.map((x) => x.kg ?? 0));
+
+/**
+ * What to do next time, from the prescription and the sessions of the exercise (newest first).
+ * All sets at the top of the range → +2.5% (at least +1 kg). Below the range in the last two sessions → −5%.
+ * Pain last time → easier variant. Null when there is nothing to go on (no logs, timed exercise).
+ */
+export function nextLoad(rx: { sets: number | null; reps: string | null }, history: SessionLog[]): Suggestion | null {
+  const last = history[0];
+  if (!last) return null;
+  const kg = topKg(last) || null;
+  if (last.pain) return { action: "pain", kg, msg: { k: "Ανέφερε πόνο την τελευταία φορά: ελαφρύτερα ή ευκολότερη παραλλαγή, και ενημερώστε τον προπονητή." } };
+  const r = range(rx.reps);
+  const work = last.sets.filter((x) => x.reps != null);
+  if (!r || !work.length) return null;
+  const planned = rx.sets ?? work.length;
+  const below = (s: SessionLog) => s.sets.some((x) => x.reps != null && x.reps < r.lo);
+  if (work.length >= planned && work.every((x) => x.reps! >= r.hi)) {
+    if (!kg) return { action: "reps", kg: null, msg: { k: "Όλα τα σετ στο πάνω όριο: δυσκολότερη παραλλαγή ή πιο αργό tempo." } };
+    const next = Math.max(round(kg * 1.025), kg + 1);
+    return { action: "up", kg: next, msg: { k: "Όλα τα σετ στο πάνω όριο: ανεβείτε στα {kg} kg.", v: { kg: next } } };
+  }
+  if (below(last)) {
+    const prev = history[1];
+    if (kg && prev && below(prev) && topKg(prev) <= kg) {
+      const next = round(kg * 0.95);
+      return { action: "down", kg: next, msg: { k: "Κάτω από τις επαναλήψεις στόχο δύο φορές: κατεβείτε στα {kg} kg.", v: { kg: next } } };
+    }
+    return { action: "hold", kg, msg: kg ? { k: "Μείνετε στα {kg} kg μέχρι να βγαίνουν όλες οι επαναλήψεις.", v: { kg } } : { k: "Μείνετε στην ίδια δυσκολία μέχρι να βγαίνουν όλες οι επαναλήψεις." } };
+  }
+  return { action: "hold", kg, msg: kg ? { k: "Ίδιο βάρος ({kg} kg), +1 επανάληψη ανά σετ.", v: { kg } } : { k: "+1 επανάληψη ανά σετ." } };
+}
+
+/**
+ * Attendance over the last two full weeks against the days the program asks for. sessionDates are yyyy-mm-dd,
+ * today too. Returns a message when the member did under 60% of them (then a program with fewer days fits better).
+ */
+export function attendance(daysPerWeek: number, sessionDates: string[], today: string): Msg | null {
+  if (daysPerWeek < 2) return null;
+  const d = new Date(today + "T00:00:00Z");
+  const monday = new Date(d);
+  monday.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  const from = new Date(monday);
+  from.setUTCDate(monday.getUTCDate() - 14);
+  const [a, b] = [from.toISOString().slice(0, 10), monday.toISOString().slice(0, 10)];
+  const done = new Set(sessionDates.filter((x) => x >= a && x < b)).size;
+  const planned = daysPerWeek * 2;
+  if (done >= planned * 0.6) return null;
+  const fits = Math.max(Math.round(done / 2), 1);
+  return { k: "Τις 2 τελευταίες εβδομάδες έκανε {done} από τις {planned} προπονήσεις. Ταιριάζει καλύτερα πρόγραμμα με {fits} ημέρες την εβδομάδα.", v: { done, planned, fits: Math.min(fits, daysPerWeek - 1) } };
+}
+
+/**
+ * Up to n easier exercises from the same movement groups (same or lower level, in order of preference).
+ * A library exercise that is not in the groups uses its model exercise.
+ */
+export function easierVariants(exercise: string, n = 3, library: readonly LibraryEntry[] = []): string[] {
+  const inPools = (x: string) => (Object.values(POOLS) as PoolItem[][]).some((l) => l.some((y) => y.name === x));
+  const model = inPools(exercise) ? undefined : library.find((e) => e.n.toLowerCase() === exercise.toLowerCase())?.m;
+  const name = model ?? exercise;
+  const out: string[] = [];
+  for (const list of Object.values(POOLS) as PoolItem[][]) {
+    const me = list.find((x) => x.name === name);
+    if (!me) continue;
+    for (const x of list) if (x.name !== exercise && x.lvl <= me.lvl && !out.includes(x.name)) out.push(x.name);
+  }
+  // Lower level first, then the groups' own order.
+  const lvl = (x: string) => Math.min(...(Object.values(POOLS) as PoolItem[][]).flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
+  return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
+}

@@ -6,6 +6,7 @@ import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea 
 import { MemberForm } from "../member-form";
 import { NewProgramForm } from "../../programs/new-program-form";
 import { WhatsAppComposer } from "../whatsapp-composer";
+import { ProgressPanel } from "./progress-panel";
 import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
@@ -215,6 +216,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             {!programs.data?.length && <li className="text-zinc-500">{t("Δεν έχει ανατεθεί πρόγραμμα.")}</li>}
           </ul>
         </Card>
+
+        <ProgressPanel supabase={supabase} memberId={id} />
 
         <Card title={t("Μετρήσεις")}>
           <form action={addMeasurement.bind(null, id)} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:items-end">

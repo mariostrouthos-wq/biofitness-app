@@ -64,6 +64,9 @@ export type Item = {
 
 export type Day = { title: string; items: Item[]; muscles: string[] };
 
+/** How the weeks progress: gentle (health), linear (beginners), dup (daily undulating, intermediates), block (advanced or with a target date). */
+export type Model = "gentle" | "linear" | "dup" | "block";
+
 export type Result = {
   version: string;
   seed: number;
@@ -72,6 +75,8 @@ export type Result = {
   goal: Goal;
   days_per_week: number;
   weeks: number;
+  /** Missing in results saved before engine 1.2. */
+  model?: Model;
   days: Day[];
   reasons: Msg[];
   progression: Msg[];
