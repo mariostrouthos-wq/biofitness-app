@@ -9,8 +9,9 @@ import { getI18n } from "@/lib/i18n/server";
 import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
-  generate, hasHealthData, render, sanitizeProfile, splitProfile, type Item, type Result,
+  generate, hasHealthData, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
 } from "@/lib/engine";
+import LIBRARY from "@/lib/engine/library.json";
 import { prescriptionParts } from "../../../programs/[id]/prescription";
 
 type Supabase = Awaited<ReturnType<typeof requireStaff>>["supabase"];
@@ -38,10 +39,26 @@ export type Preview = {
   days: { title: string; muscles: string[]; items: { name: string; dose: string; superset: string | null; why: string | null; warm: boolean }[] }[];
 };
 
+/**
+ * Runs the engine with the whole tagged library. Library variants are looked up only once chosen
+ * (the database may not hold all of them yet): any that is missing is left out and the engine runs again.
+ */
 async function run(supabase: Supabase, raw: unknown, variant: number) {
   const profile = sanitizeProfile(raw);
   const exercises = await catalog(supabase);
-  const result = generate({ profile, catalog: exercises.keys(), variant: Math.max(0, Math.floor(variant) || 0), today: today() });
+  const missing = new Set(ENGINE_EXERCISES.map((n) => n.toLowerCase()).filter((n) => !exercises.has(n)));
+  const input = { profile, library: LIBRARY as LibraryEntry[], variant: Math.max(0, Math.floor(variant) || 0), today: today() };
+  let result = generate({ ...input, missing });
+  for (let tries = 0; tries < 4; tries++) {
+    const unknown = [...new Set(result.days.flatMap((d) => d.items.map((x) => x.ex)))].filter((n) => !exercises.has(n.toLowerCase()));
+    if (!unknown.length) break;
+    const { data } = await supabase.from("exercises").select("id, name, name_en").in("name_en", unknown);
+    for (const e of data ?? []) exercises.set(e.name_en!.toLowerCase(), e as Ex);
+    const notFound = unknown.filter((n) => !exercises.has(n.toLowerCase()));
+    if (!notFound.length) break;
+    notFound.forEach((n) => missing.add(n.toLowerCase()));
+    result = generate({ ...input, missing });
+  }
   return { profile, result, exercises };
 }
 

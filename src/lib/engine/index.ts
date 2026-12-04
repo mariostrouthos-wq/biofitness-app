@@ -2,7 +2,7 @@
 import type { T } from "@/lib/i18n/core";
 import type { Msg } from "./types";
 
-export { generate, ENGINE_VERSION, ENGINE_EXERCISES, GOAL_LABEL, LEVEL_LABEL, LEVEL_DB } from "./generate";
+export { generate, libraryStress, ENGINE_VERSION, ENGINE_EXERCISES, GOAL_LABEL, LEVEL_LABEL, LEVEL_DB } from "./generate";
 export * from "./profile";
 export * from "./pools";
 export type * from "./types";
