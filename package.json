@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "i18n:check": "node scripts/check-i18n.mjs",
-    "engine:check": "node scripts/check-engine.mjs"
+    "engine:check": "node scripts/check-engine.mjs",
+    "engine:bundle": "node scripts/build-engine-bundle.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
