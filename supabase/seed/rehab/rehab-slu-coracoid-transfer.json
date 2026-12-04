@@ -1,0 +1,105 @@
+{
+  "key": "rehab-slu-coracoid-transfer",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Shoulder Coracoid Transfer / Glenoid Bone Grafting For Glenohumeral Anterior Instability With Bone Loss Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/coracoid-transfer-and-glenoid-bone-grafting-for-anterior-instability-with-bone-loss.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από μεταφορά κορακοειδούς (Latarjet) ή οστικό μόσχευμα ωμογλήνης για πρόσθια αστάθεια (SLU)", "Rehab after coracoid transfer (Latarjet) or glenoid bone grafting for anterior instability (SLU)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 32,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από μεταφορά κορακοειδούς ή οστικό μόσχευμα ωμογλήνης για πρόσθια αστάθεια ώμου με οστική απώλεια. Τον πρώτο μήνα ο ώμος μένει σε φάκελο με μόνο ήπια παθητική κίνηση, το εύρος ανοίγει σταδιακά με όρια ως τον 2ο μήνα και η ενδυνάμωση με αντίσταση ξεκινά όταν το ενεργητικό εύρος είναι πλήρες. Πλήρης επιστροφή στο άθλημα στους 6-8 μήνες, με έγκριση του χειρουργού.",
+    "5-phase protocol after coracoid transfer or glenoid bone grafting for anterior shoulder instability with bone loss. In the first month the shoulder stays in a sling with only gentle passive motion, range opens gradually with limits until month 2, and resisted strengthening starts once active range is full. Full return to sport at 6-8 months, with the surgeon's approval."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · μήνας 0-1: προστασία και παθητική κίνηση", "Phase 1 · month 0-1: protection and passive motion"],
+      "criteria": [
+        "Φάση 1 (0-1 μήνας): φάκελος συνεχώς, και στον ύπνο, εκτός από τις ασκήσεις· μπορεί να διακοπεί στις 4 εβδ. Καμία ενεργητική κίνηση ώμου και όχι τροχαλία. Παθητική ανύψωση στο επίπεδο της ωμοπλάτης ως 90° σε ουδέτερη στροφή και έξω στροφή με το χέρι στο πλάι ως 30°. Αποφυγή ενεργητικής απαγωγής, ανύψωσης και έξω στροφής. Κρυοθεραπεία τουλάχιστον 5 φορές την ημέρα. Επόμενη φάση: στον 1ο μήνα.",
+        "Phase 1 (0-1 month): sling at all times, including sleep, except for exercises; may be stopped at 4 wk. No active shoulder motion and no pulleys. Passive elevation in the scapular plane up to 90° in neutral rotation and external rotation with the arm at the side up to 30°. Avoid active abduction, elevation and external rotation. Ice at least 5 times a day. Next phase: at month 1."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "1′", 15, ["ήπια, 3 φορές την ημέρα από την πρώτη μέρα", "gently, 3 times a day from day one"]],
+        ["Table Slide (shoulder flexion)", 3, "10", 30, ["παθητική ανύψωση ως 90°", "passive elevation up to 90°"]],
+        ["Cane External Rotation", 3, "10", 30, ["παθητικά, χέρι στο πλάι, ως 30°", "passive, arm at the side, up to 30°"]],
+        ["Chin Tuck", 3, "10", 15, ["κινήσεις αυχένα 3-5 φορές την ημέρα", "neck motion 3-5 times a day"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 15, null],
+        ["Wrist Mobility", 3, "10", 15, ["σε 6 κατευθύνσεις", "6-way"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["υπομέγιστα ισομετρικά ωμοπλάτης", "submaximal scapular isometrics"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["δελτοειδής, υπομέγιστα, χωρίς πόνο", "deltoid, submaximal, pain-free"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["μόνο έξω στροφή, υπομέγιστα", "external rotation only, submaximal"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · μήνες 1-2: εύρος με όρια", "Phase 2 · months 1-2: range within limits"],
+      "criteria": [
+        "Φάση 2 (1-2 μήνες): παθητικό και υποβοηθούμενο εύρος με όρια: απαγωγή και ανύψωση ως 140° (χωρίς έξω στροφή σε απαγωγή), έξω στροφή ως 45° μόνο με το χέρι στο πλάι, έκταση ως 40°. Δικέφαλος και τρικέφαλος μόνο με στήριξη και ελαφριά αντίσταση. Έμφαση στη σωστή κίνηση της ωμοπλάτης. Πρόγραμμα στο σπίτι 5 φορές την εβδομάδα. Επόμενη φάση: στον 2ο μήνα.",
+        "Phase 2 (1-2 months): passive and assisted range with limits: abduction and elevation up to 140° (no external rotation while abducted), external rotation up to 45° with the arm at the side only, extension up to 40°. Biceps and triceps only supported and with light resistance. Focus on normal shoulder blade movement. Home program 5 times a week. Next phase: at month 2."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ως 140°", "up to 140°"]],
+        ["Cane External Rotation", 3, "10", 30, ["χέρι στο πλάι, ως 45°", "arm at the side, up to 45°"]],
+        ["Band Shoulder Extension", 2, "10", 30, ["εύρος έκτασης ως 40°, χωρίς αντίσταση", "extension range up to 40°, no resistance"]],
+        ["Scapular Retraction", 3, "10", 30, ["ενεργητικές κινήσεις ωμοπλάτης σε 4 κατευθύνσεις", "active shoulder blade motion in 4 directions"]],
+        ["Band Curl", 2, "15", 30, ["με στήριξη, ελαφριά αντίσταση", "supported, light resistance"]],
+        ["Triceps Pushdown", 2, "15", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["χέρι στο πλάι, υπομέγιστα", "arm at the side, submaximal"]],
+        ["Pendulum Swing", 2, "1′", 15, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · μήνες 2-4: πλήρες εύρος και ενδυνάμωση στροφικού", "Phase 3 · months 2-4: full range and rotator cuff strengthening"],
+      "criteria": [
+        "Φάση 3 (2-4 μήνες): το εύρος αυξάνεται αργά ως το πλήρες. Στόχος ανύψωση στο επίπεδο της ωμοπλάτης 180° και έξω στροφή 90° ως τη 12η εβδ., φυσιολογικό εύρος ως το τέλος της φάσης. Ενδυνάμωση στροφικού με λάστιχο και αλτήρες μόνο όταν το ενεργητικό εύρος είναι πλήρες. Επόμενη φάση: στον 4ο μήνα, με πλήρες εύρος.",
+        "Phase 3 (2-4 months): range is increased slowly to full. Goal scapular-plane elevation 180° and external rotation 90° by week 12, normal range by the end of the phase. Rotator cuff strengthening with bands and dumbbells only once active range is full. Next phase: at month 4, with full range."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 2, "10", 30, ["ως το πλήρες εύρος", "to full range"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, null],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, null],
+        ["Low Row (band)", 3, "15", 30, ["ωμοπλάτη σε 4 κατευθύνσεις με αντίσταση", "4-way resisted shoulder blade work"]],
+        ["Pool Walking", 1, "15′", 0, ["ασκήσεις ώμου στο νερό: απαγωγή, στροφές, ανύψωση", "shoulder work in the pool: abduction, rotations, elevation"]],
+        ["External Rotation (band)", 3, "15", 30, ["όταν το ενεργητικό εύρος είναι πλήρες", "once active range is full"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["όταν το ενεργητικό εύρος είναι πλήρες", "once active range is full"]],
+        ["Full Can Raise", 3, "12", 30, ["ελαφρύ βάρος", "light weight"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 4 · μήνες 4-6: προχωρημένη ενδυνάμωση", "Phase 4 · months 4-6: advanced strengthening"],
+      "criteria": [
+        "Φάση 4 (4-6 μήνες): προϋπόθεση το πλήρες εύρος. Ενδυνάμωση ωμικής ζώνης, στροφικού και ωμοπλάτης με πολλές επαναλήψεις και χαμηλό βάρος. Αποφυγή πιέσεων πάγκου με φαρδιά λαβή, πιέσεων πίσω από το κεφάλι και έλξεων τροχαλίας· οι αγκώνες μένουν μπροστά από το σώμα. Επόμενη φάση: στον 6ο μήνα.",
+        "Phase 4 (4-6 months): full range is required. Shoulder girdle, rotator cuff and shoulder blade strengthening with high reps and low weight. Avoid wide-grip bench press, behind-the-neck press and lat pulldowns; keep the elbows in front of the body. Next phase: at month 6."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "20", 30, ["πολλές επαναλήψεις, χαμηλό βάρος", "high reps, low weight"]],
+        ["Internal Rotation (band)", 3, "20", 30, ["πολλές επαναλήψεις, χαμηλό βάρος", "high reps, low weight"]],
+        ["Full Can Raise", 3, "20", 30, ["πολλές επαναλήψεις, χαμηλό βάρος", "high reps, low weight"]],
+        ["Low Row (band)", 3, "20", 30, null],
+        ["Y-T-W Raise", 3, "10", 30, ["πολύ ελαφρύ", "very light"]],
+        ["Swimming", 1, "15-20′", 0, ["ασκήσεις στο νερό με πτερύγια χεριών (paddles)", "pool exercises with hand paddles"]]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 5 · μήνες 6-8: λειτουργική προπόνηση και επιστροφή", "Phase 5 · months 6-8: functional training and return"],
+      "criteria": [
+        "Φάση 5 (6-8 μήνες): λειτουργική προπόνηση (κολύμβηση, τένις ή πρόγραμμα ρίψεων) και σταδιακή επιστροφή σε άθλημα και εργασία υπό έλεγχο. Πλήρης επιστροφή μόνο με έγκριση του χειρουργού, όταν υπάρχει πλήρες λειτουργικό εύρος, καθόλου πόνος ή ευαισθησία και καλή κλινική εξέταση.",
+        "Phase 5 (6-8 months): functional training (swimming, tennis or a throwing program) and a gradual, controlled return to sport and work. Full return only with the surgeon's approval, once there is full functional range, no pain or tenderness and a good clinical exam."
+      ],
+      "items": [
+        ["Swimming", 1, "20-30′", 0, null],
+        ["Interval Throwing Program", 1, ["κατά το πρόγραμμα", "per the program"], 0, ["μόνο για αθλητές ρίψεων", "throwers only"]],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["Internal Rotation (band)", 3, "15", 30, null],
+        ["Y-T-W Raise", 3, "10", 30, null],
+        ["Low Row (band)", 3, "15", 30, null]
+      ]
+    }
+  ]
+}

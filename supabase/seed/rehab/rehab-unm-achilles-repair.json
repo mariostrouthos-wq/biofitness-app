@@ -1,0 +1,214 @@
+{
+  "key": "rehab-unm-achilles-repair",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Achilles Tendon Repair",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή αχίλλειου τένοντα (UNM)",
+    "Rehab after Achilles tendon repair (UNM)"
+  ],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Σύντομο πρωτόκολλο 3 φάσεων μετά από συρραφή αχίλλειου τένοντα. Νάρθηκας σε πελματιαία κάμψη ως τις 2 εβδομάδες, μετά μπότα βάδισης με ανυψωτικό πτέρνας και φόρτιση όσο ανέχεται, χωρίς παθητική ραχιαία κάμψη πέρα από το ουδέτερο. Η μπότα βγαίνει στις 6 εβδομάδες και στις 12-16 εβδομάδες ο στόχος είναι πλήρες εύρος, κανονικό βάδισμα και σχεδόν πλήρης δύναμη πριν από το τρέξιμο.",
+    "Short 3-phase protocol after Achilles tendon repair. Plantar-flexed splint until 2 weeks, then a walking boot with a heel lift and weight bearing as tolerated, with no passive dorsiflexion past neutral. The boot comes off at 6 weeks, and at 12-16 weeks the goal is full range, normal gait and near-full strength before jogging."
+  ],
+  "phases": [
+    {
+      "week": 3,
+      "title": [
+        "Φάση 1 · εβδ. 2-6: μπότα βάδισης",
+        "Phase 1 · wk 2-6: walking boot"
+      ],
+      "criteria": [
+        "Φάση 1 (από 2η εβδ.): ως τις 2 εβδ. νάρθηκας σε πελματιαία κάμψη. Μετά φόρτιση όσο ανέχεται σε μπότα βάδισης με ανυψωτικό πτέρνας και έναρξη φυσικοθεραπείας. Ενεργητική ραχιαία κάμψη για εύρος, παθητική ραχιαία κάμψη μόνο ως το ουδέτερο. Πελματιαία κάμψη ενεργητικά και παθητικά, αλλά όχι με αντίσταση. Ζεστό υδρομασάζ και κινητοποιήσεις ποδοκνημικής όσο χρειάζεται.",
+        "Phase 1 (from wk 2): plantar-flexed splint until 2 wk. Then weight bearing as tolerated in a walking boot with a heel lift, and therapy starts. Active dorsiflexion for range, passive dorsiflexion to neutral only. Plantar flexion active and passive, but no resisted plantar flexion. Warm whirlpool and ankle joint mobilizations as needed."
+      ],
+      "items": [
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          [
+            "μόνο έσω και έξω στροφή (inversion/eversion)· όχι πελματιαία κάμψη με λάστιχο",
+            "inversion and eversion only; no resisted plantar flexion"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "15",
+          30,
+          [
+            "ενεργητική ραχιαία κάμψη· παθητικά μόνο ως το ουδέτερο",
+            "active dorsiflexion; passive to neutral only"
+          ]
+        ],
+        [
+          "Ankle Alphabet",
+          2,
+          "1",
+          30,
+          [
+            "ενεργητικές κινήσεις, χωρίς αντίσταση",
+            "active motion, no resistance"
+          ]
+        ],
+        [
+          "Ankle Dorsiflexion Mobilization",
+          3,
+          "10",
+          30,
+          [
+            "κινητοποιήσεις ποδοκνημικής από φυσικοθεραπευτή όσο χρειάζεται· ραχιαία κάμψη όχι πέρα από το ουδέτερο",
+            "talocrural mobilizations by the physio as needed; dorsiflexion not past neutral"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 2 · εβδ. 6-12: χωρίς μπότα",
+        "Phase 2 · wk 6-12: out of the boot"
+      ],
+      "criteria": [
+        "Φάση 2 (από 6η εβδ.): η μπότα βγαίνει, φόρτιση όσο ανέχεται. Προοδευτική ενδυνάμωση γαστροκνημίου/υποκνημιδίου όσο ανέχεται (για να μην εμφανιστεί τενοντίτιδα), αποκατάσταση πλήρους εύρους, ιδιοδεκτικότητα και φυσιολογικό βάδισμα.",
+        "Phase 2 (from wk 6): boot off, weight bearing as tolerated. Progressive gastroc/soleus strengthening as tolerated (to avoid tendinitis), restoring full range, proprioception and normal gait."
+      ],
+      "items": [
+        [
+          "Standing Calf Raise",
+          3,
+          "12",
+          45,
+          [
+            "προοδευτικά, όσο ανέχεται",
+            "progressive, as tolerated"
+          ]
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          45,
+          [
+            "υποκνημίδιος",
+            "soleus"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "για πλήρες εύρος γαστροκνημίου/υποκνημιδίου",
+            "to restore full gastroc/soleus range"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          [
+            "30″ ανά πόδι",
+            "30″ per leg"
+          ],
+          15,
+          [
+            "σε σταθερή και μετά ασταθή επιφάνεια",
+            "stable then unstable surface"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Gait Drills",
+          2,
+          "5′",
+          30,
+          [
+            "φυσιολογικό βάδισμα",
+            "normal gait"
+          ]
+        ],
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 3 · εβδ. 12-16: πλήρης δύναμη και τρέξιμο",
+        "Phase 3 · wk 12-16: full strength and jogging"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 12-16): στόχοι πλήρες εύρος, φυσιολογικό βάδισμα και σχεδόν πλήρης δύναμη: να στέκεται στις μύτες του χειρουργημένου ποδιού σε πλήρη πελματιαία κάμψη ή να κάνει 4×25 ανυψώσεις σε ένα πόδι. Το τρέξιμο ξεκινά μόνο αν η δύναμη είναι επαρκής, δεν υπάρχει χωλότητα και το εύρος είναι πλήρες.",
+        "Phase 3 (wk 12-16): goals are full range, normal gait and near-full strength: standing on the toes of the operated foot in full plantar flexion, or 4×25 single-leg heel raises. Jogging starts only if strength is adequate, there is no limp and range is full."
+      ],
+      "items": [
+        [
+          "Single-leg Calf Raise",
+          4,
+          "25",
+          60,
+          [
+            "κριτήριο: 4×25",
+            "criterion: 4×25"
+          ]
+        ],
+        [
+          "Eccentric Calf Raise",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          [
+            "30″ ανά πόδι",
+            "30″ per leg"
+          ],
+          15,
+          [
+            "ασταθής επιφάνεια",
+            "unstable surface"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "μόνο αφού πληρούνται τα κριτήρια",
+            "only once the criteria are met"
+          ]
+        ]
+      ]
+    }
+  ]
+}

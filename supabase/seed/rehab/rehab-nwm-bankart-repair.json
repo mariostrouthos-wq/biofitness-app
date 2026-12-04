@@ -1,0 +1,85 @@
+{
+  "key": "rehab-nwm-bankart-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Arthroscopic Bankart Repair",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/shoulder/northwestern-medicine-arthroscopic-bankart-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκοπική συρραφή Bankart (Northwestern Medicine)", "Rehab after arthroscopic Bankart repair (Northwestern Medicine)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο μετά από αρθροσκοπική συρραφή του πρόσθιου επιχείλιου χόνδρου (Bankart) για εξάρθρημα ή αστάθεια του ώμου. Ο νάρθηκας μένει 6 εβδομάδες, η έξω στροφή ανοίγει σταδιακά ως τις 12 εβδομάδες και η θέση ρίψης αποφεύγεται για 3 μήνες. Τρέξιμο στις 10 εβδομάδες, επαφή αθλήματα στις 16.",
+    "Protocol after arthroscopic repair of the front labrum (Bankart) for shoulder dislocation or instability. The sling stays on for 6 weeks, external rotation opens gradually up to 12 weeks, and the throwing position is avoided for 3 months. Running at 10 weeks, contact sports at 16."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: νάρθηκας, παθητικό εύρος ως 90°", "Phase 1 · wk 0-2: sling, passive range to 90°"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας ανάρτησης συνέχεια για 6 εβδ., εκτός από τις ασκήσεις. Παθητικό και ήπιο υποβοηθούμενο εύρος ανάσκελα: πρόσθια κάμψη 0-90°, έξω στροφή μόνο ως 0°, καθόλου έσω στροφή. Όχι θέση ρίψης για 3 μήνες. Επιτρέπεται στατικό ποδήλατο. Τα ράμματα βγαίνουν σε 7-14 ημέρες. Επόμενη φάση: στις 2 εβδ.",
+        "Phase 1 (wk 0-2): sling at all times for 6 wk except during exercises. Passive and gentle assisted range lying on the back: forward flexion 0-90°, external rotation only to 0°, no internal rotation. No throwing position for 3 months. Stationary bike allowed. Stitches come out at 7-14 days. Next phase: at 2 wk."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, ["ήπια", "gently"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["ανάσκελα, παθητικά ή με βοήθεια, 0-90°", "lying on the back, passive or assisted, 0-90°"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 30, null],
+        ["Wrist Mobility", 2, "10", 0, null],
+        ["Hand Grip Squeeze", 3, "10", 30, null],
+        ["Stationary Bike", 1, "10-15′", 0, ["με τον νάρθηκα", "wearing the sling"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 1 · εβδ. 2-4: πλήρης κάμψη, έξω στροφή ως 30°", "Phase 1 · wk 2-4: full flexion, external rotation to 30°"],
+      "criteria": [
+        "Φάση 1 (εβδ. 2-4): ο νάρθηκας μένει. Παθητικό και υποβοηθούμενο εύρος ανάσκελα: πλήρης πρόσθια κάμψη, έξω στροφή 0-30°, έσω στροφή ως τη ζώνη. Ξεκινούν ιδιοδεκτικότητα και σταθεροποίηση της ωμοπλάτης. Επόμενη φάση όταν: πλήρες παθητικό εύρος στις 4 εβδ., εντός των ορίων της έξω στροφής.",
+        "Phase 1 (wk 2-4): the sling stays on. Passive and assisted range lying on the back: full forward flexion, external rotation 0-30°, internal rotation to the belt line. Proprioception and scapular stabilization start. Next phase when: full passive range at 4 wk, within the external rotation limits."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ανάσκελα, ως το πλήρες εύρος", "lying on the back, to full range"]],
+        ["Cane External Rotation", 3, "10", 30, ["ανάσκελα, μόνο ως 30°", "lying on the back, only up to 30°"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["από τον θεραπευτή, για ιδιοδεκτικότητα", "by the therapist, for proprioception"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Hand Grip Squeeze", 3, "10", 30, null],
+        ["Stationary Bike", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 1 · εβδ. 4-6: ενεργητικό εύρος", "Phase 1 · wk 4-6: active range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 4-6): ο νάρθηκας μένει ως τις 6 εβδ. Ξεκινά ενεργητικό εύρος ανάσκελα και καθιστός: πλήρης κάμψη και έσω στροφή, ενώ η έξω στροφή ανοίγει σταδιακά ως το πλήρες μέσα σε 12 εβδ., χωρίς διάταση στο τέλος της. Χρήση υπολογιστή από τις 4 εβδ. Επόμενη φάση όταν: πλήρες ενεργητικό εύρος στις 6 εβδ.",
+        "Phase 1 (wk 4-6): the sling stays on until 6 wk. Active range begins lying and sitting: full flexion and internal rotation, while external rotation opens gradually to full over 12 wk, without end-range stretching. Computer use from 4 wk. Next phase when: full active range at 6 wk."
+      ],
+      "items": [
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, ["ανάσκελα και μετά καθιστός, ως το πλήρες", "lying, then seated, to full range"]],
+        ["Side-lying External Rotation", 2, "10", 30, ["χωρίς βάρος και χωρίς πίεση στο τέλος της κίνησης", "no weight and no end-range push"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, null],
+        ["Rhythmic Stabilization", 3, "30″", 30, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Stationary Bike", 1, "15′", 0, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-12: τέλος νάρθηκα, ενδυνάμωση", "Phase 2 · wk 6-12: sling off, strengthening"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12+): ο νάρθηκας σταματά στις 6 εβδ. Στόχος πλήρες ενεργητικό εύρος και δύναμη. Στα βάρη: χέρια μπροστά στο οπτικό πεδίο και αγκώνες λυγισμένοι, όχι πιέσεις πάνω από το κεφάλι, έλξεις πίσω από τον αυχένα ή πάγκο με φαρδιά λαβή, όχι διάταση του πρόσθιου θυλάκου ή θέση ρίψης. Δικέφαλος και στροφικό πρώτα χωρίς βάρος, με αντίσταση σταδιακά μέσα σε 6 εβδ. Τρέξιμο από τις 10 εβδ., επαφή αθλήματα στις 16 εβδ.",
+        "Phase 2 (wk 6-12+): the sling stops at 6 wk. Goal is full active range and strength. With weights: hands in sight and elbows bent, no overhead press, behind-the-neck pulldowns or wide-grip bench, no anterior capsule stretching or throwing position. Biceps and rotator cuff start without weight, with resistance added gradually over 6 wk. Running from 10 wk, contact sports at 16 wk."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Internal Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Standing Band Punch", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Seated Cable Row", 3, "12", 45, null],
+        ["Lateral Raise", 3, "10", 45, ["έμφαση στο αργό κατέβασμα (έκκεντρη φάση)", "focus on the slow lowering (eccentric phase)"]],
+        ["Y-T-W Raise", 3, "8", 45, ["για ωμοπλάτη και πίσω ώμο, αργό κατέβασμα", "for the scapula and back of the shoulder, slow lowering"]],
+        ["Dumbbell Curl", 3, "12", 45, ["πρώτα χωρίς βάρος, αντίσταση σταδιακά μέσα σε 6 εβδ.", "no weight at first, resistance added gradually over 6 wk"]],
+        ["Treadmill Run", 1, "10-20′", 0, ["από την 10η εβδομάδα", "from week 10"]]
+      ]
+    }
+  ]
+}

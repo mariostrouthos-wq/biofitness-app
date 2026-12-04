@@ -1,0 +1,114 @@
+{
+  "key": "rehab-uwh-pec-major-repair",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Pec Muscle Repair",
+  "revised": null,
+  "url": "https://bynder.uwhealth.org/m/988de4990d97831a/original/Rehab-Guideline-Pec-Muscle-Repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή μείζονος θωρακικού (UW Health)",
+    "Rehab after pectoralis major repair (UW Health)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρόγραμμα 5 φάσεων μετά από χειρουργική συρραφή του μείζονος θωρακικού μυός. Ο θωρακικός δεν δέχεται φορτίο τις πρώτες 6 εβδομάδες και το παθητικό εύρος αυξάνεται 5° την εβδομάδα. Πιέσεις πάγκου και κάμψεις ξεκινούν σταδιακά μετά τις 12 εβδομάδες, με όριο το 50% του μέγιστου πριν τον τραυματισμό ως τις 18-22 εβδομάδες.",
+    "5-phase program after surgical repair of the pectoralis major. The pec takes no load for the first 6 weeks and passive range grows by 5° a week. Bench press and push-ups start gradually after 12 weeks, capped at 50% of the pre-injury max until 18-22 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: προστασία της συρραφής", "Phase 1 · wk 0-2: protect the repair"],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 2 εβδ.): νάρθηκας ανάρτησης συνέχεια, κινούνται μόνο αγκώνας, καρπός και αυχένας. Περπάτημα και στατικό ποδήλατο με τον νάρθηκα, όχι διάδρομος. Επόμενη φάση: στις 2 εβδομάδες μετά το χειρουργείο.",
+        "Phase 1 (surgery to 2 wk): sling at all times, move only the elbow, wrist and neck. Walking and stationary bike with the sling on, no treadmill. Next phase: at 2 weeks after surgery."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 0, null],
+        ["Wrist Mobility", 1, "1′", 0, null],
+        ["Chin Tuck", 2, "10", 0, ["ενεργητικές κινήσεις αυχένα", "active neck movement"]],
+        ["Hand Grip Squeeze", 3, "15", 0, ["σφίξιμο μπαλίτσας", "ball squeeze"]],
+        ["Brisk Walking", 1, "10-20′", 0, ["με τον νάρθηκα", "with the sling on"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["με τον νάρθηκα", "with the sling on"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 2-6: ήπιο παθητικό εύρος", "Phase 2 · wk 2-6: gentle passive range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-6): νάρθηκας εκτός από την ώρα των ασκήσεων. Παθητικά όρια: απαγωγή από 30°, κάμψη από 45° και έξω στροφή στο πλάι από 5°, όλα +5° την εβδομάδα· έξω στροφή όχι πάνω από 30° και όχι με το χέρι σε απαγωγή. Καμία ισομετρική για τον θωρακικό (έσω στροφή, προσαγωγή, κάμψη). Επόμενη φάση: στις 6 εβδομάδες.",
+        "Phase 2 (wk 2-6): sling except during exercise. Passive limits: abduction from 30°, flexion from 45° and external rotation at the side from 5°, each +5° a week; external rotation no more than 30° and never with the arm abducted. No isometrics for the pec (internal rotation, adduction, flexion). Next phase: at 6 weeks."
+      ],
+      "items": [
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["παθητική κάμψη από 45°, +5° την εβδομάδα", "passive flexion from 45°, +5° a week"]],
+        ["Cane External Rotation", 2, "10", 0, ["με το χέρι στο πλάι, από 5° και ως 30° το πολύ", "arm at the side, from 5° and no more than 30°"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["ήπια, μόνο έξω στροφή· όχι έσω στροφή", "gentle, external rotation only; no internal rotation"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["ήπια, μόνο έκταση και απαγωγή· όχι κάμψη", "gentle, extension and abduction only; no flexion"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["ισομετρικά για την ωμοπλάτη", "shoulder blade isometrics"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 0, null],
+        ["Hand Grip Squeeze", 3, "15", 0, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["με τον νάρθηκα", "with the sling on"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-12: εύρος και πρώτη ενδυνάμωση", "Phase 3 · wk 6-12: range and first strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): σταδιακή απομάκρυνση του νάρθηκα. Έξω στροφή ως 45° σε απαγωγή, έκταση ώμου ως 20°, όχι οριζόντια απαγωγή (άνοιγμα χεριών προς τα πίσω). Χωρίς πόνο στο σημείο της συρραφής. Όχι διάδρομος, κολύμπι, τρέξιμο ή άλματα. Στόχος πλήρες εύρος ως την 12η εβδομάδα. Επόμενη φάση: στις 12 εβδομάδες.",
+        "Phase 3 (wk 6-12): wean off the sling gradually. External rotation to 45° when abducted, shoulder extension to 20°, no horizontal abduction (opening the arms backwards). No pain at the repair site. No treadmill, swimming, running or jumping. Aim for full range by week 12. Next phase: at 12 weeks."
+      ],
+      "items": [
+        ["Shoulder Isometrics (IR/ER)", 3, "10 × 5″", 30, ["υπομέγιστη έσω στροφή με τον θωρακικό σε βράχυνση, ποτέ σε πλήρη διάταση", "submaximal internal rotation with the pec shortened, never fully stretched"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 3, "10 × 5″", 30, ["υπομέγιστη κάμψη και προσαγωγή, προοδευτικά ως ουδέτερο μήκος", "submaximal flexion and adduction, progressing to neutral length"]],
+        ["External Rotation (band)", 3, "12", 30, ["χωρίς τέντωμα του θωρακικού", "without stretching the pec"]],
+        ["Side-lying Shoulder Abduction", 3, "12", 30, null],
+        ["Band Shoulder Extension", 3, "12", 30, ["έκταση ως 20°", "extension to 20°"]],
+        ["Side-lying Shoulder Flexion", 3, "10", 30, null],
+        ["Low Row (band)", 3, "12", 30, ["ενδυνάμωση ωμοπλάτης", "shoulder blade strengthening"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["υποβοηθούμενο εύρος όπου χρειάζεται", "assisted range where needed"]],
+        ["Dead Bug", 3, "10", 30, ["ενδυνάμωση κορμού", "core strengthening"]],
+        ["Stationary Bike", 1, "20′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-18: προοδευτική ενδυνάμωση θωρακικού", "Phase 4 · wk 12-18: progressive pec strengthening"],
+      "criteria": [
+        "Φάση 4 (από 12 εβδ., αν πέτυχαν οι στόχοι της φάσης 3): οριζόντια απαγωγή με φορτίο (πιέσεις πάγκου, κάμψεις) ξεκινά σταδιακά. Πιέσεις πάγκου ως το 50% του μέγιστου πριν τον τραυματισμό για τις πρώτες 18-22 εβδομάδες, με προστασία του εύρους. Ελαφρύ τρέξιμο μόνο με δύναμη στροφικού 5/5 και φυσιολογικό ενεργητικό εύρος. Επόμενη φάση όταν: πλήρες ενεργητικό εύρος σε όλα τα επίπεδα και τεστ άνω άκρου εντός 25% από το υγιές.",
+        "Phase 4 (from 12 wk, if phase 3 goals are met): loaded horizontal abduction (bench press, push-ups) starts gradually. Bench press up to 50% of the pre-injury max for the first 18-22 weeks, protecting the range. Light jogging only with 5/5 rotator cuff strength and normal active range. Next phase when: full active range in all planes and upper-limb tests within 25% of the other side."
+      ],
+      "items": [
+        ["Cable Crossover", 3, "12", 45, ["ελαφρύ, πρώτα σε βραχύ εύρος, μετά έκκεντρα και μεγαλύτερο εύρος", "light, short range first, then eccentrics and more range"]],
+        ["Incline Push-up", 3, "10", 45, ["σταδιακά, σε προστατευμένο εύρος", "gradually, in a protected range"]],
+        ["Dumbbell Bench Press", 3, "12", 60, ["ως 50% του μέγιστου πριν τον τραυματισμό", "up to 50% of the pre-injury max"]],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Full Can Raise", 3, "12", 30, null],
+        ["Push-up Plus", 3, "10", 45, ["στον τοίχο ή σε πάγκο", "against a wall or bench"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, null],
+        ["Goblet Squat", 3, "10", 60, ["κορμός και κάτω άκρα", "core and lower body"]],
+        ["Plank", 3, "20-30″", 30, null],
+        ["Stair Climber", 1, "10-20′", 0, null]
+      ]
+    },
+    {
+      "week": 19,
+      "title": ["Φάση 5 · από εβδ. 18: επιστροφή σε άθλημα και εργασία", "Phase 5 · from wk 18: return to sport and work"],
+      "criteria": [
+        "Φάση 5 (συνήθως από 18 εβδ., όταν πληρούνται τα κριτήρια της φάσης 4): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 12 ώρες. Επιστροφή στο άθλημα όταν: έγκριση χειρουργού και επιτυχία στα τεστ άνω άκρου.",
+        "Phase 5 (usually from 18 wk, once phase 4 criteria are met): soreness after exercise should settle within 12 hours. Return to sport when: surgeon's clearance and passing the upper-limb tests."
+      ],
+      "items": [
+        ["Dumbbell Bench Press", 3, "10", 60, ["προοδευτικά ως πλήρες εύρος, μετά έκκεντρα", "gradually to full range, then eccentrics"]],
+        ["Dumbbell Fly", 3, "10", 60, ["ελαφρύ, ελεγχόμενο εύρος", "light, controlled range"]],
+        ["Push-up", 3, "10", 60, null],
+        ["Plyo Ball Rebounder Throw", 3, "10", 60, ["πλειομετρικά θωρακικού, στο τέλος της εξέλιξης", "pec plyometrics, at the end of the progression"]],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°, έκκεντρα και ταχύτητα", "at 90° abduction, eccentrics and speed"]],
+        ["Y-T-W Raise", 2, ["8 ανά θέση", "8 per position"], 45, null],
+        ["PNF Diagonal (band)", 3, "12", 30, null],
+        ["Pallof Press", 3, ["10 ανά πλευρά", "10 per side"], 30, null],
+        ["Bulgarian Split Squat", 3, ["8 ανά πόδι", "8 per leg"], 60, null]
+      ]
+    }
+  ]
+}

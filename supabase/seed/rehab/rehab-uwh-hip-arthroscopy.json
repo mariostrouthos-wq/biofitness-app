@@ -1,0 +1,81 @@
+{
+  "key": "rehab-uwh-hip-arthroscopy",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Hip Arthroscopy Procedures",
+  "revised": "4/2022",
+  "url": "https://bynder.uwhealth.org/m/53a29226c543dd0f/original/Rehab-Guideline-Hip-Arthroscopy-Procedures.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκόπηση ισχίου (UW Health)", "Rehab after hip arthroscopy (UW Health)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρόγραμμα 3 φάσεων για αρθροσκόπηση ισχίου (συρραφή επιχείλιου χόνδρου, οστεοπλαστική για πρόσκρουση FAI, επιμήκυνση λαγονοψοΐτη, μικροκατάγματα, συρραφή απαγωγών). Οι περιορισμοί φόρτισης διαφέρουν ανά επέμβαση, με πιο αργή πορεία στα μικροκατάγματα και στη συρραφή απαγωγών. Τα τεστ ξεκινούν στις 10 εβδομάδες και οι περισσότεροι επιστρέφουν πλήρως σε 4-6 μήνες.",
+    "3-phase program for hip arthroscopy (labral repair, osteoplasty for FAI, iliopsoas lengthening, microfracture, abductor repair). Weight-bearing limits differ by procedure, with slower progress after microfracture and abductor repair. Testing starts at 10 weeks and most patients return fully at 4-6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία ισχίου και έλεγχος ποδιού", "Phase 1 · wk 0-3: protect the hip, leg control"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-3, 6 εβδ. σε μικροκατάγματα): πατερίτσες και πάτημα επίπεδου πέλματος με 20% του βάρους. Σε συρραφή επιχείλιου/οστεοπλαστική φόρτιση όσο αντέχει από τις 2 εβδ., χωρίς πατερίτσες συνήθως στις 4 εβδ. Σε μικροκατάγματα και συρραφή απαγωγών 20% για 4-6 εβδ. Για 6 εβδ.: ενεργητική κάμψη ισχίου ως 90°, έξω στροφή ως 20°, απαγωγή ως 45°, όχι υπερέκταση. Όχι ασκήσεις λαγονοψοΐτη (ανυψώσεις τεντωμένου ποδιού, clamshell) τις πρώτες εβδομάδες. Επόμενη φάση όταν: τουλάχιστον 3 εβδ. (6 σε μικροκατάγματα), φυσιολογικό βάδισμα χωρίς βοήθημα σε επίπεδο έδαφος με ελάχιστο ή καθόλου πόνο, καλός έλεγχος ποδιού σε αργές κινήσεις, λειτουργικό εύρος χωρίς πόνο.",
+        "Phase 1 (wk 0-3, 6 wk after microfracture): crutches and flat-foot weight bearing at 20% of body weight. After labral repair/osteoplasty, weight bearing as tolerated from 2 wk, usually off crutches by 4 wk. After microfracture or abductor repair, 20% for 4-6 wk. For 6 wk: active hip flexion to 90°, external rotation to 20°, abduction to 45°, no hyperextension. No iliopsoas work (straight leg raises, clamshells) in the first weeks. Next phase when: at least 3 wk (6 after microfracture), normal gait without a device on level ground with little or no pain, good leg control at slow speed, pain-free functional range."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Glute Set", 3, "10 × 5″", 30, ["και σφίξιμο φτερνών μπρούμυτα", "plus prone heel squeeze"]],
+        ["Glute Bridge", 3, "10", 30, null],
+        ["Long Arc Quad", 3, "10", 30, null],
+        ["Prone Knee Flexion", 3, "10", 30, null],
+        ["Quadruped Rocking", 2, "10", 30, ["ως περίπου 90° κάμψη ισχίου", "to about 90° hip flexion"]],
+        ["Cat-Cow", 2, "10", 0, null],
+        ["Standing Hip Extension", 3, "10", 30, ["λοξά, έκταση μαζί με απαγωγή", "oblique plane, extension with abduction"]],
+        ["Mini Squat", 3, "10", 30, ["από τις ~2 εβδ., με φόρτιση όσο αντέχει", "from ~2 wk, once weight bearing as tolerated"]],
+        ["Single-leg Stand", 3, "30″", 15, ["ανά πόδι, από τις ~2 εβδ., ή σε στάση tandem", "per leg, from ~2 wk, or tandem stance"]],
+        ["Bird Dog", 2, "10", 30, ["από τις ~2 εβδ.", "from ~2 wk"]],
+        ["Banded Lateral Walk", 2, "10", 30, ["βήματα, από τις ~2 εβδ., σε μισό κάθισμα", "steps, from ~2 wk, in a partial squat"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 3 έως ~9-16: δύναμη και έλεγχος σε ένα πόδι", "Phase 2 · wk 3 to ~9-16: strength and single-leg control"],
+      "criteria": [
+        "Φάση 2 (από ~3 εβδ. έως ~9-16 εβδ.): ο πόνος μετά την άσκηση πρέπει να υποχωρεί σε 24 ώρες. Όχι βίαιες ή απότομες διατάσεις, προσοχή σε επαναλαμβανόμενη κάμψη ισχίου (διάδρομος, σκαλοπάτια). Διατάσεις ισχίου από τις 6 εβδ. Επόμενη φάση όταν: φυσιολογικό βάδισμα σε κάθε έδαφος, λειτουργικές κινήσεις χωρίς πόνο και χωρίς να ξεφορτώνεται το πόδι, 10 καθίσματα στο ένα πόδι ή διασκελισμοί με καλό έλεγχο, επιτυχία στο Y-balance ή Star Excursion.",
+        "Phase 2 (from ~3 wk to ~9-16 wk): soreness after exercise should settle within 24 hours. No ballistic or forced stretching; take care with repeated hip flexion (treadmill, stair machine). Hip stretches from 6 wk. Next phase when: normal gait on all surfaces, functional movements pain-free without unloading the leg, 10 well-controlled single-leg or split squats, pass the Y-balance or Star Excursion test."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, null],
+        ["Butterfly Stretch", 2, "30″", 0, ["από τις 6 εβδ.", "from 6 wk"]],
+        ["Hip Flexor Stretch", 2, "30″", 0, ["από τις 6 εβδ., σε μισή γονατιστή ή όρθια", "from 6 wk, half-kneeling or standing"]],
+        ["Standing Hip Abduction", 3, "12", 30, null],
+        ["Split Squat", 3, "10", 45, ["ανά πόδι, ή με το πίσω πόδι ψηλά", "per leg, or rear-foot elevated"]],
+        ["Pallof Press", 3, "10", 30, ["ανά πλευρά, σε κάθισμα, διασκελισμό ή μισή γονατιστή", "per side, in a squat, split stance or half-kneeling"]],
+        ["One-arm Dumbbell Row", 3, "10", 30, ["ανά πλευρά, σε διασκελισμό, με ή χωρίς στροφή κορμού", "per side, in split stance, with or without trunk rotation"]],
+        ["Dumbbell Romanian Deadlift", 3, "10", 45, ["πρώτα μάθηση του hip hinge", "learn the hip hinge first"]],
+        ["Single-leg Glute Bridge", 3, "10", 30, ["ανά πόδι", "per leg"]],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Supine Marching", 3, "10", 30, ["ανά πόδι, έναρξη ενδυνάμωσης καμπτήρων ισχίου", "per leg, start of hip flexor strengthening"]],
+        ["Elliptical", 1, "10-20′", 0, ["ή κολύμπι / τρέξιμο σε βαθύ νερό, χωρίς κρούση", "or swimming / deep-water running, no impact"]]
+      ]
+    },
+    {
+      "week": 10,
+      "title": ["Φάση 3 · ~εβδ. 9-16+: κρούση, ευκινησία και επιστροφή", "Phase 3 · ~wk 9-16+: impact, agility and return"],
+      "criteria": [
+        "Φάση 3 (από ~9-16 εβδ.): ο πόνος μετά την άσκηση υποχωρεί σε 24 ώρες, προσοχή σε δυνατή κάμψη ισχίου (κλωτσιές, σπριντ). Τρέξιμο μόνο όταν η προσγείωση στο ένα πόδι είναι σταθερά ελεγχόμενη και χωρίς πόνο. Επιστροφή στο άθλημα/εργασία με απόφαση χειρουργού (συνήθως 4-6 μήνες) όταν: φυσιολογικό βάδισμα παντού, δυναμικός έλεγχος σε κινήσεις πολλών επιπέδων χωρίς πόνο ή πρήξιμο, επιτυχία στα τεστ ευκινησίας, αλμάτων και καθίσματος.",
+        "Phase 3 (from ~9-16 wk): soreness after exercise settles within 24 hours; take care with forceful hip flexion (kicking, sprinting). Run only once single-leg landing is reliably controlled and pain-free. Return to sport/work on the surgeon's decision (usually 4-6 months) when: normal gait everywhere, dynamic control in multi-plane movements without pain or swelling, pass agility, hop, jump and squat tests."
+      ],
+      "items": [
+        ["Forward Lunge", 3, "10", 45, ["ανά πόδι, και διαγώνια", "per leg, also diagonal"]],
+        ["Lateral Lunge", 3, "8", 45, ["ανά πλευρά", "per side"]],
+        ["Pogo Hops", 3, "10", 45, ["κρούση: δύο πόδια σε δύο πόδια", "impact: two feet to two feet"]],
+        ["Lateral Bound", 3, "8", 45, ["ανά πλευρά, κρούση: από το ένα πόδι στο άλλο", "per side, impact: one foot to the other"]],
+        ["Single-leg Hop", 3, "8", 45, ["ανά πόδι, τελευταίο στάδιο: ίδιο πόδι", "per leg, last stage: same foot"]],
+        ["Agility Ladder Drills", 3, "30″", 45, ["από αργά σε ένα επίπεδο σε γρήγορα σε πολλά", "slow single-plane to fast multi-plane"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["μόνο με ελεγχόμενη προσγείωση στο ένα πόδι", "only with controlled single-leg landing"]],
+        ["Star Excursion Balance", 3, "3", 30, ["ανά πόδι", "per leg"]],
+        ["Side Plank", 3, "30″", 30, null]
+      ]
+    }
+  ]
+}

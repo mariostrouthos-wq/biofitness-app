@@ -1,0 +1,93 @@
+{
+  "key": "rehab-uwh-spondylolysis",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Acute (early/progressive) Spondylolysis/Spondylolisthesis",
+  "revised": "4/2022",
+  "url": "https://bynder.uwhealth.org/m/5990fa4984a2f754/original/Rehab-Guideline-Lumbar-Spondylolysis-Spondylolisthesis.pdf",
+  "surgical": false,
+  "name": ["Αποκατάσταση για οξεία σπονδυλόλυση / σπονδυλολίσθηση οσφύος (UW Health)", "Rehab for acute lumbar spondylolysis / spondylolisthesis (UW Health)"],
+  "condition": "Οσφυϊκή μοίρα",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Συντηρητικό πρόγραμμα για κάταγμα κόπωσης στο πίσω τόξο του οσφυϊκού σπονδύλου (συχνό σε νεαρούς αθλητές). Ξεκινά με πλήρη ξεκούραση από τα αθλήματα για 4-8 εβδομάδες χωρίς καμία έκταση της μέσης, συνεχίζει με στατική και μετά δυναμική σταθεροποίηση του κορμού και τελειώνει με σταδιακή επαναφορά τρεξίματος και αλμάτων. Σε χρόνια περίπτωση δεν απαιτείται ξεκούραση και το πρόγραμμα ξεκινά από τη φάση 3.",
+    "Conservative program for a stress fracture in the back arch of a lumbar vertebra (common in young athletes). It starts with full rest from sport for 4-8 weeks with no lower-back extension, continues with static then dynamic trunk stabilization, and ends with a gradual return of running and jumping. In chronic cases no rest is needed and the program starts at phase 3."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-8: ξεκούραση, προστασία, ενεργοποίηση κοιλιακών", "Phase 1 · wk 0-8: rest, protection, abdominal activation"],
+      "criteria": [
+        "Φάση 1 (4-8 εβδ. από την ημέρα 0): πλήρης διακοπή αθλημάτων, καμία ενεργητική ή παθητική έκταση της μέσης. Αν τα συμπτώματα επιμένουν μετά από 2-4 εβδ. ξεκούρασης, εξετάζεται κηδεμόνας. Διατάσεις με ουδέτερη σπονδυλική στήλη και χωρίς φόρτιση. Επόμενη φάση όταν: ο πόνος έχει μειωθεί σημαντικά και οι καθημερινές δραστηριότητες γίνονται χωρίς πόνο.",
+        "Phase 1 (4-8 wk from day 0): complete break from sport, no active or passive lower-back extension. If symptoms persist after 2-4 wk of rest, a brace is considered. Stretches in neutral spine and non-weight-bearing positions. Next phase when: pain has dropped clearly and daily activities are pain-free."
+      ],
+      "items": [
+        ["Abdominal Bracing", 3, "10 × 5″", 30, ["ανάσκελα, μπρούμυτα πάνω σε μαξιλάρι, στα τέσσερα, στα γόνατα και όρθιος", "lying on back, face-down over a pillow, on all fours, kneeling and standing"]],
+        ["Hamstring Stretch", 3, "30″", 0, ["ανάσκελα με ισχίο και γόνατο στις 90°, τέντωσε ενεργητικά το γόνατο", "lying on back with hip and knee at 90°, actively straighten the knee"]],
+        ["Child's Pose", 3, "30″", 0, ["για τον πλατύ ραχιαίο", "for the lats"]],
+        ["Chest Doorway Stretch", 3, "30″", 0, ["ανάσκελα, χέρια σε θέση 90-90", "lying on back, arms in a 90-90 position"]],
+        ["Hip Flexor Stretch", 3, "30″", 0, ["ανάσκελα ή στο πλάι, χωρίς να κυρτώνει η μέση", "lying on back or side, without arching the lower back"]],
+        ["Quad Stretch", 3, "30″", 0, ["στο πλάι, ουδέτερη μέση", "lying on the side, neutral lower back"]],
+        ["Supine Piriformis Stretch", 3, "30″", 0, ["«σχήμα 4» ανάσκελα", "supine figure-4"]],
+        ["Stationary Bike", 1, "10-20′", 0, ["ελαφριά ένταση", "light intensity"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · +1-4 εβδ.: στατική σταθεροποίηση", "Phase 2 · +1-4 wk: static stabilization"],
+      "criteria": [
+        "Φάση 2 (μετά τις 4-8 εβδ. ξεκούρασης, για 1-4 εβδ.): ακόμη καμία ενεργητική ή παθητική έκταση της μέσης. Σταδιακή μετάβαση σε θέσεις με φόρτιση. Επόμενη φάση όταν: εμφανής βελτίωση της δύναμης των κοιλιακών, πλήρης ανώδυνη κάμψη και πλάγια κάμψη της μέσης, γέφυρα και πλάγια σανίδα 30″ χωρίς πόνο, ουδέτερη μέση κατά τις κινήσεις χεριών και ποδιών.",
+        "Phase 2 (after the 4-8 wk of rest, for 1-4 wk): still no active or passive lower-back extension. Gradual move into weight-bearing positions. Next phase when: clear gain in abdominal strength, full pain-free forward and side bending of the lower back, bridge and side plank held 30″ without pain, neutral spine during arm and leg movements."
+      ],
+      "items": [
+        ["Crunch", 3, "12", 30, null],
+        ["Glute Bridge", 3, "10 × 5″", 30, ["με τα δύο πόδια, ως 30″ κράτημα", "two legs, building to a 30″ hold"]],
+        ["Bird Dog", 3, "10", 30, ["στα τέσσερα, εναλλάξ χέρι ή πόδι", "on all fours, alternating arm or leg"]],
+        ["Clamshell", 3, "15", 30, ["ανά πλευρά", "per side"]],
+        ["Side Plank", 3, "15-30″", 30, ["ανά πλευρά, ως 30″", "per side, building to 30″"]],
+        ["Upright Row", 3, "12", 45, ["καθιστός, ελαφρύ βάρος, με σφιγμένους κοιλιακούς", "seated, light weight, with the abdominals braced"]],
+        ["Abdominal Bracing", 3, "10", 30, ["καθιστός σε μπάλα, εναλλάξ σήκωμα χεριού ή ποδιού", "sitting on a Swiss ball, alternating arm or leg lifts"]],
+        ["Stationary Bike", 1, "15-20′", 0, ["ελαφριά έως μέτρια ένταση", "light to moderate intensity"]],
+        ["Deep Water Running", 1, "15-20′", 0, ["με σωσίβιο", "with a flotation vest"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · ~2-3 μήνες: δυναμική σταθεροποίηση κορμού", "Phase 3 · ~2-3 months: dynamic trunk stabilization"],
+      "criteria": [
+        "Φάση 3 (κατά μέσο όρο 2-3 μήνες από την ημέρα 0, για 2-4 εβδ.): ξεκινά ήπια έκταση της μέσης σε θέσεις χωρίς φόρτιση, χωρίς να μένει παρατεταμένος πόνος. Ασκήσεις άνω άκρων με βάρη επιτρέπονται με ουδέτερη μέση. Αρχή ειδικών ασκήσεων αθλήματος. Επόμενη φάση όταν: καμία αύξηση του πόνου με κινήσεις της μέσης ή με τεχνικές του αθλήματος, σε συνεννόηση με τον γιατρό.",
+        "Phase 3 (on average 2-3 months from day 0, for 2-4 wk): gentle lower-back extension starts in non-weight-bearing positions, without lingering pain. Upper-body weight training is allowed with a neutral spine. Sport-specific drills begin. Next phase when: no rise in pain with lower-back movement or sport skills, in agreement with the doctor."
+      ],
+      "items": [
+        ["Single-leg Glute Bridge", 3, "10", 30, ["ανά πόδι", "per leg"]],
+        ["Lumbar Rotation Stretch", 3, "10", 30, ["ενεργητική στροφή κορμού ανάσκελα με λυγισμένα γόνατα, αργότερα με medicine ball", "active trunk rotation lying with knees bent, later with a medicine ball"]],
+        ["Swiss Ball Leg Curl", 3, "10", 45, null],
+        ["Goblet Squat", 3, "10", 60, ["έμφαση στο λύγισμα από το ισχίο, με τέντωμα χεριών πάνω από το κεφάλι", "focus on the hip hinge, with an overhead reach"]],
+        ["Push-up", 3, "10", 45, null],
+        ["Forward Lunge", 3, "8", 45, ["ανά πόδι· και πλάγια ή διαγώνια", "per leg; also lateral or diagonal"]],
+        ["Lateral Lunge", 3, "8", 45, ["ανά πλευρά", "per side"]],
+        ["Star Excursion Balance", 3, "5", 30, ["ισορροπία ανάλογα με το άθλημα", "sport-specific balance"]],
+        ["Elliptical", 1, "20′", 0, ["μέτρια ένταση (ή ποδήλατο)", "moderate intensity (or bike)"]],
+        ["Swimming", 1, "15-20′", 0, ["τρέξιμο και άλματα σε νερό ως το στήθος", "jogging and jumping in chest-deep water"]]
+      ]
+    },
+    {
+      "week": 12,
+      "title": ["Φάση 4 · +2-6 εβδ.: αθλητική βελτίωση και επιστροφή", "Phase 4 · +2-6 wk: athletic training and return to activity"],
+      "criteria": [
+        "Φάση 4 (για 2-6 εβδ.): έκταση της μέσης μόνο αν τη χρειάζεται το άθλημα. Άλματα σε ένα επίπεδο πρώτα, από δύο πόδια σε δύο, μετά από το ένα πόδι στο άλλο, μετά σε ένα πόδι· τρέξιμο όταν υπάρχει καλός έλεγχος στο ένα πόδι. Ζέσταμα 10-15′ πριν, ξεκούραση κάθε τρίτη ημέρα, επόμενο επίπεδο μόνο χωρίς πόνο ή φόβο. Επιστροφή στο άθλημα όταν: ολοκληρωθεί το πρόγραμμα και οι τεχνικές του αθλήματος (σπριντ, αλλαγές κατεύθυνσης, άλματα, υπερέκταση, στροφές) γίνονται χωρίς πόνο. Μετά συνεχίζεται ατομικό πρόγραμμα πρόληψης· μπορεί να χρειαστεί αποφυγή ορισμένων ασκήσεων όπως ολυμπιακά καθίσματα και άρσεις θανάτου.",
+        "Phase 4 (for 2-6 wk): lower-back extension only if the sport requires it. Jumps in one plane first, two feet to two feet, then one foot to the other, then single-leg hops; running once single-leg control is good. Warm up 10-15′ first, rest every third day, next level only without pain or apprehension. Return to sport when: the program is complete and sport skills (sprints, cutting, jumping, hyperextension, twisting) are pain-free. Then an individual prevention program continues; some lifts such as Olympic squats and deadlifts may need to be avoided."
+      ],
+      "items": [
+        ["Woodchopper", 3, "10", 45, ["με medicine ball, διαγώνιες 1 και 2, ανά πλευρά", "with a medicine ball, diagonals 1 and 2, per side"]],
+        ["Walking Lunge", 3, "10", 60, ["μπροστά, πίσω και πλάγια, με αλτήρες ή medicine ball", "forward, backward and sideways, with dumbbells or a medicine ball"]],
+        ["Reverse Lunge", 3, "10", 60, ["ανά πόδι", "per leg"]],
+        ["TRX Row", 3, "10", 45, ["και άλλες ασκήσεις με ιμάντες ανάρτησης", "and other suspension-strap exercises"]],
+        ["Pogo Hops", 3, "10", 60, ["από δύο πόδια σε δύο, σε ένα επίπεδο", "two feet to two feet, one plane"]],
+        ["Lateral Bound", 3, "8", 60, ["από το ένα πόδι στο άλλο, όταν τα διπλά άλματα γίνονται χωρίς πόνο", "one foot to the other, once two-foot jumps are pain-free"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["όταν υπάρχει καλός έλεγχος στο ένα πόδι και ανοχή στα άλματα", "once single-leg control is good and bounding is tolerated"]],
+        ["Stationary Bike", 1, "15-20′", 0, ["διαλειμματικά μέτριας-υψηλής έντασης· και ως ζέσταμα 10-15′", "moderate-high intensity intervals; also as a 10-15′ warm-up"]]
+      ]
+    }
+  ]
+}

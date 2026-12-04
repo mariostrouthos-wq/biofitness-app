@@ -1,0 +1,85 @@
+{
+  "key": "rehab-unm-latarjet",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Latarjet Procedure: Post-operative Rehab Protocol",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από επέμβαση Latarjet (UNM)", "Rehab after the Latarjet procedure (UNM)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από επέμβαση Latarjet για πρόσθια αστάθεια ώμου. Προστατεύουμε τον πρόσθιο θύλακο: περιορισμένη έξω στροφή, ανάρτηση ως τις 6-7 εβδομάδες και αποφυγή φορτίων μπροστά στον ώμο (κάμψεις, ανοίγματα στήθους). Η πρόοδος βασίζεται σε κριτήρια εύρους και δύναμης, με ρίψεις ή αθλήματα πάνω από το κεφάλι όχι πριν από 4 μήνες.",
+    "4-phase protocol after the Latarjet procedure for anterior shoulder instability. The anterior capsule is protected: limited external rotation, a sling until weeks 6-7 and no loads in front of the shoulder (push-ups, chest flys). Progress is based on range and strength criteria, with no throwing or overhead sport before 4 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-3: άμεση μετεγχειρητική", "Phase 1 · wk 1-3: immediate post-op"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-3): ανάρτηση συνέχεια, βγαίνει μόνο για μπάνιο με το χέρι στο πλάι· στον ύπνο πετσέτα κάτω από τον αγκώνα για να μην πηγαίνει ο ώμος σε έκταση. Όχι ενεργητική κίνηση του ώμου, όχι σήκωμα βάρους, όχι διάταση έξω στροφής πέρα από το πρώτο αίσθημα τέρματος. Παθητικό εύρος από φυσικοθεραπευτή: κάμψη και απαγωγή όσο ανέχεται, έσω στροφή ως 45° (σε 30° απαγωγή), έξω στροφή 0-25°. Επόμενη φάση όταν: παθητική ανύψωση 100°, παθητική έξω στροφή 30° σε 20° απαγωγής, ελάχιστος ή καθόλου πόνος.",
+        "Phase 1 (wk 1-3): sling at all times, off only to shower with the arm at the side; sleep with a towel under the elbow to keep the shoulder out of extension. No active shoulder motion, no lifting, no external rotation stretch past the first end feel. Therapist-led passive range: flexion and abduction as tolerated, internal rotation to 45° (at 30° abduction), external rotation 0-25°. Next phase when: passive elevation 100°, passive external rotation 30° at 20° abduction, little or no pain."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["και καρπός, χέρι", "plus wrist and hand"]],
+        ["Wrist Mobility", 2, "10", 30, null],
+        ["Hand Grip Squeeze", 3, "15", 30, ["σφίξιμο μπάλας", "ball squeezes"]],
+        ["Scapular Retraction", 3, "10", 30, ["ασκήσεις «ρολογιού» ωμοπλάτης και ισομετρικές", "scapular clock and isometrics"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 4-9: ενδιάμεση", "Phase 2 · wk 4-9: intermediate"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-9): απογαλακτισμός από την ανάρτηση στις 6-7 εβδ. Όχι ενεργητική κίνηση μέχρι να είναι επαρκές το παθητικό εύρος με καλή μηχανική. Όχι σήκωμα βάρους, όχι υπερβολική διάταση έξω στροφής, όχι φόρτιση μπροστά στον ώμο (κάμψεις, ανοίγματα στήθους), όχι θέση «άδειο κουτί». Εβδ. 4: έξω στροφή 0-45°, έσω στροφή 45°. Εβδ. 6: ενεργητικό εύρος με καλή μηχανική ως 90-110°, αντοχή με 30-50 επαναλήψεις και 0,5-1,5 κιλό· όχι βαριά βάρη ή πλειομετρικά. Επόμενη φάση όταν: παθητική ανύψωση ≥155° και ενεργητική 145°, έξω στροφή έως 8-10° από την άλλη πλευρά σε 20° απαγωγής και ≥75° στις 90°, καλός έλεγχος ωμοπλάτης.",
+        "Phase 2 (wk 4-9): wean off the sling at 6-7 wk. No active motion until passive range is adequate with good mechanics. No lifting, no excessive external rotation stretching, no loads in front of the shoulder (push-ups, chest flys), no empty-can position. Wk 4: external rotation 0-45°, internal rotation 45°. Wk 6: active range with good mechanics up to 90-110°, endurance with 30-50 reps and 1-3 lb; no heavy lifting or plyometrics. Next phase when: passive elevation ≥155° and active 145°, external rotation within 8-10° of the other side at 20° abduction and ≥75° at 90°, good scapular control."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["παθητικό/υποβοηθούμενο όσο ανέχεται", "passive/assisted as tolerated"]],
+        ["Cane External Rotation", 3, "10", 30, ["εβδ. 4: 0-45°· χωρίς δύναμη", "wk 4: 0-45°; no forcing"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, ["οπίσθιος θύλακος αν χρειάζεται", "posterior capsule if needed"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["από 6η εβδ., σε διάφορες γωνίες", "from wk 6, at various angles"]],
+        ["Full Can Raise", 3, "30", 30, ["από 6η εβδ., ως 90°, 0,5-1,5 κιλό", "from wk 6, to 90°, 1-3 lb"]],
+        ["External Rotation (band)", 3, "30", 30, ["από 6η εβδ., 0° απαγωγής", "from wk 6, 0° abduction"]],
+        ["Internal Rotation (band)", 3, "30", 30, ["από 6η εβδ., 0° απαγωγής", "from wk 6, 0° abduction"]],
+        ["Side-lying External Rotation", 3, "30", 30, ["ρολό πετσέτας", "towel roll"]],
+        ["Y-T-W Raise", 3, "15", 30, ["μπρούμυτα στις 30°, 45° και 90° απαγωγής, ουδέτερο χέρι", "prone at 30°, 45° and 90° abduction, neutral arm"]]
+      ]
+    },
+    {
+      "week": 10,
+      "title": ["Φάση 3 · εβδ. 10-15: δύναμη και αντοχή", "Phase 3 · wk 10-15: strength and endurance"],
+      "criteria": [
+        "Φάση 3 (εβδ. 10-15): όχι επιθετικές ασκήσεις πάνω από το κεφάλι που φορτίζουν τον πρόσθιο θύλακο, όχι αθλήματα επαφής. Ενδυνάμωση σε ένα επίπεδο μόνο όταν εύρος και δύναμη σε αυτό είναι σχεδόν πλήρη. Επιστροφή σε δραστηριότητες ως το ύψος του στήθους. Επόμενη φάση όταν: φυσιολογικό παθητικό εύρος ανύψωσης και έξω στροφής σε όλες τις γωνίες, φυσιολογική ενεργητική ανύψωση, καλή απόδοση στροφικού και ωμοπλάτης.",
+        "Phase 3 (wk 10-15): no aggressive overhead work that loads the anterior capsule, no contact sport. Strengthen in a plane only when range and strength in it are nearly full. Return to chest-level activities. Next phase when: normal passive elevation and external rotation at all angles, normal active elevation, good rotator cuff and scapular performance."
+      ],
+      "items": [
+        ["Dumbbell Curl", 3, "12", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Push-up Plus", 3, "10", 30, ["υποπλάτιος", "subscapularis"]],
+        ["PNF Diagonal (band)", 3, "12", 30, ["διαγώνια χιαστί", "cross-body diagonals"]],
+        ["Standing Band Punch", 3, "12", 30, null],
+        ["Internal Rotation (band)", 3, "12", 30, ["σε 0°, 45° και 90° απαγωγής", "at 0°, 45° and 90° abduction"]],
+        ["Cable Crossover", 3, "12", 30, ["σταδιακά για θωρακικούς, χωρίς έντονη πίεση στον πρόσθιο θύλακο", "gradual pec work, avoiding anterior capsule stress"]],
+        ["External Rotation (band)", 3, "12", 30, null]
+      ]
+    },
+    {
+      "week": 16,
+      "title": ["Φάση 4 · εβδ. 16-20: πάνω από το κεφάλι και επιστροφή", "Phase 4 · wk 16-20: overhead and return"],
+      "criteria": [
+        "Φάση 4 (εβδ. 16-20): αποφεύγουμε dips, πιέσεις πάγκου με φαρδιά λαβή, πιέσεις ώμων και έλξεις πίσω από το κεφάλι· στα βάρη οι αγκώνες μένουν στο οπτικό πεδίο. Κάμψεις χωρίς ο αγκώνας να ξεπερνά τις 90°. Όχι ρίψεις ή αθλήματα πάνω από το κεφάλι πριν από 4 μήνες ή έγκριση γιατρού. Διατάσεις και ενδυνάμωση ώμου τουλάχιστον 4 φορές την εβδομάδα· πλειομετρικά και σταδιακό πρόγραμμα αθλήματος με έγκριση φυσικοθεραπευτή και γιατρού.",
+        "Phase 4 (wk 16-20): avoid dips, wide-grip bench press, military press and behind-the-neck pulldowns; keep the elbows in view when lifting. Push-ups without the elbow bending past 90°. No throwing or overhead sport before 4 months or the doctor's approval. Shoulder stretching and strengthening at least 4 times a week; plyometrics and interval sport programs with physio and doctor approval."
+      ],
+      "items": [
+        ["Push-up", 3, "10", 45, ["αγκώνες όχι πέρα από 90°", "elbows no deeper than 90°"]],
+        ["Lat Pulldown", 3, "10", 60, ["μπροστά, όχι πίσω από το κεφάλι", "to the front, never behind the head"]],
+        ["Lateral Raise", 3, "12", 30, ["δελτοειδής", "deltoid"]],
+        ["Dumbbell Bench Press", 3, "10", 60, ["στενή λαβή, όχι φαρδιά", "narrow grip, not wide"]],
+        ["Full Can Raise", 3, "12", 30, ["πάνω από 90° αν εύρος και δύναμη είναι καλά", "above 90° if range and strength are good"]],
+        ["Plyo Ball Wall Dribble", 3, "30″", 45, ["με έγκριση", "with clearance"]],
+        ["Interval Throwing Program", 1, ["κατά το πρόγραμμα", "per program"], 0, ["όχι πριν από 4 μήνες ή έγκριση γιατρού", "not before 4 months or doctor's clearance"]]
+      ]
+    }
+  ]
+}

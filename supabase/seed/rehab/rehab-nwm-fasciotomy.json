@@ -1,0 +1,426 @@
+{
+  "key": "rehab-nwm-fasciotomy",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Fasciotomy Rehabilitation Protocol",
+  "revised": "8/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-fascicotomy.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από φασιοτομία (Northwestern Medicine)",
+    "Rehab after fasciotomy (Northwestern Medicine)"
+  ],
+  "condition": "Κνήμη",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 5 σταδίων μετά από φασιοτομία, από την ενότητα γόνατος των πρωτοκόλλων του Northwestern. Επιτρέπεται πλήρες παθητικό εύρος και φόρτιση όσο αντέχει από την αρχή, χωρίς νάρθηκα, με επιστροφή στο τρέξιμο από την 10η εβδομάδα και στο άθλημα από την 12η. Το πρωτόκολλο προχωρά με βάση τον χρόνο και την ανοχή, χωρίς αντικειμενικά κριτήρια δύναμης ή εύρους, και δεν δίνει σετ και επαναλήψεις, άρα αυτά είναι ενδεικτικά.",
+    "5-stage protocol after a fasciotomy, from the knee section of the Northwestern protocols. Full passive range and weight bearing as tolerated are allowed from the start, with no brace, return to running from week 10 and to sport from week 12. The protocol advances by time and tolerance rather than objective strength or range criteria, and gives no sets or reps, so those are typical values."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Στάδιο 1 · εβδ. 0-1: εύρος και ισομετρικές",
+        "Stage 1 · wk 0-1: range and isometrics"
+      ],
+      "criteria": [
+        "Στάδιο 1 (εβδ. 0-1): πλήρες παθητικό εύρος, φόρτιση όσο αντέχει. Μέσα για το πρήξιμο όπως χρειάζεται. Τα ράμματα αφαιρούνται στις 7-14 ημέρες.",
+        "Stage 1 (wk 0-1): full passive range, weight bearing as tolerated. Modalities for swelling as needed. Sutures are removed at 7-14 days."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "για κάμψη",
+            "for flexion"
+          ]
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "για πλήρη έκταση",
+            "for full extension"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "2′",
+          0,
+          null
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μόνο αν το γόνατο μένει τεντωμένο",
+            "only if the knee stays straight"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Στάδιο 2 · εβδ. 1-6: ποδήλατο και ενδυνάμωση VMO",
+        "Stage 2 · wk 1-6: bike and VMO strengthening"
+      ],
+      "criteria": [
+        "Στάδιο 2 (εβδ. 1-6): συνεχίζουν όλα του σταδίου 1. Προστίθενται άνοδοι στις μύτες, ποδήλατο με σταδιακή αύξηση αντίστασης και ενδυνάμωση του έσω πλατέος (VMO).",
+        "Stage 2 (wk 1-6): continue everything from stage 1. Add toe/heel raises, bike with gradually increasing resistance and VMO strengthening."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "για κάμψη",
+            "for flexion"
+          ]
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "για πλήρη έκταση",
+            "for full extension"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μόνο αν το γόνατο μένει τεντωμένο",
+            "only if the knee stays straight"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και στις φτέρνες",
+            "toe raises and heel raises"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "σταδιακή αύξηση της αντίστασης",
+            "gradually increasing resistance"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "έμφαση στον έσω πλατύ (VMO)",
+            "focus on the VMO"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Στάδιο 3 · εβδ. 6-10: βάδισμα, καθίσματα και κολύμπι",
+        "Stage 3 · wk 6-10: walking, squats and swimming"
+      ],
+      "criteria": [
+        "Στάδιο 3 (εβδ. 6-10): βάδισμα σε ανηφόρα, κάμψεις στο τελευταίο τρίτο του εύρους, καθίσματα με τα δύο πόδια και κολύμπι με βατραχοπέδιλα.",
+        "Stage 3 (wk 6-10): incline walking, knee bends in the last third of the range, double-leg knee bends and swimming with fins."
+      ],
+      "items": [
+        [
+          "Incline Treadmill Walk",
+          1,
+          "10-20′",
+          0,
+          [
+            "κλίση 7%",
+            "7% incline"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "10",
+          30,
+          [
+            "μόνο στο τελευταίο τρίτο του εύρους",
+            "last third of the range only"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο πόδια",
+            "double-leg knee bends"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          [
+            "με βατραχοπέδιλα",
+            "with fins"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "έμφαση στον έσω πλατύ (VMO)",
+            "focus on the VMO"
+          ]
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και στις φτέρνες",
+            "toe raises and heel raises"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Στάδιο 4 · εβδ. 10-12: ένα πόδι και επιστροφή στο τρέξιμο",
+        "Stage 4 · wk 10-12: single leg and return to running"
+      ],
+      "criteria": [
+        "Στάδιο 4 (εβδ. 10-12): καθίσματα στο ένα πόδι, κωπηλατική, ποδήλατο έξω, κάμψεις γονάτου χωρίς υπερέκταση. Τρέξιμο σταδιακά: ελλειπτικό, μετά διάδρομος, μετά έξω.",
+        "Stage 4 (wk 10-12): single-leg knee bends, rowing, outdoor cycling, leg curls without hyperextension. Running in steps: elliptical, then treadmill, then outdoors."
+      ],
+      "items": [
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή ποδήλατο σε εξωτερικό χώρο",
+            "or outdoor cycling"
+          ]
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "10",
+          45,
+          [
+            "χωρίς υπερέκταση του γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "10-15′",
+          0,
+          [
+            "1ο βήμα της επιστροφής στο τρέξιμο",
+            "step 1 of the return-to-run program"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτα στον διάδρομο, μετά τρέξιμο έξω",
+            "treadmill first, then outdoor running"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο πόδια",
+            "double-leg knee bends"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Στάδιο 5 · από εβδ. 12: άθλημα και ευκινησία",
+        "Stage 5 · from wk 12: sport and agility"
+      ],
+      "criteria": [
+        "Στάδιο 5 (από την 12η εβδ.): προπόνηση ειδική για το άθλημα με σταδιακή επιστροφή στην ευκινησία.",
+        "Stage 5 (from wk 12): sport-specific training with a gradual return to agility."
+      ],
+      "items": [
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          60,
+          [
+            "σταδιακή επιστροφή στην ευκινησία",
+            "gradual return to agility"
+          ]
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "ασκήσεις ειδικές για το άθλημα",
+            "sport-specific drills"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτα στον διάδρομο, μετά τρέξιμο έξω",
+            "treadmill first, then outdoor running"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "10",
+          45,
+          [
+            "χωρίς υπερέκταση του γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ]
+      ]
+    }
+  ]
+}

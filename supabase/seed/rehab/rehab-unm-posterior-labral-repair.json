@@ -1,0 +1,149 @@
+{
+  "key": "rehab-unm-posterior-labral-repair",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Posterior Labral Repair Rehabilitation (Arthroscopic or Open)",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή οπίσθιου επιχείλιου χόνδρου ώμου (UNM)", "Rehab after posterior labral repair of the shoulder (UNM)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρωτόκολλο κατά χρονικά διαστήματα μετά από αρθροσκοπική ή ανοιχτή συρραφή του οπίσθιου επιχείλιου χόνδρου, από την πρώτη μέρα ως την επιστροφή στο άθλημα. Ανάρτηση 6 εβδομάδες και έσω στροφή περιορισμένη στις 45° ως τη 12η εβδομάδα· οι περισσότεροι ξεκινούν φυσικοθεραπεία στις 6 εβδομάδες. Οι ρίπτες περνούν ισοκινητικό τεστ πριν από το πρόγραμμα ρίψεων και η επιστροφή σε αθλήματα επαφής γίνεται όχι νωρίτερα από 5 μήνες.",
+    "Time-based protocol after arthroscopic or open posterior labral repair, from day one to return to sport. Sling for 6 weeks and internal rotation limited to 45° until week 12; most patients start therapy at 6 weeks. Throwers must pass an isokinetic test before the throwing program, and contact sports resume no earlier than 5 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Εβδ. 0-2: ακινητοποίηση", "Wk 0-2: immobilization"],
+      "criteria": [
+        "Εβδ. 0-2: ανάρτηση ή νάρθηκας συνέχεια· βγαίνει μόνο 3 φορές τη μέρα για τις ασκήσεις χεριού, καρπού, αγκώνα και τις αιωρήσεις. Ξεκινά την επόμενη μέρα του χειρουργείου.",
+        "Wk 0-2: sling or immobilizer at all times; off only 3 times a day for hand, wrist and elbow exercises and pendulums. Starts the day after surgery."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "10", 30, ["3 φορές τη μέρα, όπως στις οδηγίες εξιτηρίου", "3 times a day, per the discharge sheet"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["πλήρες λύγισμα-τέντωμα δαχτύλων, καρπού και αγκώνα", "full bend and straighten of fingers, wrist and elbow"]],
+        ["Wrist Mobility", 2, "10", 30, null],
+        ["Hand Grip Squeeze", 3, "15", 30, ["με μπαλάκι αφρού", "with a foam ball"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Εβδ. 2-4: προστατευμένο παθητικό εύρος", "Wk 2-4: protected passive range"],
+      "criteria": [
+        "Εβδ. 2-4: ανάρτηση τη μέρα· τη νύχτα μπορεί να βγει, με περιορισμένη έσω στροφή. Εκτός ανάρτησης το χέρι μένει μπροστά, όχι πίσω από την πλάτη, όχι τροχαλίες χωρίς επίβλεψη. Παθητικό εύρος με επίβλεψη: κάμψη 60°, έκταση ως ουδέτερη, απαγωγή 90°, έξω στροφή 45° με το χέρι στο πλάι, έσω στροφή μόνο ως ουδέτερη.",
+        "Wk 2-4: sling during the day; may come off at night with limited internal rotation. Out of the sling the arm stays in front, no reaching behind the back, no pulleys without supervision. Supervised passive range: flexion 60°, extension to neutral, abduction 90°, external rotation 45° at the side, internal rotation to neutral only."
+      ],
+      "items": [
+        ["Shoulder Isometrics (IR/ER)", 3, "10 × 5″", 30, ["υπομέγιστες, μέσα στον νάρθηκα", "submaximal, in the immobilizer"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 3, "10 × 5″", 30, ["υπομέγιστες, και προσαγωγή", "submaximal, plus adduction"]],
+        ["Chin Tuck", 2, "10", 30, ["για το εύρος του αυχένα", "for neck range"]],
+        ["Dumbbell Shrug", 3, "10", 30, ["ανύψωση ωμοπλάτης", "scapular elevation"]],
+        ["Scapular Retraction", 3, "10", 30, ["με χειροκίνητη αντίσταση· και κατάσπαση, προσαγωγή, απαγωγή ωμοπλάτης", "with manual resistance; also depression and protraction"]],
+        ["Hand Grip Squeeze", 3, "15", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Εβδ. 6: τέλος ανάρτησης, έναρξη φυσικοθεραπείας", "Wk 6: sling off, therapy starts"],
+      "criteria": [
+        "Εβδ. 6: η ανάρτηση σταματά. Παθητικό εύρος με τροχαλία ή ραβδί: κάμψη 90°, απαγωγή πάνω από το κεφάλι όσο ανέχεται, έκταση 30°, έξω στροφή 45° και έσω στροφή 30° στο πλάι και στις 90° απαγωγής. Η έξω στροφή προχωρά προς πλήρη.",
+        "Wk 6: sling discontinued. Passive range with pulley or wand: flexion 90°, abduction overhead as tolerated, extension 30°, external rotation 45° and internal rotation 30° at the side and at 90° abduction. External rotation advances to full."
+      ],
+      "items": [
+        ["Overhead Pulley", 3, "10", 30, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["όρθια ή ανάσκελα, υποβοηθούμενη", "standing or supine, assisted"]],
+        ["Cane External Rotation", 3, "10", 30, ["προς πλήρη έξω στροφή", "toward full external rotation"]],
+        ["Wall Climb", 2, "10", 30, ["σε κάμψη και σε απαγωγή", "in flexion and in abduction"]],
+        ["External Rotation (band)", 3, "12", 30, ["ελαφρύ λάστιχο, αγκώνας στο πλάι", "light band, elbow at the side"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Εβδ. 6-8: ισοτονική ενδυνάμωση", "Wk 6-8: isotonic strengthening"],
+      "criteria": [
+        "Εβδ. 6-8: έσω στροφή ως 45° (στο πλάι και στις 90° απαγωγής) μέχρι τη 12η εβδ. Το υπόλοιπο εύρος προχωρά σε πλήρες. Στόχος αναλογία κίνησης βραχιονίου-ωμοπλάτης 2:1. Στροφικό πέταλο ως 1,5-2 κιλά (6-8 lb).",
+        "Wk 6-8: internal rotation up to 45° (at the side and at 90° abduction) until week 12. The rest of the range advances to full. Aim for a 2:1 glenohumeral to scapular ratio. Rotator cuff up to 6-8 lb."
+      ],
+      "items": [
+        ["Upper Body Ergometer", 1, "10′", 0, null],
+        ["Wall Push-up", 3, "10", 30, null],
+        ["Full Can Raise", 3, "12", 30, ["με αντίχειρα προς τα κάτω στο πρωτότυπο· και κάμψη, έκταση, απαγωγή, ως 6-8 lb", "thumb down in the source; also flexion, extension, abduction, up to 6-8 lb"]],
+        ["External Rotation (band)", 3, "12", 30, ["μαξιλάρι κάτω από το χέρι (~25° απαγωγή)", "pillow under the arm (~25° abduction)"]],
+        ["Internal Rotation (band)", 3, "12", 30, ["μαξιλάρι κάτω από το χέρι", "pillow under the arm"]],
+        ["Seated Press-up", 3, "10", 30, ["με μπλοκ για περισσότερο εύρος", "hand blocks for more range"]],
+        ["One-arm Dumbbell Row", 3, "12", 30, ["ή καθιστή κωπηλασία με λάστιχο", "or seated band row"]],
+        ["Supine Serratus Punch", 3, "12", 30, ["με αλτήρα ή χειροκίνητη αντίσταση", "dumbbell or manual resistance"]],
+        ["PNF Diagonal (band)", 3, "10", 30, ["D1 και D2, όχι πάνω από 1,5 κιλό (3 lb)", "D1 and D2, no more than 3 lb"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Εβδ. 8-10: μπρούμυτα και νευρομυϊκός έλεγχος", "Wk 8-10: prone work and neuromuscular control"],
+      "criteria": [
+        "Εβδ. 8-10: συνεχίζεται το όριο 45° στην έσω στροφή ως τη 12η εβδ. Ενδυνάμωση ωμοπλάτης και στροφικού όρθια μέχρι να γίνει πλήρες το εύρος. Ισοκινητικά στο μπλοκ 60° (180 έως 60°/δευτ., 8-10 επαναλήψεις ανά ταχύτητα), αν υπάρχει εξοπλισμός.",
+        "Wk 8-10: the 45° internal rotation limit stays until week 12. Standing scapular and rotator cuff strengthening until range is full. Isokinetics in the 60° block (180 to 60°/sec, 8-10 reps per speed) if available."
+      ],
+      "items": [
+        ["Y-T-W Raise", 3, "10", 30, ["μπρούμυτα scaption και οριζόντια απαγωγή, αντίχειρας πάνω και κάτω", "prone scaption and horizontal abduction, thumb up and down"]],
+        ["Band Shoulder Extension", 3, "12", 30, ["στο πρωτότυπο μπρούμυτα με αλτήρα", "prone with a dumbbell in the source"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["ανάσκελα στις 90° κάμψης και απαγωγής, με χειροκίνητη αντίσταση· και body blade", "supine at 90° flexion and abduction with manual resistance; also body blade"]],
+        ["Full Can Raise", 3, "12", 30, null],
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Dumbbell Shrug", 3, "12", 30, null],
+        ["PNF Diagonal (band)", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Εβδ. 10-12: βαρύτερο στροφικό", "Wk 10-12: heavier rotator cuff work"],
+      "criteria": [
+        "Εβδ. 10-12: έσω στροφή ως 45° μέχρι τη 12η εβδ.· στις 12 εβδ. προχωρά σε πλήρη στις 90° απαγωγής, και η έξω στροφή σε πλήρη αν δεν είναι ήδη. Στροφικό πέταλο ως 3,5-4,5 κιλά (8-10 lb) προς όλες τις κατευθύνσεις. Ισοκινητικά ως 15 επαναλήψεις ανά ταχύτητα.",
+        "Wk 10-12: internal rotation up to 45° until week 12; at 12 weeks it advances to full at 90° abduction, and external rotation to full if not already. Rotator cuff up to 8-10 lb in all directions. Isokinetics up to 15 reps per speed."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["ως 8-10 lb", "up to 8-10 lb"]],
+        ["Internal Rotation (band)", 3, "15", 30, null],
+        ["Full Can Raise", 3, "15", 30, null],
+        ["PNF Diagonal (band)", 3, "10", 30, ["D1 και D2 με χειροκίνητη αντίσταση", "D1 and D2 with manual resistance"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["όρθια, με μπάλα στον τοίχο στις 90° κάμψης και απαγωγής", "standing, ball on the wall at 90° flexion and abduction"]],
+        ["Y-T-W Raise", 3, "12", 30, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Εβδ. 12-16: μηχανήματα και ελεύθερα βάρη", "Wk 12-16: machines and free weights"],
+      "criteria": [
+        "Εβδ. 12-14: στροφικό με έκκεντρη χειροκίνητη αντίσταση, ισοκινητικά σε πλήρες εύρος, κλασική προπόνηση με μηχανήματα και μετά ελεύθερα βάρη όσο ανέχεται. Εβδ. 14-16 (μόνο ρίπτες): ελαφριές ρίψεις μπαλακιού τένις στο 60% της ταχύτητας, ως 6-9 μέτρα, με δουλειά σε όλες τις φάσεις της ρίψης· ισοκινητικά υψηλής ταχύτητας (240-360°/δευτ.).",
+        "Wk 12-14: rotator cuff with eccentric manual resistance, isokinetics through full range, standard machine training then free weights as tolerated. Wk 14-16 (throwers only): light tennis ball tossing at 60% velocity, 20-30 ft max, working all throwing phases; high-speed isokinetics (240-360°/sec)."
+      ],
+      "items": [
+        ["Machine Row", 3, "12", 60, null],
+        ["Chest Press Machine", 3, "12", 60, null],
+        ["Lat Pulldown", 3, "12", 60, null],
+        ["Machine Shoulder Press", 3, "12", 60, ["όσο ανέχεται, μετά ελεύθερα βάρη", "as tolerated, then free weights"]],
+        ["External Rotation (band)", 3, "12", 30, ["έκκεντρη έμφαση", "eccentric focus"]],
+        ["PNF Diagonal (band)", 3, "10", 30, null],
+        ["Shadow Throwing", 2, "10", 30, ["μόνο ρίπτες, από 14η εβδ.: μηχανική ρίψης", "throwers only, from wk 14: throwing mechanics"]],
+        ["Interval Throwing Program", 1, ["ελαφριές ρίψεις 6-9 μ.", "light tosses 20-30 ft"], 0, ["μόνο ρίπτες, από 14η εβδ., μπαλάκι τένις στο 60%", "throwers only, from wk 14, tennis ball at 60%"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Εβδ. 16-24: τεστ δύναμης και επιστροφή", "Wk 16-24: strength test and return"],
+      "criteria": [
+        "Εβδ. 16-24: ισοκινητικό τεστ για τους ρίπτες (στόχοι: λόγος έξω/έσω στροφής 70%, έξω στροφή 98% και έσω στροφή 105% του άλλου χεριού, ροπή/σωματικό βάρος 18% και 28%)· το πρόγραμμα ρίψεων ξεκινά μόνο αν περάσει, με νέο τεστ κάθε μήνα ως τότε. Επιστροφή όταν: περνά το τεστ δύναμης, ολοκληρώνει το πρόγραμμα ρίψεων, δεν πονά, έχει έγκριση χειρουργού και, για αθλήματα επαφής, έχουν περάσει τουλάχιστον 5 μήνες.",
+        "Wk 16-24: isokinetic test for throwers (targets: ER/IR ratio 70%, ER 98% and IR 105% of the other side, peak torque/body weight 18% and 28%); the throwing program starts only once passed, retesting monthly until then. Return when: passes the strength test, completes the throwing program, no pain, surgeon approval and, for contact sports, at least 5 months post-op."
+      ],
+      "items": [
+        ["Interval Throwing Program", 1, ["κατά το πρόγραμμα", "per program"], 0, ["μόνο αφού περάσει το ισοκινητικό τεστ", "only after passing the isokinetic test"]],
+        ["External Rotation (band)", 3, "15", 30, ["συντήρηση", "maintenance"]],
+        ["Internal Rotation (band)", 3, "15", 30, null],
+        ["Y-T-W Raise", 3, "12", 30, null],
+        ["Machine Row", 3, "12", 60, null],
+        ["Push-up Plus", 3, "10", 30, null]
+      ]
+    }
+  ]
+}

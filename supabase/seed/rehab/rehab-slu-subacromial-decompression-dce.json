@@ -1,0 +1,255 @@
+{
+  "key": "rehab-slu-subacromial-decompression-dce",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Subacromial Decompression / Partial Thickness Rotator Cuff Tear Debridement / Distal Clavicle Excision Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/shoulder-subacromial-decompression-and-distal-clavicle-excision.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από υπακρωμιακή αποσυμπίεση και εκτομή άκρου κλείδας (SLU)",
+    "Rehab after subacromial decompression and distal clavicle excision (SLU)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Πρωτόκολλο 3 φάσεων μετά από υπακρωμιακή αποσυμπίεση, καθαρισμό μερικής ρήξης στροφικού ή εκτομή του άκρου της κλείδας. Ο νάρθηκας είναι μόνο για άνεση από την 1η μέρα και η κίνηση ξεκινά αμέσως χωρίς όρια· το εύρος πρέπει να είναι πλήρες ως τις 6 εβδομάδες. Η σταδιακή επιστροφή σε άθλημα ξεκινά από τη 6η εβδομάδα ως τους 3 μήνες.",
+    "3-phase protocol after subacromial decompression, partial rotator cuff debridement or distal clavicle excision. The sling is for comfort only from day 1 and motion starts at once without limits; range should be full by 6 weeks. Gradual return to sport starts from week 6 up to 3 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · 0-3 εβδ.: εύρος κίνησης και ισομετρικές",
+        "Phase 1 · 0-3 wk: range of motion and isometrics"
+      ],
+      "criteria": [
+        "Φάση 1 (0-3 εβδ.): ο νάρθηκας μπορεί να σταματήσει από την 1η μετεγχειρητική μέρα (μόνο για άνεση και ύπνο). Αυχένας, αγκώνας, καρπός, χέρι και εκκρεμείς 5 φορές τη μέρα. Παθητικό και υποβοηθούμενο εύρος ώμου χωρίς όρια, ασκήσεις ωμοπλάτης, ισομετρικές σε όλα τα επίπεδα. Πάγος 30′ 3-5 φορές τη μέρα. Επόμενη φάση: στις 3 εβδ.",
+        "Phase 1 (0-3 wk): the sling can stop from post-op day 1 (comfort and sleep only). Neck, elbow, wrist, hand and pendulums 5 times a day. Passive and assisted shoulder range without limits, shoulder blade work, isometrics in all planes. Ice 30′ 3-5 times a day. Next phase: at 3 wk."
+      ],
+      "items": [
+        [
+          "Pendulum Swing",
+          5,
+          "1′",
+          0,
+          [
+            "5 φορές τη μέρα",
+            "5 times a day"
+          ]
+        ],
+        [
+          "Cane Shoulder Flexion",
+          3,
+          "10",
+          30,
+          [
+            "χωρίς όρια",
+            "no limits"
+          ]
+        ],
+        [
+          "Cane External Rotation",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Overhead Pulley",
+          2,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Shoulder Isometrics (flexion/extension/abduction)",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          15,
+          [
+            "μαζί με καρπό και χέρι",
+            "along with wrist and hand"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 4,
+      "title": [
+        "Φάση 2 · 3-6 εβδ.: ενδυνάμωση στροφικού και ωμοπλάτης",
+        "Phase 2 · 3-6 wk: rotator cuff and shoulder blade strength"
+      ],
+      "criteria": [
+        "Φάση 2 (3-6 εβδ.): συνεχίζονται οι ασκήσεις της φάσης 1. Στροφικό και ωμοπλάτη με αλτήρες και λάστιχα, πολλές επαναλήψεις και μικρό βάρος, μόλις το ενεργητικό εύρος γίνει πλήρες. Επόμενη φάση όταν: πλήρες εύρος (στόχος ως τις 6 εβδ.).",
+        "Phase 2 (3-6 wk): continue phase 1 exercises. Rotator cuff and shoulder blade work with dumbbells and bands, high reps and low weight, once active range is full. Next phase when: full range (goal by 6 wk)."
+      ],
+      "items": [
+        [
+          "External Rotation (band)",
+          3,
+          "20",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "20",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Full Can Raise",
+          3,
+          "15",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Supine Serratus Punch",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Y-T-W Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Sleeper Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "αν υπάρχει δυσκαμψία πίσω",
+            "if the back of the shoulder is tight"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 3 · 6 εβδ.-3 μήνες: προχωρημένη ενδυνάμωση και επιστροφή",
+        "Phase 3 · 6 wk-3 months: advanced strength and return"
+      ],
+      "criteria": [
+        "Φάση 3 (6 εβδ. - 3 μήνες): πρόγραμμα στο σπίτι 3-5 φορές/εβδ. Προχωρημένη ενδυνάμωση ώμου, στροφικού και ωμοπλάτης, λειτουργική προπόνηση (κολύμβηση, τένις, ρίψεις) και σταδιακή επιστροφή. Πλήρης επιστροφή με έγκριση γιατρού όταν: πλήρες λειτουργικό εύρος, χωρίς πόνο ή ευαισθησία, ικανοποιητική δύναμη και κλινική εξέταση.",
+        "Phase 3 (6 wk - 3 months): home program 3-5 times a week. Advanced shoulder girdle, rotator cuff and shoulder blade strengthening, functional training (swimming, tennis, throwing) and gradual return. Full return with the doctor's approval when: full functional range, no pain or tenderness, satisfactory strength and clinical exam."
+      ],
+      "items": [
+        [
+          "Seated Dumbbell Shoulder Press",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "One-arm Dumbbell Row",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Lateral Raise",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Face Pull",
+          3,
+          "15",
+          45,
+          null
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          null
+        ],
+        [
+          "Interval Throwing Program",
+          1,
+          "—",
+          0,
+          [
+            "για αθλητές ρίψεων",
+            "for throwers"
+          ]
+        ]
+      ]
+    }
+  ]
+}

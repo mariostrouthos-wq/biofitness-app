@@ -1,0 +1,676 @@
+{
+  "key": "rehab-mgb-total-ankle-arthroplasty",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Guidelines for Total Ankle Arthroplasty",
+  "revised": "1/2023",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-total-ankle-arthroplasty.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από ολική αρθροπλαστική ποδοκνημικής",
+    "Rehab after total ankle replacement"
+  ],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 7 φάσεων μετά από ολική αντικατάσταση της ποδοκνημικής λόγω αρθρίτιδας. Πόνος και πρήξιμο μπορεί να κρατήσουν 6-12 μήνες, γι' αυτό η ανύψωση του ποδιού είναι βασική, ενώ το εύρος κίνησης συνήθως βελτιώνεται λίγο. Αν έγινε και μεταφορά τένοντα, όχι ασκήσεις με αντίσταση ή διατάσεις στους μύες αυτούς για 3 μήνες, και μόνιμα αποφεύγονται δραστηριότητες με επαναλαμβανόμενες κρούσεις.",
+    "7-phase protocol after total ankle replacement for arthritis. Pain and swelling can last 6-12 months, so elevation is key, and range of motion usually improves only a little. If a tendon transfer was also done, no resisted work or stretching of those muscles for 3 months, and repetitive high-impact activities are avoided for good."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-2: χωρίς φόρτιση, ανύψωση",
+        "Phase 1 · wk 0-2: no weight bearing, elevation"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας, καθόλου φόρτιση με πατερίτσες. Το πόδι ψηλά πάνω από την καρδιά, το πολύ 2-3 ώρες συνολικά την ημέρα με το πόδι κάτω. Επόμενη φάση όταν: πόνος κάτω από 5/10, το πόδι μένει ψηλά τον περισσότερο χρόνο της ημέρας.",
+        "Phase 1 (wk 0-2): splint, non-weight bearing on crutches. Keep the leg above heart level, at most 2-3 hours a day in total with the foot down. Next phase when: pain under 5/10, leg kept elevated most of the day."
+      ],
+      "items": [
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "ανάσκελα, παθητικά",
+            "lying down, passive"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Abdominal Bracing",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Clamshell",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Prone Hip Extension",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Prone Knee Flexion",
+          3,
+          "10",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 2 · εβδ. 3-5: εύρος ποδοκνημικής, στάση στη μπότα",
+        "Phase 2 · wk 3-5: ankle range, standing in the boot"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-5): φόρτιση στη μπότα μόνο όταν στέκεστε ακίνητοι, όχι στο περπάτημα. Η μπότα βγαίνει για ασκήσεις και μπάνιο, φοριέται τη νύχτα. Επόμενη φάση όταν: πόνος κάτω από 5/10, λιγότερο πρήξιμο, βελτίωση εύρους προς όλες τις κατευθύνσεις, όρθια στάση στη μπότα με 50% του βάρους στο χειρουργημένο πόδι.",
+        "Phase 2 (wk 3-5): bear weight in the boot only when standing still, not when walking. Remove the boot for exercises and washing, wear it at night. Next phase when: pain under 5/10, less swelling, better range in all directions, standing in the boot with 50% of body weight on the operated leg."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Ankle Alphabet",
+          2,
+          "1",
+          30,
+          [
+            "κύκλοι και έσω/έξω στροφή",
+            "circles and inversion/eversion"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "με πετσέτα ή ιμάντα",
+            "with a towel or strap"
+          ]
+        ],
+        [
+          "Ankle Dorsiflexion Mobilization",
+          3,
+          "10",
+          30,
+          [
+            "καθιστός, σύρε το πέλμα πίσω",
+            "seated, slide the foot back"
+          ]
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "με τη μπότα",
+            "in the boot"
+          ]
+        ],
+        [
+          "Knee Plank",
+          3,
+          "20″",
+          30,
+          [
+            "με τη μπότα",
+            "in the boot"
+          ]
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          30,
+          [
+            "χωρίς βάρος, με το πέλμα στο πάτωμα",
+            "no weight, foot flat on the floor"
+          ]
+        ],
+        [
+          "Tibialis Raise",
+          3,
+          "15",
+          30,
+          [
+            "καθιστός",
+            "seated"
+          ]
+        ],
+        [
+          "Arch Doming (Short Foot)",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Toe Yoga",
+          3,
+          "10",
+          30,
+          [
+            "και άνοιγμα/κλείσιμο δαχτύλων",
+            "plus toe spreads and squeezes"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 3 · εβδ. 6-10: περπάτημα στη μπότα, μετάβαση σε παπούτσι",
+        "Phase 3 · wk 6-10: walking in the boot, move to a shoe"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-10): 6η εβδ. φόρτιση όσο αντέχεται στη μπότα, 7η εβδ. λίγη ώρα με αθλητικό παπούτσι, 8η εβδ. παπούτσι για όλο το περπάτημα (με βοήθημα αν χρειάζεται). Πισίνα από την 8η εβδ. αν το τραύμα έχει κλείσει. Επόμενη φάση όταν: λιγότερο πρήξιμο, χωρίς πόνο κατά και μετά την άσκηση, περπάτημα με παπούτσι με πόνο κάτω από 3/10.",
+        "Phase 3 (wk 6-10): week 6 weight bearing as tolerated in the boot, week 7 short periods in a sneaker, week 8 sneaker for all walking (with an aid if needed). Pool from week 8 if the wound has closed. Next phase when: less swelling, no pain during or after exercise, walking in a sneaker with pain under 3/10."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "στην αρχή με τη μπότα",
+            "in the boot at first"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "όρθιος, απαλά, μόνο εκτός μπότας",
+            "standing, gently, only out of the boot"
+          ]
+        ],
+        [
+          "Ankle 4-way (band)",
+          3,
+          "10",
+          30,
+          [
+            "μετά τους 3 μήνες αν έγινε μεταφορά τένοντα",
+            "after 3 months if a tendon transfer was done"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "σε μπάλα, και εναλλάξ στο ένα πόδι",
+            "on a ball, also alternating single-leg"
+          ]
+        ],
+        [
+          "Swiss Ball Leg Curl",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Hip Abduction Machine",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Hip Adduction Machine",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Back Extension",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Hip Flexor Stretch",
+          2,
+          "30″",
+          0,
+          [
+            "γονατιστός",
+            "kneeling"
+          ]
+        ],
+        [
+          "Supine Piriformis Stretch",
+          2,
+          "30″",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Φάση 4 · εβδ. 11-13: φυσιολογικό βάδισμα και ισορροπία στα δύο πόδια",
+        "Phase 4 · wk 11-13: normal gait and two-leg balance"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 11-13): πλήρης φόρτιση με αθλητικό παπούτσι. Ο περιορισμός για μεταφορά τένοντα ισχύει ως τους 3 μήνες. Επόμενη φάση όταν: ελάχιστος πόνος/πρήξιμο μετά την άσκηση, φυσιολογικό βάδισμα με παπούτσι χωρίς βοήθημα.",
+        "Phase 4 (wk 11-13): full weight bearing in a sneaker. The tendon-transfer restriction applies until 3 months. Next phase when: minimal pain/swelling after exercise, normal gait in a sneaker without an aid."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή περπάτημα στην πισίνα, κολύμπι",
+            "or pool walking, swimming"
+          ]
+        ],
+        [
+          "Ankle Dorsiflexion Mobilization",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος σε σκαλί",
+            "standing on a step"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Dumbbell Romanian Deadlift",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          45,
+          [
+            "με τα δύο πόδια, μετά σε πλήρες κάθισμα",
+            "both legs, then progress to a full squat"
+          ]
+        ],
+        [
+          "Bodyweight Squat",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "στα δύο πόδια, σταθερή επιφάνεια, μετά με κλειστά μάτια",
+            "on both feet, stable surface, then eyes closed"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "στα δύο πόδια, ή σε αφρώδες",
+            "on both feet, or on foam"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 14,
+      "title": [
+        "Φάση 5 · εβδ. 14-16: ανυψώσεις γάμπας και ισορροπία στο ένα πόδι",
+        "Phase 5 · wk 14-16: calf raises and single-leg balance"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 14-16): φόρτιση όσο αντέχεται με αθλητικά παπούτσια. Επόμενη φάση όταν: το πρήξιμο μετά την άσκηση δεν ξεπερνά το αρχικό, χωρίς πόνο κατά και μετά, καλή ανοχή σε ασκήσεις στο ένα πόδι.",
+        "Phase 5 (wk 14-16): weight bearing as tolerated in sneakers. Next phase when: swelling after exercise no higher than before, no pain during or after, single-leg exercises well tolerated."
+      ],
+      "items": [
+        [
+          "Ankle Dorsiflexion Mobilization",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος σε σκαλί",
+            "standing on a step"
+          ]
+        ],
+        [
+          "Deep Water Running",
+          1,
+          "10-15′",
+          0,
+          [
+            "τρέξιμο στην πισίνα",
+            "pool jogging"
+          ]
+        ],
+        [
+          "Standing Calf Raise",
+          3,
+          "12",
+          45,
+          [
+            "με τα δύο πόδια",
+            "two legs"
+          ]
+        ],
+        [
+          "Bodyweight Squat",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          45,
+          [
+            "μηχάνημα",
+            "machine"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "σε σταθερή επιφάνεια",
+            "on a stable surface"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Dumbbell Romanian Deadlift",
+          3,
+          "10",
+          60,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 17,
+      "title": [
+        "Φάση 6 · μήνες 4-6: δύναμη στο ένα πόδι",
+        "Phase 6 · months 4-6: single-leg strength"
+      ],
+      "criteria": [
+        "Φάση 6 (4-6 μήνες): εκκεντρικές ανυψώσεις γάμπας μόλις οι ανυψώσεις με τα δύο πόδια γίνονται με 75% του βάρους στο χειρουργημένο (το μικρότερο εύρος είναι αναμενόμενο). Επόμενη φάση όταν: χωρίς πόνο ή πρήξιμο μετά από 30′ γρήγορο περπάτημα, τεστ ανύψωσης φτέρνας >90% του υγιούς, δύναμη 5/5 στο διαθέσιμο εύρος, ισορροπία στο ένα πόδι >30″.",
+        "Phase 6 (months 4-6): eccentric calf raises once two-leg raises are done with 75% of body weight on the operated leg (less range is expected). Next phase when: no pain or swelling after 30′ of brisk walking, heel rise test >90% of the other side, 5/5 strength in the available range, single-leg balance >30″."
+      ],
+      "items": [
+        [
+          "Elliptical",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή stepper, διάδρομος",
+            "or stair climber, treadmill"
+          ]
+        ],
+        [
+          "Eccentric Calf Raise",
+          3,
+          "10",
+          45,
+          [
+            "πάνω με τα δύο, κάτω με το ένα, σε επίπεδο πάτωμα",
+            "up on two, down on one, on level ground"
+          ]
+        ],
+        [
+          "Single-leg Calf Raise",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Hip Hike",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Forward Lunge",
+          3,
+          "8",
+          45,
+          [
+            "ανά πόδι, πρώτα με το χειρουργημένο μπροστά",
+            "per leg, operated leg leading first"
+          ]
+        ],
+        [
+          "Lateral Lunge",
+          3,
+          "8",
+          45,
+          [
+            "ανά πλευρά",
+            "per side"
+          ]
+        ],
+        [
+          "Single-leg Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "μερική φόρτιση",
+            "partial load"
+          ]
+        ],
+        [
+          "Slide Board Lunge",
+          3,
+          "8",
+          45,
+          [
+            "ανά πόδι, προς τα πίσω και στο πλάι",
+            "per leg, backward and sideways"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          [
+            "ανά πόδι, και με ανύψωση γόνατου",
+            "per leg, also with a march"
+          ]
+        ],
+        [
+          "Lateral Step-up",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "στο ένα πόδι",
+            "single leg"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 26,
+      "title": [
+        "Φάση 7 · 6+ μήνες: επιστροφή σε άθλημα χαμηλής καταπόνησης",
+        "Phase 7 · 6+ months: return to low-impact sport"
+      ],
+      "criteria": [
+        "Φάση 7 (6+ μήνες): προπόνηση ειδική για άθλημα χωρίς ή με χαμηλές κρούσεις. Αποφεύγονται μόνιμα αθλήματα και δουλειές με επαναλαμβανόμενες κρούσεις στο πόδι. Επιστροφή όταν: έγκριση γιατρού, ψυχολογική ετοιμότητα (ερωτηματολόγιο PRRS), λειτουργικά τεστ όπως Y-Balance και Star Excursion.",
+        "Phase 7 (6+ months): no- or low-impact sport-specific training. Sports and jobs with repetitive impact on the leg are avoided for good. Return when: doctor's clearance, psychological readiness (PRRS questionnaire), functional tests such as Y-Balance and Star Excursion."
+      ],
+      "items": [
+        [
+          "Elliptical",
+          1,
+          "20-30′",
+          0,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "20-30′",
+          0,
+          null
+        ],
+        [
+          "Single-leg Calf Raise",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Star Excursion Balance",
+          3,
+          "5",
+          30,
+          [
+            "ανά πόδι",
+            "per leg"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "στο ένα πόδι",
+            "single leg"
+          ]
+        ]
+      ]
+    }
+  ]
+}

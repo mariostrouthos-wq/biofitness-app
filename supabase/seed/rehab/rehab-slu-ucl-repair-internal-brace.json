@@ -1,0 +1,416 @@
+{
+  "key": "rehab-slu-ucl-repair-internal-brace",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Rehabilitation After UCL Repair with Internal Brace",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/ucl-repair-guidelines-final.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή έσω πλάγιου συνδέσμου αγκώνα (UCL) με internal brace (SLU)",
+    "Rehab after elbow UCL repair with internal brace (SLU)"
+  ],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 14,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων για αθλητές ρίψεων μετά από συρραφή του έσω πλάγιου συνδέσμου του αγκώνα με ενίσχυση ταινίας (internal brace), πιο γρήγορο από την κλασική ανακατασκευή. Ο νάρθηκας ανοίγει σταδιακά ως την 4η εβδ. και βγαίνει στις 6, το Throwers Ten ξεκινά από την 3η εβδ., πλειομετρικά από την 6η και πρόγραμμα ρίψεων από την 11η, εφόσον περάσουν τα κριτήρια. Επιστροφή στο άθλημα συνήθως σε 5-7 μήνες.",
+    "4-phase protocol for throwing athletes after elbow UCL repair augmented with a tape (internal brace), faster than classic reconstruction. The brace opens gradually up to week 4 and comes off at 6, Throwers Ten starts from week 3, plyometrics from week 6 and interval throwing from week 11 once the criteria are passed. Return to sport is usually at 5-7 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-1: προστασία της συρραφής",
+        "Phase 1 · wk 0-1: protect the repair"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): ρυθμιζόμενος νάρθηκας κλειδωμένος στις 90°, βγαίνει μόνο όσο χρειάζεται στη θεραπεία. Κινητοποιήσεις αγκώνα βαθμού I-II χωρίς βλαισή (valgus) καταπόνηση, διατάσεις καμπτήρων/εκτεινόντων καρπού. Ισομετρικές χωρίς πόνο, υπομέγιστες, με το χέρι στο πλάι· καθόλου έσω στροφή ώμου την 1η εβδ. Στόχοι: λιγότερος πόνος/φλεγμονή, πλήρες εύρος καρπού, όσο το δυνατόν λιγότερη ατροφία. Επόμενη φάση: στις 2 εβδ.",
+        "Phase 1 (wk 0-1): adjustable brace fixed at 90°, removed only as needed in therapy. Grade I-II elbow mobilizations with no valgus stress, wrist flexor/extensor stretches. Pain-free submaximal isometrics with the arm at the side; no shoulder internal rotation in week 1. Goals: less pain/inflammation, full wrist range, minimal muscle loss. Next phase: at 2 wk."
+      ],
+      "items": [
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Wrist Isometrics (flexion/extension)",
+          2,
+          "10 × 5″",
+          30,
+          [
+            "υπομέγιστη ένταση, χωρίς πόνο",
+            "submaximal, pain-free"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (flexion/extension/abduction)",
+          2,
+          "10 × 5″",
+          30,
+          [
+            "χέρι στο πλάι, ουδέτερη στροφή· όχι έσω στροφή την 1η εβδ.",
+            "arm at the side, neutral rotation; no internal rotation in wk 1"
+          ]
+        ],
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "στάση σώματος και ωμοπλάτη, με αντίσταση από τον θεραπευτή",
+            "posture and shoulder blade, with therapist resistance"
+          ]
+        ],
+        [
+          "Chin Tuck",
+          2,
+          "10",
+          15,
+          [
+            "ασκήσεις στάσης",
+            "posture work"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Φάση 2 · εβδ. 2-5: εύρος κίνησης και ελαφριά ενδυνάμωση",
+        "Phase 2 · wk 2-5: range of motion and light strengthening"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-5): νάρθηκας 30°-110° την 2η εβδ., 10°-125° την 3η, ελεύθερος από την 4η· βγαίνει για θεραπεία, υγιεινή και πρόγραμμα στο σπίτι. Ελαφριές ενεργητικές ασκήσεις ωμοπλάτης, ώμου, αγκώνα, καμπτήρων καρπού και πρηνιστών από τη 10η μέρα· Throwers Ten από την 3η εβδ. Αν λείπει έκταση: παρατεταμένη διάταση ως 15′ τη φορά (60′ τη μέρα). Στόχοι για επόμενη φάση: εύρος αγκώνα τουλάχιστον 10°-125°, ελάχιστος πόνος, καλή ισομετρική δύναμη καρπού/αγκώνα/ώμου, διατήρηση φυσικής κατάστασης και διόρθωση ελλειμμάτων κορμού, ισορροπίας και κινητικής αλυσίδας.",
+        "Phase 2 (wk 2-5): brace 30°-110° in week 2, 10°-125° in week 3, unlocked from week 4; off for therapy, hygiene and the home program. Light active work for the shoulder blade, shoulder, elbow, wrist flexors and pronators from day 10; Throwers Ten from week 3. If extension is lacking: long-duration stretching up to 15′ at a time (60′ a day). Goals for the next phase: elbow range at least 10°-125°, minimal pain, good isometric strength at wrist/elbow/shoulder, fitness maintained and core, balance and kinetic-chain deficits corrected."
+      ],
+      "items": [
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "παθητική/υποβοηθούμενη, εντός ορίων νάρθηκα",
+            "passive/assisted, within the brace limits"
+          ]
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "15",
+          30,
+          [
+            "ελαφριά αντίσταση από τη 10η μέρα",
+            "light resistance from day 10"
+          ]
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "χέρι στο πλάι (0° απαγωγή), Throwers Ten από την 3η εβδ.",
+            "arm at the side (0° abduction), Throwers Ten from wk 3"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "χέρι στο πλάι",
+            "arm at the side"
+          ]
+        ],
+        [
+          "Full Can Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Y-T-W Raise",
+          3,
+          "10",
+          30,
+          [
+            "πρηνής οριζόντια απαγωγή και κωπηλασία",
+            "prone horizontal abduction and rowing"
+          ]
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Dead Bug",
+          3,
+          "10",
+          30,
+          [
+            "κορμός και κάτω άκρα",
+            "core and legs"
+          ]
+        ],
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 3 · εβδ. 6-8: χωρίς νάρθηκα, προχωρημένο Throwers Ten, πλειομετρικά",
+        "Phase 3 · wk 6-8: out of the brace, advanced Throwers Ten, plyometrics"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-8): ο νάρθηκας βγαίνει στην 6η εβδ. ή όταν επιτευχθούν οι στόχοι της φάσης 2, ό,τι αργήσει περισσότερο. Ασκήσεις χεριού με πρόκληση για κορμό και ισχίο (ασταθής επιφάνεια, ένα πόδι). Πλειομετρικά με δύο χέρια από την 6η εβδ., με ένα από την 8η. Στόχοι για επόμενη φάση: πλήρες ανώδυνο ενεργητικό εύρος αγκώνα, καθόλου ευαισθησία στην ψηλάφηση, περίπου 70% δύναμη του χειρουργημένου ώμου (τεστ 10RM), πλήρης κινητικότητα άνω άκρου και συντονισμένη κινητική αλυσίδα.",
+        "Phase 3 (wk 6-8): the brace comes off at week 6 or once phase 2 goals are met, whichever is later. Arm work with a challenge for trunk and hip (unstable surface, single leg). Two-hand plyometrics from week 6, one-hand from week 8. Goals for the next phase: full pain-free active elbow range, no tenderness, about 70% strength in the operated shoulder (10RM test), full upper-limb mobility and a coordinated kinetic chain."
+      ],
+      "items": [
+        [
+          "Two-hand Medicine Ball Chest Pass",
+          3,
+          "10",
+          45,
+          [
+            "από την 6η εβδ., και πλάγιες ρίψεις/ρίψεις πάνω από το κεφάλι",
+            "from wk 6, also side throws and overhead (soccer) throws"
+          ]
+        ],
+        [
+          "Plyo Ball Rebounder Throw",
+          3,
+          "10",
+          45,
+          [
+            "με το ένα χέρι από την 8η εβδ.",
+            "one-hand from wk 8"
+          ]
+        ],
+        [
+          "Plyo Ball Wall Dribble",
+          3,
+          "30″",
+          45,
+          [
+            "από την 8η εβδ.",
+            "from wk 8"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          45,
+          [
+            "D2 κάμψη/έκταση, καθιστός σε μπάλα",
+            "D2 flexion/extension, seated on a ball"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "προχωρημένο Throwers Ten: αμφίπλευρα, εναλλάξ και με ισομετρικό κράτημα του άλλου χεριού",
+            "advanced Throwers Ten: both arms, alternating and with a sustained hold on the other arm"
+          ]
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Overhead Triceps Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "ενώ δουλεύει το χέρι",
+            "while working the arm"
+          ]
+        ],
+        [
+          "Plank",
+          3,
+          "30-60″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "title": [
+        "Φάση 4 · εβδ. 9-14: δύναμη, ισχύς και πρόγραμμα ρίψεων",
+        "Phase 4 · wk 9-14: strength, power and interval throwing"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 9-14): έντονη έκκεντρη και πλειομετρική προπόνηση, μηχανήματα από τη 10η εβδ. Χτυπήματα (μπέιζμπολ) από τη 10η εβδ., ρίψεις από την 11η εφόσον περάσουν τα κριτήρια: εύρος ώμου εντός 5° από το άλλο χέρι, οριζόντια προσαγωγή ≥40°, κανονικό εύρος αγκώνα-καρπού, λόγος δύναμης έξω/έσω στροφής 72-76%, καθόλου πόνος, οίδημα ή χαλαρότητα, πρηνής σανίδα ≥90″, 30″ ρίψεις στον τοίχο και στο rebounder χωρίς πόνο. Ρίψεις από 45 ft (~14 m) ως 180 ft (~55 m), 2-3 ανώδυνες προπονήσεις ανά στάδιο. Επιστροφή στο άθλημα συνήθως σε 5-7 μήνες, με KJOC ≥85.",
+        "Phase 4 (wk 9-14): aggressive eccentric and plyometric training, machines from week 10. Hitting (baseball) from week 10, throwing from week 11 once the criteria are passed: shoulder range within 5° of the other arm, horizontal adduction ≥40°, normal elbow-wrist range, ER/IR strength ratio 72-76%, no pain, swelling or laxity, prone plank ≥90″, 30″ wall and rebounder throws pain-free. Throws from 45 ft to 180 ft, 2-3 pain-free sessions per stage. Return to sport usually at 5-7 months, with KJOC ≥85."
+      ],
+      "items": [
+        [
+          "Chest Press Machine",
+          3,
+          "10",
+          60,
+          [
+            "από τη 10η εβδ.",
+            "from wk 10"
+          ]
+        ],
+        [
+          "Seated Cable Row",
+          3,
+          "10",
+          60,
+          [
+            "οριζόντια κωπηλασία, από τη 10η εβδ.",
+            "horizontal row, from wk 10"
+          ]
+        ],
+        [
+          "Lat Pulldown",
+          3,
+          "10",
+          60,
+          [
+            "κάθετη έλξη, από τη 10η εβδ.",
+            "vertical pull, from wk 10"
+          ]
+        ],
+        [
+          "Plyo Ball Rebounder Throw",
+          3,
+          "30″",
+          60,
+          [
+            "με το ένα χέρι, 1 lb μπάλα",
+            "one-hand, 1 lb ball"
+          ]
+        ],
+        [
+          "Plyo Ball Wall Dribble",
+          3,
+          "30″",
+          45,
+          [
+            "2 lb μπάλα, χέρι στις 90°/90°",
+            "2 lb ball, arm at 90°/90°"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "έκκεντρη έμφαση",
+            "eccentric emphasis"
+          ]
+        ],
+        [
+          "Step-down",
+          3,
+          "30″",
+          45,
+          [
+            "με συμμετρικό έλεγχο λεκάνης-γονάτου",
+            "with symmetric pelvis-knee control"
+          ]
+        ],
+        [
+          "Plank",
+          3,
+          "60-90″",
+          45,
+          null
+        ],
+        [
+          "Interval Hitting Program",
+          1,
+          [
+            "1 στάδιο",
+            "1 stage"
+          ],
+          0,
+          [
+            "από τη 10η εβδ.",
+            "from wk 10"
+          ]
+        ],
+        [
+          "Interval Throwing Program",
+          1,
+          [
+            "1 στάδιο",
+            "1 stage"
+          ],
+          0,
+          [
+            "από την 11η εβδ., ζέσταμα με Throwers Ten πριν",
+            "from wk 11, warm up with Throwers Ten first"
+          ]
+        ]
+      ]
+    }
+  ]
+}

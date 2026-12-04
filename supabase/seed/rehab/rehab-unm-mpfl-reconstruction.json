@@ -1,0 +1,88 @@
+{
+  "key": "rehab-unm-mpfl-reconstruction",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Post-operative Rehabilitation Protocol: MPFL Reconstruction with or without Tibial Tubercle Osteotomy",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανακατασκευή MPFL, με ή χωρίς οστεοτομία κνημιαίου κυρτώματος (UNM)", "Rehab after MPFL reconstruction, with or without tibial tubercle osteotomy (UNM)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από ανακατασκευή του έσω επιγονατιδομηριαίου συνδέσμου (MPFL) για αστάθεια επιγονατίδας, με ή χωρίς οστεοτομία του κνημιαίου κυρτώματος. Ο νάρθηκας μένει κλειδωμένος σε έκταση τις πρώτες 2 εβδομάδες, ανοίγει στις 0-90° ως τις 6 και βγαίνει στη φάση 3. Τρέξιμο και ευκινησία από τον 3ο μήνα, με έμφαση σε ασκήσεις κλειστής αλυσίδας και έλεγχο κορμού.",
+    "4-phase protocol after medial patellofemoral ligament (MPFL) reconstruction for patellar instability, with or without tibial tubercle osteotomy. The brace stays locked straight for the first 2 weeks, opens to 0-90° until 6 and comes off in phase 3. Running and agility from month 3, with emphasis on closed-chain work and core control."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: οξεία φάση", "Phase 1 · wk 0-2: acute phase"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας κλειδωμένος σε έκταση· ασκήσεις τετρακεφάλου εκτός νάρθηκα επιτρέπονται. Φόρτιση όσο ανέχεται με πατερίτσες, που σταματούν όταν το επιτρέπουν το πρήξιμο και ο τετρακέφαλος. Πάγος 15′ τέσσερις φορές τη μέρα, ηλεκτροδιέγερση τετρακεφάλου και για το οίδημα. Στόχος άρση τεντωμένου ποδιού χωρίς υστέρηση.",
+        "Phase 1 (wk 0-2): brace locked straight; quad work out of the brace is allowed. Weight bearing as tolerated with crutches, dropped when swelling and quad control allow. Ice 15′ four times a day, NMES for the quad and for swelling. Goal: straight leg raise without lag."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "10", 30, ["και προσαγωγή, έκταση ισχίου", "plus hip adduction and extension"]],
+        ["Ankle Pumps", 3, "20", 15, null],
+        ["Glute Set", 3, "10 × 5″", 15, null],
+        ["Heel Slide", 3, "10", 30, null],
+        ["Hamstring Stretch", 3, "30″", 15, ["και διάταση γάμπας και τετρακεφάλου", "plus calf and quad stretches"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 2-6: εύρος 0-90° και βάδισμα", "Phase 2 · wk 2-6: 0-90° range and gait"],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-6): νάρθηκας ανοιχτός 0-90°, εύρος 0-90°. Φόρτιση προς πλήρη όσο ανέχεται, με μία πατερίτσα ή μπαστούνι αν χρειάζεται για φυσιολογικό βάδισμα. Στόχοι δύναμη, αντοχή, ισορροπία.",
+        "Phase 2 (wk 2-6): brace open 0-90°, range 0-90°. Weight bearing toward full as tolerated, with one crutch or a cane if needed for normal gait. Goals: strength, endurance, balance."
+      ],
+      "items": [
+        ["Lateral Step-up", 3, "10", 30, null],
+        ["Step-down", 3, "10", 30, null],
+        ["Step-up", 3, "10", 30, ["μπροστινό", "forward"]],
+        ["Terminal Knee Extension", 3, "15", 30, ["κλειστή αλυσίδα", "closed chain"]],
+        ["Standing Hip Abduction", 3, "12", 30, ["ισχίο 4 κατευθύνσεων όρθια", "standing 4-way hip"]],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, null],
+        ["Quad Set", 3, "10", 15, null],
+        ["Straight Leg Raise", 3, "12", 30, null],
+        ["Hip Flexor Stretch", 3, "30″", 15, ["και λαγονοκνημιαία ταινία αν χρειάζεται", "plus IT band if needed"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-12: χωρίς νάρθηκα", "Phase 3 · wk 6-12: out of the brace"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): ο νάρθηκας σταματά. Στόχοι πλήρες εύρος, περισσότερη δύναμη και αντοχή, καλύτερος έλεγχος τετρακεφάλου. Έμφαση σε κλειστή αλυσίδα, ενδυνάμωση τετρακεφάλου και οπίσθιων, έλεγχο κορμού και κινητικής αλυσίδας.",
+        "Phase 3 (wk 6-12): brace stops. Goals: full range, more strength and endurance, better quad control. Emphasis on closed chain, quad and hamstring strengthening, core and kinetic chain control."
+      ],
+      "items": [
+        ["Mini Squat", 3, "12", 45, null],
+        ["Leg Press", 3, "12", 45, null],
+        ["Step-down", 3, "10", 45, null],
+        ["Lying Leg Curl", 3, "12", 45, null],
+        ["Single-leg Glute Bridge", 3, "10", 30, null],
+        ["Side Plank", 3, "20″", 30, ["έλεγχος κορμού", "core control"]],
+        ["Dead Bug", 3, "10", 30, null],
+        ["Wobble Board Balance", 3, "30″", 15, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · μήνες 3-6: τρέξιμο και ευκινησία", "Phase 4 · months 3-6: running and agility"],
+      "criteria": [
+        "Φάση 4 (μήνες 3-6): συνεχίζει η έμφαση στην κλειστή αλυσίδα και στον κορμό, ξεκινά τρέξιμο και ασκήσεις αθλήματος, μετά ευκινησία, προς πλήρη δραστηριότητα. Το πρωτόκολλο δεν δίνει τυπικά κριτήρια επιστροφής.",
+        "Phase 4 (months 3-6): continued emphasis on closed chain and core, running and sport drills begin, then agility, toward full activity. The protocol gives no formal return criteria."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "15-20′", 0, null],
+        ["Split Squat", 3, "10", 60, null],
+        ["Single-leg Squat (partial)", 3, "8", 60, null],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Lateral Lunge", 3, "10", 45, null],
+        ["Pallof Press", 3, "10", 30, ["κορμός", "core"]]
+      ]
+    }
+  ]
+}

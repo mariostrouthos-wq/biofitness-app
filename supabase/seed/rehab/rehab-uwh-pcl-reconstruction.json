@@ -1,0 +1,97 @@
+{
+  "key": "rehab-uwh-pcl-reconstruction",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Posterior Cruciate Ligament (PCL) Reconstruction",
+  "revised": "5/2018",
+  "url": "https://bynder.uwhealth.org/m/599f0ac8a2f4a4ee/original/Rehab-Guideline-Posterior-Cruciate-Ligament-Reconstruction.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από χειρουργείο οπίσθιου χιαστού (PCL) (UW Health)", "Rehab after PCL reconstruction (UW Health)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 28,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από αποκατάσταση του οπίσθιου χιαστού, από τις πρώτες μέρες ως την επιστροφή στο άθλημα (από τον 6ο μήνα και μετά). Το βασικό του χαρακτηριστικό: για τουλάχιστον 3-4 μήνες απαγορεύονται οι μεμονωμένες ασκήσεις οπίσθιων μηριαίων, οι διατάσεις τους και το ποδήλατο, για να μην τραβιέται η κνήμη προς τα πίσω. Η έμφαση είναι στον τετρακέφαλο.",
+    "4-phase protocol after PCL reconstruction, from the first days to return to sport (from month 6 on). Its key feature: for at least 3-4 months there is no isolated hamstring work, no hamstring stretching and no bike, so the shin is not pulled backwards. The focus is on the quadriceps."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-4: προστασία μοσχεύματος και έκταση", "Phase 1 · wk 0-4: protect the graft, regain extension"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): φόρτιση όσο αντέχει, με οδηγό τον πόνο και το βάδισμα. Νάρθηκας σε κάθε φόρτιση, κλειδωμένος ώσπου ο τετρακέφαλος να ελέγχει καλά και μετά ξεκλείδωτος. Πατερίτσες ώσπου το βάδισμα να γίνει φυσιολογικό. Εύρος από πλήρη έκταση ως 90° κάμψη: έκταση με υποστήριγμα κάτω από τη φτέρνα (όχι κρέμασμα μπρούμυτα), κάμψη με τη βαρύτητα ή με βοήθεια. Όχι ασκήσεις ή διατάσεις οπίσθιων μηριαίων, όχι ποδήλατο. Επόμενη φάση όταν: βάδισμα χωρίς πόνο με νάρθηκα και χωρίς πατερίτσες, καθόλου υγρό, κάμψη 90°.",
+        "Phase 1 (wk 0-4): weight bearing as tolerated, guided by pain and gait. Brace for all weight bearing, locked until quad control is good, then unlocked. Crutches until gait is normal. Range from full extension to 90° flexion: extension over a bolster (no prone hangs), flexion with gravity or assistance. No hamstring strengthening or stretching, no bike. Next phase when: pain-free gait in the brace without crutches, no effusion, 90° flexion."
+      ],
+      "items": [
+        ["Heel Prop", 3, "2′", 30, ["φτέρνα σε υποστήριγμα, όχι κρέμασμα μπρούμυτα", "heel on a bolster, no prone hangs"]],
+        ["Heel Slide", 3, "10", 30, ["ή ολίσθηση σε τοίχο / καθιστή κάμψη με βοήθεια, έως 90°", "or wall slides / assisted seated flexion, up to 90°"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Leg Extension", 3, "10", 30, ["καθιστή έκταση γονάτου μόνο με το βάρος του ποδιού, χωρίς μηχάνημα", "seated knee extension against gravity only, no machine"]],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Standing Hip Abduction", 3, "10", 30, ["όρθιες ανυψώσεις ποδιού με τον νάρθηκα, όχι προς τα πίσω (έκταση ισχίου)", "standing leg lifts in the brace, not backwards (hip extension)"]],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Upper Body Ergometer", 1, "10-15′", 0, ["ή κυκλική προπόνηση άνω άκρων", "or an upper-body circuit"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 5-12: βάδισμα, ισορροπία και πλήρες εύρος", "Phase 2 · wk 5-12: gait, balance and full range"],
+      "criteria": [
+        "Φάση 2 (από περίπου την 5η εβδ.): ο νάρθηκας σταματά μεταξύ 4ης και 6ης εβδ., καθώς βελτιώνονται ο έλεγχος και η ισορροπία. Ισχύουν οι ίδιοι περιορισμοί για τους οπίσθιους μηριαίους και το ποδήλατο. Όχι βίαιη υπερκάμψη. Εύρος ως 120° στις εβδ. 5-6 και μετά σταδιακά πλήρες χωρίς πίεση. Ασκήσεις κλειστής αλυσίδας για τον τετρακέφαλο μόνο ως 70° κάμψη. Επόμενη φάση όταν: φυσιολογικό βάδισμα σε κάθε επιφάνεια, λειτουργικές κινήσεις χωρίς πόνο και χωρίς να αποφορτίζεται το πόδι, ισορροπία στο ένα πόδι πάνω από 15″, πλήρες εύρος.",
+        "Phase 2 (from about wk 5): the brace stops between wk 4 and 6 as control and balance improve. Same hamstring and bike restrictions. No forced hyperflexion. Range to 120° at wk 5-6, then gradually full without forcing. Closed-chain quad work only up to 70° flexion. Next phase when: normal gait on all surfaces, functional movement without pain or offloading the leg, single-leg balance over 15″, full range."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["σταδιακά ως πλήρη κάμψη, χωρίς πίεση", "gradually to full flexion, without forcing"]],
+        ["Mini Squat", 3, "12", 45, ["ως 70° κάμψη", "up to 70° flexion"]],
+        ["Wall Sit", 3, "20-30″", 45, ["ως 70°", "up to 70°"]],
+        ["Step-up", 3, "10", 45, ["χαμηλό σκαλί", "low step"]],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Single-leg Stand", 3, "15-30″", 15, null],
+        ["Weight Shift", 3, "10", 30, ["ασκήσεις βαδίσματος", "gait drills"]],
+        ["Clamshell", 3, "15", 30, null],
+        ["Side-lying Hip Abduction", 3, "12", 30, null],
+        ["Abdominal Bracing", 3, "10 × 10″", 30, null],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 12-24: δύναμη και ήπια ευκινησία", "Phase 3 · wk 12-24: strength and light agility"],
+      "criteria": [
+        "Φάση 3 (από περίπου την 12η-16η εβδ.): ακόμη όχι ασκήσεις ανοιχτής αλυσίδας ή μεμονωμένες για τους οπίσθιους μηριαίους. Ο τετρακέφαλος δουλεύει και σε κλειστή αλυσίδα σε πολλά επίπεδα και σε ανοιχτή. Κρούση με τη σειρά: δύο πόδια σε δύο, από το ένα στο άλλο, στο ίδιο πόδι. Ταχύτητα από αργή σε ένα επίπεδο προς γρήγορη σε πολλά. Επόμενη φάση όταν: φυσιολογικό βάδισμα σε κάθε επιφάνεια, λειτουργικές κινήσεις σε πολλά επίπεδα χωρίς πόνο, ελεγχόμενη προσγείωση από άλματα μπροστά, πλάγια και με περιστροφή.",
+        "Phase 3 (from about wk 12-16): still no open-chain or isolated hamstring work. Quad work in multi-plane closed chain and in open chain. Impact in order: two feet to two, one foot to the other, same foot. Speed from slow single-plane to fast multi-plane. Next phase when: normal gait on all surfaces, multi-plane functional movement without pain, controlled landing from forward, sideways and rotational leaps."
+      ],
+      "items": [
+        ["Leg Press", 3, "12", 60, null],
+        ["Leg Extension", 3, "12", 45, ["ανοιχτή αλυσίδα για τον τετρακέφαλο", "open-chain quad work"]],
+        ["Lateral Step-up", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, null],
+        ["Reverse Lunge", 3, "8", 45, ["σε πολλά επίπεδα", "multi-plane"]],
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Jump Squat", 3, "8", 60, ["δύο πόδια σε δύο, μετά από το ένα στο άλλο", "two feet to two, then one foot to the other"]],
+        ["Agility Ladder Drills", 3, "30″", 45, ["αργά, σε ένα επίπεδο στην αρχή", "slow, single-plane at first"]],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Plank", 3, "20-30″", 30, null],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 4 · από 24η εβδ.: επιστροφή στο άθλημα", "Phase 4 · from wk 24: return to sport"],
+      "criteria": [
+        "Φάση 4 (από περίπου την 24η εβδ.): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 24 ώρες, χωρίς πρήξιμο. Πλειομετρικά, ασκήσεις αντίδρασης και πρόγραμμα τρεξίματος όπως ταιριάζει. Επιστροφή στο άθλημα ή στη δουλειά όταν υπάρχει καλός δυναμικός έλεγχος σε πολλά επίπεδα, χωρίς αστάθεια, πόνο ή πρήξιμο.",
+        "Phase 4 (from about wk 24): soreness after exercise should settle within 24 hours, with no swelling. Plyometrics, reactive drills and a running program as appropriate. Return to sport or work with good dynamic control in multiple planes, without instability, pain or swelling."
+      ],
+      "items": [
+        ["Lateral Bound", 3, "6", 60, null],
+        ["Box Jump", 3, "6", 60, null],
+        ["Skater Jump", 3, "8", 60, null],
+        ["Cone Shuttle Run", 3, "20″", 60, null],
+        ["Walk/Jog Intervals", 1, "20′", 0, ["πρόγραμμα τρεξίματος όπως ταιριάζει", "running program as appropriate"]],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Star Excursion Balance", 3, "5", 30, null],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Single-leg Glute Bridge", 3, "10", 30, null]
+      ]
+    }
+  ]
+}

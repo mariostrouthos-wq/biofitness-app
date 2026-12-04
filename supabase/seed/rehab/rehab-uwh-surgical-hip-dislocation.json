@@ -1,0 +1,97 @@
+{
+  "key": "rehab-uwh-surgical-hip-dislocation",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Surgical Hip Dislocation",
+  "revised": "10/2018",
+  "url": "https://bynder.uwhealth.org/m/877047b95ee89fc7/original/Rehab-Guideline-Surgical-Hip-Dislocation.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από χειρουργικό εξάρθρημα ισχίου (UW Health)", "Rehab after surgical hip dislocation (UW Health)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Πρόγραμμα 4 φάσεων μετά από ανοιχτή επέμβαση ισχίου με χειρουργικό εξάρθρημα, συχνά με οστεοτομία μείζονος τροχαντήρα. Μερική φόρτιση με πατερίτσες για περίπου 6 εβδομάδες, χωρίς στροφές του ισχίου και με όριο στην κάμψη. Η κρούση επιτρέπεται μετά τους 3 μήνες και η επιστροφή στο άθλημα γύρω στις 16-20 εβδομάδες με λειτουργικά τεστ.",
+    "4-phase program after open hip surgery with surgical dislocation, often with a greater trochanteric osteotomy. Partial weight bearing on crutches for about 6 weeks, no hip rotation and limited flexion. Impact is allowed after 3 months and return to sport around 16-20 weeks after functional testing."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: προστασία και ισομετρικές", "Phase 1 · wk 0-6: protection and isometrics"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): πατερίτσες, φόρτιση ως 30% του βάρους για 4 εβδ. και ως 75% μέχρι τις 6 εβδ. Κάμψη ισχίου ως 75° τις πρώτες 4 εβδ. και ως 90° στις εβδ. 4-6, γόνατο ελεύθερο. Όχι στροφές ισχίου, όχι ανυψώσεις τεντωμένου ποδιού, μόνο ισομετρικές σε ανοιχτή αλυσίδα, όχι πολύωρο κάθισμα ή ξάπλωμα στο χειρουργημένο πλάι. Με οστεοτομία τροχαντήρα: όχι ενεργητική απαγωγή ή παθητική προσαγωγή πέρα από τη μέση γραμμή για 6 εβδ. Επόμενη φάση όταν: φυσιολογικό βάδισμα με βοήθημα με ελάχιστο ή καθόλου πόνο (νωρίτερα μόνο με εντολή γιατρού).",
+        "Phase 1 (wk 0-6): crutches, weight bearing up to 30% of body weight for 4 wk and up to 75% until 6 wk. Hip flexion to 75° for the first 4 wk and to 90° in wk 4-6, knee free. No hip rotation, no straight leg raises, isometrics only for open-chain work, no long sitting or lying on the operated side. With a trochanteric osteotomy: no active abduction or passive adduction past midline for 6 wk. Next phase when: normal gait with a walking aid and little or no pain (earlier only on the doctor's order)."
+      ],
+      "items": [
+        ["Abdominal Bracing", 3, "10 × 5″", 30, ["ανάσκελα και μπρούμυτα με μαξιλάρι κάτω από τη λεκάνη", "supine and prone with a pillow under the hips"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Hip Isometrics (abduction/adduction)", 3, "10 × 5″", 30, ["και ισομετρικές έσω/έξω στροφής, χωρίς κίνηση", "also internal/external rotation isometrics, no movement"]],
+        ["Glute Set", 3, "10 × 5″", 30, ["γέφυρα χωρίς να σηκωθεί η λεκάνη", "bridge without lifting the hips"]],
+        ["Short Arc Quad", 3, "10", 30, null],
+        ["Long Arc Quad", 3, "10", 30, null],
+        ["Standing Hamstring Curl", 3, "10", 30, ["χωρίς να ανοίγει το πόδι στο πλάι", "without lifting the leg out to the side"]],
+        ["Upper Body Ergometer", 1, "10-15′", 0, ["καρδιο για το πάνω σώμα· βάδισμα στο νερό ως το στήθος από την 4η εβδ.", "upper-body cardio; chest-deep pool walking from week 4"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-12: πλήρης φόρτιση και εύρος", "Phase 2 · wk 6-12: full weight bearing and range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12): σταδιακά φόρτιση όσο αντέχει, από δύο σε μία πατερίτσα και μετά χωρίς, μόλις το βάδισμα δεν είναι πια ανταλγικό. Στόχος πλήρες εύρος ισχίου, ενεργητική κάμψη μόνο αν δεν προκαλεί συμπτώματα, διόρθωση λανθασμένων κινήσεων. Επόμενη φάση όταν: φυσιολογικό βάδισμα παντού χωρίς βοήθημα, εύρος αρκετό για λειτουργικές κινήσεις χωρίς πόνο, ανέβασμα/κατέβασμα σκαλιού 20 εκ. με καλό έλεγχο λεκάνης, ισορροπία στο ένα πόδι 15″.",
+        "Phase 2 (wk 6-12): progress to weight bearing as tolerated, from two crutches to one and then none, once gait is no longer antalgic. Aim for full hip range; active hip flexion only if symptom-free; correct faulty movement patterns. Next phase when: normal gait everywhere without an aid, enough range for pain-free functional movement, up/down an 8-inch (20 cm) step with good pelvic control, single-leg balance for 15″."
+      ],
+      "items": [
+        ["Bent-knee Fall-out", 3, "10", 30, ["με σταθερή λεκάνη", "with a stable pelvis"]],
+        ["Heel Slide", 3, "10", 30, null],
+        ["Bodyweight Squat", 3, "10", 45, null],
+        ["Step-up", 3, "10", 45, ["ανά πόδι", "per leg"]],
+        ["Step-down", 3, "10", 45, ["ανά πόδι", "per leg"]],
+        ["Split Squat", 3, "30″", 30, ["στατική θέση διασκελισμού", "static lunge stance"]],
+        ["Leg Press", 3, "12", 60, null],
+        ["Single-leg Stand", 3, "15-30″", 15, ["πρώτα δύο πόδια με στενή βάση, μετά ένα, μετά με αντίσταση στο άλλο χέρι", "first narrow two-leg stance, then one leg, then with resistance on the opposite side"]],
+        ["Dumbbell Romanian Deadlift", 3, "10", 45, null],
+        ["One-arm Dumbbell Row", 3, "10", 30, ["ανά πλευρά, σε διασκελισμό· και γροθιές με ένα χέρι με/χωρίς στροφή λεκάνης", "per side, in lunge stance; also single-arm punches with/without pelvic rotation"]],
+        ["Prone Hip Extension", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 12-16: δύναμη, στροφείς ισχίου και αρχή κρούσης", "Phase 3 · wk 12-16: strength, hip rotators and early impact"],
+      "criteria": [
+        "Φάση 3 (εβδ. 12-16): όχι βίαιες ή απότομες διατάσεις, προσοχή σε συμπτώματα στο τέλος του εύρους, χωρίς αντισταθμίσεις με μέση και λεκάνη. Κρούση μόνο μετά τους 3 μήνες και με επαρκή έλεγχο ισχίου. Πρόοδος από τετραποδική θέση σε όρθια, από δύο πόδια σε ένα, από ένα επίπεδο σε πολλά. Επόμενη φάση όταν: επίπεδο III στο τεστ κορμού Sahrmann, δύναμη 5/5 στο πόδι, καλός έλεγχος λεκάνης στο ένα πόδι, εύρος ισχίου επαρκές για τις καθημερινές δραστηριότητες.",
+        "Phase 3 (wk 12-16): no ballistic or forced stretching, watch for symptoms at end range, no lower back or pelvic compensation. Impact only after 3 months and with adequate hip control. Progress from quadruped to standing, two legs to one, single plane to multi-plane. Next phase when: level III on the Sahrmann core test, 5/5 leg strength, good pelvic control on one leg, hip range enough for daily activities."
+      ],
+      "items": [
+        ["Bird Dog", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "15", 30, null],
+        ["Banded Lateral Walk", 3, "15", 30, ["απαγωγή σε κλειστή αλυσίδα", "closed-chain abduction"]],
+        ["Clamshell", 3, "15", 30, ["εντατική ενδυνάμωση στροφέων ισχίου", "intensive hip rotator strengthening"]],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ανά πόδι", "per leg"]],
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Pogo Hops", 3, "10", 45, ["κρούση μετά τους 3 μήνες: δύο πόδια σε δύο", "impact after 3 months: two feet to two"]],
+        ["Lateral Bound", 3, "8", 45, ["ανά πλευρά, από το ένα πόδι στο άλλο", "per side, one foot to the other"]],
+        ["Stationary Bike", 1, "15-20′", 0, null],
+        ["Deep Water Running", 1, "15-20′", 0, ["ή ελλειπτικό, χωρίς αντισταθμίσεις λεκάνης", "or elliptical, without pelvic compensation"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 4 · εβδ. 16-20: πλειομετρικά, τρέξιμο, επιστροφή", "Phase 4 · wk 16-20: plyometrics, running, return"],
+      "criteria": [
+        "Φάση 4 (εβδ. 16-20): διατήρηση καλής βάσης δύναμης και παρακολούθηση συμπτωμάτων. Στόχοι: ανεξάρτητο πρόγραμμα, χωρίς πόνο μετά την άσκηση, βάδισμα πάνω από 1,6 χλμ. χωρίς χωλότητα. Επιστροφή στο άθλημα όταν: χωρίς πόνο στην αποκατάσταση και επαρκής απόδοση στα προοδευτικά τεστ επιστροφής.",
+        "Phase 4 (wk 16-20): keep an adequate strength base and watch for symptoms. Goals: independent program, no pain after exercise, walk more than 1 mile without a limp. Return to sport when: pain-free during rehab and adequate performance on progressive return-to-sport tests."
+      ],
+      "items": [
+        ["Bulgarian Split Squat", 3, "8", 60, ["ανά πόδι", "per leg"]],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Star Excursion Balance", 3, "3", 30, ["ανά πόδι", "per leg"]],
+        ["Box Jump", 3, "6", 60, null],
+        ["Single-leg Hop", 3, "8", 45, ["ανά πόδι", "per leg"]],
+        ["Treadmill Run", 1, "15-20′", 0, null],
+        ["Cone Shuttle Run", 4, "20″", 60, ["αλλαγές κατεύθυνσης", "cutting"]],
+        ["Hip Flexor Stretch", 2, "30″", 0, ["ανάλογα με τις ατομικές ανισορροπίες", "based on individual imbalances"]]
+      ]
+    }
+  ]
+}

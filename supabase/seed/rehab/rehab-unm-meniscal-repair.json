@@ -1,0 +1,116 @@
+{
+  "key": "rehab-unm-meniscal-repair",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Post-operative Rehabilitation Protocol: Meniscal Repair",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή μηνίσκου ή ρίζας μηνίσκου (UNM)", "Rehab after meniscus or meniscal root repair (UNM)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρωτόκολλο κατά εβδομάδες μετά από συρραφή μηνίσκου (απλή ή ρίζας). Για 6 εβδομάδες νάρθηκας 0-90°, πατερίτσες και 50% φόρτιση (στη ρίζα μόνο ακούμπημα δαχτύλων), χωρίς περιστροφές, άλματα ή τρέξιμο. Πλήρες εύρος ως τις 8 εβδομάδες, πλειομετρικά και ελαφρύ τρέξιμο από τη 10η, και πλήρης επιστροφή σε αθλήματα με περιστροφές στους 5 μήνες.",
+    "Week-by-week protocol after meniscus repair (standard or root). For 6 weeks a 0-90° brace, crutches and 50% weight bearing (root repairs touch-down only), with no pivoting, jumping or running. Full range by 8 weeks, plyometrics and light jogging from week 10, and full return to pivoting sport at 5 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Εβδ. 0-2: ενεργοποίηση τετρακεφάλου", "Wk 0-2: quad activation"],
+      "criteria": [
+        "Εβδ. 0-2: νάρθηκας 0-90°, πατερίτσες και 50% φόρτιση για 6 εβδ. (συρραφή ρίζας: μόνο ακούμπημα δαχτύλων). Όχι περιστροφές, στρίψιμο, άλματα ή τρέξιμο ως τις 6 εβδ. Έλεγχος πόνου και οιδήματος, ηλεκτροδιέγερση τετρακεφάλου (Russian stim), πλήρης έκταση αν λείπει.",
+        "Wk 0-2: brace 0-90°, crutches and 50% weight bearing for 6 wk (root repair: touch-down only). No pivoting, twisting, jumping or running until 6 wk. Pain and swelling control, quad NMES (Russian stim), regain full extension if lacking."
+      ],
+      "items": [
+        ["Quad Set", 10, "10", 15, ["και συνσύσπαση με οπίσθιους σε πολλές γωνίες, 2-3 φορές τη μέρα", "with hamstring co-contraction at multiple angles, 2-3 times a day"]],
+        ["Hamstring Set", 3, "10 × 5″", 15, ["συνσύσπαση με τον τετρακέφαλο", "co-contraction with the quad"]],
+        ["Straight Leg Raise", 3, "10", 30, ["με νάρθηκα στις 0° μέχρι να κλειδώνει το γόνατο", "in the brace at 0° until the knee stays locked"]],
+        ["Heel Slide", 3, "10", 30, ["με τον νάρθηκα", "in the brace"]],
+        ["Patellar Mobilization", 3, "1′", 15, ["αν χρειάζεται", "if needed"]],
+        ["Heel Prop", 3, "2′", 15, ["αν λείπει πλήρης έκταση", "if full extension is lacking"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Εβδ. 2-6: ποδήλατο και ελαφριά μηχανήματα", "Wk 2-6: bike and light machines"],
+      "criteria": [
+        "Από 2η εβδ.: ίδιοι περιορισμοί φόρτισης και νάρθηκα. Υδροθεραπεία μετά την επίσκεψη στον γιατρό. Πρέσα ποδιών ως 50% του σωματικού βάρους, έκταση και κάμψη γονάτου μόνο στο επιτρεπτό εύρος, με πολλές επαναλήψεις και ελαφρύ βάρος.",
+        "From wk 2: same weight-bearing and brace limits. Pool therapy after the doctor's visit. Leg press up to 50% body weight, knee extension and curl only within the allowed range, high volume and light weight."
+      ],
+      "items": [
+        ["Pool Walking", 1, "15′", 0, ["μετά την επίσκεψη στον γιατρό", "after the doctor's visit"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["ψηλό κάθισμα, χαμηλώνει σταδιακά", "high seat, lowered gradually"]],
+        ["Leg Press", 3, "15-20", 30, ["ως 50% του σωματικού βάρους", "up to 50% body weight"]],
+        ["Leg Extension", 3, "15-20", 30, ["στο επιτρεπτό εύρος, ελαφρύ", "within allowed range, light"]],
+        ["Seated Leg Curl", 3, "15-20", 30, ["στο επιτρεπτό εύρος, ελαφρύ", "within allowed range, light"]],
+        ["Quad Set", 3, "10", 15, null],
+        ["Straight Leg Raise", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Εβδ. 6-8: πλήρης φόρτιση", "Wk 6-8: full weight bearing"],
+      "criteria": [
+        "Από 6η εβδ.: πλήρης φόρτιση, ο νάρθηκας και οι πατερίτσες σταματούν. Ακόμα όχι περιστροφές, στρίψιμο, άλματα ή τρέξιμο. Ενθαρρύνουμε πλήρες εύρος και φυσιολογικό βάδισμα, προοδευτική ενδυνάμωση ανοιχτής και κλειστής αλυσίδας, ισοκινητικά (180-60°/δευτ., 8-10 επαναλήψεις) αν υπάρχει. Προσοχή σε σημάδια επιγονατιδομηριαίου πόνου.",
+        "From wk 6: full weight bearing, brace and crutches stop. Still no pivoting, twisting, jumping or running. Encourage full range and normal gait, progressive open and closed chain strengthening, isokinetics (180-60°/sec, 8-10 reps) if available. Watch for patellofemoral pain signs."
+      ],
+      "items": [
+        ["Treadmill Walk", 1, "10′", 0, ["μπροστά και προς τα πίσω", "forward and backward"]],
+        ["Gait Drills", 2, "5′", 30, ["φυσιολογικό βάδισμα", "normal gait"]],
+        ["Leg Press", 3, "12", 45, null],
+        ["Leg Extension", 3, "12", 45, null],
+        ["Standing Hip Abduction", 3, "12", 30, ["με τροχαλία (cable column)", "on a cable column"]],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, null],
+        ["Slide Board Lunge", 3, "8", 45, ["μικρή απόσταση στην αρχή", "short distance at first"]],
+        ["Elliptical", 1, "15′", 0, ["ή άλλο καρδιο της επιλογής του", "or other cardio of choice"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Εβδ. 8-10: δύναμη στο ένα πόδι", "Wk 8-10: single-leg strength"],
+      "criteria": [
+        "Από 8η εβδ.: πλήρες εύρος. Όλες οι ασκήσεις μόνο με το χειρουργημένο πόδι, αύξηση της ενδυνάμωσης με υψηλή ένταση και λίγες επαναλήψεις.",
+        "From wk 8: full range. All exercises on the operated leg only, strengthening with high intensity and low volume."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "8", 60, null],
+        ["Single-leg Leg Press", 4, "6-8", 90, ["υψηλή ένταση, λίγες επαναλήψεις", "high intensity, low volume"]],
+        ["Leg Extension", 4, "6-8", 90, ["μόνο το χειρουργημένο πόδι", "operated leg only"]],
+        ["Seated Leg Curl", 4, "6-8", 90, null],
+        ["Single-leg Stand", 3, "30″", 15, null],
+        ["Slide Board Lunge", 3, "10", 45, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Εβδ. 10-20: πλειομετρικά και τρέξιμο", "Wk 10-20: plyometrics and jogging"],
+      "criteria": [
+        "Από 10η εβδ.: πλειομετρικά με δύο πόδια, γρήγορα σε ένα, και δοκιμή ελαφριού τρεξίματος στον διάδρομο. Από 12η εβδ.: ασκήσεις ειδικές για το άθλημα, πλειομετρικά για ταχύτητα και ισχύ, στόχος διαφορά τετρακεφάλου 15% ή λιγότερο από το άλλο πόδι.",
+        "From wk 10: two-leg plyometrics, moving to single-leg soon, and a trial of light treadmill jogging. From wk 12: sport-specific drills, plyometrics for speed and power, aiming for a quad difference of 15% or less from the other leg."
+      ],
+      "items": [
+        ["Pogo Hops", 3, "15", 45, ["δύο πόδια, μετά ένα", "two feet, then one"]],
+        ["Box Jump", 3, "6", 60, ["χαμηλό κουτί", "low box"]],
+        ["Single-leg Hop", 3, ["6 ανά πόδι", "6 per leg"], 60, null],
+        ["Walk/Jog Intervals", 1, "15′", 0, ["ελαφρύ τρέξιμο στον διάδρομο", "light treadmill jogging"]],
+        ["Lateral Bound", 3, "8", 60, ["από 12η εβδ., ισχύς και ταχύτητα", "from wk 12, power and speed"]],
+        ["Leg Extension", 4, "8", 90, ["στόχος διαφορά ≤15%", "target ≤15% difference"]]
+      ]
+    },
+    {
+      "week": 22,
+      "title": ["5 μήνες: πλήρης επιστροφή", "5 months: full return"],
+      "criteria": [
+        "Στους 5 μήνες: πλήρης επιστροφή σε αθλήματα με περιστροφές, βαθύ κάθισμα, στρίψιμο και τρέξιμο.",
+        "At 5 months: full return to sport with pivoting, deep squatting, twisting and running."
+      ],
+      "items": [
+        ["Cone Shuttle Run", 4, "1", 60, null],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Back Squat", 3, "8", 90, ["πλήρες βάθος επιτρέπεται", "full depth allowed"]],
+        ["Single-leg Hop", 3, ["6 ανά πόδι", "6 per leg"], 60, null],
+        ["Treadmill Run", 1, "20′", 0, null]
+      ]
+    }
+  ]
+}

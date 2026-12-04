@@ -1,0 +1,97 @@
+{
+  "key": "rehab-nwm-hip-labral-repair-microfracture",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Hip Labral Repair and Microfracture",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/hip/northwestern-medicine-hip-labral-repair-and-microfracture.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή επιχείλιου χόνδρου ισχίου με μικροκατάγματα (Northwestern Medicine)", "Rehab after hip labral repair with microfracture (Northwestern Medicine)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρωτόκολλο μετά από αρθροσκοπική συρραφή επιχείλιου χόνδρου του ισχίου μαζί με μικροκατάγματα στον χόνδρο, με επιστροφή στο άθλημα στους 5 μήνες. Για να προστατευτεί ο νέος χόνδρος, οι πρώτες 6 εβδομάδες είναι με ελάχιστη φόρτιση και η ενεργητική κάμψη μένει ως 45°. Η πρόοδος είναι ανά εβδομάδες, χωρίς γραπτά κριτήρια.",
+    "Protocol after arthroscopic hip labral repair combined with cartilage microfracture, with return to sport at 5 months. To protect the new cartilage, the first 6 weeks are toe-touch weight bearing and active flexion stays within 45°. Progression is by weeks, without written criteria."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: προστασία χόνδρου, ελάχιστη φόρτιση", "Phase 1 · wk 0-6: protect the cartilage, toe-touch weight bearing"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): πατερίτσες με μόνο ακούμπημα των δαχτύλων για 6 εβδ. Παθητικό εύρος: κάμψη 0-45°, απαγωγή ως 10°, έσω στροφή 0°, έξω στροφή ως 40°. Ενεργητική κάμψη ως 45°. Τα ράμματα βγαίνουν σε 7-14 ημέρες, και το πρήξιμο αντιμετωπίζεται με φυσικά μέσα. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 0-6): crutches with toe-touch weight bearing for 6 wk. Passive range: flexion 0-45°, abduction up to 10°, internal rotation 0°, external rotation up to 40°. Active flexion up to 45°. Stitches come out at 7-14 days, and swelling is managed with modalities. Next phase: at 6 wk."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Heel Slide", 3, "10", 30, ["ενεργητική κάμψη ισχίου μόνο ως 45°", "active hip flexion only up to 45°"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-10: πλήρης φόρτιση, κάμψη ως 90°", "Phase 2 · wk 6-10: full weight bearing, flexion to 90°"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-10): σταδιακά πλήρης φόρτιση και κόψιμο των πατερίτσων, ενεργητική κάμψη ως 90°. Συνεχίζονται οι ασκήσεις της φάσης 1. Ποδήλατο με ψηλή σέλα, με σιγά σιγά περισσότερη αντίσταση. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 2 (wk 6-10): gradually full weight bearing and weaning off crutches, active flexion to 90°. Phase 1 exercises continue. Bike with a high seat, slowly adding resistance. Next phase: at 10 wk."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Heel Slide", 3, "10", 30, ["ενεργητική κάμψη ισχίου ως 90°", "active hip flexion up to 90°"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["με τα δύο πόδια, ψηλή σέλα για να μη λυγίζει πολύ το ισχίο", "both legs, high seat to avoid deep hip flexion"]],
+        ["Incline Treadmill Walk", 1, "10-15′", 0, ["κλίση 7%", "7% incline"]],
+        ["Mini Squat", 3, "10", 45, ["μικρό λύγισμα, μόνο το τελευταίο τρίτο της κάμψης του γονάτου", "small bend, only the last third of knee flexion"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Pool Walking", 1, "10-15′", 0, ["θεραπεία στο νερό", "aquatic therapy"]]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 3 · εβδ. 10-12: ενδυνάμωση και αερόβια", "Phase 3 · wk 10-12: strength and conditioning"],
+      "criteria": [
+        "Φάση 3 (εβδ. 10-12): κάμψεις γονάτου για τους οπίσθιους μηριαίους χωρίς υπερέκταση του ισχίου, κολύμπι με βατραχοπέδιλα, κωπηλατική και περισσότερη αντίσταση στο ποδήλατο. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 3 (wk 10-12): hamstring curls without hip hyperextension, swimming with fins, the rowing machine and more resistance on the bike. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Seated Leg Curl", 3, "12", 45, ["χωρίς υπερέκταση του ισχίου", "no hip hyperextension"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "12", 30, null],
+        ["Swimming", 1, "15-20′", 0, ["με βατραχοπέδιλα", "with fins"]],
+        ["Rowing Machine", 1, "10-15′", 0, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["περισσότερη αντίσταση", "more resistance"]],
+        ["Single-leg Squat (partial)", 3, "10", 45, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-16: ποδήλατο έξω και επιστροφή στο τρέξιμο", "Phase 4 · wk 12-16: outdoor cycling and return to running"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-16): ποδήλατο σε εξωτερικό χώρο και σταδιακό τρέξιμο: πρώτα ελλειπτικό, μετά διάδρομος και τέλος τρέξιμο έξω. Επόμενη φάση: στις 16 εβδ.",
+        "Phase 4 (wk 12-16): outdoor cycling and graded running: first the elliptical, then the treadmill and finally running outdoors. Next phase: at 16 wk."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "20′", 0, ["ή ποδήλατο σε εξωτερικό χώρο", "or outdoor cycling"]],
+        ["Elliptical", 1, "15-20′", 0, ["πρώτο βήμα του προγράμματος τρεξίματος", "first step of the running program"]],
+        ["Treadmill Run", 1, "10-20′", 0, ["μετά το ελλειπτικό, χωρίς πόνο", "after the elliptical, pain-free"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["τρέξιμο έξω, τελευταίο βήμα", "outdoor running, last step"]],
+        ["Single-leg Squat (partial)", 3, "10", 45, null]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 5 · εβδ. 16+: ειδική προπόνηση αθλήματος", "Phase 5 · wk 16+: sport-specific training"],
+      "criteria": [
+        "Φάση 5 (εβδ. 16+): προπόνηση ειδική για το άθλημα και σταδιακή επιστροφή σε ασκήσεις ευκινησίας. Επιστροφή στους αγώνες στους 5 μήνες, με έγκριση του χειρουργού.",
+        "Phase 5 (wk 16+): sport-specific training and a gradual return to agility drills. Return to competition at 5 months, with the surgeon's approval."
+      ],
+      "items": [
+        ["Agility Ladder Drills", 3, "30″", 60, ["σταδιακή αύξηση της ταχύτητας", "build speed gradually"]],
+        ["Cone Shuttle Run", 3, "4", 60, null],
+        ["Walk/Jog Intervals", 1, "20′", 0, null],
+        ["Single-leg Squat (partial)", 3, "10", 45, null]
+      ]
+    }
+  ]
+}

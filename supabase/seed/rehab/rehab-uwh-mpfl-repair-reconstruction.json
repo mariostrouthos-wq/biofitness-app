@@ -1,0 +1,101 @@
+{
+  "key": "rehab-uwh-mpfl-repair-reconstruction",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Medial Patellofemoral Ligament Repair and Reconstruction",
+  "revised": null,
+  "url": "https://bynder.uwhealth.org/m/e3ea943ea984fc0e/original/Rehab-Guideline-Medial-Patellofemoral-Ligament-Repair-and-Reconstruction.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή ή αποκατάσταση έσω επιγονατιδομηριαίου συνδέσμου (MPFL) (UW Health)",
+    "Rehab after medial patellofemoral ligament (MPFL) repair or reconstruction (UW Health)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρόγραμμα 4 φάσεων μετά από χειρουργείο για εξάρθρημα επιγονατίδας (συρραφή ή αποκατάσταση του MPFL). Η ενδυνάμωση του τετρακεφάλου συνδυάζεται με ηλεκτροδιέγερση, ενώ αποφεύγονται οι περιστροφές και η πτώση του γονάτου προς τα μέσα. Γίνονται τεστ δύναμης και ισορροπίας στις 12 εβδομάδες και ξανά πριν την επιστροφή στο άθλημα.",
+    "4-phase program after surgery for kneecap dislocation (MPFL repair or reconstruction). Quad strengthening is paired with electrical stimulation, and twisting and the knee dropping inward are avoided. Strength and balance are tested at 12 weeks and again before return to sport."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: προστασία, πλήρης έκταση, κάμψη ως 90°", "Phase 1 · wk 0-6: protection, full extension, flexion to 90°"],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 6 εβδ.): φόρτιση όσο αντέχει με πατερίτσες και νάρθηκα κλειδωμένο σε έκταση, από 2 πατερίτσες σε 1 και μετά καμία όταν ο τετρακέφαλος και το βάδισμα το επιτρέπουν. Όχι περιστροφές του γονάτου. Πλήρης έκταση στις 2 εβδ., κάμψη 90° στις 6 εβδ. Επόμενη φάση όταν: ενεργητική κάμψη 90° χωρίς πόνο, πλήρης φόρτιση με φυσιολογικό βάδισμα χωρίς βοήθημα, ισορροπία στο ένα πόδι 15″ με καλό έλεγχο.",
+        "Phase 1 (surgery to 6 wk): weight bearing as tolerated with crutches and the brace locked in extension, from 2 crutches to 1 to none once quad control and gait allow. No twisting through the knee. Full extension by 2 wk, 90° flexion by 6 wk. Next phase when: pain-free active flexion to 90°, full weight bearing with normal gait and no aid, 15″ single-leg balance with good control."
+      ],
+      "items": [
+        ["Heel Prop", 3, "3-5′", 0, ["φτέρνα πάνω σε ρολό για πλήρη έκταση", "heel on a bolster for full extension"]],
+        ["Heel Slide", 3, "10", 30, ["ως 90°, με σταθεροποίηση της επιγονατίδας από έξω στην αρχή", "to 90°, with the kneecap supported from the outside at first"]],
+        ["Supine Wall Slide", 3, "10", 30, null],
+        ["Patellar Mobilization", 1, "2′", 0, ["μόνο προς τα μέσα", "medial glides only"]],
+        ["Quad Set", 3, "10 × 5″", 30, ["μαζί με ηλεκτροδιέγερση", "paired with electrical stimulation"]],
+        ["Straight Leg Raise", 3, "10", 30, ["ανυψώσεις προς 4 κατευθύνσεις, όρθιος ή ξαπλωμένος", "4-way leg lifts, standing or lying"]],
+        ["Glute Bridge", 3, "10", 30, null],
+        ["Ankle 4-way (band)", 2, "15", 30, null],
+        ["Weight Shift", 3, "10", 30, null],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Dead Bug", 3, "8", 30, null],
+        ["Suitcase Carry", 3, "20 m", 45, ["με πορεία ή ασκήσεις βάδισης", "with marching or gait drills"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-12: δύναμη κλειστής αλυσίδας χωρίς κρούσεις", "Phase 2 · wk 6-12: closed-chain strength without impact"],
+      "criteria": [
+        "Φάση 2 (περίπου 6-12 εβδ.): επιγονατίδα με πλάγια στήριξη αν το ζητήσει ο γιατρός, προσοχή στις περιστροφές, χωρίς κρούσεις και χωρίς πρήξιμο μετά την άσκηση. Το γόνατο δεν πέφτει προς τα μέσα στις ασκήσεις. Επόμενη φάση όταν: τουλάχιστον 12 εβδ. μετά το χειρουργείο, φυσιολογικό βάδισμα, συμμετρία >90% σε πρέσα ενός ποδιού και Y-Balance, έλλειμμα δύναμης τετρακεφάλου <30%.",
+        "Phase 2 (about 6-12 wk): lateral buttress knee sleeve if the doctor asks, care with twisting, no impact and no swelling after exercise. The knee must not drop inward during exercise. Next phase when: at least 12 wk after surgery, normal gait, >90% symmetry on single-leg press and Y-Balance, quad strength deficit <30%."
+      ],
+      "items": [
+        ["Bodyweight Squat", 3, "12", 45, null],
+        ["Split Squat", 3, "10", 45, ["πρόοδος προς προβολές", "progress toward lunges"]],
+        ["Single-leg Glute Bridge", 3, "10", 30, null],
+        ["Single-leg Squat (partial)", 3, "8", 45, ["αργά, με το γόνατο πάνω από τα δάχτυλα", "slow, knee over toes"]],
+        ["Leg Press", 3, "12", 60, ["πρόοδος σε ένα πόδι", "progress to single leg"]],
+        ["Banded Lateral Walk", 3, "10 m", 30, ["και προς άλλες κατευθύνσεις", "and in other directions"]],
+        ["Monster Walk", 3, "10 m", 30, null],
+        ["Swiss Ball Leg Curl", 3, "10", 45, null],
+        ["Pallof Press", 3, "10", 30, null],
+        ["Stationary Bike", 1, "15-20′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 12-20: δύναμη σε πολλά επίπεδα και πρώτες κρούσεις", "Phase 3 · wk 12-20: multi-plane strength and first impact"],
+      "criteria": [
+        "Φάση 3 (περίπου 12-16 εβδ. και μετά): χωρίς πρήξιμο μετά την άσκηση. Ευκινησία και άλματα πρώτα μπρος-πίσω και πλάγια, όχι ακόμα με περιστροφή. Κολύμβηση μόνο με κίνηση ψαλιδιού, όχι πρόσθιο. Τρέξιμο όταν υπάρχει καλός έλεγχος στο ένα πόδι. Επόμενη φάση όταν: χωρίς πρήξιμο και φόβο εξαρθρήματος, καλός έλεγχος χωρίς πόνο σε καθίσματα, προβολές και άλματα, έλλειμμα δύναμης τετρακεφάλου <15%.",
+        "Phase 3 (about 12-16 wk onward): no swelling after exercise. Agility and jumps first forward-back and sideways, no rotation yet. Swimming with flutter kick only, no breaststroke. Running once single-leg control is good. Next phase when: no swelling or apprehension, good pain-free control in squats, lunges and jumps, quad strength deficit <15%."
+      ],
+      "items": [
+        ["Lateral Lunge", 3, "8", 45, null],
+        ["Forward Lunge", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, null],
+        ["Jump Squat", 3, "6", 60, ["μικρό ύψος, προσγείωση στα δύο πόδια", "low height, land on both feet"]],
+        ["Lateral Bound", 3, "6", 60, ["ανά πλευρά, από το ένα πόδι στο άλλο", "per side, one foot to the other"]],
+        ["Agility Ladder Drills", 3, "30″", 45, ["μπρος-πίσω και πλάγια, μικρό εύρος", "forward-back and sideways, small amplitude"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, null],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Elliptical", 1, "15-20′", 0, ["ή σκαλοπάτια, βάδισμα στον διάδρομο", "or stair climber, treadmill walking"]],
+        ["Quad Stretch", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 4 · εβδ. 20+: επιστροφή στο άθλημα", "Phase 4 · wk 20+: return to sport"],
+      "criteria": [
+        "Φάση 4 (περίπου 20 εβδ. και μετά): χωρίς πρήξιμο μετά την άσκηση. Επιστροφή στο άθλημα ή την εργασία όταν: έλλειμμα δύναμης τετρακεφάλου <10%, συμμετρία >90% σε άλματα και στα 4 τεστ αναπηδήσεων, έλεγχος σε πολλά επίπεδα χωρίς πόνο, αστάθεια ή πρήξιμο, αυτοπεποίθηση και έγκριση γιατρού και φυσικοθεραπευτή.",
+        "Phase 4 (about 20 wk onward): no swelling after exercise. Return to sport or work when: quad strength deficit <10%, >90% symmetry on jump testing and all 4 hop tests, multi-plane control without pain, instability or swelling, confidence and clearance from doctor and physiotherapist."
+      ],
+      "items": [
+        ["Single-leg Hop", 3, "6", 60, ["ανά πόδι", "per leg"]],
+        ["Cone Shuttle Run", 3, "4", 60, ["από ένα επίπεδο σε πολλά, αυξάνοντας την ταχύτητα", "from one plane to many, building speed"]],
+        ["Skater Jump", 3, "8", 60, null],
+        ["Star Excursion Balance", 3, "5", 30, ["ανά πόδι", "per leg"]],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ανά πόδι", "per leg"]],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Treadmill Run", 1, "20-30′", 0, ["ανάλογα με τις απαιτήσεις του αθλήματος", "matched to the demands of the sport"]],
+        ["Hamstring Stretch", 2, "30″", 0, null]
+      ]
+    }
+  ]
+}

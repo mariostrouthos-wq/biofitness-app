@@ -1,0 +1,73 @@
+{
+  "key": "rehab-uwh-elbow-arthroscopic-debridement",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines For Loose Body Removal And Arthroscopic Debridements Of The Elbow",
+  "revised": "11/2019",
+  "url": "https://bynder.uwhealth.org/m/61ed09723f22c084/original/Rehab-Guideline-Loose-Body-Removal-and-Arthroscopic-Debridements-of-the-Elbow.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκοπικό καθαρισμό ή αφαίρεση ελεύθερου σωματίου αγκώνα (UW Health)", "Rehab after elbow arthroscopic debridement or loose body removal (UW Health)"],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Σύντομο πρωτόκολλο 3 φάσεων μετά από αρθροσκόπηση αγκώνα για καθαρισμό ή αφαίρεση ελεύθερων σωματίων. Δεν χρειάζεται νάρθηκας· ο στόχος είναι πλήρες εύρος κίνησης ως την 6η εβδομάδα και επιστροφή σε άθλημα ή εργασία περίπου στις 7-12 εβδομάδες, με κανόνα πόνου κάτω από 4/10.",
+    "Short 3-phase protocol after elbow arthroscopy to clean the joint or remove loose bodies. No brace is needed; the aim is full range of motion by about week 6 and a return to sport or work at about 7-12 weeks, keeping pain under 4/10."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: προστασία του αγκώνα", "Phase 1 · wk 0-2: protect the elbow"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): φυσικοθεραπεία 1-3 ημέρες μετά την πρώτη επίσκεψη στον χειρουργό. Όριο ανύψωσης 2,5 κιλά (5 lb) για 1-2 εβδ., αποφυγή πληκτρολόγησης αν πονά. Καρδιο χωρίς σφίξιμο λαβής και χωρίς κρούσεις. Επόμενη φάση όταν: τουλάχιστον 2 εβδ. από το χειρουργείο και καθόλου υγρό (πρήξιμο) στην άρθρωση.",
+        "Phase 1 (wk 0-2): therapy starts 1-3 days after the first visit to the surgeon. Lifting limit 5 lb for 1-2 wk, avoid typing if painful. Cardio without gripping and without impact. Next phase when: at least 2 wk after surgery and no fluid (swelling) in the joint."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["υποβοηθούμενη, χωρίς πόνο", "assisted, pain-free"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["υποβοηθούμενη, χωρίς πόνο", "assisted, pain-free"]],
+        ["Wrist Mobility", 2, "10", 15, ["και κινήσεις δακτύλων, χωρίς πόνο", "plus finger movement, pain-free"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["ενεργητική κίνηση ώμου του χειρουργημένου χεριού", "active shoulder motion on the operated side"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Brisk Walking", 1, "15-20′", 0, ["χωρίς να κρατάς τίποτα", "without holding anything"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 3-6: πλήρες εύρος και ελαφριά ενδυνάμωση", "Phase 2 · wk 3-6: full range and light strengthening"],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-6): πάγος 20′ μετά την άσκηση για πρήξιμο και φλεγμονή. Ο πόνος στην άσκηση να μένει κάτω από 4/10 και να μην κρατά πάνω από 12 ώρες μετά. Στόχος: πλήρες ενεργητικό εύρος σε κάμψη, έκταση, πρηνισμό και υπτιασμό. Επόμενη φάση όταν: 7 εβδ. από το χειρουργείο, καθόλου υγρό στην άρθρωση, πλήρης δύναμη (5/5) χωρίς πόνο σε καμπτήρες και εκτείνοντες, με αγκώνα λυγισμένο και τεντωμένο, για μία επανάληψη.",
+        "Phase 2 (wk 3-6): ice 20′ after exercise for swelling and inflammation. Pain during exercise below 4/10 and not lasting more than 12 hours after. Goal: full active range in flexion, extension, pronation and supination. Next phase when: 7 wk after surgery, no joint fluid, full strength (5/5) without pain in flexors and extensors, elbow bent and straight, for one repetition."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "15", 30, ["ενεργητικά και παθητικά, έμφαση στο πλήρες εύρος", "active and passive, focus on full range"]],
+        ["Forearm Pronation/Supination", 3, "15", 30, ["ενεργητικά", "active"]],
+        ["Band Curl", 3, "15", 30, ["χαμηλό φορτίο, αύξηση όσο αντέχεται", "low load, progress as tolerated"]],
+        ["Triceps Pushdown", 3, "15", 30, ["χαμηλό φορτίο", "low load"]],
+        ["Wrist Curl", 3, "15", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Reverse Wrist Curl", 3, "15", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Low Row (band)", 3, "15", 30, ["ενδυνάμωση ωμοπλάτης και στάση σώματος", "shoulder blade strength and posture"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["χέρια στηριγμένα, χωρίς πίεση ή σφίξιμο λαβής", "arms supported, no pressure or gripping"]]
+      ]
+    },
+    {
+      "week": 8,
+      "title": ["Φάση 3 · εβδ. 7-12: επιστροφή σε άθλημα και εργασία", "Phase 3 · wk 7-12: return to sport and work"],
+      "criteria": [
+        "Φάση 3 (εβδ. 7-12): πόνος κάτω από 4/10, ο πόνος μετά την άσκηση να περνά μέσα σε 24 ώρες, καθόλου πρήξιμο μετά. Στόχος: καλός έλεγχος χωρίς πόνο σε κινήσεις του αθλήματος ή της εργασίας, μαζί με κρούσεις και γρήγορες (βαλλιστικές) κινήσεις. Επιστροφή όταν ο θεραπευτής το εγκρίνει με βάση τη δύναμη, την αντοχή και την κινητικότητα, σε σύγκριση με το υγιές χέρι ή τις απαιτήσεις της δουλειάς.",
+        "Phase 3 (wk 7-12): pain below 4/10, soreness after exercise gone within 24 hours, no swelling afterwards. Goal: good, pain-free control in sport or work movements, including impact and fast (ballistic) movements. Return when the therapist clears it based on strength, endurance and mobility, compared with the other arm or the job's demands."
+      ],
+      "items": [
+        ["Forearm Flexor/Extensor Stretch", 2, "30″", 0, ["διάταση των μυών του πήχη που περνούν δύο αρθρώσεις", "stretch for the two-joint forearm muscles"]],
+        ["Overhead Triceps Extension", 3, "12", 45, null],
+        ["Dumbbell Curl", 3, "12", 45, null],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, ["αντιδραστική ενδυνάμωση", "reactive strengthening"]],
+        ["Interval Throwing Program", 1, null, 0, ["για αθλητές ρίψεων, σύμφωνα με το πρόγραμμα του θεραπευτή", "for throwing athletes, per the therapist's program"]],
+        ["Interval Hitting Program", 1, null, 0, ["για αθλητές με ρόπαλο, σύμφωνα με το πρόγραμμα του θεραπευτή", "for batting athletes, per the therapist's program"]],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["Y-T-W Raise", 3, "10", 45, ["ώμος, ωμοπλάτη και στάση σώματος", "shoulder, shoulder blade and posture"]],
+        ["Plank", 3, "30″", 30, null],
+        ["Glute Bridge", 3, "12", 30, null]
+      ]
+    }
+  ]
+}

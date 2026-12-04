@@ -1,0 +1,324 @@
+{
+  "key": "rehab-uwh-knee-debridement-partial-meniscectomy",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Knee Debridements and Partial Menisectomies",
+  "revised": "5/2019",
+  "url": "https://bynder.uwhealth.org/m/44bfc7ecbb894b24/original/Rehab-Guideline-Knee-Debridements-and-Partial-Menisectomie.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκοπικό καθαρισμό γόνατος ή μερική μηνισκεκτομή (UW Health)",
+    "Rehab after knee debridement or partial meniscectomy (UW Health)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 8,
+  "summary": [
+    "Πρόγραμμα 3 φάσεων μετά από αρθροσκόπηση γόνατος με καθαρισμό ή αφαίρεση μέρους του μηνίσκου, χωρίς περιορισμούς νάρθηκα ή εύρους. Η πρόοδος βασίζεται στα κριτήρια και όχι σε σταθερές εβδομάδες. Αν έγινε καθαρισμός αρθρικού χόνδρου, οι ασκήσεις με κρούσεις περιμένουν 4-6 εβδομάδες.",
+    "3-phase program after knee arthroscopy with debridement or partial meniscus removal, with no brace or range-of-motion limits. Progress is based on criteria rather than fixed weeks. If articular cartilage was debrided, impact exercise waits 4-6 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-3: προστασία, εύρος κίνησης και βάδισμα",
+        "Phase 1 · wk 0-3: protection, range of motion and gait"
+      ],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 2-3 εβδ.): πατερίτσες μέχρι να γίνει φυσιολογικό το βάδισμα. Όχι ασκήσεις με κρούσεις για 4-6 εβδ. αν καθαρίστηκε χόνδρος. Επόμενη φάση όταν: φυσιολογικό βάδισμα, καθόλου πρήξιμο και πλήρες εύρος κίνησης του γονάτου.",
+        "Phase 1 (surgery to 2-3 wk): crutches until gait is normal. No impact for 4-6 wk if cartilage was debrided. Next phase when: normal gait, no swelling and full knee range of motion."
+      ],
+      "items": [
+        [
+          "Heel Prop",
+          3,
+          "3-5′",
+          0,
+          [
+            "φτέρνα πάνω σε ρολό για πλήρη έκταση",
+            "heel on a bolster for full extension"
+          ]
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          null
+        ],
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Multi-angle Quad Isometrics",
+          2,
+          "10 × 5″",
+          30,
+          [
+            "πίεση του ποδιού στον τοίχο",
+            "press the foot into a wall"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μέρος των ανυψώσεων ποδιού προς 4 κατευθύνσεις",
+            "part of the 4-way leg lifts"
+          ]
+        ],
+        [
+          "Standing Hip Abduction",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος, για ισορροπία και δύναμη ισχίου",
+            "standing, for balance and hip strength"
+          ]
+        ],
+        [
+          "Standing Hip Extension",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Gait Drills",
+          2,
+          "2′",
+          30,
+          null
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10′",
+          0,
+          [
+            "ή κυκλική προπόνηση άνω άκρων",
+            "or an upper-body circuit"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 2 · περίπου εβδ. 3+: δύναμη και έλεγχος χωρίς κρούσεις",
+        "Phase 2 · about wk 3+: strength and control without impact"
+      ],
+      "criteria": [
+        "Φάση 2 (μόλις πληρούνται τα κριτήρια της φάσης 1): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 24 ώρες και να μην εμφανίζεται πρήξιμο. Επόμενη φάση όταν: φυσιολογικό βάδισμα σε κάθε επιφάνεια, ανέβασμα/κατέβασμα σκαλοπατιού, κάθισμα και μισός πρόβολος χωρίς πόνο και χωρίς να ξεφορτώνεται το πόδι, ισορροπία στο ένα πόδι πάνω από 15″.",
+        "Phase 2 (once phase 1 criteria are met): soreness after exercise should settle within 24 hours with no swelling. Next phase when: normal gait on all surfaces, step-up/down, squat and partial lunge pain-free without offloading the leg, single-leg balance over 15″."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "10-20′",
+          0,
+          null
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "ισορροπία και ιδιοδεκτικότητα χωρίς κρούσεις",
+            "non-impact balance and proprioception"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          [
+            "ανά πόδι",
+            "per leg"
+          ]
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Split Squat",
+          3,
+          "8",
+          45,
+          [
+            "ανά πόδι, μισός πρόβολος",
+            "per leg, partial lunge"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Clamshell",
+          3,
+          "15",
+          30,
+          [
+            "ανά πλευρά",
+            "per side"
+          ]
+        ],
+        [
+          "Plank",
+          3,
+          "20-30″",
+          30,
+          null
+        ],
+        [
+          "Hamstring Stretch",
+          2,
+          "30″",
+          0,
+          [
+            "διατάσεις ανάλογα με τις δικές σας ελλείψεις",
+            "stretch according to your own imbalances"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "10-20′",
+          0,
+          [
+            "ή κολύμβηση/τρέξιμο σε βαθύ νερό",
+            "or swimming/deep water running"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 3 · περίπου εβδ. 6+: κρούσεις και κινήσεις αθλήματος",
+        "Phase 3 · about wk 6+: impact and sport movements"
+      ],
+      "criteria": [
+        "Φάση 3 (μόλις πληρούνται τα κριτήρια της φάσης 2): ίδιοι κανόνες για πόνο και πρήξιμο μετά την άσκηση. Επιστροφή σε άθλημα ή εργασία όταν: καλός δυναμικός έλεγχος σε κινήσεις σε πολλά επίπεδα, χωρίς πόνο ή πρήξιμο.",
+        "Phase 3 (once phase 2 criteria are met): same rules on soreness and swelling after exercise. Return to sport or work when: good dynamic control in multi-plane movements, without pain or swelling."
+      ],
+      "items": [
+        [
+          "Pogo Hops",
+          3,
+          "20″",
+          45,
+          [
+            "πρώτα με τα δύο πόδια",
+            "two legs first"
+          ]
+        ],
+        [
+          "Lateral Bound",
+          3,
+          "6",
+          60,
+          [
+            "ανά πλευρά, από το ένα πόδι στο άλλο",
+            "per side, one foot to the other"
+          ]
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          "6",
+          60,
+          [
+            "ανά πόδι, τελευταίο στάδιο: ίδιο πόδι",
+            "per leg, last stage: same foot"
+          ]
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          45,
+          [
+            "από αργές κινήσεις σε ένα επίπεδο σε γρήγορες σε πολλά",
+            "from slow single-plane to fast multi-plane"
+          ]
+        ],
+        [
+          "Star Excursion Balance",
+          3,
+          "5",
+          30,
+          [
+            "ανά πόδι",
+            "per leg"
+          ]
+        ],
+        [
+          "Side Plank",
+          3,
+          "20-30″",
+          30,
+          [
+            "ανά πλευρά",
+            "per side"
+          ]
+        ],
+        [
+          "Single-leg Romanian Deadlift",
+          3,
+          "8",
+          45,
+          [
+            "ανά πόδι",
+            "per leg"
+          ]
+        ],
+        [
+          "Quad Stretch",
+          2,
+          "30″",
+          0,
+          null
+        ]
+      ]
+    }
+  ]
+}

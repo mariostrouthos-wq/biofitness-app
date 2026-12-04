@@ -26,7 +26,7 @@ const exercises = exerciseFiles
   .join("\n")
   .split("\n")
   .filter((l) => l.trim() && !l.startsWith("#"))
-  .map((l, i) => {
+  .map((l) => {
     const f = l.split("|").map((s) => s.trim());
     if (f.length !== 8) throw new Error(`Ασκήσεις: ${f.length} πεδία αντί για 8 στη γραμμή «${l.slice(0, 60)}»`);
     const [en, el, group, sec, equip, lvl, cat, instr] = f;

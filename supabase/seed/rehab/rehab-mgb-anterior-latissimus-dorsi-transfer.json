@@ -1,0 +1,85 @@
+{
+  "key": "rehab-mgb-anterior-latissimus-dorsi-transfer",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Anterior Latissimus Dorsi Transfer",
+  "revised": null,
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-anterior-latissimus-dorsi-transfer-protocol.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από πρόσθια μεταφορά πλατέος ραχιαίου", "Rehab after anterior latissimus dorsi transfer"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 28,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από μεταφορά του τένοντα του πλατέος ραχιαίου στο μπροστινό μέρος του ώμου. Ο μεταφερμένος τένοντας πρέπει να επουλωθεί στη σωστή τάση, γι' αυτό ο ώμος μένει ακίνητος 8 εβδομάδες, απαγορεύεται η έξω στροφή πέρα από 0° και η διάταση, και ο μυς μαθαίνει σταδιακά τον νέο του ρόλο (ανύψωση και έσω στροφή του ώμου).",
+    "4-phase protocol after transferring the latissimus dorsi tendon to the front of the shoulder. The transferred tendon must heal at the right tension, so the shoulder stays immobilised for 8 weeks, external rotation past 0° and stretching are forbidden, and the muscle gradually learns its new role (lifting and internally rotating the shoulder)."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-8: μέγιστη προστασία", "Phase 1 · wk 0-8: maximal protection"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-8): πλήρης ακινητοποίηση σε νάρθηκα με το χέρι σε έσω στροφή. Στο μπάνιο το χέρι μένει στη θέση του νάρθηκα, στηριγμένο από το άλλο χέρι. Καμία κίνηση ώμου, όχι στήριξη στο χέρι, όχι σπρώξιμο ή τράβηγμα· δεν γίνεται τυπική φυσικοθεραπεία. Επόμενη φάση όταν: έχουν περάσει τουλάχιστον 8 εβδομάδες (εκτός αν πει αλλιώς ο χειρουργός), χωρίς επιπλοκές.",
+        "Phase 1 (wk 0-8): fully immobilised in a sling with the arm in internal rotation. When showering, keep the arm in the sling position, supported by the other hand. No shoulder motion, no weight on the arm, no pushing or pulling; no formal physiotherapy. Next phase when: at least 8 weeks have passed (unless the surgeon says otherwise), no complications."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 2, "10", 0, ["μέσα στον νάρθηκα", "inside the sling"]],
+        ["Wrist Mobility", 1, "1′", 0, null],
+        ["Hand Grip Squeeze", 3, "15", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 2 · εβδ. 8-16: υποβοηθούμενη και ενεργητική κίνηση", "Phase 2 · wk 8-16: assisted and active motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 8-16): σταδιακή αφαίρεση νάρθηκα με έγκριση γιατρού. Ενεργητική κίνηση μόνο σε άνετο εύρος, καμία διάταση, απολύτως καμία έξω στροφή πέρα από 0°, όχι χέρι πίσω από την πλάτη, όχι στήριξη στο χέρι, όχι σπρώξιμο ή τράβηγμα· καμία ενδυνάμωση του χειρουργημένου χεριού. Επιτρέπονται κορμός, ισχία, περπάτημα και ποδήλατο, και πισίνα χωρίς κολύμπι. Επόμενη φάση όταν: τουλάχιστον 16 εβδομάδες, ελάχιστος πόνος στην ενεργητική κίνηση, σωστή ενεργοποίηση του μεταφερμένου μυός.",
+        "Phase 2 (wk 8-16): sling removed gradually with the doctor's clearance. Active motion only in a comfortable range, no stretching, absolutely no external rotation past 0°, no reaching behind the back, no weight on the arm, no pushing or pulling; no strengthening of the operated arm. Core, hips, walking and cycling are allowed, plus pool work without swimming. Next phase when: at least 16 weeks, minimal pain with active motion, good activation of the transferred muscle."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ανάσκελα με βοήθεια του άλλου χεριού, μετά όρθιος", "lying down helped by the other arm, then standing"]],
+        ["Cane External Rotation", 2, "10", 30, ["μόνο ως 0°", "only to 0°"]],
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, ["αρχικά ως 90°, σταδιακά πάνω από το κεφάλι", "at first to 90°, gradually overhead"]],
+        ["Wall Climb", 2, "10", 30, ["ολίσθηση με πετσέτα στον τοίχο ή σε κάγκελο", "sliding a towel up the wall or along a rail"]],
+        ["Dead Bug", 3, "10", 30, ["μόνο εναλλασσόμενο βάδισμα με τα πόδια, τα χέρια ακίνητα", "alternating leg march only, arms still"]],
+        ["Glute Bridge", 3, "12", 30, ["χωρίς στήριξη στα χέρια", "without pushing through the arms"]],
+        ["Treadmill Walk", 1, "15-20′", 0, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["χωρίς στήριξη στο χειρουργημένο χέρι", "without leaning on the operated arm"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 3 · εβδ. 16-24: αρχική ενδυνάμωση", "Phase 3 · wk 16-24: initial strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 16-24): ο νάρθηκας σταματά. Σταδιακή αύξηση στο σήκωμα, όχι στήριξη σωματικού βάρους στα χέρια, όχι έντονη διάταση, όχι φόρτιση του ώμου σε έκταση· έξω στροφή πέρα από 0° μόνο με έγκριση χειρουργού. Ενδυνάμωση με ήπια λάστιχα. Κολύμπι όχι ακόμα. Επόμενη φάση όταν: σωστή μηχανική στην ενεργητική κίνηση, χωρίς αντιστάθμιση με ελαφριά αντίσταση, ελαφριές δουλειές χωρίς πόνο.",
+        "Phase 3 (wk 16-24): sling stops. Lifting increases gradually, no supporting body weight on the hands, no aggressive stretching, no loading the shoulder in extension; external rotation past 0° only with the surgeon's clearance. Strengthening with light bands. No swimming yet. Next phase when: good mechanics in active motion, no compensation with light resistance, light tasks pain-free."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "10", 30, ["ανάσκελα, πρώτα ισομετρικά, μετά με το ένα και με τα δύο χέρια", "lying down, isometric first, then one-arm and both arms"]],
+        ["Supine Serratus Punch", 3, "10", 30, ["με ρολό πετσέτας, μετά λάστιχο· ως 90°, σταδιακά πάνω από το κεφάλι", "with a towel roll, then a band; to 90°, gradually overhead"]],
+        ["Band Pull-apart", 2, "10", 30, ["ανάσκελα, πρώτα ισομετρικά στις 90°", "lying down, isometric at 90° first"]],
+        ["External Rotation (band)", 2, "10", 30, ["όρθιος, με ανύψωση του χεριού", "standing, combined with raising the arm"]],
+        ["PNF Diagonal (band)", 2, "10", 30, ["μόνο διαγώνιος D2 προς τα κάτω", "D2 diagonal downward only"]],
+        ["Low Row (band)", 3, "12", 30, ["όρθιος, χωρίς να περνά το χέρι πίσω από τον κορμό", "standing, without the arm going behind the body"]],
+        ["Dead Bug", 3, "10", 30, null],
+        ["Treadmill Walk", 1, "20′", 0, ["και ελαφρύ τρέξιμο", "plus easy jogging"]]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 4 · από εβδ. 24: προχωρημένη ενδυνάμωση", "Phase 4 · wk 24+: advanced strengthening"],
+      "criteria": [
+        "Φάση 4 (από εβδ. 24): χωρίς περιορισμούς εύρους, αλλά όχι βίαιο ή βαρύ σήκωμα, προσοχή στις πτώσεις, τίποτα που πονά. Βάρη με μικρό φορτίο και πολλές επαναλήψεις για αντοχή και έλεγχο, ασκήσεις κλειστής κινητικής αλυσίδας, σταδιακά κολύμπι. Επιστροφή σε άθλημα εξατομικευμένα, μετά από συζήτηση με τον χειρουργό.",
+        "Phase 4 (wk 24+): no range limits, but no forceful or heavy lifting, avoid falls, nothing painful. Weights with low load and high reps for endurance and control, closed-chain exercises, gradual return to swimming. Return to sport is individualised, after discussing it with the surgeon."
+      ],
+      "items": [
+        ["Y-T-W Raise", 3, "15", 45, ["«Τ» και «Υ», ελαφρύ βάρος", "'T' and 'Y', light weight"]],
+        ["Dumbbell Curl", 3, "15", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Triceps Pushdown", 3, "15", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Wall Push-up", 3, "12", 30, null],
+        ["Quadruped Weight Shift", 2, "30″", 30, null],
+        ["Rhythmic Stabilization", 2, "30″", 30, ["μπάλα πάνω στον τοίχο", "ball against the wall"]],
+        ["PNF Diagonal (band)", 3, "12", 30, ["διαγώνιοι D1 και D2", "D1 and D2 diagonals"]],
+        ["Swimming", 1, "15-20′", 0, ["σταδιακά", "gradually"]]
+      ]
+    }
+  ]
+}

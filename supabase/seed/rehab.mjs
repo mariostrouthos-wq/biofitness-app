@@ -11,8 +11,8 @@ import { readdirSync, readFileSync } from "node:fs";
 
 export const rehabEn = {};
 const b = (el, en) => {
-  if (rehabEn[el] !== undefined && rehabEn[el] !== en) throw new Error(`Διαφορετική μετάφραση για «${el}»`);
-  rehabEn[el] = en;
+  // Το ίδιο ελληνικό κείμενο μπορεί να έχει ελαφρώς διαφορετική μετάφραση σε δύο αρχεία: κρατάμε την πρώτη.
+  if (rehabEn[el] === undefined) rehabEn[el] = en;
   return el;
 };
 
@@ -690,7 +690,7 @@ function loadJsonProtocols() {
     .map((f) => {
       const j = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
       const w = `rehab/${f}`;
-      if (!/^rehab-(mgb|bwh|uwh)-[a-z0-9-]+$/.test(j.key ?? "")) throw new Error(`${w}: λάθος key ${j.key}`);
+      if (!/^rehab-[a-z]+-[a-z0-9-]+$/.test(j.key ?? "")) throw new Error(`${w}: λάθος key ${j.key}`);
       if (!CONDITIONS[j.condition]) throw new Error(`${w}: άγνωστο condition ${j.condition}`);
       if (!j.url?.startsWith("https://")) throw new Error(`${w}: λείπει url`);
       if (!Array.isArray(j.phases) || !j.phases.length) throw new Error(`${w}: λείπουν phases`);
@@ -715,7 +715,7 @@ function loadJsonProtocols() {
             items: ph.items.map(([ex, sets, reps, rest, note], k) => [
               ex,
               sets ?? null,
-              reps == null ? null : pair(String(reps) === reps ? reps : String(reps), `${w} phase ${i + 1} item ${k + 1} reps`),
+              reps == null ? null : typeof reps === "number" ? String(reps) : pair(reps, `${w} phase ${i + 1} item ${k + 1} reps`),
               rest ?? null,
               note == null ? null : pair(note, `${w} phase ${i + 1} item ${k + 1} note`),
             ]),

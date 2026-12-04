@@ -1,0 +1,97 @@
+{
+  "key": "rehab-uwh-patellar-realignment",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Patellar Realignment",
+  "revised": "1/2018",
+  "url": "https://bynder.uwhealth.org/m/34490a6ea6f24fd4/original/Rehab-Guideline-Patellar-Realignment.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από επανευθυγράμμιση επιγονατίδας (UW Health)", "Rehab after patellar realignment (UW Health)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από χειρουργική επανευθυγράμμιση της επιγονατίδας, από την πρώτη εβδομάδα ως την επιστροφή στο άθλημα ή τη δουλειά (περίπου 5 μήνες). Τις πρώτες 6 εβδομάδες ο νάρθηκας μένει κλειδωμένος σε έκταση στο περπάτημα και η κάμψη περιορίζεται στις 90°. Η φόρτιση εξαρτάται από τον χειρουργό, και οι ασκήσεις κλειστής αλυσίδας ξεκινούν σε μικρό εύρος, συχνά μέσα στην πισίνα.",
+    "4-phase protocol after surgical patellar realignment, from week one to return to sport or work (about 5 months). For the first 6 weeks the brace stays locked straight for walking and flexion is limited to 90°. Weight bearing depends on the surgeon, and closed-chain work starts in a short arc, often in the pool."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: προστασία και εύρος κίνησης", "Phase 1 · wk 0-6: protection and range of motion"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): νάρθηκας κλειδωμένος σε έκταση στο περπάτημα και στις καθημερινές δραστηριότητες (μπορεί να ξεκλειδώνει όταν κάθεστε). Ανάλογα με τον χειρουργό, είτε χωρίς φόρτιση/μόνο ακούμπημα των δαχτύλων είτε φόρτιση όσο αντέχει χωρίς πόνο, για 6 εβδ. Εύρος 0-90° με παθητικές ή υποβοηθούμενες κινήσεις, χωρίς ενεργητική έκταση του γονάτου και χωρίς υπερέκταση πέρα από 5°. Όχι οδήγηση. Επόμενη φάση όταν: ασφαλές βάδισμα με πατερίτσες και ξεκλείδωτο νάρθηκα, καθόλου υγρό στο γόνατο, κάμψη 0-90°.",
+        "Phase 1 (wk 0-6): brace locked straight for walking and daily activities (may be unlocked when sitting). Depending on the surgeon, either non-weight bearing/toe-touch or weight bearing as tolerated without pain, for 6 wk. Range 0-90° with passive or assisted motion, no active knee extension and no hyperextension past 5°. No driving. Next phase when: safe gait with crutches and the brace unlocked, no knee effusion, 0-90° range."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["ή ολίσθηση του ποδιού σε τοίχο ανάσκελα, έως 90°", "or supine wall slides, up to 90°"]],
+        ["Heel Prop", 3, "2′", 30, ["πλήρης έκταση, όχι υπερέκταση πέρα από 5°", "full extension, no hyperextension past 5°"]],
+        ["Ankle Pumps", 3, "20", 0, ["αργότερα με λάστιχο", "later with a band"]],
+        ["Patellar Mobilization", 1, "3′", 0, ["από τον φυσικοθεραπευτή ή όπως σας έδειξε", "by the physio or as instructed"]],
+        ["Quad Set", 3, "10 × 10″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["σε όλες τις κατευθύνσεις, με τον νάρθηκα", "in all directions, in the brace"]],
+        ["Mini Squat", 3, "10", 45, ["μικρό εύρος, μέσα στα όρια φόρτισης", "short range, within the weight-bearing limits"]],
+        ["Weight Shift", 3, "10", 30, ["μόνο αν επιτρέπεται φόρτιση", "only if weight bearing is allowed"]],
+        ["Upper Body Ergometer", 1, "10-15′", 0, ["ή κυκλική προπόνηση άνω άκρων", "or an upper-body circuit"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-10: βάδισμα και έλεγχος του ποδιού", "Phase 2 · wk 6-10: gait and leg control"],
+      "criteria": [
+        "Φάση 2 (από περίπου την 6η εβδ.): κινήσεις κλειστής αλυσίδας πρώτα σε εύρος 0-30° και μετά 0-60°, με αποφόρτιση (π.χ. στην πισίνα). Χωρίς πρήξιμο μετά την άσκηση. Ο νάρθηκας σταματά όταν η στήριξη στο ένα πόδι και ο έλεγχος του τετρακεφάλου είναι καλοί. Επόμενη φάση όταν: φυσιολογικό βάδισμα σε επίπεδο έδαφος, καλός έλεγχος του ποδιού χωρίς υστέρηση έκτασης, πόνο ή φόβο, ισορροπία στο ένα πόδι πάνω από 15″.",
+        "Phase 2 (from about wk 6): closed-chain movements first at 0-30°, then 0-60°, with unloading (e.g. in the pool). No swelling after exercise. The brace stops once single-leg stance and quad control are good. Next phase when: normal gait on level ground, good leg control without extensor lag, pain or apprehension, single-leg balance over 15″."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["σταδιακή αύξηση του εύρους", "gradual range progression"]],
+        ["Quad Set", 3, "10 × 10″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Mini Squat", 3, "10", 45, ["0-30°, μετά 0-60°, στην αρχή στην πισίνα", "0-30°, then 0-60°, in the pool at first"]],
+        ["Step-up", 3, "10", 45, ["χαμηλό σκαλί, μικρό εύρος, στην αρχή στην πισίνα", "low step, short arc, in the pool at first"]],
+        ["Weight Shift", 3, "10", 30, null],
+        ["Single-leg Stand", 3, "15-30″", 15, null],
+        ["Marching in Place", 2, "30″", 30, ["ασκήσεις βαδίσματος, στην αρχή στην πισίνα", "gait drills, in the pool at first"]],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 3 · εβδ. 10-14: δύναμη και ισορροπία", "Phase 3 · wk 10-14: strength and balance"],
+      "criteria": [
+        "Φάση 3 (από περίπου την 10η εβδ.): ασκήσεις κλειστής αλυσίδας στο έδαφος όχι πέρα από 90° κάμψη. Χωρίς πρήξιμο μετά την άσκηση. Όχι τρέξιμο, όχι πρόσθιο κολύμπι. Επόμενη φάση όταν: φυσιολογικό βάδισμα χωρίς πατερίτσες, πλήρες εύρος, καθόλου υγρό, καθόλου φόβος εξάρθρωσης της επιγονατίδας, ισορροπία στο ένα πόδι με γόνατο στις 30° πάνω από 15″, καθίσματα και προβολές με καλό έλεγχο και χωρίς πόνο.",
+        "Phase 3 (from about wk 10): land-based closed-chain work no deeper than 90° flexion. No swelling after exercise. No running, no breaststroke. Next phase when: normal gait without crutches, full range, no effusion, no patellar apprehension, single-leg balance at 30° knee bend over 15″, squats and lunges with good control and no pain."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, null],
+        ["Mini Squat", 3, "12", 45, ["όχι πέρα από 90°", "no deeper than 90°"]],
+        ["Lateral Step-up", 3, "10", 45, ["πρώτα σε ένα επίπεδο, μετά σε πολλά", "single-plane first, then multi-plane"]],
+        ["Single-leg Leg Press", 3, "10", 60, null],
+        ["Single-leg Stand", 3, "30″", 15, ["με το γόνατο ελαφρά λυγισμένο", "with the knee slightly bent"]],
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Clamshell", 3, "15", 30, null],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Plank", 3, "20-30″", 30, null],
+        ["Hamstring Stretch", 2, "30″", 0, ["μόνο αν υπάρχει σφίξιμο", "only if tight"]],
+        ["Stair Climber", 1, "10′", 0, ["ή κολύμπι μόνο με πεταλούδισμα ποδιών", "or swimming with flutter kick only"]]
+      ]
+    },
+    {
+      "week": 15,
+      "title": ["Φάση 4 · εβδ. 14-20: κρούση και επιστροφή στο άθλημα", "Phase 4 · wk 14-20: impact and return to sport"],
+      "criteria": [
+        "Φάση 4 (από περίπου την 14η-16η εβδ.): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 24 ώρες, χωρίς πρήξιμο. Κρούση με τη σειρά: δύο πόδια σε δύο, από το ένα πόδι στο άλλο, στο ίδιο πόδι. Ταχύτητα από αργή σε ένα επίπεδο προς γρήγορη σε πολλά επίπεδα. Επιστροφή στο άθλημα ή στη δουλειά με έγκριση χειρουργού και φυσικοθεραπευτή, όταν η διαφορά ανάμεσα στα δύο πόδια σε τεστ δύναμης, αλμάτων και αναπηδήσεων είναι κάτω από 15%.",
+        "Phase 4 (from about wk 14-16): soreness after exercise should settle within 24 hours, with no swelling. Impact in order: two feet to two, one foot to the other, same foot. Speed from slow single-plane to fast multi-plane. Return to sport or work with surgeon and physio clearance, when the side-to-side difference on strength, jump and hop tests is under 15%."
+      ],
+      "items": [
+        ["Jump Squat", 3, "8", 60, ["δύο πόδια σε δύο, μαλακή προσγείωση", "two feet to two, soft landing"]],
+        ["Lateral Bound", 3, "6", 60, ["από το ένα πόδι στο άλλο", "one foot to the other"]],
+        ["Pogo Hops", 3, "20″", 45, ["αργότερα στο ίδιο πόδι", "later on the same foot"]],
+        ["Lateral Lunge", 3, "8", 45, null],
+        ["Agility Ladder Drills", 3, "30″", 45, ["από αργά σε γρήγορα, σε πολλά επίπεδα", "slow to fast, multi-plane"]],
+        ["Star Excursion Balance", 3, "5", 30, null],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Single-leg Glute Bridge", 3, "10", 30, null],
+        ["Quad Stretch", 2, "30″", 0, null],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["ανάλογα με τις απαιτήσεις του αθλήματος ή της δουλειάς", "matched to sport or work demands"]]
+      ]
+    }
+  ]
+}

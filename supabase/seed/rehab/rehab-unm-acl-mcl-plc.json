@@ -1,0 +1,115 @@
+{
+  "key": "rehab-unm-acl-mcl-plc",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "ACL & MCL or Posterolateral Corner Reconstruction",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανακατασκευή χιαστού (ACL) μαζί με έσω πλάγιο (MCL) ή οπισθοπλάγια γωνία (UNM)", "Rehab after combined ACL and MCL or posterolateral corner reconstruction (UNM)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από ανακατασκευή πρόσθιου χιαστού σε συνδυασμό με έσω πλάγιο σύνδεσμο ή οπισθοπλάγια γωνία. Οι πρώτες 6 εβδομάδες είναι πιο αυστηρές από το απλό ACL: νάρθηκας, μόνο ακούμπημα των δαχτύλων με πατερίτσες και ύπνος με κλειδωμένο το γόνατο σε έκταση. Τρέξιμο στις 12 εβδομάδες, ευκινησία από τον 4ο μήνα και επιστροφή στο άθλημα από τον 6ο μήνα με στόχο 85% στα τεστ αλμάτων και δύναμης.",
+    "5-phase protocol after ACL reconstruction combined with MCL or posterolateral corner reconstruction. The first 6 weeks are stricter than an isolated ACL: brace, touch-down weight bearing with crutches and sleeping with the knee locked straight. Running at 12 weeks, agility from month 4 and return to sport from month 6, aiming for 85% on hop and strength tests."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-6: προστασία μοσχεύματος", "Phase 1 · wk 1-6: protect the graft"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-6): νάρθηκας ελεύθερος σε όλο το εύρος, μόνο ακούμπημα δαχτύλων (TDWB) με πατερίτσες για 6 εβδ., ύπνος με τον νάρθηκα κλειδωμένο σε έκταση. Στόχος ενεργητική κάμψη 0-120° όσο ανέχεται τις πρώτες 4 εβδ. Αν ο τετρακέφαλος δεν συσπάται καλά, σκεφτείτε ηλεκτρομυοδιέγερση. Επόμενη φάση όταν: πλήρης παθητική κάμψη και έκταση, καλή σύσπαση τετρακεφάλου και άρση τεντωμένου ποδιού χωρίς υστέρηση, ελάχιστο πρήξιμο, φυσιολογικό βάδισμα σε επίπεδο έδαφος.",
+        "Phase 1 (wk 1-6): brace open through full range, touch-down weight bearing with crutches for 6 wk, sleep with the brace locked straight. Aim for 0-120° active flexion as tolerated in the first 4 wk. Consider NMES if the quad set is poor. Next phase when: full passive flexion and extension, good quad set and straight leg raise without lag, minimal swelling, normal gait on level ground."
+      ],
+      "items": [
+        ["Patellar Mobilization", 3, "1′", 15, ["και κινητοποίηση ουλής", "plus scar mobilization"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Heel Slide", 3, "10", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["σε όλα τα επίπεδα· βάρος στην απαγωγή, προσαγωγή, έκταση ισχίου όσο ανέχεται", "all planes; add weight to hip abduction, adduction, extension as tolerated"]],
+        ["Standing Hamstring Curl", 3, "10", 30, ["με βάρος όσο ανέχεται", "add weight as tolerated"]],
+        ["Hamstring Stretch", 3, "30″", 15, null],
+        ["Calf Stretch", 3, "30″", 15, null],
+        ["Multi-angle Quad Isometrics", 3, "10 × 5″", 30, ["στις 60° και 90°", "at 60° and 90°"]],
+        ["Mini Squat", 3, "10", 30, ["κλειστή αλυσίδα, μέσα στο επιτρεπτό φορτίο· και wall sit, step-up", "closed chain within allowed loading; also wall sit, step-up"]],
+        ["Leg Press", 3, "10", 45, ["από 90° ως 30° κάμψης", "from 90° to 30° flexion"]],
+        ["Stationary Bike", 1, "10′", 0, ["για εύρος, ελαφριά αντίσταση", "for range, light resistance"]],
+        ["Deep Water Running", 1, "10′", 0, ["αν υπάρχει πισίνα, για εύρος και πρήξιμο", "if a pool is available, for range and swelling"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-10: βάδισμα και κλειστή αλυσίδα", "Phase 2 · wk 6-10: gait and closed chain"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-10): ο νάρθηκας βγαίνει στις 6 εβδ. και η φόρτιση προχωρά όσο ανέχεται. Στόχοι φυσιολογικό βάδισμα και σκάλες, πλήρης έκταση, πρόοδος προς πλήρη κάμψη, προστασία του μοσχεύματος. Στο stairmaster μικρά βήματα χωρίς υπερέκταση. Τρέξιμο σε πισίνα ή διάδρομο με αποφόρτιση από την 8η εβδ. αν υπάρχει. Επόμενη φάση όταν: καθόλου πόνος επιγονατιδομηριαίας, κάμψη τουλάχιστον 120°, επαρκής δύναμη και ιδιοδεκτικότητα για τρέξιμο, ελάχιστο πρήξιμο.",
+        "Phase 2 (wk 6-10): brace off at 6 wk and weight bearing advances as tolerated. Goals are normal gait and stairs, full extension, progress toward full flexion, graft protection. On the stair climber, short steps without hyperextension. Pool or unweighted treadmill running from wk 8 if available. Next phase when: no patellofemoral pain, at least 120° flexion, enough strength and proprioception to run, minimal swelling."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "10", 45, null],
+        ["Leg Press", 3, "12", 45, null],
+        ["Step-up", 3, "10", 45, ["αυξανόμενο ύψος", "rising height"]],
+        ["Split Squat", 3, "10", 45, ["μερικά βυθίσματα", "partial lunges"]],
+        ["Wall Sit", 3, "30″", 45, ["βαθύτερα", "deeper"]],
+        ["Walking Lunge", 2, "10", 45, null],
+        ["Stair Climber", 1, "10′", 0, ["μικρά βήματα, όχι υπερέκταση", "short steps, no hyperextension"]],
+        ["Elliptical", 1, "10-15′", 0, null],
+        ["Wobble Board Balance", 3, "30″", 15, ["και ρίψεις μπάλας, δοκός, μίνι τραμπολίνο", "plus ball toss, balance beam, mini-tramp"]],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Deep Water Running", 1, "10′", 0, ["από 8η εβδ., ή διάδρομος με αποφόρτιση", "from wk 8, or unweighted treadmill"]]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 3 · εβδ. 10-16: δύναμη και τρέξιμο", "Phase 3 · wk 10-16: strength and running"],
+      "criteria": [
+        "Φάση 3 (εβδ. 10-16): στόχοι πλήρες εύρος, δύναμη και αντοχή, προστασία μοσχεύματος και επιγονατιδομηριαίας. Έκταση γονάτου σε ανοιχτή αλυσίδα μόνο από 90° ως 30°, μετά έκκεντρα. Τρέξιμο με πλήρες βάρος από 12η εβδ. Ισοκινητικό τεστ στις 12 εβδ. αν υπάρχει. Επόμενη φάση όταν: χωρίς σημαντικό πρήξιμο, πλήρες ανώδυνο εύρος, χωρίς ερεθισμό επιγονατίδας, περίπου 70% της δύναμης του υγιούς ποδιού, φυσιολογικό τρέξιμο.",
+        "Phase 3 (wk 10-16): goals are full range, strength and endurance, protecting the graft and the patellofemoral joint. Open-chain knee extension only from 90° to 30°, then eccentrics. Full weight-bearing running from wk 12. Isokinetic test at 12 wk if available. Next phase when: no significant swelling, full pain-free range, no patellar irritation, about 70% of the healthy leg's strength, normal running gait."
+      ],
+      "items": [
+        ["Leg Extension", 3, "12", 45, ["μόνο από 90° ως 30°, μετά έκκεντρα", "90° to 30° only, then eccentrics"]],
+        ["Lying Leg Curl", 3, "12", 45, null],
+        ["Bulgarian Split Squat", 3, "10", 60, null],
+        ["Side-lying Hip Abduction", 3, "15", 30, null],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["από 12η εβδ.", "from wk 12"]],
+        ["Swimming", 1, "20′", 0, ["αν θέλει", "if desired"]],
+        ["Elliptical", 1, "15′", 0, ["ή stairmaster ή ποδήλατο", "or stair climber or bike"]],
+        ["Star Excursion Balance", 3, "5", 30, ["προχωρημένη ιδιοδεκτικότητα", "advanced proprioception"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 4 · μήνες 4-6: ευκινησία και πλειομετρικά", "Phase 4 · months 4-6: agility and plyometrics"],
+      "criteria": [
+        "Φάση 4 (μήνες 4-6): ενδυνάμωση και ευλυγισία ανάλογα με τα ελλείμματα, πλειομετρικά ανάλογα με το άθλημα, σταδιακά ευκινησία και απόσταση τρεξίματος. Στόχοι: συμμετρική ευκινησία, μονό και τριπλό άλμα στο 85% του υγιούς ποδιού, δύναμη τετρακεφάλου και οπίσθιων μηριαίων τουλάχιστον 85% στο ισοκινητικό. Επόμενη φάση όταν: χωρίς ενοχλήσεις επιγονατίδας ή μαλακών μορίων, επαρκές εύρος, δύναμη, αντοχή και ιδιοδεκτικότητα για ασφαλή επιστροφή.",
+        "Phase 4 (months 4-6): strength and flexibility tailored to deficits, sport-specific plyometrics, gradual agility and running distance. Goals: symmetric agility, single and triple hop at 85% of the healthy leg, quad and hamstring strength at least 85% on isokinetic testing. Next phase when: no patellar or soft tissue complaints, enough range, strength, endurance and proprioception to return safely."
+      ],
+      "items": [
+        ["Lateral Lunge", 3, "10", 45, ["πλάγια βήματα", "side steps"]],
+        ["Carioca", 3, "20 m", 45, ["σταυρωτά βήματα", "crossovers"]],
+        ["Cone Shuttle Run", 4, "1", 60, ["και τρέξιμο σε σχήμα 8, επιτάχυνση-επιβράδυνση, σπριντ", "plus figure-8 running, accel/decel, sprints"]],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Jump Squat", 3, "8", 60, ["άλματα με δύο πόδια", "two-leg jumps"]],
+        ["Single-leg Hop", 3, ["6 ανά πόδι", "6 per leg"], 60, ["στόχος 85% του υγιούς ποδιού στο τεστ", "target 85% of the healthy leg on testing"]],
+        ["Lateral Bound", 3, "8", 60, ["αλλαγές κατεύθυνσης (cutting)", "cutting"]],
+        ["Treadmill Run", 1, "20′", 0, ["σταδιακή αύξηση απόστασης", "gradual distance increase"]],
+        ["Leg Press", 3, "10", 60, ["ενδυνάμωση ανάλογα με ελλείμματα", "strength by deficit"]]
+      ]
+    },
+    {
+      "week": 26,
+      "title": ["Φάση 5 · από 6ο μήνα: επιστροφή στο άθλημα", "Phase 5 · from month 6: return to sport"],
+      "criteria": [
+        "Φάση 5 (από τον 6ο μήνα): σταδιακή επιστροφή στο άθλημα, πρώτα σε προπόνηση ομάδας και μετά σε διπλό παιχνίδι, με πρόγραμμα συντήρησης δύναμης και αντοχής. Ενημέρωση για πιθανούς περιορισμούς.",
+        "Phase 5 (from month 6): gradual return to sport, first team practice then scrimmages, with a strength and endurance maintenance program. Education about possible limitations."
+      ],
+      "items": [
+        ["Back Squat", 3, "8", 90, ["συντήρηση δύναμης", "strength maintenance"]],
+        ["Single-leg Romanian Deadlift", 3, "10", 60, null],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Lying Leg Curl", 3, "10", 60, null],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Sprint Intervals", 1, "10′", 0, null]
+      ]
+    }
+  ]
+}

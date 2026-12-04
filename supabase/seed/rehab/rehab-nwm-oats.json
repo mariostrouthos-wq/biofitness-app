@@ -1,0 +1,138 @@
+{
+  "key": "rehab-nwm-oats",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Osteoarticular Transfer System (OATS)",
+  "revised": "8/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-osteoarticular-transfer-system.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από μεταμόσχευση οστεοχόνδρινου μοσχεύματος γόνατος (OATS) (Northwestern Medicine)",
+    "Rehab after osteochondral autograft transfer of the knee (OATS) (Northwestern Medicine)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Χρονικό πρόγραμμα μετά από μεταφορά οστεοχόνδρινων κυλίνδρων (OATS) στο γόνατο, από την πρώτη εβδομάδα ως την επιστροφή στο άθλημα μετά την 16η εβδομάδα. Για 6 εβδομάδες το πόδι πατά μόνο επίπεδα με πατερίτσες και ο νάρθηκας επιτρέπει 0-90°, ενώ το εύρος δουλεύεται νωρίς με συσκευή συνεχούς παθητικής κίνησης. Το έγγραφο δεν δίνει μετρήσιμα κριτήρια, οπότε η πρόοδος γίνεται με την έγκριση του θεράποντα.",
+    "Time-based program after osteochondral plug transfer (OATS) in the knee, from week one to return to sport after week 16. For 6 weeks the foot is placed flat only, with crutches, and the brace allows 0-90°, while range is worked early with a continuous passive motion machine. The document gives no measurable criteria, so progression follows the treating clinician's approval."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-1: πρήξιμο και πρώτο εύρος", "Phase 1 · wk 0-1: swelling and early range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): πατερίτσες με επίπεδη επαφή του πέλματος και νάρθηκας 0-90° για 6 εβδ. Συσκευή παθητικής κίνησης από 0-30°, προοδευτικά ως 0-90° όσο αντέχεται. Πλήρες παθητικό εύρος επιτρέπεται. Αφαίρεση ραμμάτων στο ιατρείο στις 7-14 ημέρες. Επόμενη φάση: με το χρονοδιάγραμμα και την έγκριση του θεράποντα.",
+        "Phase 1 (wk 0-1): crutches with flat-foot contact and a 0-90° brace for 6 wk. Passive motion machine from 0-30°, advancing to 0-90° as tolerated. Full passive range is allowed. Stitches removed in clinic at 7-14 days. Next phase: by the timeline and the treating clinician's approval."
+      ],
+      "items": [
+        ["Supine Wall Slide", 3, "10", 30, ["για κάμψη του γονάτου", "for knee flexion"]],
+        ["Prone Hang", 2, "3-5′", 0, ["για πλήρη έκταση", "for full extension"]],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["μαζί με σύσπαση τετρακεφάλου", "together with a quad set"]]
+      ]
+    },
+    {
+      "week": 2,
+      "title": ["Φάση 2 · εβδ. 1-2: ισομετρικές οπίσθιων", "Phase 2 · wk 1-2: hamstring isometrics"],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-2): ίδιοι περιορισμοί (επίπεδη επαφή με πατερίτσες, νάρθηκας 0-90°). Συνεχίζονται οι ασκήσεις της 1ης εβδ. και προστίθενται ισομετρικές οπίσθιων μηριαίων. Επόμενη φάση: με το χρονοδιάγραμμα.",
+        "Phase 2 (wk 1-2): same restrictions (flat-foot contact with crutches, 0-90° brace). Week 1 exercises continue and hamstring isometrics are added. Next phase: by the timeline."
+      ],
+      "items": [
+        ["Supine Wall Slide", 3, "10", 30, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 3 · εβδ. 2-6: διατάσεις και ποδήλατο", "Phase 3 · wk 2-6: stretching and bike"],
+      "criteria": [
+        "Φάση 3 (εβδ. 2-6): ακόμη επίπεδη επαφή με πατερίτσες και νάρθηκας 0-90° ως την 6η εβδ. Προστίθενται διατάσεις αχίλλειου, γάμπας και οπίσθιων μηριαίων και στατικό ποδήλατο με τα δύο πόδια, με σταδιακή αύξηση της αντίστασης. Επόμενη φάση: στις 6 εβδ., με έγκριση για φόρτιση.",
+        "Phase 3 (wk 2-6): still flat-foot contact with crutches and a 0-90° brace until week 6. Achilles, calf and hamstring stretching is added, plus a stationary bike with both legs and gradually higher resistance. Next phase: at 6 wk, with clearance to bear weight."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, ["με τα δύο πόδια, η αντίσταση αυξάνεται σταδιακά", "both legs, resistance raised gradually"]],
+        ["Calf Stretch", 3, "30″", 0, ["γάμπα και αχίλλειος", "calf and Achilles"]],
+        ["Hamstring Stretch", 3, "30″", 0, ["καθιστός, με πετσέτα γύρω από το πέλμα", "seated, with a towel around the foot"]],
+        ["Supine Wall Slide", 3, "10", 30, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 4 · εβδ. 6-10: φόρτιση και πρώτη ενδυνάμωση", "Phase 4 · wk 6-10: weight bearing and early strength"],
+      "criteria": [
+        "Φάση 4 (εβδ. 6-10): προστατευμένη φόρτιση και σταδιακή απογαλάκτιση από τις πατερίτσες. Ο περιορισμός του νάρθηκα στις 0-90° ίσχυε ως την 6η εβδ. Επόμενη φάση: με το χρονοδιάγραμμα, αφού το βάδισμα γίνει χωρίς πατερίτσες.",
+        "Phase 4 (wk 6-10): protected weight bearing with a gradual wean off the crutches. The 0-90° brace limit applied until week 6. Next phase: by the timeline, once walking without crutches."
+      ],
+      "items": [
+        ["Incline Treadmill Walk", 1, "10-15′", 0, ["κλίση 7%", "7% incline"]],
+        ["Heel-to-Toe Raise", 3, "15", 30, ["ανυψώσεις σε δάχτυλα και φτέρνες", "toe and heel raises"]],
+        ["Mini Squat", 3, "10", 45, ["με τα δύο πόδια", "on both legs"]],
+        ["Swimming", 1, "15-20′", 0, ["με βατραχοπέδιλα", "with fins"]],
+        ["Stationary Bike", 1, "15′", 0, null],
+        ["Hamstring Stretch", 3, "30″", 0, null],
+        ["Calf Stretch", 3, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 5 · εβδ. 10-16: ενδυνάμωση τετρακεφάλου", "Phase 5 · wk 10-16: quad strengthening"],
+      "criteria": [
+        "Φάση 5 (εβδ. 10-16): καθίσματα στο ένα πόδι, ειδική ενδυνάμωση τετρακεφάλου, κωπηλατική και ποδήλατο σε εξωτερικό χώρο. Επόμενη φάση: με το χρονοδιάγραμμα και την έγκριση του θεράποντα.",
+        "Phase 5 (wk 10-16): single-leg knee bends, specific quad strengthening, rowing machine and outdoor cycling. Next phase: by the timeline and the treating clinician's approval."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Leg Extension", 3, "12", 45, ["ειδική ενδυνάμωση τετρακεφάλου", "specific quad strengthening"]],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Rowing Machine", 1, "10-15′", 0, null],
+        ["Stationary Bike", 1, "20′", 0, ["ή ποδήλατο σε εξωτερικό χώρο", "or outdoor cycling"]],
+        ["Heel-to-Toe Raise", 3, "15", 30, null]
+      ]
+    },
+    {
+      "week": 15,
+      "title": ["Φάση 6 · εβδ. 14+: επιστροφή στο τρέξιμο", "Phase 6 · wk 14+: return to running"],
+      "criteria": [
+        "Φάση 6 (από την 14η εβδ.): πρόγραμμα επιστροφής στο τρέξιμο με σειρά ελλειπτικό, διάδρομος, τρέξιμο έξω. Πρέσα ποδιών με βάρος ως τις 90° και κάμψεις γονάτου χωρίς υπερέκταση. Επόμενη φάση: στις 16 εβδ., με έγκριση.",
+        "Phase 6 (from wk 14): return-to-run program in the order elliptical, treadmill, outdoor running. Leg press with weight to 90° and leg curls without hyperextension. Next phase: at 16 wk, with clearance."
+      ],
+      "items": [
+        ["Elliptical", 1, "15-20′", 0, ["πρώτο βήμα της επιστροφής στο τρέξιμο", "first step of the return to running"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["στον διάδρομο, πριν το τρέξιμο έξω", "on the treadmill, before outdoor running"]],
+        ["Leg Press", 3, "10", 60, ["ως τις 90° κάμψη, με βάρος", "to 90° of flexion, with weight"]],
+        ["Lying Leg Curl", 3, "12", 45, ["χωρίς υπερέκταση του γονάτου", "no knee hyperextension"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Leg Extension", 3, "12", 45, null]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 7 · εβδ. 16+: ειδική προπόνηση αθλήματος", "Phase 7 · wk 16+: sport-specific training"],
+      "criteria": [
+        "Φάση 7 (από την 16η εβδ.): προπόνηση ειδική για το άθλημα με σταδιακή επιστροφή σε ασκήσεις ευκινησίας. Επιστροφή στο άθλημα με την έγκριση του χειρουργού.",
+        "Phase 7 (from wk 16): sport-specific training with a gradual return to agility drills. Return to sport with the surgeon's clearance."
+      ],
+      "items": [
+        ["Agility Ladder Drills", 3, "30″", 60, ["σταδιακή επιστροφή στην ευκινησία", "gradual return to agility"]],
+        ["Cone Shuttle Run", 3, "4", 60, null],
+        ["Treadmill Run", 1, "15-20′", 0, null],
+        ["Leg Press", 3, "10", 60, null],
+        ["Lying Leg Curl", 3, "12", 45, null],
+        ["Single-leg Squat (partial)", 3, "8", 45, null]
+      ]
+    }
+  ]
+}
