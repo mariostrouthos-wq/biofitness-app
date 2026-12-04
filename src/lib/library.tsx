@@ -14,11 +14,14 @@ export const categories = [
 ];
 
 export const levels = { beginner: "Αρχάριος", intermediate: "Μέσος", advanced: "Προχωρημένος" } as const;
+/** Programs also have an "elite" level (competitive/professional athletes); exercises do not. */
+export const programLevels = { ...levels, elite: "Ελίτ / επαγγελματίας" } as const;
 export type Level = keyof typeof levels;
-export const levelLabel = (l: string | null | undefined) => (l && l in levels ? levels[l as Level] : null);
+export type ProgramLevel = keyof typeof programLevels;
+export const levelLabel = (l: string | null | undefined) => (l && l in programLevels ? programLevels[l as ProgramLevel] : null);
 
 export const goals = [
-  "Γενική φυσική κατάσταση", "Μυϊκή μάζα", "Δύναμη", "Απώλεια βάρους", "Αθλητική απόδοση", "Κινητικότητα", "Υγεία & αποκατάσταση",
+  "Γενική φυσική κατάσταση", "Μυϊκή μάζα", "Δύναμη", "Ισχύς & ταχύτητα", "Αντοχή", "Απώλεια βάρους", "Αθλητική απόδοση", "Κινητικότητα", "Υγεία & αποκατάσταση",
 ];
 
 /** Search words safe to use inside a PostgREST like filter. */

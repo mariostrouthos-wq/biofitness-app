@@ -141,7 +141,7 @@ export async function updateProgramInfo(programId: string, fd: FormData) {
     .update({
       name,
       description: str(fd, "description"),
-      level: level && ["beginner", "intermediate", "advanced"].includes(level) ? level : null,
+      level: level && ["beginner", "intermediate", "advanced", "elite"].includes(level) ? level : null,
       goal: str(fd, "goal"),
       sport: str(fd, "sport"),
       condition: str(fd, "condition"),
@@ -192,4 +192,16 @@ export async function duplicateProgram(programId: string) {
   }
   revalidatePath("/programs");
   redirect(`/programs/${copy.id}`);
+}
+
+/** Gives a member their own copy of a ready-made program (from the program page). */
+export async function assignTemplate(templateId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/programs/${templateId}`;
+  const memberId = str(fd, "member_id");
+  if (!memberId) fail(back, "Επιλέξτε μέλος.");
+  const { data, error } = await supabase.rpc("assign_program", { template_id: templateId, target_member: memberId });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(`/members/${memberId}`);
+  redirect(`/programs/${data}`);
 }

@@ -40,7 +40,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("attendance").select("id, checked_in_at").eq("member_id", id).order("checked_in_at", { ascending: false }).limit(10),
     supabase.from("measurements").select("*").eq("member_id", id).order("measured_on", { ascending: false }),
     supabase.from("programs").select("id, name, created_at").eq("member_id", id).order("created_at", { ascending: false }),
-    supabase.from("programs").select("id, name").eq("is_template", true).order("name"),
+    supabase.from("programs").select("id, name, goal").eq("is_template", true).order("name").range(0, 4999),
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
     supabase.from("workout_sessions").select("id, title, performed_on, note, workout_logs(id)").eq("member_id", id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(8),
     supabase.from("messages").select("id, sender_id, body, created_at").eq("member_id", id).order("created_at", { ascending: false }).limit(30),
@@ -185,7 +185,14 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           <form action={assignProgram.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
             <div className="flex-1">
               <Select label={t("Ανάθεση από πρότυπο")} name="program_id" required>
-                {templates.data?.map((p) => <option key={p.id} value={p.id}>{t(p.name)}</option>)}
+                {/* 1,000+ ready-made programs: grouped by goal so the list stays usable. */}
+                {Object.entries(Object.groupBy(templates.data ?? [], (p) => p.goal ?? ""))
+                  .sort(([a], [b]) => (a ? t(a) : "~").localeCompare(b ? t(b) : "~"))
+                  .map(([g, list]) => (
+                    <optgroup key={g} label={g ? t(g) : t("Άλλα")}>
+                      {list?.map((p) => <option key={p.id} value={p.id}>{t(p.name)}</option>)}
+                    </optgroup>
+                  ))}
               </Select>
             </div>
             <Button type="submit">{t("Ανάθεση")}</Button>

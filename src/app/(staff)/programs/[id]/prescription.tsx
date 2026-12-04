@@ -39,9 +39,9 @@ export function prescriptionParts(p: Prescription, t: T = (s) => s ?? "") {
   const parts: string[] = [];
   if (p.reps) parts.push(`${p.sets ?? 1} × ${t(p.reps)}`);
   if (p.duration) parts.push(p.sets && !p.reps ? `${p.sets} × ${t(p.duration)}` : t(p.duration));
-  if (p.sets && !p.reps && !p.duration) parts.push(t("{n} σετ", { n: p.sets }));
-  if (p.distance) parts.push(p.distance);
-  if (p.load) parts.push(p.load);
+  if (p.distance) parts.push(p.sets && p.sets > 1 && !p.reps && !p.duration ? `${p.sets} × ${t(p.distance)}` : t(p.distance));
+  if (p.sets && !p.reps && !p.duration && !p.distance) parts.push(t("{n} σετ", { n: p.sets }));
+  if (p.load) parts.push(t(p.load));
   if (p.tempo) parts.push(`${t("ρυθμός")} ${p.tempo}`);
   if (p.rest_seconds != null) parts.push(`${t("διάλειμμα")} ${p.rest_seconds}″`);
   return parts;
