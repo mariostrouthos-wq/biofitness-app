@@ -1,0 +1,102 @@
+{
+  "key": "rehab-chop-hip-arthroscopy",
+  "org": "Children's Hospital of Philadelphia (CHOP) Sports Medicine and Performance Center",
+  "source_title": "Rehabilitation Protocol Following Hip Arthroscopy",
+  "revised": "2023",
+  "url": "https://www.chop.edu/sites/default/files/hip-arthroscopy-protocol.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκόπηση ισχίου σε παιδιά και εφήβους (CHOP)", "Rehab after hip arthroscopy in children and adolescents (CHOP)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Παιδιατρικό/εφηβικό πρωτόκολλο του CHOP μετά από αρθροσκόπηση ισχίου, που συνδυάζει χρονικά όρια και κριτήρια. Τις πρώτες 3 εβδομάδες ισχύουν όρια κίνησης και μερική φόρτιση 25% (6 εβδ. αν έγινε μικροκάταγμα), και δεν επιτρέπεται ανύψωση τεντωμένου ποδιού ως την 4η εβδ. Οι κρούσεις ξεκινούν στους 3-4 μήνες και η επιστροφή στο άθλημα γύρω στους 6 μήνες, μετά από αντικειμενικές δοκιμασίες.",
+    "CHOP pediatric/adolescent protocol after hip arthroscopy that combines timelines with criteria. For the first 3 weeks there are motion limits and 25% partial weight bearing (6 wk if microfracture was done), and no straight leg raise until wk 4. Impact starts at 3-4 months and return to sport around 6 months, after objective testing."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία και ήπια κίνηση", "Phase 1 · wk 0-3: protection and gentle motion"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-3): κάμψη ισχίου ως 90°, απαγωγή ως 30°, έκταση 0°, έξω στροφή 0° σε έκταση και ως 30° σε κάμψη 90°, έσω στροφή ως 20° σε κάμψη 90°. Φόρτιση 25% με όλο το πέλμα για 3 εβδ. (6 εβδ. αν έγινε μικροκάταγμα)· όχι πλήρης αποφόρτιση. Όχι καθιστή θέση πάνω από 30′, μαξιλάρι κάτω από το γόνατο στον ύπνο, όχι ανύψωση τεντωμένου ποδιού ως την 4η εβδ. Πάγος 15′ 5 φορές τη μέρα. Επόμενη φάση: με το χρονοδιάγραμμα, στις 3 εβδ.",
+        "Phase 1 (wk 0-3): hip flexion up to 90°, abduction up to 30°, extension 0°, external rotation 0° in extension and up to 30° at 90° flexion, internal rotation up to 20° at 90° flexion. 25% foot-flat weight bearing for 3 wk (6 wk if microfracture); avoid non-weight bearing. No sitting over 30′, pillow under the knee for sleep, no straight leg raise until wk 4. Ice 15′ 5 times a day. Next phase: by the timeline, at 3 wk."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, ["χωρίς αντίσταση, ψηλή σέλα ώστε η κάμψη ισχίου να μένει ως 90°· ελαφριά αντίσταση από τη 2η εβδ.", "no resistance, seat high so hip flexion stays within 90°; light resistance from wk 2"]],
+        ["Prone Lying", 1, "2 h", 0, ["συνολικά 2 ώρες τη μέρα, χωρίς στήριξη στους αγκώνες", "2 hours a day in total, without propping on the elbows"]],
+        ["Heel Slide", 3, "10", 30, ["μέσα στα όρια κάμψης", "within the flexion limits"]],
+        ["Knee-to-Chest Stretch", 3, "30″", 15, ["όχι πέρα από 90° κάμψη ισχίου", "no further than 90° hip flexion"]],
+        ["Hamstring Stretch", 3, "30″", 15, ["ανάσκελα, μέσα στα όρια κάμψης", "supine, within the flexion limits"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Glute Set", 3, "10 × 5″", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Ball Squeeze", 3, "10 × 5″", 30, ["ισομετρική προσαγωγών", "adductor isometric"]],
+        ["Ankle Pumps", 3, "20", 0, ["με λάστιχο", "with a band"]],
+        ["Prone Knee Flexion", 3, "10", 30, null],
+        ["Short Arc Quad", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 3-6: βάδισμα και πρώτη ενδυνάμωση", "Phase 2 · wk 3-6: gait and early strength"],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-6): τα όρια κίνησης αίρονται στις 3 εβδ. (εκτός αν ο χειρουργός πει αλλιώς). Φόρτιση από 25% σε όσο αντέχει από την 3η εβδ.· πρώτα μία πατερίτσα και μετά καμία, όταν το βάδισμα είναι ανώδυνο και χωρίς αντισταθμίσεις. Ο νάρθηκας, αν υπάρχει, σταματά ως την 4η εβδ. Ανύψωση τεντωμένου ποδιού μόνο από την 4η εβδ. Όχι απότομες ή βαλλιστικές κινήσεις, όχι τρέξιμο ή άλματα. Προσοχή για τενοντίτιδα ή βράχυνση του λαγονοψοΐτη.",
+        "Phase 2 (wk 3-6): motion limits lifted at 3 wk (unless the surgeon says otherwise). Weight bearing from 25% to as tolerated from wk 3; one crutch, then none once gait is pain-free with no compensations. A brace, if used, is weaned by wk 4. Straight leg raise only from wk 4. No quick or ballistic movements, no running or jumping. Watch for hip flexor tendinitis or tightness."
+      ],
+      "items": [
+        ["Gait Drills", 2, "5′", 30, ["χωρίς Trendelenburg, κλίση κορμού ή περιαγωγή του ποδιού", "no Trendelenburg, trunk shift or circumduction"]],
+        ["Hip Flexor Stretch", 3, "30″", 15, null],
+        ["Hip Isometrics (abduction/adduction)", 3, "10 × 5″", 30, ["και ισομετρική έξω στροφή", "plus external rotation isometric"]],
+        ["Long Arc Quad", 3, "10", 30, ["καθιστή έκταση γονάτου με αντίσταση", "seated resisted knee extension"]],
+        ["Mini Squat", 3, "10", 45, ["και τα δύο πόδια μαζί, μικρό βάθος", "both legs together, shallow depth"]],
+        ["Standing Calf Raise", 3, "12", 30, null],
+        ["Quadruped Hip Extension", 3, "10", 30, ["και μετά μπρούμυτα έκταση ισχίου", "progress to prone hip extension"]],
+        ["Side-lying Hip Abduction", 3, "10", 30, ["πρώτα ανάσκελα και μετά στο πλάι", "supine first, then side-lying"]],
+        ["Clamshell", 3, "12", 30, ["και ανάποδο clamshell", "plus reverse clams"]],
+        ["Banded Lateral Walk", 2, "10", 30, ["βήματα προς κάθε πλευρά", "steps each way"]],
+        ["Supine Marching", 3, "10", 30, ["ανύψωση τεντωμένου ποδιού μόνο από την 4η εβδ.", "straight leg raise only from wk 4"]],
+        ["Pool Walking", 1, "10-15′", 0, ["μόνο αν έχει κλείσει η τομή· μπροστά, πίσω και πλάγια", "only once the incision has healed; forward, backward and sideways"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-12: δύναμη και νευρομυϊκός έλεγχος", "Phase 3 · wk 6-12: strength and neuromuscular control"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): όχι περιστροφικές κινήσεις του ισχίου με φόρτιση ως την 10η εβδ. Όχι τρέξιμο ή άλματα πριν τους 3 μήνες και την εκπλήρωση των κριτηρίων. Όχι βίαιες ή βαλλιστικές διατάσεις. Κολύμπι χωρίς πρόσθιο. Βάρος προστίθεται μόνο όταν υπάρχει έλεγχος με το σωματικό βάρος. Στόχοι: συμμετρικό ανώδυνο βάδισμα, πλήρες ανώδυνο εύρος, αποκατάσταση δύναμης και αντοχής.",
+        "Phase 3 (wk 6-12): no weight-bearing hip rotation until wk 10. No running or jumping before 3 months and meeting the criteria. No forceful or ballistic stretching. Swimming without breaststroke. Add load only once bodyweight control is good. Goals: symmetrical pain-free gait, full pain-free range, restored strength and endurance."
+      ],
+      "items": [
+        ["Elliptical", 1, "15-20′", 0, ["μπρος και πίσω· ή ποδήλατο, σκάλα, γρήγορο περπάτημα, κολύμπι", "forward and backward; or bike, stair climber, brisk walking, swimming"]],
+        ["Fire Hydrant", 3, "10", 30, null],
+        ["Banded Lateral Walk", 3, "10", 30, ["βήματα προς κάθε πλευρά", "steps each way"]],
+        ["Single-leg Glute Bridge", 3, "10", 45, ["από γέφυρα με τα δύο πόδια σε μονή", "progress from double-leg bridge"]],
+        ["Forward Lunge", 3, "8", 45, ["πρώτα μπροστά και μετά πλάγια", "forward first, then lateral"]],
+        ["Step-down", 3, "10", 45, ["πλάγιο κατέβασμα από σκαλί", "lateral step-down"]],
+        ["Step-up", 3, "10", 45, null],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["μετά από απλή άρση (deadlift)", "after the regular deadlift"]],
+        ["Leg Press", 3, "10", 60, ["από τα δύο πόδια στο ένα· και μηχανήματα έκτασης, κάμψης, απαγωγών και προσαγωγών", "double then single leg; plus knee extension, leg curl, abductor and adductor machines"]],
+        ["Wobble Board Balance", 3, "30″", 30, ["στατική και δυναμική ισορροπία, με κινήσεις κεφαλιού ή νοητικό έργο", "static and dynamic balance, with head turns or cognitive tasks"]],
+        ["Dead Bug", 3, "10", 30, ["σταθεροποίηση πυέλου, από στατική σε δυναμική", "pelvic stability, static to dynamic"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · μήνες 3-6: τρέξιμο, πλειομετρικά και επιστροφή στο άθλημα", "Phase 4 · months 3-6: running, plyometrics and return to sport"],
+      "criteria": [
+        "Φάση 4 (μήνες 3-6): για κρούσεις (3-4 μήνες) χρειάζεται: έγκριση χειρουργού, πλήρες εύρος ισχίου, δύναμη καμπτήρων ισχίου ≥60% και υπόλοιπων κινήσεων >70% του άλλου ποδιού, έλλειμμα τετρακεφάλου/οπίσθιων ≤30% στο ισοκινητικό, πλάγιο κατέβασμα από σκαλί με ≤3 λάθη στα 6, Y-balance μπροστά ≤4 cm διαφορά. Επιστροφή στο άθλημα (6 μήνες) όταν: δύναμη ισχίου ≥85% σε όλες τις κινήσεις, κατέβασμα από σκαλί ≤2 λάθη, Y-balance σύνθετο ≥90% με διαφορά ≤4 cm μπροστά και ≤6 cm στις άλλες κατευθύνσεις, άλματα ≥90% συμμετρία χωρίς πόνο, LESS <2 λάθη, tuck jump <6.",
+        "Phase 4 (months 3-6): impact (3-4 months) needs: surgeon clearance, full hip range, hip flexor strength ≥60% and other directions >70% of the other leg, quad/hamstring isokinetic deficit ≤30%, lateral step-down ≤3 errors out of 6, Y-balance anterior ≤4 cm difference. Return to sport (6 months) when: hip strength ≥85% in all directions, step-down ≤2 errors, Y-balance composite ≥90% with ≤4 cm anterior and ≤6 cm other differences, hop tests ≥90% symmetry without pain, LESS <2 errors, tuck jump <6."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["ευθύ τρέξιμο σε επίπεδο έδαφος ή διάδρομο, συμμετρικό βήμα χωρίς πτώση της λεκάνης", "straight-ahead running on level ground or treadmill, symmetrical stride with minimal pelvic drop"]],
+        ["Jump Squat", 3, "8", 60, ["άλματα με τα δύο πόδια στο 50% με μαλακή συμμετρική προσγείωση", "double-leg jumps at 50% with soft, symmetrical landings"]],
+        ["Box Jump", 3, "6", 60, ["σταδιακά ύψος, απόσταση και πάνω σε αντικείμενα", "progress height, distance and onto objects"]],
+        ["Single-leg Hop", 3, "6", 60, ["μόνο όταν τα διπλά άλματα και το μονοποδικό κάθισμα είναι συμμετρικά· μετά πολυκατευθυντικά", "only once double-leg jumps and single-leg squats are symmetrical; then multidirectional"]],
+        ["Cone Shuttle Run", 3, "20″", 60, ["αλλαγές κατεύθυνσης και περιστροφές του αθλήματος", "sport-specific cutting and pivoting"]],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Bulgarian Split Squat", 3, "8", 60, ["προχωρημένη ενδυνάμωση κάτω άκρων", "advanced lower-body strength"]],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Sprint Intervals", 1, "10-15′", 0, ["υψηλής έντασης αερόβια και αναερόβια προπόνηση", "high-intensity aerobic and anaerobic training"]]
+      ]
+    }
+  ]
+}

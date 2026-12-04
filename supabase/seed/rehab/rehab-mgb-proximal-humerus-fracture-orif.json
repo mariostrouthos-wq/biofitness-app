@@ -1,0 +1,94 @@
+{
+  "key": "rehab-mgb-proximal-humerus-fracture-orif",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Proximal Humeral Fracture ORIF",
+  "revised": "10/2021",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-proximal-humeral-fracture-with-orif.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από οστεοσύνθεση κατάγματος άνω άκρου βραχιονίου (ORIF)", "Rehab after proximal humerus fracture fixation (ORIF)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από ανοιχτή ανάταξη και εσωτερική οστεοσύνθεση (πλάκα/βίδες) κατάγματος στο πάνω μέρος του βραχιονίου. Το παθητικό εύρος ξεκινά αμέσως, η ενεργητική κίνηση από την 6η εβδομάδα και η ενδυνάμωση του ώμου από την 8η, με όρια βάρους που ανεβαίνουν σταδιακά όσο πωρώνεται το κάταγμα.",
+    "4-phase protocol after open reduction and internal fixation (plate/screws) of a fracture at the top of the upper arm bone. Passive range starts right away, active motion from week 6 and shoulder strengthening from week 8, with lifting limits that rise as the bone heals."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-4: προστασία, παθητικό εύρος", "Phase 1 · wk 1-4: protect, passive range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-4): νάρθηκας τουλάχιστον 3 εβδομάδες, βγαίνει τουλάχιστον 4 φορές τη μέρα για ασκήσεις, φαγητό, ντύσιμο και μπάνιο. Απαγωγή όχι πάνω από 90°, έξω στροφή 0-40°, όχι βάρος πάνω από 0,5 κιλό, όχι κίνηση σε εύρος που πονά, όχι οδήγηση πριν βγει ο νάρθηκας και σταματήσουν τα οπιοειδή. Επόμενη φάση όταν: διακοπή νάρθηκα στις 4 εβδομάδες, πόνος υπό έλεγχο, πλήρης κίνηση αγκώνα, παθητικά κάμψη 140°, έξω στροφή 40°, απαγωγή 90°.",
+        "Phase 1 (wk 1-4): sling for at least 3 weeks, taken off at least 4 times a day for exercises, eating, dressing and bathing. Abduction no more than 90°, external rotation 0-40°, no lifting over 1 lb (0.5 kg), no motion into pain, no driving until out of the sling and off opioids. Next phase when: sling off at 4 weeks, pain under control, full elbow motion, passive flexion 140°, external rotation 40°, abduction 90°."
+      ],
+      "items": [
+        ["Pendulum Swing", 2, "30″", 0, ["χαλαρός ώμος", "relaxed shoulder"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["παθητικά, ως 140°", "passive, up to 140°"]],
+        ["Cane External Rotation", 2, "10", 30, ["παθητικά, ως 40°", "passive, up to 40°"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 0, ["και κινήσεις καρπού-χεριού", "plus wrist and hand motion"]],
+        ["Hand Grip Squeeze", 3, "15", 0, ["με μπαλάκι", "with a soft ball"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 4-8: υποβοηθούμενη και ενεργητική κίνηση", "Phase 2 · wk 4-8: assisted and active motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-8): όχι βάρος πάνω από 1 κιλό πριν τις 6 εβδομάδες. Ενεργητική κίνηση ώμου από την 6η εβδομάδα, όχι πίεση στο τέλος του εύρους, ακόμα καμία ενδυνάμωση ώμου με βάρος (μόνο ισομετρικές). Επόμενη φάση όταν: πλήρες παθητικό εύρος ώμου, πλήρης κίνηση αγκώνα, πόνος υπό έλεγχο, καλή ανοχή στις ισομετρικές και στην ενδυνάμωση αγκώνα.",
+        "Phase 2 (wk 4-8): no lifting over 2 lb (1 kg) before week 6. Active shoulder motion from week 6, no overpressure at end range, still no shoulder strengthening with weights (isometrics only). Next phase when: full passive shoulder range, full elbow motion, pain under control, isometrics and elbow strengthening well tolerated."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ανάσκελα και σταδιακά πιο όρθια θέση", "lying down, gradually more upright"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["και ολίσθηση σε κάγκελο ή τοίχο", "plus sliding along a rail or wall"]],
+        ["Overhead Pulley", 2, "10", 30, null],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["από την 6η εβδομάδα", "from week 6"]],
+        ["Side-lying External Rotation", 2, "10", 30, ["από την 6η εβδομάδα, χωρίς βάρος, ρολό πετσέτας κάτω από το μπράτσο", "from week 6, no weight, towel roll under the arm"]],
+        ["Side-lying Shoulder Abduction", 2, "10", 30, ["από την 6η εβδομάδα, ως 90°", "from week 6, up to 90°"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["κάμψη και έκταση", "flexion and extension"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, null],
+        ["Dumbbell Curl", 2, "12", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Triceps Pushdown", 2, "12", 30, ["με λάστιχο", "with a band"]],
+        ["Chest-supported Row", 2, "10", 30, ["μπρούμυτα σε κρεβάτι ή πάγκο, χωρίς ή με πολύ ελαφρύ βάρος", "lying face down on a bed or bench, no or very light weight"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-12: αρχική ενδυνάμωση", "Phase 3 · wk 8-12: initial strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-12): όχι βάρος πάνω από 4,5 κιλά, όχι επώδυνη ή βίαιη διάταση, όχι μεγάλη στήριξη βάρους στο χέρι. Επόμενη φάση όταν: πλήρες ενεργητικό εύρος με σωστή μηχανική, ενδυνάμωση χωρίς πόνο και χωρίς αντιστάθμιση.",
+        "Phase 3 (wk 8-12): no lifting over 10 lb (4.5 kg), no painful or forceful stretching, no heavy weight-bearing through the arm. Next phase when: full active range with good mechanics, strengthening without pain or compensation."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 2, "10", 30, ["όρθιος, μπροστά και στο πλάι", "standing, forward and to the side"]],
+        ["PNF Diagonal (band)", 2, "10", 30, ["όρθιος, χωρίς λάστιχο", "standing, no band"]],
+        ["Y-T-W Raise", 2, "8", 45, ["μπρούμυτα I, Y, T χωρίς βάρος", "lying face down: I, Y, T without weight"]],
+        ["Low Row (band)", 3, "12", 30, null],
+        ["Straight-arm Pulldown", 3, "12", 30, ["με λάστιχο ή ελαφριά τροχαλία", "with a band or light cable"]],
+        ["External Rotation (band)", 3, "12", 30, ["σε ουδέτερη θέση", "in neutral"]],
+        ["Internal Rotation (band)", 3, "12", 30, ["σε ουδέτερη θέση", "in neutral"]],
+        ["Supine Serratus Punch", 3, "12", 30, ["και χαμηλή γροθιά μπροστά με λάστιχο", "plus low forward punch with a band"]],
+        ["Chest Doorway Stretch", 2, "30″", 0, ["και διάταση θωρακικού-δικεφάλου", "plus pec/biceps stretch"]],
+        ["Cross-body Shoulder Stretch", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · από εβδ. 12: προχωρημένη ενδυνάμωση", "Phase 4 · wk 12+: advanced strengthening"],
+      "criteria": [
+        "Φάση 4 (από εβδ. 12): βαρύτερη αντίσταση και σύνθετες ασκήσεις, επιστροφή στις κανονικές δραστηριότητες, πλειομετρικές και άθλημα μόνο όπου ταιριάζει. Ολοκλήρωση όταν: δύναμη τουλάχιστον 80% της υγιούς πλευράς, καθόλου πόνος στην ενδυνάμωση, ελάχιστη ή καμία δυσκολία στις καθημερινές λειτουργίες.",
+        "Phase 4 (wk 12+): heavier resistance and compound exercises, return to normal activities, plyometrics and sport only where appropriate. Done when: strength at least 80% of the other side, no pain with strengthening, little or no difficulty with daily tasks."
+      ],
+      "items": [
+        ["Rhythmic Stabilization", 3, "30″", 30, ["με τον θεραπευτή", "with the therapist"]],
+        ["Wall Push-up", 3, "10", 45, ["μετά σε πάγκο κουζίνας, στα γόνατα, και σε πλήρη σανίδα", "then on a counter, on the knees, and in a full plank"]],
+        ["Plank", 3, "20-30″", 45, ["ψηλή σανίδα με τεντωμένα χέρια", "high plank on straight arms"]],
+        ["Quadruped Weight Shift", 2, "30″", 30, null],
+        ["Full Can Raise", 3, "12", 45, null],
+        ["PNF Diagonal (band)", 3, "12", 30, ["με αντίσταση", "with resistance"]],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, ["πλειομετρικά ώμου, μόνο αν ταιριάζουν στον στόχο", "shoulder plyometrics, only if suited to the goal"]]
+      ]
+    }
+  ]
+}

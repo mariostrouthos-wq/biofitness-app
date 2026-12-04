@@ -1,0 +1,342 @@
+{
+  "key": "rehab-slu-5th-metatarsal-orif",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Open Reduction Internal Fixation of 5th Metatarsal Fracture",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/5th-metatarsal-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από οστεοσύνθεση κατάγματος 5ου μεταταρσίου (SLU)",
+    "Rehab after ORIF of a 5th metatarsal fracture (SLU)"
+  ],
+  "condition": "Πόδι",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από ανοικτή ανάταξη και εσωτερική οστεοσύνθεση κατάγματος του 5ου μεταταρσίου. Χωρίς φόρτιση τις 2 πρώτες εβδομάδες, μετά φόρτιση στη μπότα κατά 25% την εβδομάδα ως το 100% στην 6η, κανονικό παπούτσι μετά τις 6 εβδ. Η ραχιαία κάμψη μένει ως το πρώτο σημείο αντίστασης στην αρχή, ενώ άλματα και δυναμικές ασκήσεις έρχονται από τις 16 εβδ.",
+    "4-phase protocol after open reduction and internal fixation of a 5th metatarsal fracture. Non-weight bearing for the first 2 weeks, then loading in the boot rising 25% a week to 100% at week 6, normal shoe after 6 wk. Dorsiflexion stays at the first point of resistance early on, while hopping and dynamic drills come from 16 wk."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 1-3: ανάρρωση και έλεγχος οιδήματος",
+        "Phase 1 · wk 1-3: recovery and swelling control"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-3): χωρίς φόρτιση τις πρώτες 2 εβδ.· το πόδι μπορεί απλώς να ακουμπά στο πάτωμα όταν κάθεστε ή στέκεστε. Αφαίρεση ραμμάτων στις 10-14 μέρες. Ενεργητικές κινήσεις ισχίου και γονάτου ξαπλωμένοι και όρθιοι, αστράγαλος μόνο καθιστοί, όσο ανεκτό. Στόχοι: έλεγχος πόνου και οιδήματος, σταδιακή επιστροφή στις καθημερινές δραστηριότητες. Επόμενη φάση: στις 3 εβδ.",
+        "Phase 1 (wk 1-3): non-weight bearing for the first 2 wk; the foot may just rest on the floor when sitting or standing. Stitches out at 10-14 days. Active hip and knee movement lying and standing, ankle only seated, as tolerated. Goals: control pain and swelling, gradual return to daily activities. Next phase: at 3 wk."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "10",
+          15,
+          [
+            "καθιστός, όσο ανεκτό",
+            "seated, as tolerated"
+          ]
+        ],
+        [
+          "Ankle Alphabet",
+          2,
+          "1",
+          15,
+          [
+            "καθιστός",
+            "seated"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "με το βάρος στο υγιές πόδι",
+            "with the load on the healthy leg"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 2 · εβδ. 3-6: σταδιακή φόρτιση στη μπότα",
+        "Phase 2 · wk 3-6: progressive loading in the boot"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-6): μπότα βάδισης με φόρτιση 25% την 3η εβδ., 50% την 4η, 75% την 5η, 100% την 6η. Μπάνιο όταν κλείσει το τραύμα· απαλή μάλαξη από τα δάχτυλα προς τον αστράγαλο και ανύψωση για το οίδημα. Ενεργητικό εύρος αστραγάλου και ήπιο λάστιχο, με ραχιαία κάμψη μόνο ως το πρώτο σημείο αντίστασης. Κολύμβηση, ποδήλατο και άσκηση χωρίς κρούσεις επιτρέπονται. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 2 (wk 3-6): walking boot, loading 25% in week 3, 50% in week 4, 75% in week 5, 100% in week 6. Shower once the wound has healed; gentle massage from the toes toward the ankle and elevation for swelling. Active ankle range and gentle band work, dorsiflexion only to the first point of resistance. Swimming, cycling and low-impact exercise are allowed. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          [
+            "ήπιο λάστιχο· ραχιαία κάμψη ως το πρώτο σημείο αντίστασης",
+            "gentle band; dorsiflexion to the first point of resistance"
+          ]
+        ],
+        [
+          "Weight Shift",
+          3,
+          "10",
+          30,
+          [
+            "στη μπότα, στο επιτρεπτό ποσοστό φόρτισης",
+            "in the boot, at the allowed loading %"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15′",
+          0,
+          null
+        ],
+        [
+          "Swimming",
+          1,
+          "20′",
+          0,
+          [
+            "όταν κλείσει το τραύμα",
+            "once the wound has healed"
+          ]
+        ],
+        [
+          "Dead Bug",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Side Plank",
+          3,
+          "20″",
+          30,
+          null
+        ],
+        [
+          "Clamshell",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Seated Dumbbell Shoulder Press",
+          3,
+          "10",
+          45,
+          [
+            "ολόσωμη ενδυνάμωση, καθιστός",
+            "whole-body strength, seated"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 3 · εβδ. 7-10: πλήρης φόρτιση με κανονικό παπούτσι",
+        "Phase 3 · wk 7-10: full weight bearing in a normal shoe"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 7-10): κανονικό παπούτσι μετά το ραντεβού των 6 εβδ., πλήρης φόρτιση. Ενεργητικό εύρος (ραχιαία κάμψη ακόμα ως το πρώτο σημείο αντίστασης), κινητοποιήσεις ποδιού και υπαστραγαλικής από τον θεραπευτή. Ενδυνάμωση γάμπας, οπίσθιου ποδιού και αστραγάλου. Προσοχή να μην υπερεκτείνεται το γόνατο στο βάδισμα για να αντισταθμίσει τη ραχιαία κάμψη. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 7-10): normal shoe after the 6-week visit, full weight bearing. Active range (dorsiflexion still to the first point of resistance), therapist mobilization of the foot and subtalar joint. Strengthen the calf, hindfoot and ankle. Watch that the knee does not hyperextend in walking to make up for dorsiflexion. Next phase: at 10 wk."
+      ],
+      "items": [
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Standing Calf Raise",
+          3,
+          "12",
+          45,
+          [
+            "στα δύο πόδια",
+            "on both feet"
+          ]
+        ],
+        [
+          "Arch Doming (Short Foot)",
+          3,
+          "10 × 5″",
+          15,
+          null
+        ],
+        [
+          "Gait Drills",
+          2,
+          "3′",
+          30,
+          [
+            "χωρίς υπερέκταση γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "20′",
+          0,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 10,
+      "title": [
+        "Φάση 4 · εβδ. 10+: επιστροφή σε άθλημα και δραστηριότητες",
+        "Phase 4 · wk 10+: return to sport and activity"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 10+): αποκατάσταση ανάλογα με το άθλημα ή τη δραστηριότητα. Λάστιχο, ήπιες διατάσεις γάμπας, πρέσα ποδιών και γάμπας, έκκεντρες ανυψώσεις, ιδιοδεκτικότητα από το ένα πόδι στη σανίδα ισορροπίας, επανεκπαίδευση βάδισης, κολύμβηση και stepper. Δυναμικές ασκήσεις, αναπηδήσεις, κουτσό και αθλητικές ασκήσεις μόνο από τις 16 εβδ.",
+        "Phase 4 (wk 10+): rehab tailored to the sport or activity. Band work, gentle calf stretches, leg press and calf press, eccentric heel drops, proprioception from single-leg stance to a wobble board, gait retraining, swimming and stepper. Dynamic drills, hopping, skipping and sport drills only from 16 wk."
+      ],
+      "items": [
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          [
+            "έσω/έξω στροφή και ραχιαία κάμψη",
+            "inversion/eversion and dorsiflexion"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "ήπια",
+            "gentle"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Leg Press Calf Raise",
+          3,
+          "15",
+          45,
+          null
+        ],
+        [
+          "Eccentric Calf Raise",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Stair Climber",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Pogo Hops",
+          3,
+          "10",
+          45,
+          [
+            "από τις 16 εβδ.",
+            "from 16 wk"
+          ]
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          [
+            "8 ανά πόδι",
+            "8 per leg"
+          ],
+          60,
+          [
+            "από τις 16 εβδ.",
+            "from 16 wk"
+          ]
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "2",
+          60,
+          [
+            "από τις 16 εβδ., και ασκήσεις του αθλήματος",
+            "from 16 wk, plus sport drills"
+          ]
+        ]
+      ]
+    }
+  ]
+}

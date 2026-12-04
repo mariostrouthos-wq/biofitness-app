@@ -1,0 +1,98 @@
+{
+  "key": "rehab-uwh-ocd-knee-postop",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Osteochondritis Dissecans (OCD) Post-Operative Care-Knee",
+  "revised": "6/2018",
+  "url": "https://bynder.uwhealth.org/m/b6a02046b1e9bf41/original/Rehab-Guideline-Osteochondritis-Dissecans-Non-operative-Care-Knee.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από χειρουργείο διαχωριστικής οστεοχονδρίτιδας γόνατος (UW Health)",
+    "Rehab after knee osteochondritis dissecans (OCD) surgery (UW Health)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρόγραμμα 4 φάσεων μετά από χειρουργική αντιμετώπιση διαχωριστικής οστεοχονδρίτιδας (OCD) στο γόνατο, με 8 εβδομάδες σχεδόν χωρίς φόρτιση και επιστροφή στο άθλημα γύρω στους 6 μήνες. Το ίδιο έγγραφο αναφέρει ότι χωρίς χειρουργείο ο στόχος είναι να μειωθεί το φορτίο στην άρθρωση για μήνες, χωρίς τρέξιμο και άλματα, με παρακολούθηση της επούλωσης με ακτινογραφία ή μαγνητική.",
+    "4-phase program after surgical treatment of knee osteochondritis dissecans (OCD), with 8 weeks of near non-weight bearing and return to sport around 6 months. The same document notes that without surgery the aim is to unload the joint for months, avoiding running and jumping, with X-ray or MRI to follow healing."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-8: προστασία και έλεγχος τετρακεφάλου", "Phase 1 · wk 0-8: protection and quad control"],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 8 εβδ.): πατερίτσες με απλό ακούμπημα του ποδιού και νάρθηκας με άρθρωση ή αποφόρτισης. Ασκήσεις 2-3 φορές τη μέρα, πολλές επαναλήψεις με ελάχιστη αντίσταση. Επόμενη φάση όταν: 8-12 εβδ. μετά το χειρουργείο, καλή σύσπαση και έλεγχος του τετρακεφάλου, πλήρες εύρος χωρίς πρήξιμο και φυσιολογικό βάδισμα χωρίς πόνο.",
+        "Phase 1 (surgery to 8 wk): crutches with touch-down weight bearing and a hinged or unloader brace. Exercise 2-3 times a day, many reps with minimal resistance. Next phase when: 8-12 wk after surgery, good quad set and leg control, full range without swelling and normal pain-free gait."
+      ],
+      "items": [
+        ["Heel Slide", 3, "15", 30, null],
+        ["Long Arc Quad", 3, "15", 30, ["καθιστός, σε όλο το εύρος, χωρίς βάρος", "seated, full arc, no weight"]],
+        ["Straight Leg Raise", 3, "15", 30, null],
+        ["Prone Knee Flexion", 3, "15", 30, null],
+        ["Stationary Bike", 1, "10-15′", 0, ["σχεδόν χωρίς αντίσταση", "little to no resistance"]],
+        ["Deep Water Running", 1, "10-15′", 0, ["σχεδόν χωρίς αντίσταση", "little to no resistance"]],
+        ["Seated Calf Raise", 3, "20", 30, ["χωρίς να φορτώνεται το χειρουργημένο πόδι", "without loading the operated leg"]],
+        ["Hamstring Stretch", 3, "30″", 0, ["σε θέσεις χωρίς φόρτιση", "in non-weight-bearing positions"]],
+        ["Calf Stretch", 3, "30″", 0, ["με πετσέτα, καθιστός", "seated, with a towel"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 2 · εβδ. 8-12: βάδισμα και δύναμη χωρίς κρούσεις", "Phase 2 · wk 8-12: gait and strength without impact"],
+      "criteria": [
+        "Φάση 2 (συνήθως 8-12 εβδ.): φόρτιση όσο αντέχει, χωρίς υπερφόρτωση του τμήματος της άρθρωσης που χειρουργήθηκε, ίσως με νάρθηκα αποφόρτισης ή με άρθρωση. Χωρίς φλεγμονή ή πρήξιμο μετά την άσκηση. Επόμενη φάση όταν: φυσιολογικό βάδισμα και σκάλες χωρίς πόνο, συμμετρικό φόρτωμα σε κάθισμα ως 45° χωρίς πόνο, χωρίς πρήξιμο μετά τη δραστηριότητα.",
+        "Phase 2 (usually 8-12 wk): weight bearing as tolerated without overloading the operated part of the joint, possibly with an unloader or hinged brace. No inflammation or swelling after exercise. Next phase when: normal gait and stairs without pain, symmetric loading in a squat to 45° without pain, no swelling after activity."
+      ],
+      "items": [
+        ["Gait Drills", 2, "2′", 30, ["πορεία μπρος-πίσω, πλάγια βήματα, πάνω από εμπόδια", "march forward-back, side steps, over hurdles"]],
+        ["Wobble Board Balance", 3, "30″", 15, ["με τα δύο πόδια", "two legs"]],
+        ["Tandem Walk", 2, "10 m", 30, null],
+        ["Mini Squat", 3, "12", 45, ["με τα δύο πόδια, εύρος 0-60°", "two legs, 0-60° range"]],
+        ["Leg Press", 3, "12", 60, ["0-60°, ανάλογα με το σημείο της βλάβης", "0-60°, according to the lesion site"]],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Clamshell", 3, "15", 30, null],
+        ["Dead Bug", 3, "10", 30, null],
+        ["Elliptical", 1, "5-10′", 0, ["χαμηλή αντίσταση, σταδιακή αύξηση χρόνου", "low resistance, build time gradually"]],
+        ["Swimming", 1, "10-15′", 0, ["στην πισίνα: βάδισμα και ποδήλατο στο νερό", "in the pool: water walking and cycling"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 12-18: δύναμη σε ένα πόδι και πρώτες προσγειώσεις", "Phase 3 · wk 12-18: single-leg strength and first landings"],
+      "criteria": [
+        "Φάση 3 (συνήθως 12-18 εβδ.): χωρίς πρήξιμο ή πόνο στην άρθρωση που κρατά πάνω από 12 ώρες. Ασκήσεις με κρούσεις μόνο με έλλειμμα δύναμης κάτω από 25% και χωρίς πόνο ή πρήξιμο, περίπου από τις 14-15 εβδ. Επόμενη φάση όταν: φυσιολογικό τροχάδην, καλή ισορροπία στο ένα πόδι, έλλειμμα δύναμης κάτω από 20%, χωρίς πρήξιμο μετά την άσκηση.",
+        "Phase 3 (usually 12-18 wk): no swelling or joint pain lasting more than 12 hours. Impact drills only with a strength deficit under 25% and no pain or swelling, from about wk 14-15. Next phase when: normal jogging gait, good single-leg balance, strength deficit under 20%, no swelling after exercise."
+      ],
+      "items": [
+        ["Split Squat", 3, "10", 45, ["πρόοδος προς προβολές", "progress toward lunges"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Single-leg Stand", 3, "30″", 15, null],
+        ["Jump Squat", 3, "6", 60, ["από 14-15 εβδ.: ρηχά άλματα με μαλακή προσγείωση", "from wk 14-15: shallow jumps with soft landing"]],
+        ["Carioca", 3, "20 m", 45, ["από 14-15 εβδ., αργά και με μικρό εύρος", "from wk 14-15, slow and small amplitude"]],
+        ["Agility Ladder Drills", 3, "30″", 45, ["από 14-15 εβδ.: πλάγια βήματα, αναπηδήσεις μπρος-πίσω", "from wk 14-15: side shuffle, forward-back skipping"]],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["μέτρια αντίσταση", "moderate resistance"]],
+        ["Deep Water Running", 1, "15-20′", 0, ["ή κολύμβηση/ελλειπτικό", "or swimming/elliptical"]]
+      ]
+    },
+    {
+      "week": 19,
+      "title": ["Φάση 4 · εβδ. 18-24: ευκινησία και επιστροφή στο άθλημα", "Phase 4 · wk 18-24: agility and return to sport"],
+      "criteria": [
+        "Φάση 4 (συνήθως 18-24 εβδ.): χωρίς πρήξιμο ή πόνο στην άρθρωση που κρατά πάνω από 12 ώρες. Επιστροφή στο άθλημα με έγκριση χειρουργού και φυσικοθεραπευτή όταν: διαφορά κάτω από 10% ανάμεσα στα πόδια σε δύναμη, άλματα και τεστ αναπηδήσεων.",
+        "Phase 4 (usually 18-24 wk): no swelling or joint pain lasting more than 12 hours. Return to sport with surgeon and physiotherapist clearance when: under 10% side-to-side difference in strength, jump and hop tests."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "20-30′", 0, ["προοδευτικό πρόγραμμα τρεξίματος για το άθλημα", "progressive running program for the sport"]],
+        ["Carioca", 3, "20 m", 45, ["ταχύτερα", "faster"]],
+        ["Cone Shuttle Run", 3, "4", 60, ["αλλαγές κατεύθυνσης και απρόβλεπτες κινήσεις", "cutting and unanticipated movements"]],
+        ["Broad Jump", 3, "5", 60, ["προσγείωση στα δύο πόδια", "land on both feet"]],
+        ["Lateral Bound", 3, "6", 60, ["ανά πλευρά, από ένα σε πολλά επίπεδα", "per side, from one plane to many"]],
+        ["Single-leg Hop", 3, "6", 60, ["ανά πόδι", "per leg"]],
+        ["Star Excursion Balance", 3, "5", 30, ["ανά πόδι", "per leg"]],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ανά πόδι", "per leg"]],
+        ["Hip Flexor Stretch", 2, "30″", 0, null]
+      ]
+    }
+  ]
+}

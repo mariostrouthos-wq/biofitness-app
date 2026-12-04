@@ -1,0 +1,143 @@
+{
+  "key": "rehab-mgb-pectoralis-major-repair",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Pectoralis Major Repair",
+  "revised": "7/2023",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-pectoralis-major-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή μείζονος θωρακικού", "Rehab after pectoralis major repair"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 30,
+  "summary": [
+    "Πρωτόκολλο 7 φάσεων μετά από χειρουργική συρραφή ρήξης του μείζονος θωρακικού. Το εύρος κίνησης ανεβαίνει λίγες μοίρες κάθε εβδομάδα, ο θωρακικός φορτίζεται μόνο από τις 9 εβδομάδες με ισομετρικές και η πίεση πάγκου επιστρέφει μετά τους 6 μήνες στο 50% του μέγιστου. Ο ρυθμός εξαρτάται από το είδος της συρραφής (οστό-τένοντας ή τένοντας/μυς), άρα ο φυσικοθεραπευτής συνεννοείται με τον χειρουργό.",
+    "7-phase protocol after surgical repair of a torn pectoralis major. Range of motion goes up a few degrees each week, the pec is loaded only from week 9 with isometrics, and the bench press returns after 6 months at 50% of the max. The pace depends on the type of repair (bone-tendon or tendon/muscle), so the physiotherapist coordinates with the surgeon."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία της συρραφής", "Phase 1 · wk 0-3: protect the repair"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-3): νάρθηκας σε ουδέτερη ή έσω στροφή, και στον ύπνο. Προσοχή στην τομή της μασχάλης (υγρασία, μόλυνση). Παθητικό εύρος από τη 2η εβδομάδα: έξω στροφή από 0° (+5° την εβδομάδα), κάμψη από 45° (+5-10° την εβδομάδα), απαγωγή από 30° (+5° την εβδομάδα). Επόμενη φάση όταν: παθητικά έξω στροφή 5°, κάμψη 50°, απαγωγή 35°, ψηλαφητή σύσπαση στους μυς ωμοπλάτης και ώμου.",
+        "Phase 1 (wk 0-3): sling in neutral or internal rotation, also when sleeping. Watch the armpit incision (moisture, infection). Passive range from week 2: external rotation from 0° (+5° per week), flexion from 45° (+5-10° per week), abduction from 30° (+5° per week). Next phase when: passive external rotation 5°, flexion 50°, abduction 35°, palpable contraction of shoulder and shoulder blade muscles."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 2, "10", 0, ["και κινήσεις καρπού-χεριού", "plus wrist and hand motion"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["παθητικά από τη 2η εβδομάδα, ως 45-50°", "passive from week 2, up to 45-50°"]],
+        ["Cane External Rotation", 2, "10", 30, ["παθητικά από τη 2η εβδομάδα, χέρι στο πλάι, ως 5°", "passive from week 2, arm at the side, up to 5°"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["από την 3η εβδομάδα, και κατέβασμα ωμοπλάτης με το χέρι κάτω από 35°", "from week 3, plus shoulder blade depression with the arm under 35°"]],
+        ["Low Row (band)", 2, "10", 30, ["από την 3η εβδομάδα, χωρίς λάστιχο", "from week 3, no band"]],
+        ["Hand Grip Squeeze", 3, "15", 0, ["από την 3η εβδομάδα, με μπαλάκι", "from week 3, with a soft ball"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 4-6: υποβοηθούμενη κίνηση", "Phase 2 · wk 4-6: assisted motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-6): νάρθηκας σε ουδέτερη ή έσω στροφή· διακοπή από την 4η εβδομάδα σε συρραφή οστού-τένοντα, στις 5-6 εβδομάδες σε συρραφή τένοντα ή μυός. Το παθητικό εύρος συνεχίζει να ανεβαίνει με τον ίδιο ρυθμό. Ισομετρικές υπομέγιστες, χωρίς έσω στροφή. Επόμενη φάση όταν: έξω στροφή 20°, κάμψη 65-85°, απαγωγή 50°, ελάχιστη υποκατάσταση.",
+        "Phase 2 (wk 4-6): sling in neutral or internal rotation; weaned from week 4 for a bone-tendon repair, at 5-6 weeks for a tendon or muscle repair. Passive range keeps rising at the same rate. Submaximal isometrics, no internal rotation. Next phase when: external rotation 20°, flexion 65-85°, abduction 50°, minimal compensation."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["στο όριο της εβδομάδας", "to that week's limit"]],
+        ["Cane External Rotation", 3, "10", 30, ["ως 20°", "up to 20°"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["πίεση με πετσέτα πάνω στο τραπέζι", "pressing a washcloth along the table"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["υπομέγιστα, απαγωγή και έκταση", "submaximal, abduction and extension"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["υπομέγιστα, μόνο έξω στροφή", "submaximal, external rotation only"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["και μπρούμυτα· και «σταθεροποίηση» της ωμοπλάτης όρθιος", "also lying face down; plus standing shoulder blade setting"]],
+        ["Low Row (band)", 2, "12", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-8: ενεργητική κίνηση", "Phase 3 · wk 6-8: active motion"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-8): επιτρέπεται στήριξη βάρους στο χειρουργημένο χέρι. Το εύρος ανεβαίνει σταδιακά προς το πλήρες, μασάζ ουλής. Ακόμα καμία ενδυνάμωση του θωρακικού. Επόμενη φάση όταν: έξω στροφή 30°, κάμψη 75-105°, απαγωγή 60°, ελάχιστη υποκατάσταση στην ενεργητική κίνηση.",
+        "Phase 3 (wk 6-8): weight-bearing through the operated arm is allowed. Range keeps rising toward full, scar massage. Still no pec strengthening. Next phase when: external rotation 30°, flexion 75-105°, abduction 60°, minimal compensation with active motion."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 2, "10", 30, ["καθιστός", "seated"]],
+        ["Wall Climb", 2, "10", 30, ["και κύλιση μπάλας στον τοίχο", "plus rolling a ball up the wall"]],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["και «χαιρετισμός», γροθιά προς το ταβάνι", "plus 'salutes' and punches toward the ceiling"]],
+        ["Side-lying External Rotation", 3, "12", 30, ["πολύ ελαφρύ", "very light"]],
+        ["Band Shoulder Extension", 3, "12", 30, ["και πάνω σε μπάλα", "also over a gym ball"]],
+        ["Seated Cable Row", 3, "12", 30, ["με λάστιχο· και «μηχανή του γκαζόν» με αλτήρα", "with a band; plus 'lawnmower' pulls with a dumbbell"]],
+        ["Supine Serratus Punch", 3, "12", 30, null],
+        ["Band Curl", 2, "12", 30, null],
+        ["Triceps Pushdown", 2, "12", 30, ["με λάστιχο", "with a band"]],
+        ["Rhythmic Stabilization", 2, "30″", 30, ["έξω στροφή στο επίπεδο της ωμοπλάτης και σε κάμψη 90°, με τον θεραπευτή", "external rotation in the shoulder blade plane and at 90° flexion, with the therapist"]],
+        ["Sleeper Stretch", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 4 · εβδ. 9-14: πρώτη φόρτιση του θωρακικού", "Phase 4 · wk 9-14: first pec loading"],
+      "criteria": [
+        "Φάση 4 (εβδ. 9-14): στόχος πλήρες εύρος (στις 12-14 εβδομάδες σε συρραφή οστού-τένοντα). Ξεκινούν υπομέγιστες ισομετρικές έσω στροφής και θωρακικού, πρώτα με τον μυ σε βράχυνση και σταδιακά σε επιμήκυνση. Επόμενη φάση όταν: πλήρες εύρος χωρίς πόνο, ελάχιστη υποκατάσταση, συμμετρική κίνηση ωμοπλάτης σε όλες τις ασκήσεις.",
+        "Phase 4 (wk 9-14): aim for full range (at 12-14 weeks for a bone-tendon repair). Submaximal internal rotation and pec isometrics begin, first with the muscle shortened and gradually lengthened. Next phase when: full pain-free range, minimal compensation, symmetric shoulder blade motion in all exercises."
+      ],
+      "items": [
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["υπομέγιστα, τώρα και έσω στροφή", "submaximal, now also internal rotation"]],
+        ["Svend Press", 2, "10 × 5″", 30, ["μόνο ισομετρική πίεση παλάμης με παλάμη, υπομέγιστα, χέρια κοντά στο στήθος", "isometric palm-to-palm squeeze only, submaximal, hands close to the chest"]],
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Side-lying Shoulder Abduction", 2, "10", 30, ["μετά όρθιος", "then standing"]],
+        ["Push-up Plus", 3, "10", 45, ["στα γόνατα", "on the knees"]],
+        ["Y-T-W Raise", 2, "8", 45, ["μόνο μπρούμυτα «Ι»", "prone 'I' only"]],
+        ["Bird Dog", 2, "8", 30, ["«τρίποδο» και «δείκτης»: σήκωμα ενός χεριού ή ποδιού στα τετραπόδια", "'tripod' and 'pointer': lift one arm or leg on all fours"]],
+        ["PNF Diagonal (band)", 2, "10", 30, ["πρώτα με το χέρι του θεραπευτή, μετά λάστιχο", "first against the therapist's hand, then a band"]],
+        ["Quadruped Weight Shift", 2, "30″", 30, null]
+      ]
+    },
+    {
+      "week": 15,
+      "title": ["Φάση 5 · εβδ. 14-20: προχωρημένη ενδυνάμωση", "Phase 5 · wk 14-20: advanced strengthening"],
+      "criteria": [
+        "Φάση 5 (εβδ. 14-20): στόχος πλήρες εύρος στις 14-16 εβδομάδες σε συρραφή τένοντα ή μυός. Προοδευτική ενδυνάμωση σε όλο το εύρος χωρίς υπερφόρτωση· οι διατάσεις μόνο ήπιες. Επόμενη φάση όταν: πλήρες εύρος χωρίς πόνο, ελάχιστη υποκατάσταση, συμμετρική κίνηση ωμοπλάτης.",
+        "Phase 5 (wk 14-20): aim for full range at 14-16 weeks for a tendon or muscle repair. Progressive strengthening through full range without overloading; stretching only gentle. Next phase when: full pain-free range, minimal compensation, symmetric shoulder blade motion."
+      ],
+      "items": [
+        ["Internal Rotation (band)", 3, "12", 30, null],
+        ["Incline Push-up", 3, "10", 45, ["σε πάγκο κουζίνας, μετά κανονικές κάμψεις", "on a counter, then regular push-ups"]],
+        ["Dumbbell Fly", 2, "12", 45, ["ελαφρύ βάρος, ενδυνάμωση θωρακικού σε μικρό εύρος", "light weight, pec strengthening in a short range"]],
+        ["Lat Pulldown", 3, "12", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Y-T-W Raise", 3, "8", 45, ["«Τ», «Υ» και «W»", "'T', 'Y' and 'W'"]],
+        ["Dynamic Hug (band)", 3, "12", 30, ["πρώτα χωρίς λάστιχο", "first without a band"]],
+        ["Supine Serratus Punch", 3, "12", 30, ["όρθιος, γροθιά μπροστά με λάστιχο", "standing forward punch with a band"]],
+        ["Scapular Wall Slide", 2, "10", 30, ["με λάστιχο", "with a band"]],
+        ["Towel Internal Rotation Stretch", 2, "30″", 0, ["ήπια", "gently"]],
+        ["Chest Doorway Stretch", 2, "30″", 0, ["ήπια", "gently"]]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 6 · 5-6 μήνες: πρώιμη επιστροφή σε άθλημα", "Phase 6 · 5-6 months: early return to sport"],
+      "criteria": [
+        "Φάση 6 (5-6 μήνες): ενδυνάμωση σε απαγωγή 90° και ελεγχόμενα πλειομετρικά. Επόμενη φάση όταν: χωρίς πόνο, δύναμη ώμου 5/5 και τουλάχιστον 85% της υγιούς πλευράς, αναλογία έξω/έσω στροφής πάνω από 64%, πλήρες εύρος χωρίς πόνο, καλή σταθερότητα και αίσθηση θέσης της άρθρωσης, λειτουργικά τεστ πάνω από 85% (π.χ. CKCUEST: άνδρες πάνω από 21, γυναίκες πάνω από 23 αγγίγματα).",
+        "Phase 6 (5-6 months): strengthening at 90° abduction and controlled plyometrics. Next phase when: pain-free, shoulder strength 5/5 and at least 85% of the other side, external/internal rotation ratio over 64%, full pain-free range, good stability and joint position sense, functional tests over 85% (e.g. CKCUEST: men over 21, women over 23 touches)."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, null],
+        ["Wall Ball", 3, "10", 45, ["πέταγμα με τα δύο χέρια πάνω από το κεφάλι", "two-hand overhead throw"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["και ντρίμπλα μπάλας στον τοίχο σε θέση 90/90", "plus ball dribbles on the wall in 90/90"]],
+        ["Push-up", 3, "10", 60, null]
+      ]
+    },
+    {
+      "week": 27,
+      "title": ["Φάση 7 · από 6 μήνες: πλήρης επιστροφή", "Phase 7 · 6+ months: full return"],
+      "criteria": [
+        "Φάση 7 (από 6 μήνες): σταδιακή επιστροφή σε βαριά δουλειά, γυμναστική και άθλημα. Πίεση πάγκου ξεκινά στο 50% του μέγιστου (1RM) και ανεβαίνει αργά, σε συνεννόηση με τον γιατρό· ειδικό πρόγραμμα επιστροφής ανά άθλημα, μετά από συζήτηση με τον χειρουργό.",
+        "Phase 7 (6+ months): gradual return to heavy work, training and sport. Bench press starts at 50% of the max (1RM) and goes up slowly, in agreement with the doctor; a sport-specific return program, after discussing it with the surgeon."
+      ],
+      "items": [
+        ["Barbell Bench Press", 3, "10", 90, ["στο 50% του 1RM, αργή πρόοδος", "at 50% of 1RM, slow progression"]],
+        ["Push-up", 3, "12", 60, null],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Seated Cable Row", 3, "12", 60, null],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, null],
+        ["Y-T-W Raise", 3, "8", 45, null]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "key": "rehab-slu-distal-biceps-repair",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Distal Biceps Repair Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/distal-biceps-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή περιφερικού τένοντα δικεφάλου (SLU)",
+    "Rehab after distal biceps repair (SLU)"
+  ],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 6 φάσεων μετά από συρραφή του περιφερικού τένοντα του δικεφάλου στον αγκώνα. Ο αγκώνας προστατεύεται πρώτα με νάρθηκα στις 90° και μετά με αρθρωτό νάρθηκα που ανοίγει σταδιακά ως τις 8 εβδομάδες· ο δικέφαλος δεν δουλεύει ενεργητικά πριν τις 12 εβδομάδες. Η επιστροφή σε άθλημα γίνεται μετά τον 6ο μήνα.",
+    "6-phase protocol after repair of the distal biceps tendon at the elbow. The elbow is protected first with a splint at 90° and then with a hinged brace opened gradually until week 8; the biceps is not worked actively before week 12. Return to sport comes after month 6."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 1: ακινητοποίηση",
+        "Phase 1 · wk 1: immobilization"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 1): οπίσθιος νάρθηκας με τον αγκώνα σε 90° κάμψη. Μόνο ασκήσεις καρπού και σφιξίματος χεριού. Επόμενη φάση: από τη 2η εβδομάδα, με αρθρωτό νάρθηκα.",
+        "Phase 1 (wk 1): posterior splint with the elbow at 90° of flexion. Wrist and gripping exercises only. Next phase: from week 2, in a hinged brace."
+      ],
+      "items": [
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "σφίξιμο μπαλάκι ή πετσέτας",
+            "squeeze a soft ball or towel"
+          ]
+        ],
+        [
+          "Ball Squeeze",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Wrist Mobility",
+          3,
+          "10",
+          15,
+          [
+            "ήπια κίνηση καρπού μέσα στον νάρθηκα",
+            "gentle wrist motion inside the splint"
+          ]
+        ],
+        [
+          "Chin Tuck",
+          2,
+          "10",
+          15,
+          [
+            "για κινητικότητα αυχένα",
+            "for neck mobility"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Φάση 2 · εβδ. 2-6: αρθρωτός νάρθηκας, προστασία τένοντα",
+        "Phase 2 · wk 2-6: hinged brace, protect the tendon"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-6): αρθρωτός νάρθηκας 45°-100° την 2η εβδ., 30°-115° την 4η, 15°-130° την 6η (ο χειρουργός μπορεί να τα αλλάξει). Καμία ενεργητική κάμψη αγκώνα ή υπτιασμός. Ισομετρικές τρικεφάλου από την 5η εβδ. Επόμενη φάση: στις 6 εβδ., κατά το χρονοδιάγραμμα.",
+        "Phase 2 (wk 2-6): hinged brace 45°-100° in week 2, 30°-115° in week 4, 15°-130° in week 6 (the surgeon may change these). No active elbow flexion or supination. Triceps isometrics from week 5. Next phase: at 6 wk, per the timeline."
+      ],
+      "items": [
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Wrist Isometrics (flexion/extension)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "για καμπτήρες και εκτείνοντες καρπού",
+            "for wrist flexors and extensors"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "στροφικό πετάλιο, με τον νάρθηκα",
+            "rotator cuff, with the brace on"
+          ]
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Elbow Isometrics (flexion/extension)",
+          2,
+          "10 × 5″",
+          30,
+          [
+            "ΜΟΝΟ έκταση (τρικέφαλος) από την 5η εβδ.· όχι σύσπαση δικεφάλου",
+            "extension (triceps) ONLY from week 5; no biceps contraction"
+          ]
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "η κάμψη γίνεται παθητικά, μόνο μέσα στα όρια του νάρθηκα",
+            "flexion done passively, only within the brace limits"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 3 · εβδ. 6-10: εύρος κίνησης και ελαφριά ενδυνάμωση",
+        "Phase 3 · wk 6-10: range of motion and light strengthening"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-10): συνεχίζεται η δουλειά στο εύρος κίνησης· ο νάρθηκας σταματά στην 8η εβδ., με στόχο εύρος 0°-145°. Από την 8η εβδ. ελαφριές ασκήσεις με βάρος για τρικέφαλο, καρπό και ώμο, με αύξηση περίπου 0,5 kg (1 lb) την εβδομάδα. Ακόμη όχι ενδυνάμωση δικεφάλου. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 6-10): keep working on range of motion; the brace stops at week 8, aiming for 0°-145°. From week 8 light weighted exercises for triceps, wrist and shoulder, adding about 1 lb (0.5 kg) a week. Still no biceps strengthening. Next phase: at 10 wk."
+      ],
+      "items": [
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "στόχος 0°-145° στην 8η εβδ.",
+            "goal 0°-145° by week 8"
+          ]
+        ],
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Triceps Pushdown",
+          3,
+          "15",
+          30,
+          [
+            "από την 8η εβδ., ελαφρύ βάρος",
+            "from week 8, light weight"
+          ]
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "από την 8η εβδ., +0,5 kg την εβδομάδα",
+            "from week 8, +1 lb a week"
+          ]
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "από την 8η εβδ., +0,5 kg την εβδομάδα",
+            "from week 8, +1 lb a week"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Lateral Raise",
+          3,
+          "12",
+          30,
+          [
+            "από την 8η εβδ., πολύ ελαφρύ βάρος",
+            "from week 8, very light weight"
+          ]
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          [
+            "για τους μυς της ωμοπλάτης",
+            "for the shoulder blade muscles"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 10,
+      "title": [
+        "Φάση 4 · εβδ. 10-16: ισομετρικές δικεφάλου και αντοχή",
+        "Phase 4 · wk 10-16: biceps isometrics and endurance"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 10-16): συνεχίζονται διατάσεις και εύρος κίνησης. Εργόμετρο χεριών από την 10η-12η εβδ. Ισομετρικές δικεφάλου από την 12η εβδ. Ακόμη όχι δυναμικές ασκήσεις δικεφάλου με βάρος. Επόμενη φάση: στις 16 εβδ.",
+        "Phase 4 (wk 10-16): continue stretching and range-of-motion work. Arm bike from week 10-12. Biceps isometrics from week 12. Still no dynamic weighted biceps work. Next phase: at 16 wk."
+      ],
+      "items": [
+        [
+          "Upper Body Ergometer",
+          1,
+          "10′",
+          0,
+          [
+            "από την 10η-12η εβδ.",
+            "from week 10-12"
+          ]
+        ],
+        [
+          "Elbow Isometrics (flexion/extension)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "ισομετρική κάμψη (δικέφαλος) από την 12η εβδ., υπομέγιστη",
+            "isometric flexion (biceps) from week 12, submaximal"
+          ]
+        ],
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Triceps Pushdown",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 16,
+      "title": [
+        "Φάση 5 · εβδ. 16-26: ενδυνάμωση δικεφάλου και πλειομετρικά",
+        "Phase 5 · wk 16-26: biceps strengthening and plyometrics"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 16-26): ελαφριές δυναμικές ασκήσεις δικεφάλου από την 16η εβδ. Πλειομετρικά με τα δύο χέρια από την 16η εβδ., με ένα χέρι γύρω στην 20ή-22α εβδ. Επόμενη φάση: στις 26 εβδ.",
+        "Phase 5 (wk 16-26): light dynamic biceps exercises from week 16. Two-handed plyometrics from week 16, one-handed around week 20-22. Next phase: at 26 wk."
+      ],
+      "items": [
+        [
+          "Dumbbell Curl",
+          3,
+          "15",
+          45,
+          [
+            "από την 16η εβδ., ελαφρύ βάρος",
+            "from week 16, light weight"
+          ]
+        ],
+        [
+          "Hammer Curl",
+          3,
+          "15",
+          45,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος για τον υπτιασμό",
+            "light weight for supination"
+          ]
+        ],
+        [
+          "Two-hand Medicine Ball Chest Pass",
+          3,
+          "10",
+          45,
+          [
+            "πλειομετρικά με τα δύο χέρια από την 16η εβδ.",
+            "two-handed plyometrics from week 16"
+          ]
+        ],
+        [
+          "Plyo Ball Wall Dribble",
+          3,
+          "30″",
+          45,
+          [
+            "με ένα χέρι γύρω στην 20ή-22α εβδ.",
+            "one-handed around week 20-22"
+          ]
+        ],
+        [
+          "Triceps Pushdown",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          45,
+          [
+            "στον τοίχο αρχικά",
+            "against a wall at first"
+          ]
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10-15′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 26,
+      "title": [
+        "Φάση 6 · 6+ μήνες: επιστροφή σε δραστηριότητα",
+        "Phase 6 · 6+ months: return to activity"
+      ],
+      "criteria": [
+        "Φάση 6 (από 26 εβδ.): επιστροφή σε δραστηριότητες και προπόνηση ειδική για το άθλημα, με έγκριση του γιατρού.",
+        "Phase 6 (from 26 wk): return to activities and sport-specific training, with the doctor's clearance."
+      ],
+      "items": [
+        [
+          "Dumbbell Curl",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Hammer Curl",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Overhead Triceps Extension",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Plyo Ball Rebounder Throw",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Push-up",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "One-arm Dumbbell Row",
+          3,
+          "12",
+          60,
+          null
+        ]
+      ]
+    }
+  ]
+}

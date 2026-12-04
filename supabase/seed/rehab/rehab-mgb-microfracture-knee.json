@@ -1,0 +1,100 @@
+{
+  "key": "rehab-mgb-microfracture-knee",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Microfracture of the Femoral Condyle and Patella/Trochlear Groove",
+  "revised": "12/2021",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-microfracture-femoral-condyle.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από μικροκατάγματα (microfracture) χόνδρου γονάτου", "Rehab after knee cartilage microfracture"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από μικροκατάγματα για βλάβη χόνδρου στον μηριαίο κόνδυλο (FC) ή στην επιγονατίδα/τροχιλία (PTG). Οι δύο θέσεις έχουν διαφορετικούς κανόνες: στον κόνδυλο ελάχιστη φόρτιση για 6-8 εβδομάδες χωρίς νάρθηκα, στην επιγονατίδα/τροχιλία φόρτιση με κλειδωμένο νάρθηκα και πιο αργή κάμψη. Τρέξιμο στους 4-6 μήνες, αθλήματα με άλματα και στροφές στους 6-12 μήνες ανάλογα με το μέγεθος της βλάβης.",
+    "4-phase protocol after microfracture for a cartilage lesion on the femoral condyle (FC) or the patella/trochlear groove (PTG). The two sites have different rules: on the condyle, minimal weight bearing for 6-8 weeks with no brace; on the patella/trochlea, weight bearing in a locked brace and slower flexion. Running at 4-6 months, jumping and pivoting sports at 6-12 months depending on lesion size."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-8: προστασία χόνδρου, εύρος κίνησης", "Phase 1 · wk 0-8: protect the cartilage, range of motion"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-8): Κόνδυλος: χωρίς νάρθηκα, μόνο άγγιγμα των δαχτύλων (20-30% του βάρους) για 6-8 εβδομάδες, κινητήρας παθητικής κίνησης (CPM) 6-8 ώρες την ημέρα, στόχος κάμψης 90° την 1η, 105° τη 2η, 115° την 3η και 125° την 4η εβδομάδα. Επιγονατίδα/τροχιλία: 50% φόρτιση τις εβδ. 0-2, μετά όσο αντέχεται, νάρθηκας κλειδωμένος σε έκταση ως την 6η εβδομάδα και μετά ξεκλείδωμα ως 40°, όχι πίεση σε κάμψη πάνω από 90° τις πρώτες 2 εβδομάδες, όχι ενεργητική έκταση γονάτου χωρίς φόρτιση τις εβδ. 0-4. Επόμενη φάση όταν: πλήρης παθητική έκταση, κάμψη ≥125°, πόνος κάτω από 3/10, ελάχιστο πρήξιμο, ανύψωση τεντωμένου ποδιού χωρίς υστέρηση.",
+        "Phase 1 (wk 0-8): Condyle: no brace, toe-touch only (20-30% of body weight) for 6-8 weeks, continuous passive motion (CPM) 6-8 hours a day, flexion goal 90° in week 1, 105° in week 2, 115° in week 3 and 125° in week 4. Patella/trochlea: 50% weight bearing in wk 0-2, then as tolerated, brace locked in extension until week 6 then unlocked up to 40°, no forced flexion past 90° for the first 2 weeks, no active non-weight-bearing knee extension in wk 0-4. Next phase when: full passive extension, flexion ≥125°, pain under 3/10, little swelling, straight leg raise without lag."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Heel Prop", 3, "5′", 0, ["βάρος πάνω από το γόνατο μόνο αν δεν φτάνει την πλήρη έκταση", "weight above the knee only if full extension is hard to reach"]],
+        ["Heel Slide", 3, "10", 30, ["καθιστός και ανάσκελα, στο επιτρεπτό εύρος", "seated and lying, within the allowed range"]],
+        ["Patellar Mobilization", 1, "2′", 0, ["απαλά σε βλάβη επιγονατίδας/τροχιλίας", "gently for patella/trochlea lesions"]],
+        ["Calf Stretch", 3, "30″", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Multi-angle Quad Isometrics", 2, "10 × 5″", 30, null],
+        ["Glute Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["προς τις 4 κατευθύνσεις, ξαπλωμένος και όρθιος", "in 4 directions, lying and standing"]],
+        ["Standing Hamstring Curl", 3, "10", 30, null],
+        ["Short Arc Quad", 3, "10", 30, ["μόνο σε βλάβη κονδύλου", "condyle lesions only"]],
+        ["Stationary Bike", 1, "10′", 0, ["από την 3η εβδομάδα, χωρίς αντίσταση και χωρίς πόνο", "from week 3, no resistance and pain-free"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 2 · εβδ. 8-12: σταδιακή φόρτιση", "Phase 2 · wk 8-12: progressive loading"],
+      "criteria": [
+        "Φάση 2 (εβδ. 8-12): πλήρης φόρτιση, ο νάρθηκας και το CPM σταματούν. Όχι σκάλες-μηχάνημα (StairMaster), όχι κρούσεις, όχι στροφές, όχι πίεση στο πλάι του γονάτου, όχι μηχάνημα εκτάσεων σε βλάβη επιγονατίδας/τροχιλίας. Επόμενη φάση όταν: πλήρες εύρος χωρίς πόνο, πόνος κάτω από 3/10 σε κάθε δραστηριότητα, ελάχιστο πρήξιμο, πάνω από 15″ στο ένα πόδι, 10 λυγίσματα στο ένα πόδι με καλή τεχνική χωρίς πρήξιμο.",
+        "Phase 2 (wk 8-12): full weight bearing, brace and CPM stop. No StairMaster, no impact, no pivoting, no side stress on the knee, no leg extension machine for patella/trochlea lesions. Next phase when: full pain-free range, pain under 3/10 in all activity, little swelling, more than 15″ on one leg, 10 single-leg knee bends with good form and no swelling."
+      ],
+      "items": [
+        ["Elliptical", 1, "10-15′", 0, null],
+        ["Brisk Walking", 1, "5-10′", 0, ["από τις 10-12 εβδομάδες, +5′ την εβδομάδα", "from week 10-12, +5′ a week"]],
+        ["Glute Bridge", 3, "12", 30, ["και με τα πόδια σε μπάλα, και στο ένα πόδι", "also feet on a ball, and single-leg"]],
+        ["Mini Squat", 3, "12", 45, "0-45°"],
+        ["Romanian Deadlift", 3, "10", 60, null],
+        ["Standing Hamstring Curl", 3, "12", 30, ["με περιορισμένο εύρος σε βλάβη επιγονατίδας/τροχιλίας", "limited range for patella/trochlea lesions"]],
+        ["Step-up", 3, "10", 45, ["σκαλί από 5 ως 20 εκ.", "step from 2 to 8 inches"]],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Single-leg Squat (partial)", 3, "10", 45, ["επιγονατίδα/τροχιλία 0-30°, κόνδυλος 0-45°", "patella/trochlea 0-30°, condyle 0-45°"]],
+        ["Leg Press", 3, "12", 60, ["0-60° σε μεγάλη βλάβη κονδύλου", "0-60° for large condyle lesions"]],
+        ["Side Plank", 3, "20″", 30, null],
+        ["Wobble Board Balance", 3, "30″", 15, ["με τα δύο πόδια, και καθίσματα", "two legs, also squats"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 12-16: δύναμη και αντοχή", "Phase 3 · wk 12-16: strength and endurance"],
+      "criteria": [
+        "Φάση 3 (εβδ. 12-16): πλήρης φόρτιση, ο πόνος μετά την άσκηση πρέπει να φεύγει μέσα σε 24 ώρες, όχι πρήξιμο μετά τη δραστηριότητα. Σκαλί κατεβαίνοντας σε βλάβη επιγονατίδας/τροχιλίας μόνο με καλό έλεγχο τετρακέφαλου. Επόμενη φάση όταν: πλήρες εύρος χωρίς πόνο, χωρίς πόνο ή πρήξιμο στη δραστηριότητα, δύναμη τετρακέφαλου και οπίσθιων πάνω από 80% του υγιούς, 20 κατεβάσματα σκαλιού και 20 μισά καθίσματα στο ένα πόδι ως 60° με καλή τεχνική.",
+        "Phase 3 (wk 12-16): full weight bearing, soreness after exercise should go within 24 hours, no swelling after activity. Step-downs for patella/trochlea lesions only with good quad control. Next phase when: full pain-free range, no pain or swelling with activity, quad and hamstring strength over 80% of the other side, 20 single-leg step-downs and 20 single-leg partial squats to 60° with good form."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "30-45′", 0, ["σταδιακά περισσότερη αντίσταση", "gradually more resistance"]],
+        ["Incline Treadmill Walk", 1, "20′", 0, null],
+        ["Leg Extension", 3, "12", 45, ["κόνδυλος 0-90°, επιγονατίδα/τροχιλία 90-40° χωρίς βάρος", "condyle 0-90°, patella/trochlea 90-40° with no weight"]],
+        ["Step-up", 3, "10", 45, ["στο ένα πόδι, 5-20 εκ.", "single-leg, 2-8 inches"]],
+        ["Step-down", 3, "10", 45, ["5-20 εκ.", "2-8 inches"]],
+        ["Leg Press", 3, "12", 60, "0-90°"],
+        ["Goblet Squat", 3, "10", 60, "0-60°"],
+        ["Banded Lateral Walk", 3, "15", 30, null],
+        ["Side Plank", 3, "20″", 30, ["με κάμψη-άνοιγμα γονάτων ή απαγωγή ισχίου", "with clamshell or hip abduction"]],
+        ["BOSU Squat", 3, "10", 45, ["και ισορροπία στο ένα πόδι", "also single-leg balance"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 4 · 16+ εβδ.: κρούσεις, τρέξιμο, επιστροφή στο άθλημα", "Phase 4 · 16+ wk: impact, running, return to sport"],
+      "criteria": [
+        "Φάση 4 (16+ εβδ.): φόρτιση με κρούσεις μόνο με έγκριση χειρουργού, ανάλογα με θέση και μέγεθος βλάβης, πρώτα με τα δύο πόδια και σε μαλακή επιφάνεια. Τρέξιμο: 1′ τρέξιμο / 4′ βάδισμα και κάθε εβδομάδα +1′ τρέξιμο ως 20′ συνεχόμενα. Ευκινησία σε ένα επίπεδο στο 25% της ταχύτητας, +25% την εβδομάδα. Σε βλάβη επιγονατίδας/τροχιλίας μηχάνημα εκτάσεων από την 20ή εβδομάδα. Ολοκλήρωση όταν: έγκριση γιατρού, δύναμη ≥90% του υγιούς, συμμετρικά τεστ αναπηδήσεων, χωρίς πόνο, πρήξιμο ή αστάθεια στο άθλημα.",
+        "Phase 4 (16+ wk): impact loading only with the surgeon's clearance, based on lesion site and size, two legs first and on a soft surface. Running: 1′ run / 4′ walk, and each week +1′ running up to 20′ continuous. Agility in one plane at 25% speed, +25% a week. For patella/trochlea lesions the leg extension machine starts at week 20. Complete when: doctor's clearance, strength ≥90% of the other side, symmetrical hop tests, no pain, swelling or instability in sport."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "20-25′", 0, ["1′ τρέξιμο / 4′ βάδισμα, μαλακή επιφάνεια", "1′ run / 4′ walk, soft surface"]],
+        ["Deep Water Running", 1, "15-20′", 0, ["και άλματα μέσα στο νερό, εβδ. 16-18", "also hops in the water, wk 16-18"]],
+        ["Pogo Hops", 3, "20″", 45, ["από την 18η εβδομάδα, πρώτα με τα δύο πόδια σε μαλακή επιφάνεια", "from week 18, two legs first on a soft surface"]],
+        ["Box Jump", 3, "6", 60, ["χαμηλό ύψος", "low height"]],
+        ["Single-leg Hop", 3, "6", 60, null],
+        ["Agility Ladder Drills", 3, "30″", 45, ["στο 25% της ταχύτητας στην αρχή", "at 25% speed at first"]],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Single-leg Romanian Deadlift", 3, "10", 45, null]
+      ]
+    }
+  ]
+}

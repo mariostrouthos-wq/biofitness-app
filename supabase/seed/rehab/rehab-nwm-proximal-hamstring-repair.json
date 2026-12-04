@@ -1,0 +1,123 @@
+{
+  "key": "rehab-nwm-proximal-hamstring-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Proximal Hamstring Tendon Repair",
+  "revised": "10/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-proximal-hamstring-tendon-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή κεντρικού τένοντα οπίσθιων μηριαίων (Northwestern Medicine)",
+    "Rehab after proximal hamstring tendon repair (Northwestern Medicine)"
+  ],
+  "condition": "Οπίσθιοι μηριαίοι",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Χρονικό πρόγραμμα μετά από επανασύνδεση του τένοντα των οπίσθιων μηριαίων στο ισχιακό κύρτωμα, ως την επιστροφή στο άθλημα στους 6 μήνες. Για 6 εβδομάδες δεν πατάτε καθόλου (με αμαξίδιο-σκούτερ γονάτου) και ο νάρθηκας κρατά το γόνατο λυγισμένο στις 90° στο περπάτημα, ενώ η έκταση του γονάτου ανοίγει σταδιακά από τις 45° ως τις 0°. Η ενδυνάμωση των οπίσθιων αρχίζει μόλις στις 12 εβδομάδες.",
+    "Time-based program after reattaching the hamstring tendon to the sit bone, up to return to sport at 6 months. For 6 weeks there is no weight bearing (using a knee scooter) and the brace holds the knee bent at 90° for walking, while knee extension opens gradually from 45° to 0°. Hamstring strengthening only starts at 12 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-1: προστασία και πρήξιμο", "Phase 1 · wk 0-1: protection and swelling"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): καμία φόρτιση για 6 εβδ., μετακίνηση με σκούτερ γονάτου. Νάρθηκας κλειδωμένος στις 90° στο περπάτημα και στις 70° στον ύπνο για 6 εβδ. Στόχος ο έλεγχος του πρηξίματος. Αφαίρεση ραμμάτων στις 7-14 ημέρες. Επόμενη φάση: στη 1 εβδ.",
+        "Phase 1 (wk 0-1): no weight bearing for 6 wk, getting around on a knee scooter. Brace locked at 90° for walking and at 70° for sleep for 6 wk. Goal is swelling control. Stitches removed at 7-14 days. Next phase: at 1 wk."
+      ],
+      "items": [
+        ["Long Arc Quad", 3, "10", 30, ["ήπια ενεργητική έκταση γονάτου μόνο ως τις 45°", "gentle active knee extension only to 45°"]],
+        ["Heel Slide", 3, "10", 30, ["παθητική κάμψη του γονάτου, με βοήθεια", "passive knee flexion, assisted"]]
+      ]
+    },
+    {
+      "week": 2,
+      "title": ["Φάση 2 · εβδ. 1-4: έκταση ως 15°", "Phase 2 · wk 1-4: extension to 15°"],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-4): ίδιοι περιορισμοί (χωρίς φόρτιση, νάρθηκας στις 90°/70°). Η ήπια ενεργητική έκταση του γονάτου προχωρά ως τις 15° κάμψη, με παθητική κάμψη. Επόμενη φάση: στις 4 εβδ.",
+        "Phase 2 (wk 1-4): same restrictions (no weight bearing, brace at 90°/70°). Gentle active knee extension advances to 15° short of straight, with passive flexion. Next phase: at 4 wk."
+      ],
+      "items": [
+        ["Long Arc Quad", 3, "10", 30, ["ήπια ενεργητική έκταση γονάτου ως τις 15°", "gentle active knee extension to 15°"]],
+        ["Heel Slide", 3, "10", 30, ["παθητική κάμψη του γονάτου, με βοήθεια", "passive knee flexion, assisted"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3 · εβδ. 4-6: πλήρης έκταση και τετρακέφαλος", "Phase 3 · wk 4-6: full extension and quads"],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-6): ακόμη χωρίς φόρτιση και με τον νάρθηκα. Η ήπια ενεργητική έκταση φτάνει ως τις 0° και προστίθενται συσπάσεις τετρακεφάλου με ανυψώσεις τεντωμένου ποδιού. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 3 (wk 4-6): still no weight bearing and in the brace. Gentle active extension reaches 0° and quad sets with straight leg raises are added. Next phase: at 6 wk."
+      ],
+      "items": [
+        ["Long Arc Quad", 3, "10", 30, ["ήπια ενεργητική έκταση γονάτου ως τις 0°", "gentle active knee extension to 0°"]],
+        ["Heel Slide", 3, "10", 30, ["παθητική κάμψη του γονάτου, με βοήθεια", "passive knee flexion, assisted"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["μαζί με σύσπαση τετρακεφάλου", "together with a quad set"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 4 · εβδ. 6-8: φόρτιση, χωρίς νάρθηκα", "Phase 4 · wk 6-8: weight bearing, off the brace"],
+      "criteria": [
+        "Φάση 4 (εβδ. 6-8): προστατευμένη φόρτιση και αργή απογαλάκτιση από τις πατερίτσες, ο νάρθηκας σταματά. Ενεργητική και παθητική έκταση ως τις 0°, ανυψώσεις τεντωμένου ποδιού χωρίς αντίσταση, κινητοποίηση επιγονατίδας και ενδυνάμωση τετρακεφάλου. Ακόμη όχι ενδυνάμωση οπίσθιων. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 4 (wk 6-8): protected weight bearing and a slow wean off the crutches, the brace stops. Active and passive extension to 0°, straight leg raises without resistance, patellar mobilization and quad strengthening. Still no hamstring strengthening. Next phase: at 8 wk."
+      ],
+      "items": [
+        ["Long Arc Quad", 3, "12", 30, ["ενεργητική έκταση ως τις 0°", "active extension to 0°"]],
+        ["Straight Leg Raise", 3, "10", 30, ["χωρίς καθόλου αντίσταση", "with no resistance at all"]],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Terminal Knee Extension", 3, "15", 30, ["ενδυνάμωση τετρακεφάλου", "quad strengthening"]],
+        ["Weight Shift", 3, "10", 30, ["προστατευμένη φόρτιση", "protected weight bearing"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 5 · εβδ. 8-12: ενεργητική κάμψη γονάτου", "Phase 5 · wk 8-12: active knee flexion"],
+      "criteria": [
+        "Φάση 5 (εβδ. 8-12): ξεκινούν οι ενεργητικές κάμψεις του γονάτου χωρίς αντίσταση και συνεχίζεται η ενδυνάμωση του τετρακεφάλου. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 5 (wk 8-12): active knee flexion without resistance begins and quad strengthening continues. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Standing Hamstring Curl", 3, "10", 30, ["ενεργητική κάμψη χωρίς βάρος", "active flexion with no weight"]],
+        ["Prone Knee Flexion", 3, "10", 30, ["χωρίς βάρος", "with no weight"]],
+        ["Long Arc Quad", 3, "12", 30, null],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Patellar Mobilization", 1, "2′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 6 · εβδ. 12-16: ενδυνάμωση οπίσθιων και αερόβια", "Phase 6 · wk 12-16: hamstring strength and cardio"],
+      "criteria": [
+        "Φάση 6 (από την 12η εβδ.): σταδιακή ενδυνάμωση των οπίσθιων μηριαίων, στατικό ποδήλατο με τα δύο πόδια και αυξανόμενη αντίσταση, κωπηλατική, τρέξιμο ή θεραπεία στο νερό και καθίσματα στο ένα πόδι. Επόμενη φάση: στις 16 εβδ.",
+        "Phase 6 (from wk 12): gradual hamstring strengthening, a two-leg stationary bike with rising resistance, rowing machine, water jogging or aquatic therapy and single-leg knee bends. Next phase: at 16 wk."
+      ],
+      "items": [
+        ["Standing Hamstring Curl", 3, "12", 30, ["σταδιακή προσθήκη αντίστασης", "add resistance gradually"]],
+        ["Glute Bridge", 3, "12", 30, ["σταδιακή ενδυνάμωση οπίσθιων", "gradual hamstring strengthening"]],
+        ["Stationary Bike", 1, "15′", 0, ["με τα δύο πόδια, η αντίσταση αυξάνεται σταδιακά", "both legs, resistance raised gradually"]],
+        ["Rowing Machine", 1, "10-15′", 0, null],
+        ["Deep Water Running", 1, "15-20′", 0, ["ή θεραπεία στο νερό", "or aquatic therapy"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 7 · εβδ. 16+: τρέξιμο και ειδική προπόνηση", "Phase 7 · wk 16+: running and sport-specific training"],
+      "criteria": [
+        "Φάση 7 (από την 16η εβδ.): πρόγραμμα επιστροφής στο τρέξιμο με σειρά ελλειπτικό, διάδρομος, τρέξιμο έξω, πρέσα ποδιών με βάρος ως τις 90°, κάμψεις γονάτου χωρίς υπερέκταση και ειδική προπόνηση αθλήματος με σταδιακή ευκινησία. Επιστροφή στο άθλημα στους 6 μήνες, με την έγκριση του χειρουργού.",
+        "Phase 7 (from wk 16): return-to-run program in the order elliptical, treadmill, outdoor running, leg press with weight to 90°, leg curls without hyperextension and sport-specific training with gradual agility. Return to sport at 6 months, with the surgeon's clearance."
+      ],
+      "items": [
+        ["Elliptical", 1, "15-20′", 0, ["πρώτο βήμα της επιστροφής στο τρέξιμο", "first step of the return to running"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["στον διάδρομο, πριν το τρέξιμο έξω", "on the treadmill, before outdoor running"]],
+        ["Leg Press", 3, "10", 60, ["ως τις 90° κάμψη, με βάρος", "to 90° of flexion, with weight"]],
+        ["Lying Leg Curl", 3, "12", 45, ["χωρίς υπερέκταση του γονάτου", "no knee hyperextension"]],
+        ["Agility Ladder Drills", 3, "30″", 60, ["σταδιακή επιστροφή στην ευκινησία", "gradual return to agility"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null]
+      ]
+    }
+  ]
+}

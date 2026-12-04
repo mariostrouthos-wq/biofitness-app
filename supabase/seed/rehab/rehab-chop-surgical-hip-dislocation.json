@@ -1,0 +1,108 @@
+{
+  "key": "rehab-chop-surgical-hip-dislocation",
+  "org": "Children's Hospital of Philadelphia (CHOP) Sports Medicine and Performance Center",
+  "source_title": "Rehabilitation Protocol Following Surgical Hip Dislocation",
+  "revised": "2023",
+  "url": "https://www.chop.edu/sites/default/files/surgical-hip-disclocation-protocol.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από χειρουργικό εξάρθρημα ισχίου (surgical hip dislocation) σε παιδιά και εφήβους (CHOP)", "Rehab after surgical hip dislocation in children and adolescents (CHOP)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Παιδιατρικό/εφηβικό πρωτόκολλο του CHOP μετά από χειρουργικό εξάρθρημα του ισχίου, όπου γίνεται οστεοτομία και σταθεροποίηση του μείζονος τροχαντήρα. Γι' αυτό οι απαγωγοί (μέσος γλουτιαίος) προστατεύονται: καμία ενεργοποίησή τους τις πρώτες 4 εβδομάδες και καμία ενεργητική απαγωγή κόντρα στη βαρύτητα ως την 8η. Τρέξιμο και άλματα από την 16η εβδομάδα με κριτήρια, και όχι αθλήματα επαφής για τουλάχιστον 6 μήνες.",
+    "CHOP pediatric/adolescent protocol after surgical hip dislocation, in which the greater trochanter is cut and fixed. The abductors (gluteus medius) are therefore protected: no activation for the first 4 weeks and no active anti-gravity abduction until wk 8. Running and jumping from wk 16 with criteria, and no contact sports for at least 6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-4: προστασία του τροχαντήρα", "Phase 1 · wk 0-4: protect the trochanter"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): κάμψη ισχίου 30-80°, έξω στροφή ως 10° (κίνδυνος εξαρθρήματος), απαγωγή στις 10° μόνο παθητικά. Καμία ενεργοποίηση των απαγωγών. Μόνο ακούμπημα των δαχτύλων (TTWB) με πατερίτσες ή περπατούρα για τουλάχιστον 4 εβδ. Σε ορισμένους ασθενείς μπότα με στήριγμα που εμποδίζει την έξω στροφή. CPM γονάτου 4-6 ώρες τη μέρα αν το ορίσει ο χειρουργός. Χωρίς εξωτερική φυσικοθεραπεία ως την επανεξέταση (συνήθως 4η εβδ.).",
+        "Phase 1 (wk 0-4): hip flexion 30-80°, external rotation up to 10° (dislocation risk), abduction held at 10° passively only. No abductor activation. Toe-touch weight bearing with crutches or a walker for at least 4 wk. Some patients wear a boot with a kickstand to block external rotation. Knee CPM 4-6 hours a day if the surgeon orders it. No outpatient PT until the follow-up (usually wk 4)."
+      ],
+      "items": [
+        ["Gait Drills", 2, "5′", 30, ["με πατερίτσες ή περπατούρα, μόνο ακούμπημα δαχτύλων", "with crutches or walker, toe-touch only"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Short Arc Quad", 3, "10", 30, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Seated Calf Raise", 3, "15", 30, ["μέσα στα όρια κάμψης ισχίου", "within the hip flexion limits"]],
+        ["Abdominal Bracing", 3, "10 × 5″", 30, ["ανάσκελα", "supine"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 4-8: φόρτιση και ήπια ενδυνάμωση", "Phase 2 · wk 4-8: weight bearing and gentle strengthening"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-8): τα όρια κίνησης συνήθως αίρονται στην πρώτη επανεξέταση. Όχι ενεργητική απαγωγή κόντρα στη βαρύτητα ως την 8η εβδ. Από ακούμπημα δαχτύλων σε φόρτιση όσο αντέχει με πατερίτσες μετά την 4η εβδ.· μία πατερίτσα μόλις επιτραπεί, και καμία όταν το βάδισμα είναι συμμετρικό χωρίς κλίση κορμού ή πτώση λεκάνης. Πισίνα μόνο αν έχει κλείσει η τομή, φόρτιση ως 50%. Αναμένεται κάποια ευαισθησία στον τροχαντήρα λόγω των βιδών.",
+        "Phase 2 (wk 4-8): motion limits are usually lifted at the first follow-up. No active anti-gravity abduction until wk 8. From toe-touch to weight bearing as tolerated on crutches after wk 4; one crutch once allowed, then none once gait is symmetric with no trunk lean or pelvic drop. Pool only once the incision has healed, up to 50% weight bearing. Some trochanter tenderness from the screws is expected."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["υποβοηθούμενη", "assisted"]],
+        ["Bent-knee Fall-out", 3, "10", 30, null],
+        ["Seated Hip Rotation on Stool", 3, "10", 30, ["έσω και έξω στροφή", "internal and external rotation"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["ψηλή σέλα, χωρίς αντίσταση", "seat raised, no resistance"]],
+        ["Hip Isometrics (abduction/adduction)", 3, "10 × 5″", 30, ["ισομετρικές μέσου γλουτιαίου, ήπια", "gentle gluteus medius isometrics"]],
+        ["Long Arc Quad", 3, "10", 30, null],
+        ["Seated Leg Curl", 3, "10", 30, ["καθιστή κάμψη γονάτου με λάστιχο", "seated band hamstring curl"]],
+        ["Abdominal Bracing", 3, "10 × 5″", 30, ["ανάσκελα και μπρούμυτα", "supine and prone"]],
+        ["Glute Bridge", 3, "10", 45, ["μόνο όταν επιτραπεί πλήρης φόρτιση· το ίδιο για καθίσματα και ανυψώσεις φτέρνας", "only once cleared for full weight bearing; same for squats and heel raises"]],
+        ["Pool Walking", 1, "10-15′", 0, ["μπροστά, πίσω και πλάγια", "forward, backward and sideways"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-12: ενεργητική απαγωγή και βάδισμα", "Phase 3 · wk 8-12: active abduction and gait"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-12): ενεργητική απαγωγή κόντρα στη βαρύτητα μετά την 8η εβδ., με σταδιακή αντίσταση όσο αντέχεται. Προσοχή για τενοντίτιδα των απαγωγών. Στόχοι: φυσιολογικό βάδισμα, λειτουργικό εύρος ισχίου, δύναμη κορμού και ποδιών, ισορροπία.",
+        "Phase 3 (wk 8-12): active anti-gravity abduction after wk 8, with resistance added as tolerated. Watch for abductor tendinitis. Goals: normal gait, functional hip range, core and leg strength, balance."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "15-20′", 0, ["ή ελλειπτικό ή πρόγραμμα περπατήματος", "or elliptical or walking program"]],
+        ["Standing Hip Abduction", 3, "10", 30, ["ισχίο σε 4 κατευθύνσεις με σφιγμένους κοιλιακούς", "4-way hip with abdominal bracing"]],
+        ["Clamshell", 3, "12", 30, ["ξαπλωμένοι με λυγισμένα γόνατα, με λάστιχο", "hook-lying, with a band"]],
+        ["Leg Extension", 3, "10", 45, ["και κάμψεις γονάτου", "plus hamstring curls"]],
+        ["Leg Press", 3, "10", 60, ["από τα δύο πόδια στο ένα", "double then single leg"]],
+        ["Step-up", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, ["πλάγιο κατέβασμα από σκαλί", "lateral step-down"]],
+        ["Forward Lunge", 3, "8", 45, null],
+        ["Banded Lateral Walk", 2, "10", 30, ["ελαφρύ λάστιχο στο ύψος των γονάτων", "light band at knee level"]],
+        ["Single-leg Stand", 3, "30″", 15, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-16: λειτουργική δύναμη και ισορροπία", "Phase 4 · wk 12-16: functional strength and balance"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-16): συνεχής παρακολούθηση για τενοντίτιδα των απαγωγών. Αύξηση ταχύτητας, διάρκειας, αντίστασης, σετ, επαναλήψεων και επιφανειών μόνο με καλό νευρομυϊκό έλεγχο. Επόμενη φάση (τρέξιμο και άλματα) όταν: έγκριση χειρουργού, συμμετρικό βάδισμα, δύναμη ισχίου ≥75% του άλλου ποδιού, πλάγιο κατέβασμα από σκαλί με ≤3 λάθη στα 6, Y-balance μπροστά με διαφορά ≤4 cm.",
+        "Phase 4 (wk 12-16): keep watching for abductor tendinitis. Increase speed, duration, resistance, sets, reps and surfaces only with good neuromuscular control. Next phase (running and jumping) when: surgeon clearance, symmetric gait, hip strength ≥75% of the other leg, lateral step-down ≤3 errors out of 6, Y-balance anterior difference ≤4 cm."
+      ],
+      "items": [
+        ["Elliptical", 1, "20′", 0, ["με αύξηση ταχύτητας, διάρκειας και αντίστασης", "progressing speed, duration and resistance"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Single-leg Glute Bridge", 3, "10", 45, null],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ενσωμάτωση κορμού και ισχίου", "integrating hip and core"]],
+        ["Pallof Press", 3, "10", 30, null],
+        ["Wobble Board Balance", 3, "30″", 30, ["στο ένα πόδι, στατική και δυναμική, και με κλειστά μάτια", "single leg, static and dynamic, and eyes closed"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 5 · εβδ. 16+: τρέξιμο, άλματα και επιστροφή στο άθλημα", "Phase 5 · wk 16+: running, jumping and return to sport"],
+      "criteria": [
+        "Φάση 5 (από την 16η εβδ.): όχι αθλήματα επαφής για τουλάχιστον 6 μήνες. Τρέξιμο και άλματα μόνο αφού πληρούνται τα κριτήρια της προηγούμενης φάσης. Επιστροφή στο άθλημα όταν: έγκριση χειρουργού, δύναμη ισχίου ≥85% του άλλου ποδιού, πλάγιο κατέβασμα με ≤2 λάθη στα 6, Y-balance σύνθετο ≥90% ανά πλευρά με διαφορά ≤4 cm μπροστά και ≤6 cm στις άλλες κατευθύνσεις, δοκιμασίες αλμάτων ≥85% χωρίς πόνο.",
+        "Phase 5 (from wk 16): no contact sports for at least 6 months. Running and jumping only once the previous criteria are met. Return to sport when: surgeon clearance, hip strength ≥85% of the other leg, lateral step-down ≤2 errors out of 6, Y-balance composite ≥90% per side with ≤4 cm anterior and ≤6 cm other differences, hop tests ≥85% without pain."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["ευθύ τρέξιμο σε επίπεδο έδαφος ή διάδρομο, ανώδυνο συμμετρικό βήμα", "straight-ahead on level ground or treadmill, pain-free symmetrical stride"]],
+        ["Jump Squat", 3, "8", 60, ["μαλακή, συμμετρική προσγείωση", "soft, symmetrical landing"]],
+        ["Box Jump", 3, "6", 60, null],
+        ["Single-leg Hop", 3, "6", 60, ["μόνο με καλό συμμετρικό έλεγχο· μετά πολυκατευθυντικά", "only with good symmetrical control; then multidirectional"]],
+        ["Cone Shuttle Run", 3, "20″", 60, ["αλλαγές κατεύθυνσης του αθλήματος", "sport-specific cutting and pivoting"]],
+        ["Sprint Intervals", 1, "10-15′", 0, null],
+        ["Bulgarian Split Squat", 3, "8", 60, null]
+      ]
+    }
+  ]
+}

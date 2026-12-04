@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
-import { Badge, goals, levelLabel, levels } from "@/lib/library";
+import { Badge, LinkedText, goals, levelLabel, levels } from "@/lib/library";
 import { addDay, addProgramExercise, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
@@ -64,7 +64,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         {program.days_per_week && <Badge>{t("{n} φορές/εβδομάδα", { n: program.days_per_week })}</Badge>}
         {program.duration_weeks && <Badge>{t("{n} εβδομάδες", { n: program.duration_weeks })}</Badge>}
       </div>
-      {program.description && <p className="mb-3 max-w-3xl text-sm text-zinc-700 dark:text-zinc-300">{t(program.description)}</p>}
+      {program.description && <LinkedText text={t(program.description)} className="mb-3 max-w-3xl text-sm text-zinc-700 dark:text-zinc-300" />}
       {program.notes && (
         <p className="mb-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
           ⚠️ {t(program.notes)}

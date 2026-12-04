@@ -1,0 +1,531 @@
+{
+  "key": "rehab-mgb-peroneal-repair",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Peroneal Tendon Repair",
+  "revised": "10/2021",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-peroneal-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή περονιαίων τενόντων",
+    "Rehab after peroneal tendon repair"
+  ],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 6 φάσεων μετά από συρραφή των περονιαίων τενόντων στην έξω πλευρά της ποδοκνημικής, ως την επιστροφή στο άθλημα μετά τους 6 μήνες. Ο χρόνος φόρτισης και απομάκρυνσης της μπότας εξαρτάται από το αν επιδιορθώθηκε και ο άνω καθεκτικός σύνδεσμος των περονιαίων (SPR): τότε όχι έσω/έξω στροφή της ποδοκνημικής για 6 εβδομάδες.",
+    "6-phase protocol after repair of the peroneal tendons on the outside of the ankle, through return to sport after 6 months. Weight-bearing and boot-weaning timelines depend on whether the superior peroneal retinaculum (SPR) was also repaired: if so, no ankle inversion/eversion for 6 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-2: προστασία, χωρίς φόρτιση",
+        "Phase 1 · wk 0-2: protection, no weight bearing"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας ή γύψος, καθόλου φόρτιση με πατερίτσες, ανύψωση για το πρήξιμο. Επόμενη φάση όταν: ο πόνος και το πρήξιμο υποχωρούν.",
+        "Phase 1 (wk 0-2): splint or cast, non-weight bearing on crutches, elevation for swelling. Next phase when: pain and swelling are easing."
+      ],
+      "items": [
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "ανάσκελα, παθητικά",
+            "lying down, passive"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Abdominal Bracing",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Clamshell",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Prone Hip Extension",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Prone Knee Flexion",
+          3,
+          "10",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 2 · εβδ. 2-4: μερική φόρτιση και εύρος ποδοκνημικής",
+        "Phase 2 · wk 2-4: partial weight bearing and ankle range"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-4): μερική, προοδευτική φόρτιση με πατερίτσες και μπότα ή γύψο, με έγκριση του χειρουργού και αύξηση κάθε εβδομάδα. Αν επιδιορθώθηκε ο SPR: όχι έσω/έξω στροφή ως την 6η εβδ. Επόμενη φάση όταν: πόνος κάτω από 3/10, ελάχιστο πρήξιμο, βελτίωση εύρους, καλή ανοχή φόρτισης στη μπότα.",
+        "Phase 2 (wk 2-4): partial, progressive weight bearing on crutches in a boot or cast, as cleared by the surgeon and increased weekly. If the SPR was repaired: no inversion/eversion until week 6. Next phase when: pain under 3/10, minimal swelling, improving range, weight bearing in the boot well tolerated."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Ankle Alphabet",
+          2,
+          "1",
+          30,
+          [
+            "κύκλοι, έσω/έξω στροφή μόνο αν δεν επιδιορθώθηκε ο SPR",
+            "circles, inversion/eversion only if the SPR was not repaired"
+          ]
+        ],
+        [
+          "Ankle Dorsiflexion Mobilization",
+          3,
+          "10",
+          30,
+          [
+            "καθιστός, σύρε το πέλμα πίσω",
+            "seated, slide the foot back"
+          ]
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          30,
+          [
+            "χωρίς βάρος",
+            "no weight"
+          ]
+        ],
+        [
+          "Tibialis Raise",
+          3,
+          "15",
+          30,
+          [
+            "καθιστός",
+            "seated"
+          ]
+        ],
+        [
+          "Arch Doming (Short Foot)",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Toe Yoga",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Joint Position Retraining",
+          1,
+          "5′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Φάση 3 · εβδ. 4-8: πλήρης φόρτιση και ενδυνάμωση ποδοκνημικής",
+        "Phase 3 · wk 4-8: full weight bearing and ankle strength"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-8): χωρίς επιδιόρθωση SPR πλήρης φόρτιση στις 4-6 εβδ. και απομάκρυνση μπότας από την 6η. Με επιδιόρθωση SPR μερική φόρτιση ως την 6η εβδ., απομάκρυνση μπότας στην 8η, έσω/έξω στροφή από την 6η. Επόμενη φάση όταν: χωρίς πόνο ή πρήξιμο μετά την άσκηση, πλήρες εύρος (ή βελτιούμενο με SPR), πλήρης φόρτιση με αθλητικά παπούτσια.",
+        "Phase 3 (wk 4-8): without SPR repair, full weight bearing at 4-6 wk and boot weaning from week 6. With SPR repair, partial weight bearing until week 6, boot weaning at week 8, inversion/eversion from week 6. Next phase when: no pain or swelling after exercise, full range (or improving with SPR repair), full weight bearing in sneakers."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "με τη μπότα ως την απομάκρυνσή της",
+            "in the boot until weaned"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "όρθιος, μόνο εκτός μπότας",
+            "standing, only out of the boot"
+          ]
+        ],
+        [
+          "Ankle 4-way (band)",
+          3,
+          "10",
+          30,
+          [
+            "έσω στροφή, πελματιαία και ραχιαία κάμψη μόλις το εύρος είναι πλήρες· έξω στροφή πρώτα ισομετρικά (εβδ. 4, ή μετά την 6η με SPR)",
+            "inversion, plantar and dorsiflexion once range is full; eversion as isometrics first (wk 4, or after wk 6 with SPR)"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "σε μπάλα, και εναλλάξ στο ένα πόδι",
+            "on a ball, also alternating single-leg"
+          ]
+        ],
+        [
+          "Swiss Ball Leg Curl",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Hip Abduction Machine",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Hip Adduction Machine",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Standing Hip Extension",
+          3,
+          "12",
+          45,
+          [
+            "μηχάνημα έκτασης ισχίου",
+            "hip extension machine"
+          ]
+        ],
+        [
+          "Back Extension",
+          3,
+          "10",
+          45,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "title": [
+        "Φάση 4 · εβδ. 9-12: βάδισμα, δύναμη και ισορροπία",
+        "Phase 4 · wk 9-12: gait, strength and balance"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 9-12): εξάσκηση για φυσιολογικό βάδισμα με αθλητικά παπούτσια. Επόμενη φάση όταν: χωρίς πόνο ή πρήξιμο μετά την άσκηση, πλήρης δύναμη και εύρος ποδοκνημικής, φυσιολογικό βάδισμα.",
+        "Phase 4 (wk 9-12): gait training to a normal walking pattern in sneakers. Next phase when: no pain or swelling after exercise, full ankle strength and range, normal gait."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή κολύμπι, διάδρομος",
+            "or swimming, treadmill"
+          ]
+        ],
+        [
+          "Standing Calf Raise",
+          3,
+          "12",
+          45,
+          [
+            "με τα δύο πόδια",
+            "two legs"
+          ]
+        ],
+        [
+          "Bodyweight Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο, μετά στο ένα πόδι",
+            "both legs, then single leg"
+          ]
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "12",
+          45,
+          [
+            "και ξαπλωτό",
+            "and lying"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Dumbbell Romanian Deadlift",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "στα δύο πόδια, ή σε αφρώδες",
+            "on both feet, or on foam"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "μετά σε ασταθή επιφάνεια και με σπρωξίματα",
+            "then on an unstable surface and with perturbations"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 5 · μήνες 3-6: δύναμη στο ένα πόδι, τρέξιμο, πρώτα άλματα",
+        "Phase 5 · months 3-6: single-leg strength, running, first hops"
+      ],
+      "criteria": [
+        "Φάση 5 (3-6 μήνες): πρόγραμμα επιστροφής στο τρέξιμο (εναλλαγές περπάτημα/τρέξιμο). Αναπηδήσεις με τα δύο πόδια όταν γίνονται 3 × 15 ανυψώσεις με ίση φόρτιση, με το ένα όταν γίνονται 3 × 15 στο ένα πόδι. Το έγγραφο δεν έχει Φάση V, οπότε αυτή είναι η «Φάση VI» του πρωτοτύπου. Επόμενη φάση όταν: καλή ανοχή σε πλειομετρικά, ευκινησία και τρέξιμο, ψυχολογική ετοιμότητα (PRRS).",
+        "Phase 5 (months 3-6): return-to-running program (walk/jog intervals). Two-leg rebounding once 3 × 15 raises with equal loading are done, single-leg once 3 × 15 single-leg raises are done. The document has no Phase V, so this is the original's \"Phase VI\". Next phase when: plyometrics, agility and jogging well tolerated, psychological readiness (PRRS)."
+      ],
+      "items": [
+        [
+          "Elliptical",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή stepper",
+            "or stair climber"
+          ]
+        ],
+        [
+          "Single-leg Calf Raise",
+          3,
+          "15",
+          45,
+          null
+        ],
+        [
+          "Eccentric Calf Raise",
+          3,
+          "10",
+          45,
+          [
+            "στην άκρη σκαλιού",
+            "off a step edge"
+          ]
+        ],
+        [
+          "Hip Hike",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Forward Lunge",
+          3,
+          "8",
+          45,
+          [
+            "ανά πόδι, και στο πλάι",
+            "per leg, also lateral"
+          ]
+        ],
+        [
+          "Slide Board Lunge",
+          3,
+          "8",
+          45,
+          [
+            "ανά πόδι, προς τα πίσω και στο πλάι",
+            "per leg, backward and sideways"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          [
+            "ανά πόδι, και με ανύψωση γόνατου, και πλάγια",
+            "per leg, also with a march, and lateral"
+          ]
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "20-30′",
+          0,
+          null
+        ],
+        [
+          "Rebounding Calf Raise",
+          3,
+          "15",
+          45,
+          [
+            "πρώτα με τα δύο, μετά με το ένα πόδι",
+            "two legs first, then one"
+          ]
+        ],
+        [
+          "Pogo Hops",
+          3,
+          "10",
+          45,
+          [
+            "επιτόπου, με τα δύο και μετά με το ένα",
+            "in place, two legs then one"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 26,
+      "title": [
+        "Φάση 6 · 6+ μήνες: επιστροφή στο άθλημα",
+        "Phase 6 · 6+ months: return to sport"
+      ],
+      "criteria": [
+        "Φάση 6 (6+ μήνες): προπόνηση ειδική για το άθλημα με συμμετρική απόδοση. Επιστροφή όταν: έγκριση γιατρού, ολοκληρωμένο πρόγραμμα τρεξίματος χωρίς πόνο ή πρήξιμο, λειτουργική αξιολόγηση (π.χ. άλματα στο ένα πόδι, πλάγιο κατέβασμα σκαλιού, τεστ LEFT) με ≥90% του υγιούς.",
+        "Phase 6 (6+ months): sport-specific training with symmetrical performance. Return when: doctor's clearance, running program finished without pain or swelling, functional assessment (e.g. single-leg hops, lateral step-down, LEFT test) at ≥90% of the other side."
+      ],
+      "items": [
+        [
+          "Treadmill Run",
+          1,
+          "20-30′",
+          0,
+          null
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          "5",
+          60,
+          [
+            "ανά πόδι, για απόσταση, τριπλό, χιαστί",
+            "per leg, for distance, triple, crossover"
+          ]
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          60,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          [
+            "πλάγια, με χρονομέτρηση",
+            "lateral, timed"
+          ]
+        ],
+        [
+          "Single-leg Calf Raise",
+          3,
+          "15",
+          45,
+          null
+        ]
+      ]
+    }
+  ]
+}

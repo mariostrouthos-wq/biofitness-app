@@ -1,0 +1,652 @@
+{
+  "key": "rehab-nwm-acl-hamstring-meniscal-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "ACL Reconstruction with Hamstring Tendon Autograft and Meniscal Repair",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-acl-reconstruction-with-hamstring-tendon-autograft-and-meniscal-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αποκατάσταση χιαστού (ACL) με μόσχευμα οπίσθιων μηριαίων και συρραφή μηνίσκου (Northwestern Medicine)",
+    "Rehab after ACL reconstruction with hamstring autograft and meniscal repair (Northwestern Medicine)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Χρονοδιάγραμμα 7 φάσεων όταν μαζί με τον χιαστό (μόσχευμα οπίσθιων μηριαίων) γίνεται και συρραφή μηνίσκου. Ο νάρθηκας μένει κλειδωμένος σε έκταση στο περπάτημα για 6 εβδομάδες, η ενδυνάμωση τετρακεφάλου ξεκινά στην 6η εβδομάδα, το τρέξιμο στη 12η και η επιστροφή στο άθλημα στους 6 μήνες.",
+    "7-phase timeline when a meniscal repair is done together with an ACL reconstruction (hamstring graft). The brace stays locked straight for walking for 6 weeks, quad strengthening starts at week 6, running at week 12 and return to sport at 6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-1: πρήξιμο και πρώτο εύρος",
+        "Phase 1 · wk 0-1: swelling and early range"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): Νάρθηκας κλειδωμένος σε έκταση μόνο για το περπάτημα, για 6 εβδ. Στόχος πλήρες παθητικό εύρος. Μηχάνημα συνεχούς παθητικής κίνησης (CPM) από 0-30° και αύξηση ως 0-90° όσο αντέχει το γόνατο. Τοπικά μέσα (π.χ. πάγος) για το πρήξιμο όπου χρειάζεται. Τα ράμματα ελέγχονται και αφαιρούνται στο ιατρείο στις 7-14 ημέρες.",
+        "Phase 1 (wk 0-1): Brace locked straight for walking only, for 6 wk. Goal: full passive range. Continuous passive motion (CPM) from 0-30°, increased to 0-90° as tolerated. Modalities (e.g. ice) for swelling as needed. Stitches are checked and removed in clinic at 7-14 days."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "για κάμψη, μόνο στο επιτρεπτό εύρος",
+            "for flexion, only within the allowed range"
+          ]
+        ],
+        [
+          "Prone Hang",
+          3,
+          "3′",
+          30,
+          [
+            "για να επανέλθει η πλήρης έκταση",
+            "to regain full extension"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "3′",
+          0,
+          [
+            "πάνω-κάτω και πλάγια",
+            "up-down and side to side"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μαζί με σύσπαση τετρακεφάλου, χωρίς να λυγίζει το γόνατο",
+            "together with a quad set, without the knee bending"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Φάση 2 · εβδ. 1-2: ενεργοποίηση μυών",
+        "Phase 2 · wk 1-2: muscle activation"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-2): συνεχίζουν οι ασκήσεις της 1ης φάσης· προστίθενται ισομετρικές οπίσθιων μηριαίων και ανυψώσεις στις μύτες/φτέρνες. Ο νάρθηκας μένει κλειδωμένος στο περπάτημα ως την 6η εβδ. Η πρόοδος γίνεται με βάση τον χρόνο και την ανοχή του γονάτου· το πρωτόκολλο δεν ορίζει αντικειμενικά κριτήρια.",
+        "Phase 2 (wk 1-2): phase 1 exercises continue; add hamstring sets and toe/heel raises. The brace stays locked for walking until wk 6. Progress is time-based and guided by how the knee tolerates it; the protocol sets no objective criteria."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "για κάμψη, μόνο στο επιτρεπτό εύρος",
+            "for flexion, only within the allowed range"
+          ]
+        ],
+        [
+          "Prone Hang",
+          3,
+          "3′",
+          30,
+          [
+            "για να επανέλθει η πλήρης έκταση",
+            "to regain full extension"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "3′",
+          0,
+          [
+            "πάνω-κάτω και πλάγια",
+            "up-down and side to side"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μαζί με σύσπαση τετρακεφάλου, χωρίς να λυγίζει το γόνατο",
+            "together with a quad set, without the knee bending"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και μετά στις φτέρνες",
+            "up on the toes, then on the heels"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 3 · εβδ. 2-6: εύρος και ελαφριά ενδυνάμωση",
+        "Phase 3 · wk 2-6: range and light strengthening"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 2-6): προστίθενται διατάσεις γάμπας, αχίλλειου και οπίσθιων, ρηχά λυγίσματα στο τελευταίο 1/3 της κίνησης και ποδήλατο με τα δύο πόδια, με σταδιακά περισσότερη αντίσταση. Ο νάρθηκας μένει κλειδωμένος στο περπάτημα ως την 6η εβδ. Η πρόοδος γίνεται με βάση τον χρόνο και την ανοχή του γονάτου· το πρωτόκολλο δεν ορίζει αντικειμενικά κριτήρια.",
+        "Phase 3 (wk 2-6): add calf, Achilles and hamstring stretches, shallow knee bends through the last third of motion and two-leg stationary bike with gradually more resistance. The brace stays locked for walking until wk 6. Progress is time-based and guided by how the knee tolerates it; the protocol sets no objective criteria."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "για κάμψη, μόνο στο επιτρεπτό εύρος",
+            "for flexion, only within the allowed range"
+          ]
+        ],
+        [
+          "Prone Hang",
+          3,
+          "3′",
+          30,
+          [
+            "για να επανέλθει η πλήρης έκταση",
+            "to regain full extension"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μαζί με σύσπαση τετρακεφάλου, χωρίς να λυγίζει το γόνατο",
+            "together with a quad set, without the knee bending"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και μετά στις φτέρνες",
+            "up on the toes, then on the heels"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "καθιστός, με πετσέτα γύρω από το πέλμα (sit-and-reach)",
+            "seated, with a towel around the foot (sit-and-reach)"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "μόνο το τελευταίο 1/3 της κίνησης (ρηχό λύγισμα)",
+            "only the last third of the motion (shallow bend)"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "και με τα δύο πόδια, η αντίσταση ανεβαίνει σταδιακά",
+            "both legs, resistance increased gradually"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 4 · εβδ. 6-10: βάδισμα και ενδυνάμωση και στα δύο πόδια",
+        "Phase 4 · wk 6-10: walking and double-leg strengthening"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 6-10): ο νάρθηκας σταματά. Διάδρομος με κλίση 7%, λυγίσματα και με τα δύο πόδια, ενδυνάμωση τετρακεφάλου και κολύμπι με βατραχοπέδιλα. Η πρόοδος γίνεται με βάση τον χρόνο και την ανοχή του γονάτου· το πρωτόκολλο δεν ορίζει αντικειμενικά κριτήρια.",
+        "Phase 4 (wk 6-10): brace is stopped. Treadmill at 7% incline, double-leg knee bends, quad strengthening and swimming with fins. Progress is time-based and guided by how the knee tolerates it; the protocol sets no objective criteria."
+      ],
+      "items": [
+        [
+          "Incline Treadmill Walk",
+          1,
+          "15-20′",
+          0,
+          [
+            "κλίση 7%",
+            "7% incline"
+          ]
+        ],
+        [
+          "Bodyweight Squat",
+          3,
+          "10",
+          45,
+          [
+            "λύγισμα γονάτων και με τα δύο πόδια, ελεγχόμενο βάθος",
+            "double-leg knee bends, controlled depth"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "15",
+          30,
+          [
+            "με λάστιχο· ή άλλη άσκηση ειδικά για τον τετρακέφαλο κατά την κρίση του φυσικοθεραπευτή",
+            "with a band; or another quad-specific exercise chosen by the physio"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "20′",
+          0,
+          [
+            "με βατραχοπέδιλα",
+            "with fins"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "και με τα δύο πόδια, η αντίσταση ανεβαίνει σταδιακά",
+            "both legs, resistance increased gradually"
+          ]
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και μετά στις φτέρνες",
+            "up on the toes, then on the heels"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "καθιστός, με πετσέτα γύρω από το πέλμα (sit-and-reach)",
+            "seated, with a towel around the foot (sit-and-reach)"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Φάση 5 · εβδ. 10-12: δύναμη στο ένα πόδι και αερόβια",
+        "Phase 5 · wk 10-12: single-leg strength and conditioning"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 10-12): ενδυνάμωση στο ένα πόδι, κωπηλατική και ποδήλατο έξω. Η πρόοδος γίνεται με βάση τον χρόνο και την ανοχή του γονάτου· το πρωτόκολλο δεν ορίζει αντικειμενικά κριτήρια.",
+        "Phase 5 (wk 10-12): single-leg strengthening, rowing machine and outdoor cycling. Progress is time-based and guided by how the knee tolerates it; the protocol sets no objective criteria."
+      ],
+      "items": [
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          60,
+          [
+            "λύγισμα στο ένα πόδι, μικρό βάθος",
+            "single-leg knee bends, shallow depth"
+          ]
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "20-30′",
+          0,
+          [
+            "ή ποδήλατο σε εξωτερικό χώρο",
+            "or outdoor cycling"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "15",
+          30,
+          [
+            "με λάστιχο· ή άλλη άσκηση ειδικά για τον τετρακέφαλο κατά την κρίση του φυσικοθεραπευτή",
+            "with a band; or another quad-specific exercise chosen by the physio"
+          ]
+        ],
+        [
+          "Bodyweight Squat",
+          3,
+          "10",
+          45,
+          [
+            "λύγισμα γονάτων και με τα δύο πόδια, ελεγχόμενο βάθος",
+            "double-leg knee bends, controlled depth"
+          ]
+        ],
+        [
+          "Incline Treadmill Walk",
+          1,
+          "15-20′",
+          0,
+          [
+            "κλίση 7%",
+            "7% incline"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "καθιστός, με πετσέτα γύρω από το πέλμα (sit-and-reach)",
+            "seated, with a towel around the foot (sit-and-reach)"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 6 · εβδ. 12-16: πρόγραμμα τρεξίματος και βάρη",
+        "Phase 6 · wk 12-16: running progression and weights"
+      ],
+      "criteria": [
+        "Φάση 6 (εβδ. 12-16): Σταδιακό πρόγραμμα τρεξίματος με σειρά: ελλειπτικό, διάδρομος, τρέξιμο έξω. Πρέσα ποδιών ως 90° με βάρος και κάμψεις γονάτου χωρίς υπερέκταση.",
+        "Phase 6 (wk 12-16): Graded running progression in order: elliptical, treadmill, outdoor running. Leg press to 90° with weight and leg curls without hyperextension."
+      ],
+      "items": [
+        [
+          "Elliptical",
+          1,
+          "15-20′",
+          0,
+          [
+            "1ο βήμα του προγράμματος τρεξίματος",
+            "step 1 of the running progression"
+          ]
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "10-20′",
+          0,
+          [
+            "μετά το ελλειπτικό· τελευταίο βήμα το τρέξιμο έξω",
+            "after the elliptical; outdoor running comes last"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "με βάρος, κάμψη γονάτου ως 90°",
+            "with weight, knee bend to 90°"
+          ]
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "10",
+          60,
+          [
+            "χωρίς υπερέκταση του γονάτου στην επιστροφή",
+            "without knee hyperextension on the way back"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          60,
+          [
+            "λύγισμα στο ένα πόδι, μικρό βάθος",
+            "single-leg knee bends, shallow depth"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "15",
+          30,
+          [
+            "με λάστιχο· ή άλλη άσκηση ειδικά για τον τετρακέφαλο κατά την κρίση του φυσικοθεραπευτή",
+            "with a band; or another quad-specific exercise chosen by the physio"
+          ]
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 17,
+      "title": [
+        "Φάση 7 · εβδ. 16+: προπόνηση αθλήματος, επιστροφή στους 6 μήνες",
+        "Phase 7 · wk 16+: sport training, return at 6 months"
+      ],
+      "criteria": [
+        "Φάση 7 (εβδ. 16+): Προπόνηση ειδική για το άθλημα και σταδιακή επιστροφή στις ασκήσεις ευκινησίας. Επιστροφή στα αθλήματα στους 6 μήνες, με την έγκριση του χειρουργού.",
+        "Phase 7 (wk 16+): Sport-specific training and a gradual return to agility drills. Return to sports at 6 months, with the surgeon's clearance."
+      ],
+      "items": [
+        [
+          "Cone Shuttle Run",
+          3,
+          "20″",
+          60,
+          [
+            "αλλαγές κατεύθυνσης ανάλογα με το άθλημα, σταδιακά",
+            "sport-specific changes of direction, gradually"
+          ]
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          60,
+          [
+            "σταδιακή επιστροφή στην ευκινησία",
+            "gradual return to agility"
+          ]
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "10-20′",
+          0,
+          [
+            "μετά το ελλειπτικό· τελευταίο βήμα το τρέξιμο έξω",
+            "after the elliptical; outdoor running comes last"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "με βάρος, κάμψη γονάτου ως 90°",
+            "with weight, knee bend to 90°"
+          ]
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "10",
+          60,
+          [
+            "χωρίς υπερέκταση του γονάτου στην επιστροφή",
+            "without knee hyperextension on the way back"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          60,
+          [
+            "λύγισμα στο ένα πόδι, μικρό βάθος",
+            "single-leg knee bends, shallow depth"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "15",
+          30,
+          [
+            "με λάστιχο· ή άλλη άσκηση ειδικά για τον τετρακέφαλο κατά την κρίση του φυσικοθεραπευτή",
+            "with a band; or another quad-specific exercise chosen by the physio"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "20-30′",
+          0,
+          [
+            "ή ποδήλατο σε εξωτερικό χώρο",
+            "or outdoor cycling"
+          ]
+        ]
+      ]
+    }
+  ]
+}

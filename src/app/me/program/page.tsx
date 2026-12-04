@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
+import { LinkedText } from "@/lib/library";
 import { currentPlan, dayLabel, requireMember } from "@/lib/member";
 import { NotLinked } from "../not-linked";
 import { ExerciseInfo } from "../exercise-info";
@@ -16,7 +17,7 @@ export default async function ProgramPage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-semibold">{t(plan.name)}</h1>
-        {plan.description && <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t(plan.description)}</p>}
+        {plan.description && <LinkedText text={t(plan.description)} className="mt-1 text-sm text-zinc-600 dark:text-zinc-400" />}
         {plan.notes && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
       </div>
       {plan.days.map((d) => (

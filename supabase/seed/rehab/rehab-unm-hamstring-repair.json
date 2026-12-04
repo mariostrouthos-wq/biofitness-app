@@ -1,0 +1,207 @@
+{
+  "key": "rehab-unm-hamstring-repair",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Post-operative Rehabilitation Protocol: Hamstring Tendon Repair",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή τένοντα οπίσθιων μηριαίων (UNM)",
+    "Rehab after hamstring tendon repair (UNM)"
+  ],
+  "condition": "Οπίσθιοι μηριαίοι",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Σύντομο πρωτόκολλο 3 φάσεων μετά από συρραφή του τένοντα των οπίσθιων μηριαίων. Ακούμπημα δαχτύλων με πατερίτσες και νάρθηκα (αν μπήκε) τις πρώτες εβδομάδες, πλήρης φόρτιση και τέλος νάρθηκα στις 6 εβδομάδες. Τρέξιμο από τη 10η εβδομάδα και επιστροφή στο άθλημα ή στη δουλειά στους 6-9 μήνες, όταν η ισοκινητική δύναμη φτάσει το 80% του άλλου ποδιού.",
+    "Short 3-phase protocol after hamstring tendon repair. Touch-down weight bearing with crutches and a brace (if fitted) in the first weeks, full weight bearing and brace off at 6 weeks. Jogging from week 10 and return to sport or work at 6-9 months, once isokinetic strength reaches 80% of the other leg."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-6: προστασία",
+        "Phase 1 · wk 0-6: protection"
+      ],
+      "criteria": [
+        "Φάση 1: εβδ. 0-2 ακούμπημα δαχτύλων με πατερίτσες, με νάρθηκα αν μπήκε. Εβδ. 2-4 φόρτιση 25-50% και παθητικό εύρος γονάτου και ισχίου· η έκταση του γονάτου μένει στα όρια του νάρθηκα. Από 4η εβδ. ήπιο ενεργητικό εύρος χωρίς περιορισμό στη φυσικοθεραπεία, χωρίς νάρθηκα· ο νάρθηκας μένει για το περπάτημα.",
+        "Phase 1: wk 0-2 touch-down weight bearing with crutches, in the brace if fitted. Wk 2-4 weight bearing 25-50% and passive knee and hip range; knee extension stays within the brace limits. From wk 4 gentle active range without limits at therapy, out of the brace; the brace stays on for walking."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          15,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          15,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "από 2η εβδ., παθητικά/υποβοηθούμενα, στα όρια του νάρθηκα",
+            "from wk 2, passive/assisted, within brace limits"
+          ]
+        ],
+        [
+          "Prone Knee Flexion",
+          3,
+          "10",
+          30,
+          [
+            "από 4η εβδ., ήπιο ενεργητικό εύρος",
+            "from wk 4, gentle active range"
+          ]
+        ],
+        [
+          "Seated Hip Rotation on Stool",
+          2,
+          "10",
+          30,
+          [
+            "από 2η εβδ., ήπιο εύρος ισχίου",
+            "from wk 2, gentle hip range"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 2 · εβδ. 6-10: πλήρης φόρτιση και ισοτονικά",
+        "Phase 2 · wk 6-10: full weight bearing and isotonics"
+      ],
+      "criteria": [
+        "Φάση 2: στις 6 εβδ. ο νάρθηκας σταματά και η φόρτιση γίνεται πλήρης, με εκπαίδευση βάδισης. Ισοτονικές ασκήσεις σε περιορισμένο εύρος, χωρίς ακραία κάμψη και έκταση, ενδυνάμωση κορμού, κλειστή αλυσίδα και υδροθεραπεία. Από 8η εβδ. ισοτονικά σε πλήρες εύρος και δυναμική προπόνηση ειδική για άθλημα ή δουλειά.",
+        "Phase 2: at 6 wk the brace stops and weight bearing becomes full, with gait training. Isotonic work in a limited range, avoiding end-range flexion and extension, core strengthening, closed chain and pool therapy. From wk 8 isotonics through full range and dynamic sport- or job-specific training."
+      ],
+      "items": [
+        [
+          "Gait Drills",
+          2,
+          "5′",
+          30,
+          null
+        ],
+        [
+          "Pool Walking",
+          1,
+          "15′",
+          0,
+          [
+            "αν υπάρχει πισίνα",
+            "if a pool is available"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Standing Hamstring Curl",
+          3,
+          "12",
+          30,
+          [
+            "περιορισμένο εύρος ως 8η εβδ., μετά πλήρες",
+            "limited range until wk 8, then full"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          30,
+          [
+            "κλειστή αλυσίδα",
+            "closed chain"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Dead Bug",
+          3,
+          "10",
+          30,
+          [
+            "κορμός",
+            "core"
+          ]
+        ],
+        [
+          "Plank",
+          3,
+          "20-30″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Φάση 3 · από 10η εβδ.: τρέξιμο και επιστροφή",
+        "Phase 3 · from wk 10: running and return"
+      ],
+      "criteria": [
+        "Φάση 3 (από 10η εβδ.): τρέξιμο σε στεγνό έδαφος, ισοκινητική αξιολόγηση (60, 120, 180°/δευτ.) σε σύγκριση με το άλλο πόδι, πρόοδος σε ασκήσεις αθλήματος ή δουλειάς. Επιστροφή όταν η ισοκινητική δύναμη φτάσει το 80% του άλλου ποδιού, συνήθως στους 6-9 μήνες.",
+        "Phase 3 (from wk 10): jogging on dry land, isokinetic assessment (60, 120, 180°/sec) compared with the other leg, progressing sport- or job-specific drills. Return when isokinetic strength reaches 80% of the other leg, usually at 6-9 months."
+      ],
+      "items": [
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          null
+        ],
+        [
+          "Romanian Deadlift",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Single-leg Romanian Deadlift",
+          3,
+          "8",
+          60,
+          null
+        ],
+        [
+          "Swiss Ball Leg Curl",
+          3,
+          "10",
+          45,
+          null
+        ]
+      ]
+    }
+  ]
+}

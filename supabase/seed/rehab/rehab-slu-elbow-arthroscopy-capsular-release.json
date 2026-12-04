@@ -1,0 +1,268 @@
+{
+  "key": "rehab-slu-elbow-arthroscopy-capsular-release",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Elbow Arthroscopy and Capsular Release Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/elbow-arthroscopy-and-capsular-release.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση αγκώνα με απελευθέρωση θυλάκου για δυσκαμψία (SLU)",
+    "Rehab after elbow arthroscopy with capsular release for stiffness (SLU)"
+  ],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 3 φάσεων, περίπου 4 μηνών, μετά από αρθροσκοπική απελευθέρωση του θυλάκου του αγκώνα για αρθροΐνωση (δυσκαμψία). Το εύρος κίνησης δουλεύεται από την πρώτη μέρα χωρίς περιορισμούς και παραμένει προτεραιότητα· ενδυνάμωση αγκώνα-πήχη και PNF από τις 6 εβδ., λειτουργική προπόνηση από τις 12.",
+    "3-phase, roughly 4-month protocol after arthroscopic release of the elbow capsule for arthrofibrosis (stiffness). Range of motion is worked from day one with no restrictions and stays the priority; elbow-forearm strengthening and PNF from 6 wk, functional training from 12."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 1-6: οξεία φάση, εύρος κίνησης αγκώνα",
+        "Phase 1 · wk 1-6: acute phase, elbow range of motion"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-6): προτεραιότητα στο εύρος κίνησης του αγκώνα, που προχωρά όσο ανεκτό χωρίς περιορισμούς. Εύρος και ενδυνάμωση καρπού και λαβής, έλεγχος και διόρθωση του ρυθμού ωμοπλάτης-ώμου, καθημερινό πρόγραμμα στο σπίτι. Φυσικοθεραπεία 2-3 φορές την εβδομάδα. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 1-6): elbow range of motion comes first and progresses as tolerated, with no restrictions. Wrist and grip range and strengthening, check and correct shoulder blade-shoulder rhythm, daily home program. Therapy 2-3 times a week. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "ενεργητική/υποβοηθούμενη, όσο ανεκτό, κάθε μέρα",
+            "active/assisted, as tolerated, every day"
+          ]
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "10",
+          30,
+          [
+            "χωρίς βάρος στην αρχή",
+            "no weight at first"
+          ]
+        ],
+        [
+          "Wrist Mobility",
+          2,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Wrist Isometrics (flexion/extension)",
+          2,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "για σωστό ρυθμό ωμοπλάτης",
+            "for correct shoulder blade rhythm"
+          ]
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 2 · εβδ. 6-12: λειτουργική φάση, ενδυνάμωση αγκώνα και πήχη",
+        "Phase 2 · wk 6-12: functional phase, elbow and forearm strengthening"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12): συνεχίζουν οι ασκήσεις της 1ης φάσης με έμφαση πάντα στο εύρος κίνησης του αγκώνα. Ξεκινά ενδυνάμωση αγκώνα και πήχη, διαγώνια μοτίβα PNF και προπόνηση αντοχής. Καθημερινό πρόγραμμα στο σπίτι. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 2 (wk 6-12): phase 1 exercises continue, still stressing elbow range of motion. Elbow and forearm strengthening, PNF diagonal patterns and endurance training begin. Daily home program. Next phase: at 12 wk."
+      ],
+      "items": [
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "συνεχίζει η έμφαση στο εύρος",
+            "range remains the priority"
+          ]
+        ],
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "15",
+          30,
+          [
+            "με ελαφρύ αλτήρα ή σφυρί",
+            "with a light dumbbell or hammer"
+          ]
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Band Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Triceps Pushdown",
+          3,
+          "15",
+          30,
+          [
+            "ελαφριά αντίσταση ή λάστιχο",
+            "light resistance or a band"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "15-20′",
+          0,
+          [
+            "για αντοχή",
+            "for endurance"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 12,
+      "title": [
+        "Φάση 3 · εβδ. 12+: συντήρηση και λειτουργική/αθλητική προπόνηση",
+        "Phase 3 · wk 12+: maintenance and functional/sport training"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 12+): πρόοδος στις διατάσεις και στην ενδυνάμωση, λειτουργική και αθλητική προπόνηση. Σταδιακή διακοπή της επιβλεπόμενης φυσικοθεραπείας και καθημερινό, πιο προχωρημένο πρόγραμμα στο σπίτι. Συνολική διάρκεια περίπου 4 μήνες.",
+        "Phase 3 (wk 12+): progress stretching and strengthening, functional and sport-specific training. Supervised therapy is phased out and a more advanced home program is done daily. Total length about 4 months."
+      ],
+      "items": [
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Overhead Triceps Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Hammer Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          45,
+          [
+            "στον τοίχο ή στα γόνατα αρχικά",
+            "against a wall or on knees at first"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Farmer's Walk",
+          3,
+          "30 m",
+          60,
+          [
+            "λειτουργική ενδυνάμωση λαβής",
+            "functional grip strength"
+          ]
+        ]
+      ]
+    }
+  ]
+}

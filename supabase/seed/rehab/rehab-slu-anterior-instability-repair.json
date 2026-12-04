@@ -1,0 +1,88 @@
+{
+  "key": "rehab-slu-anterior-instability-repair",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Anterior Instability Repair Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/anterior-instability-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από χειρουργική σταθεροποίηση για πρόσθια αστάθεια ώμου (SLU)", "Rehab after anterior shoulder instability repair (SLU)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 18,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων, περίπου 4 μηνών, μετά από επέμβαση σταθεροποίησης για πρόσθια αστάθεια του ώμου. Η έξω στροφή, που φορτίζει την επιδιόρθωση, μένει στην ουδέτερη θέση τις πρώτες 3 εβδομάδες και ανοίγει αργά μετά, με φάκελο για 4 εβδομάδες. Από την 12η εβδομάδα στροφές σε θέση 90/90, πλειομετρικά και πρόγραμμα για το άθλημα.",
+    "4-phase protocol, about 4 months long, after stabilization surgery for anterior shoulder instability. External rotation, which loads the repair, stays at neutral for the first 3 weeks and opens slowly after that, with a sling for 4 weeks. From week 12, rotations at 90/90, plyometrics and a sport program."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-3: προστασία", "Phase 1 · wk 1-3: protection"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-3): φάκελος συνεχώς εκτός από τις ασκήσεις. Παθητική κάμψη στο επίπεδο της ωμοπλάτης ως 90°, έξω στροφή και έκταση μόνο ως την ουδέτερη θέση. Ισομετρικά δελτοειδούς υπομέγιστα και χωρίς πόνο. Επόμενη φάση όταν: έξω στροφή στην ουδέτερη και κάμψη 90° με ελάχιστο πόνο και φλεγμονή.",
+        "Phase 1 (wk 1-3): sling at all times except for exercise. Passive flexion in the scapular plane up to 90°, external rotation and extension only to neutral. Deltoid isometrics submaximal and pain-free. Next phase when: external rotation to neutral and flexion 90° with minimal pain and inflammation."
+      ],
+      "items": [
+        ["Table Slide (shoulder flexion)", 3, "10", 30, ["παθητική κάμψη ως 90°", "passive flexion up to 90°"]],
+        ["Cane External Rotation", 3, "10", 30, ["παθητικά, μόνο ως την ουδέτερη θέση", "passive, only to neutral"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 15, null],
+        ["Wrist Mobility", 3, "10", 15, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["ισομετρικά ωμοπλάτης", "scapular isometrics"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["δελτοειδής, υπομέγιστα, χωρίς πόνο", "deltoid, submaximal, pain-free"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 3-6: υποβοηθούμενο εύρος", "Phase 2 · wk 3-6: assisted range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-6): ο φάκελος μπορεί να διακοπεί μετά την 4η εβδ. Υποβοηθούμενη κάμψη στο επίπεδο της ωμοπλάτης ως 120° και έξω στροφή ως 30°. Ισομετρικά έσω-έξω στροφής σε τροποποιημένη ουδέτερη θέση, υπομέγιστα και χωρίς πόνο. Επόμενη φάση όταν: ελάχιστος πόνος και φλεγμονή, έξω στροφή 45°, κάμψη 120° και δύναμη έσω-έξω στροφής 4/5.",
+        "Phase 2 (wk 3-6): the sling may be stopped after week 4. Assisted flexion in the scapular plane up to 120° and external rotation up to 30°. Internal/external rotation isometrics in modified neutral, submaximal and pain-free. Next phase when: minimal pain and inflammation, external rotation 45°, flexion 120° and internal/external rotation strength 4/5."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["στο επίπεδο της ωμοπλάτης ως 120°", "in the scapular plane up to 120°"]],
+        ["Overhead Pulley", 3, "10", 30, ["ως 120°", "up to 120°"]],
+        ["Cane External Rotation", 3, "10", 30, ["ως 30°", "up to 30°"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["τροποποιημένη ουδέτερη θέση, υπομέγιστα", "modified neutral, submaximal"]],
+        ["Scapular Retraction", 3, "10", 30, ["σταθεροποίηση ωμοπλάτης σε πλάγια θέση με τη βοήθεια θεραπευτή", "side-lying scapular stabilization with the therapist"]],
+        ["Hand Grip Squeeze", 2, "10", 15, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-12: εύρος και ενδυνάμωση", "Phase 3 · wk 6-12: range and strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): υποβοηθούμενη κάμψη και έξω στροφή όσο αντέχεται, με αργή πρόοδο στην έξω στροφή· έναρξη υποβοηθούμενης έσω στροφής. Ενδυνάμωση ωμοπλάτης και σε κλειστή αλυσίδα, έσω-έξω στροφές με αντίσταση σε τροποποιημένη ουδέτερη θέση χωρίς πόνο, πλατύς ραχιαίος, σταθεροποίηση κεφαλής βραχιονίου όταν δύναμη και εύρος επαρκούν. Επόμενη φάση όταν: φυσιολογικός ωμοβραχιόνιος ρυθμός, ελάχιστος πόνος, δύναμη έσω-έξω στροφής 5/5, πλήρες εύρος και ισοκινητική δύναμη έσω στροφής 85% της υγιούς πλευράς.",
+        "Phase 3 (wk 6-12): assisted flexion and external rotation as tolerated, progressing external rotation slowly; start assisted internal rotation. Shoulder blade and closed-chain strengthening, pain-free resisted rotations in modified neutral, lats, and humeral head stabilization once strength and range are adequate. Next phase when: normal scapulohumeral rhythm, minimal pain, internal/external rotation strength 5/5, full range and isokinetic internal rotation strength 85% of the healthy side."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["όσο αντέχεται", "as tolerated"]],
+        ["Cane External Rotation", 3, "10", 30, ["όσο αντέχεται, αργή πρόοδος", "as tolerated, progress slowly"]],
+        ["Towel Internal Rotation Stretch", 3, "30″", 15, ["έναρξη υποβοηθούμενης έσω στροφής", "start of assisted internal rotation"]],
+        ["External Rotation (band)", 3, "15", 30, ["τροποποιημένη ουδέτερη θέση, χωρίς πόνο", "modified neutral, pain-free"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["τροποποιημένη ουδέτερη θέση, χωρίς πόνο", "modified neutral, pain-free"]],
+        ["Low Row (band)", 3, "15", 30, null],
+        ["Quadruped Weight Shift", 3, "10", 30, ["άσκηση κλειστής αλυσίδας", "closed-chain exercise"]],
+        ["Straight-arm Pulldown", 3, "15", 30, ["έναρξη ενδυνάμωσης πλατύ ραχιαίου", "start of lat strengthening"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["όταν δύναμη και εύρος επαρκούν", "once strength and range are adequate"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-18: λειτουργική επιστροφή", "Phase 4 · wk 12-18: functional return"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-18): πλήρες λειτουργικό εύρος, στροφές σε θέση 90/90 αν χρειάζεται, πλήρες πρόγραμμα ενδυνάμωσης και ευλυγισίας, πλειομετρικά ανάλογα με τη δραστηριότητα, δουλειά κορμού και κάτω άκρων και έναρξη προγράμματος για το άθλημα. Εξιτήριο όταν: άθλημα χωρίς πόνο, ισοκινητική δύναμη έσω-έξω στροφής ίση με την υγιή πλευρά και ανεξάρτητο πρόγραμμα στο σπίτι.",
+        "Phase 4 (wk 12-18): full functional range, rotations at 90/90 if needed, full strengthening and flexibility program, activity-specific plyometrics, trunk and lower-body work and the start of a sport program. Discharge when: pain-free sport, isokinetic internal/external rotation strength equal to the healthy side and an independent home program."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["και σε θέση 90/90", "also at 90/90"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["και σε θέση 90/90", "also at 90/90"]],
+        ["Y-T-W Raise", 3, "10", 30, null],
+        ["Lat Pulldown", 3, "12", 60, null],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, null],
+        ["Plyo Ball Rebounder Throw", 3, "10", 45, null],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, null],
+        ["Plank", 3, "30″", 30, ["για τον κορμό", "for the core"]],
+        ["Goblet Squat", 3, "12", 60, ["απαιτήσεις κάτω άκρων", "lower-body demands"]]
+      ]
+    }
+  ]
+}

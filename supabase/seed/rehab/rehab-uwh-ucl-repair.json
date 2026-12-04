@@ -1,0 +1,121 @@
+{
+  "key": "rehab-uwh-ucl-repair",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for UCL Repair",
+  "revised": "11/2018",
+  "url": "https://bynder.uwhealth.org/m/9784925a48e1243c/original/Rehab-Guideline-UCL-Repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή έσω πλάγιου συνδέσμου αγκώνα (UCL) (UW Health)", "Rehab after elbow UCL repair (UW Health)"],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 36,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων για αθλητές ρίψεων μετά από συρραφή του έσω πλάγιου συνδέσμου του αγκώνα. Το εύρος κίνησης ανοίγει σταδιακά με αρθρωτό νάρθηκα, αποφεύγεται κάθε βλαισή (valgus) καταπόνηση και μετά τις 13 εβδομάδες ακολουθούν πλειομετρικά και πρόγραμμα ρίψεων. Η επιστροφή σε αγωνιστικές ρίψεις γίνεται συνήθως στους 6-9 μήνες.",
+    "5-phase protocol for throwing athletes after repair of the elbow's ulnar collateral ligament. Range of motion is opened gradually in a hinged brace, all valgus stress is avoided, and plyometrics and a throwing program follow after week 13. Return to competitive throwing is usually at 6-9 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία και αρχικό εύρος κίνησης", "Phase 1 · wk 0-3: protection and early range of motion"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-3): 1η εβδ. ακινητοποίηση σε σκληρό νάρθηκα στις 90°, 2η εβδ. αρθρωτός νάρθηκας 30°-100°, 3η εβδ. 15°-110°. Φυσικοθεραπεία από τη 10η-14η ημέρα. Καμία βλαισή θέση ή δύναμη στον αγκώνα, όχι τρέξιμο, άλματα ή διάδρομος. Επόμενη φάση: συνήθως στις 4 εβδ., όταν ο θεραπευτής κρίνει ότι πληρούνται οι στόχοι (λιγότερος πόνος και φλεγμονή, εύρος εντός των ορίων).",
+        "Phase 1 (wk 0-3): week 1 immobilized in a hard brace at 90°, week 2 hinged brace 30°-100°, week 3 15°-110°. Therapy starts at day 10-14. No valgus position or force on the elbow, no running, jumping or treadmill. Next phase: usually at 4 wk, when the therapist judges the goals are met (less pain and inflammation, range within the limits)."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["ενεργητική ή υποβοηθούμενη, μόνο εντός των ορίων του νάρθηκα", "active or assisted, only within the brace limits"]],
+        ["Wrist Mobility", 2, "10", 15, ["ήπια κάμψη-έκταση καρπού", "gentle wrist bending and straightening"]],
+        ["Hand Grip Squeeze", 3, "10 × 5″", 30, null],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["από τη 2η εβδ., υπομέγιστη ένταση, μόνο έσω στροφή και απαγωγή ώμου", "from wk 2, submaximal, only internal rotation and shoulder abduction"]],
+        ["Elbow Isometrics (flexion/extension)", 2, "10 × 5″", 30, ["από τη 2η εβδ., υπομέγιστη ένταση για τον δικέφαλο", "from wk 2, submaximal for the biceps"]],
+        ["Wrist Isometrics (flexion/extension)", 2, "10 × 5″", 30, ["από τη 2η εβδ., υπομέγιστη ένταση", "from wk 2, submaximal"]],
+        ["Scapular Retraction", 2, "10 × 5″", 30, ["ενεργητικές κινήσεις ωμοπλάτης", "active shoulder blade movement"]],
+        ["Chin Tuck", 2, "10", 15, ["ενεργητική κινητικότητα αυχένα", "active neck mobility"]],
+        ["Brisk Walking", 1, "15-20′", 0, ["με τον νάρθηκα, όχι διάδρομος", "with the brace on, no treadmill"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["με τον νάρθηκα", "with the brace on"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 4-8: σχεδόν πλήρες εύρος και ελαφριά ενδυνάμωση", "Phase 2 · wk 4-8: near-full range and light strengthening"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-8): αρθρωτός νάρθηκας 10°-120° την 4η εβδ., 5°-130° την 5η, 0°-130° την 6η· διακοπή νάρθηκα στις 6-8 εβδ. (εκτός από επικίνδυνα περιβάλλοντα), κατά τον γιατρό. Αποφυγή βλαισών θέσεων και ελάχιστη βλαισή φόρτιση στις ασκήσεις. Παθητικό εύρος μόνο πολύ ήπια. Επόμενη φάση: συνήθως στις 9 εβδ., όταν το εύρος πλησιάζει το πλήρες και πληρούνται οι στόχοι της φάσης.",
+        "Phase 2 (wk 4-8): hinged brace 10°-120° in week 4, 5°-130° in week 5, 0°-130° in week 6; brace stops at 6-8 wk (except in unsafe settings), per the doctor. Avoid valgus positions and keep valgus load minimal in exercises. Passive range only very gently. Next phase: usually at 9 wk, when range is close to full and the phase goals are met."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["ενεργητική/υποβοηθούμενη, ήπια παθητική πίεση στο τέλος", "active/assisted, gentle passive pressure at end range"]],
+        ["Forearm Pronation/Supination", 3, "15", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Wrist Curl", 3, "15", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Reverse Wrist Curl", 3, "15", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Band Curl", 3, "15", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Triceps Pushdown", 3, "15", 30, ["ελαφριά αντίσταση (ή λάστιχο)", "light resistance (or a band)"]],
+        ["External Rotation (band)", 3, "15", 30, ["ελαφρύ λάστιχο, χωρίς βλαισή πίεση στον αγκώνα", "light band, no valgus stress on the elbow"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["ελαφρύ λάστιχο, χωρίς βλαισή πίεση στον αγκώνα", "light band, no valgus stress on the elbow"]],
+        ["Lateral Raise", 3, "12", 30, ["πολύ ελαφρύ βάρος, για απαγωγή ώμου", "very light weight, for shoulder abduction"]],
+        ["Brisk Walking", 1, "20′", 0, null],
+        ["Stationary Bike", 1, "15′", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 9-12: πλήρες εύρος, δύναμη και αντοχή", "Phase 3 · wk 9-12: full range, strength and endurance"],
+      "criteria": [
+        "Φάση 3 (εβδ. 9-12): καθόλου πόνος στην ενδυνάμωση· ο πόνος μετά την άσκηση κάτω από 4/10 και να υποχωρεί σε 24-36 ώρες. Το εύρος πρέπει να είναι πλήρες ως τη 10η εβδ., αλλιώς ενημερώνεται ο γιατρός. Ασκήσεις ώμου/αγκώνα με το χέρι κάτω από 45° απαγωγή, με έλεγχο ταχύτητας και βλαισής φόρτισης. Όχι ακόμη τρέξιμο ή άλματα. Επόμενη φάση: συνήθως στις 13 εβδ., με πλήρες εύρος και τους στόχους της φάσης.",
+        "Phase 3 (wk 9-12): no pain during strengthening; soreness after exercise under 4/10 and settling within 24-36 hours. Range should be full by week 10, otherwise tell the doctor. Shoulder/elbow work with the arm below 45° abduction, controlling speed and valgus load. Still no running or jumping. Next phase: usually at 13 wk, with full range and the phase goals met."
+      ],
+      "items": [
+        ["Dumbbell Curl", 3, "12", 45, ["με έμφαση στο αργό κατέβασμα (έκκεντρη φάση)", "focus on the slow lowering (eccentric) phase"]],
+        ["Overhead Triceps Extension", 3, "12", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Side-lying External Rotation", 3, "15", 30, null],
+        ["Internal Rotation (band)", 3, "15", 30, ["χέρι κάτω από 45° απαγωγή", "arm below 45° abduction"]],
+        ["PNF Diagonal (band)", 3, "10", 45, ["διαγώνιες με αντίσταση από τον θεραπευτή ή λάστιχο", "diagonals with therapist or band resistance"]],
+        ["Sleeper Stretch", 3, "30″", 0, ["αν υπάρχει δυσκαμψία στο πίσω μέρος του ώμου", "if the back of the shoulder is tight"]],
+        ["Low Row (band)", 3, "15", 30, null],
+        ["Push-up Plus", 3, "10", 45, ["στον τοίχο ή στα γόνατα αρχικά", "against a wall or on knees at first"]],
+        ["Plank", 3, "30″", 30, null],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Goblet Squat", 3, "10", 60, null],
+        ["Stationary Bike", 1, "20′", 0, ["χωρίς νάρθηκα", "without the brace"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 13-20: θέσεις ρίψης και πρώτα πλειομετρικά", "Phase 4 · wk 13-20: throwing positions and first plyometrics"],
+      "criteria": [
+        "Φάση 4 (εβδ. 13-20): ίδιοι κανόνες πόνου με τη φάση 3· το εύρος πρέπει να είναι πλήρες. Ενδυνάμωση με το χέρι πάνω από 45° απαγωγή, με έλεγχο ταχύτητας και βλαισής φόρτισης. Πλειομετρικά μόνο με τα δύο χέρια. Από τη 16η εβδ. τρέξιμο και σπριντ στο 75% της ταχύτητας. Επόμενη φάση: συνήθως στις 21 εβδ., όταν πληρούνται οι στόχοι (δύναμη στροφικού και ωμοπλάτης σε θέσεις ρίψης, σωστή τεχνική).",
+        "Phase 4 (wk 13-20): same pain rules as phase 3; range should be full. Strengthening with the arm above 45° abduction, controlling speed and valgus load. Two-hand plyometrics only. From week 16, running and sprints at 75% speed. Next phase: usually at 21 wk, when the goals are met (rotator cuff and shoulder blade strength in throwing positions, sound mechanics)."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή ώμου 90° (θέση ρίψης)", "with the shoulder at 90° abduction (throwing position)"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή ώμου 90°", "with the shoulder at 90° abduction"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["για ώμο και αγκώνα σε προστατευμένη θέση, χέρι στο πλάι", "for shoulder and elbow in a protected position, arm at the side"]],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, ["μόνο με τα δύο χέρια, ελαφριά μπάλα", "two hands only, light ball"]],
+        ["Shadow Throwing", 3, "10", 30, ["αργή κίνηση, έλεγχος στάσης και θέσεων", "slow motion, checking posture and positions"]],
+        ["Y-T-W Raise", 3, "10", 45, null],
+        ["Dumbbell Curl", 3, "12", 45, null],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Single-leg Romanian Deadlift", 3, "10", 45, ["ανά πόδι", "per leg"]],
+        ["Treadmill Run", 1, "10-15′", 0, ["από τη 16η εβδ., στο 75% της ταχύτητας", "from wk 16, at 75% speed"]]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 5 · εβδ. 21-36: πρόγραμμα ρίψεων και επιστροφή", "Phase 5 · wk 21-36: throwing program and return to sport"],
+      "criteria": [
+        "Φάση 5 (εβδ. 21-36): καθόλου πόνος στις ρίψεις και στις αθλητικές ασκήσεις· ο πόνος μετά κάτω από 4/10 και να υποχωρεί σε 24-36 ώρες. Πλειομετρικά σε στάδια: δύο χέρια μπρος-πίσω → ένα χέρι → δύο χέρια περιστροφικά → ένα χέρι περιστροφικά. Πρόγραμμα σταδιακών ρίψεων, με ρίψεις θέσης από την 28η εβδ. αν δεν υπάρχει πόνος. Επιστροφή σε αγωνιστικές ρίψεις στους 6-9 μήνες, με έγκριση γιατρού. Πάγος 15-20′ μετά την άσκηση.",
+        "Phase 5 (wk 21-36): no pain with throwing and sport drills; soreness afterwards under 4/10 and settling within 24-36 hours. Plyometrics in stages: two arms front-to-back → one arm → two arms rotational → one arm rotational. Interval throwing program, with position-specific throwing from week 28 if pain-free. Return to competitive throwing at 6-9 months with the doctor's clearance. Ice 15-20′ after exercise."
+      ],
+      "items": [
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, ["πρώτο στάδιο πλειομετρικών", "first plyometric stage"]],
+        ["Medicine Ball Rotational Throw", 3, "8", 45, ["ανά πλευρά, αφού κατακτηθούν οι ρίψεις μπρος-πίσω", "per side, after front-to-back throws are mastered"]],
+        ["Interval Throwing Program", 1, null, 0, ["σύμφωνα με το πρόγραμμα του θεραπευτή· ρίψεις θέσης από την 28η εβδ. αν δεν υπάρχει πόνος", "per the therapist's program; position-specific throws from wk 28 if pain-free"]],
+        ["PNF Diagonal (band)", 3, "12", 45, null],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["σε θέσεις ρίψης", "in throwing positions"]],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Woodchopper", 3, "10", 45, ["ανά πλευρά· άσκηση πολλών αρθρώσεων και επιπέδων", "per side; multi-joint, multi-plane exercise"]],
+        ["Landmine Press", 3, "10", 60, null],
+        ["Pallof Press", 3, "10", 30, ["ανά πλευρά", "per side"]],
+        ["Walking Lunge", 3, "10", 60, ["ανά πόδι", "per leg"]]
+      ]
+    }
+  ]
+}

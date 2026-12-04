@@ -1,0 +1,90 @@
+{
+  "key": "rehab-slu-tibial-spine-fixation",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Tibial Spine Avulsion Fracture Physical Therapy Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/tibial-spine-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από οστεοσύνθεση κατάγματος-απόσπασης κνημιαίας άκανθας (SLU)", "Rehab after tibial spine avulsion fracture fixation (SLU)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από χειρουργική σταθεροποίηση κατάγματος-απόσπασης της κνημιαίας άκανθας (σημείο πρόσφυσης του πρόσθιου χιαστού). Τις πρώτες 6 εβδομάδες προστατεύεται η οστεοσύνθεση με νάρθηκα κλειδωμένο σε έκταση και σταδιακή φόρτιση· ο νάρθηκας φεύγει μετά την 8η εβδομάδα. Τρέξιμο σε ευθεία μετά τη 12η εβδομάδα και επιστροφή στο άθλημα στους 5-6 μήνες.",
+    "4-phase protocol after surgical fixation of a tibial spine avulsion fracture (the ACL attachment point). For the first 6 weeks the fixation is protected with a brace locked in extension and gradual weight bearing; the brace comes off after week 8. Straight-line running after week 12 and return to sport at 5-6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: προστασία της οστεοσύνθεσης", "Phase 1 · wk 0-6: protect the fixation"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): νάρθηκας κλειδωμένος σε πλήρη έκταση (και στον ύπνο τις πρώτες εβδομάδες). Εβδ. 0-2 πάτημα μόνο με τα δάχτυλα, εβδ. 3-4 μερική φόρτιση, εβδ. 5-6 φόρτιση όσο αντέχεται· πατερίτσες ως την 4η εβδ. και σταδιακή διακοπή όταν το βάδισμα και ο έλεγχος του τετρακεφάλου είναι καλά. Πάγος για 2 εβδ. Στόχος εύρους 0-90° ως την 3η εβδ. και 0-125° ως την 6η, με διατήρηση πλήρους έκτασης. Επόμενη φάση: μετά την 6η εβδ., με πλήρη φόρτιση και τους στόχους εύρους.",
+        "Phase 1 (wk 0-6): brace locked in full extension (also for sleep in the first weeks). Wk 0-2 toe-touch weight bearing, wk 3-4 partial weight bearing, wk 5-6 weight bearing as tolerated; crutches until week 4, weaned once gait and quad control are good. Ice for 2 wk. Range goal 0-90° by week 3 and 0-125° by week 6, keeping full extension. Next phase: after week 6, with full weight bearing and the range goals met."
+      ],
+      "items": [
+        ["Patellar Mobilization", 2, "1′", 0, ["και κινητοποίηση ουλής", "plus scar mobilization"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Heel Slide", 3, "10", 30, ["υποβοηθούμενη από τη 2η εβδ., μετά ενεργητική", "assisted from wk 2, then active"]],
+        ["Prone Knee Flexion", 3, "10", 30, ["ενεργητική κάμψη γονάτου για τους οπίσθιους μηριαίους, χωρίς φόρτιση", "active knee bending for the hamstrings, non-weight-bearing"]],
+        ["Straight Leg Raise", 3, "10", 30, ["με τον νάρθηκα σε πλήρη έκταση, ώσπου να μην υπάρχει υστέρηση έκτασης", "in the brace at full extension, until there is no extension lag"]],
+        ["Calf Stretch", 3, "30″", 15, ["καθιστός με πετσέτα, χωρίς φόρτιση", "seated with a towel, non-weight-bearing"]],
+        ["Ankle Pumps", 3, "20", 15, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 7-12: πλήρες εύρος, δύναμη και ιδιοδεκτικότητα", "Phase 2 · wk 7-12: full range, strength and proprioception"],
+      "criteria": [
+        "Φάση 2 (εβδ. 7-12): ο νάρθηκας ξεκλειδώνει κατά 30° κάθε 3-4 ημέρες και διακόπτεται μετά την 8η εβδ., εφόσον υπάρχει πλήρης έκταση χωρίς υστέρηση. Πλήρης φόρτιση. Στόχοι: διατήρηση πλήρους έκτασης, πλήρης κάμψη, δύναμη ισχίου, τετρακεφάλου, οπίσθιων και γάμπας. Επόμενη φάση: μετά τη 12η εβδ.",
+        "Phase 2 (wk 7-12): the brace is unlocked 30° every 3-4 days and stopped after week 8, once there is full extension with no lag. Full weight bearing. Goals: keep full extension, gain full flexion, build hip, quad, hamstring and calf strength. Next phase: after week 12."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, null],
+        ["Heel Slide", 2, "10", 30, ["για πλήρη κάμψη", "for full flexion"]],
+        ["Mini Squat", 3, "10", 30, ["άσκηση κλειστής αλυσίδας για την έκταση", "closed-chain extension exercise"]],
+        ["Terminal Knee Extension", 3, "15", 30, ["με λάστιχο", "with a band"]],
+        ["Calf Stretch", 3, "30″", 15, ["όρθιος, με φόρτιση", "standing, weight-bearing"]],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Weight Shift", 2, "10", 15, ["αρχή ιδιοδεκτικού προγράμματος", "start of the proprioception program"]],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 13-18: τρέξιμο και προοδευτική ενδυνάμωση", "Phase 3 · wk 13-18: running and progressive strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 13-18): τρέξιμο σε διάδρομο μόνο σε ευθεία μετά τη 12η εβδ. Συνέχεια ευλυγισίας και εύρους. Καθίσματα μόνο 0-60° και πρέσα σε μικρό τόξο. Επόμενη φάση: από τον 5ο μήνα.",
+        "Phase 3 (wk 13-18): treadmill running in a straight line only, after week 12. Keep up flexibility and range. Squats only 0-60° and leg press in a short arc. Next phase: from month 5."
+      ],
+      "items": [
+        ["Treadmill Run", 1, "10-20′", 0, ["μόνο σε ευθεία", "straight line only"]],
+        ["Ball Wall Squat", 3, "12", 45, ["0-60°", "0-60°"]],
+        ["Lateral Lunge", 3, "10", 45, null],
+        ["Step-up", 3, "10", 45, null],
+        ["Standing Hip Abduction", 3, "15", 30, ["με λάστιχο", "with a band"]],
+        ["Side-lying Adduction", 3, "15", 30, null],
+        ["Leg Press", 3, "12", 60, ["μικρό τόξο", "short arc"]],
+        ["Elliptical", 1, "15-20′", 0, ["ή stepper ή ποδήλατο για αντοχή", "or stair climber or bike for endurance"]],
+        ["Wobble Board Balance", 3, "30″", 15, ["προχωρημένη ιδιοδεκτικότητα", "advanced proprioception"]],
+        ["Agility Ladder Drills", 2, "3 × 20″", 45, ["ήπιες ασκήσεις ευκινησίας", "easy agility drills"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 4 · μήνες 5-6: επιστροφή στο άθλημα", "Phase 4 · months 5-6: return to sport"],
+      "criteria": [
+        "Φάση 4 (μήνες 5-6): ευλυγισία και δύναμη ανάλογα με τα ελλείμματα του καθενός. Πλειομετρικά ανάλογα με τους αθλητικούς στόχους, σταδιακή αύξηση απόστασης τρεξίματος, ασκήσεις ειδικές για το άθλημα και σταδιακή επιστροφή στις δραστηριότητες όσο αντέχεται.",
+        "Phase 4 (months 5-6): flexibility and strength based on each person's deficits. Plyometrics as fits athletic goals, gradual increase in running distance, sport-specific drills and a gradual return to activity as tolerated."
+      ],
+      "items": [
+        ["Pogo Hops", 3, "10", 60, ["αρχή πλειομετρικών με τα δύο πόδια", "start of plyometrics on both legs"]],
+        ["Single-leg Hop", 3, ["8 ανά πόδι", "8 per leg"], 60, null],
+        ["Carioca", 3, ["20 μ.", "20 m"], 45, ["πλάγια βήματα με διασταύρωση", "side steps with crossovers"]],
+        ["Cone Shuttle Run", 3, "20″", 60, ["και τρέξιμο σε σχήμα 8", "and figure-8 running"]],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Skater Jump", 3, ["8 ανά πλευρά", "8 per side"], 60, ["αλλαγές κατεύθυνσης, επιτάχυνση-επιβράδυνση", "cutting, accelerating and decelerating"]],
+        ["Treadmill Run", 1, "20-30′", 0, ["σταδιακή αύξηση απόστασης", "gradually increase the distance"]]
+      ]
+    }
+  ]
+}

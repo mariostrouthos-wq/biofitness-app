@@ -1,0 +1,114 @@
+{
+  "key": "rehab-chop-ucl-reconstruction",
+  "org": "Children's Hospital of Philadelphia (CHOP) Sports Medicine and Performance Center",
+  "source_title": "Post-Operative Rehabilitation Protocol: UCL Reconstruction (Palmaris Longus Graft or Allograft)",
+  "revised": "2025",
+  "url": "https://www.chop.edu/sites/default/files/2025-09/ucl-reconstruction-protocol-post-op-protocols-for-professionals.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανακατασκευή έσω πλάγιου συνδέσμου αγκώνα (UCL) σε νεαρούς αθλητές (CHOP)", "Rehab after elbow UCL reconstruction in young athletes (CHOP)"],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 39,
+  "summary": [
+    "Παιδιατρικό/εφηβικό πρωτόκολλο του CHOP μετά από ανακατασκευή του έσω πλάγιου συνδέσμου του αγκώνα (μόσχευμα μακρού παλαμικού ή αλλομόσχευμα), σχεδιασμένο για αθλητές ρίψεων αλλά προσαρμόσιμο σε κάθε άθλημα. Ο νάρθηκας ανοίγει σταδιακά ως την 6η εβδ., τα χτυπήματα ξεκινούν την 12η εβδ., οι πλειομετρικές ρίψεις την 16η και το πρόγραμμα σταδιακών ρίψεων στους 6 μήνες. Κάθε μετάβαση απαιτεί έγκριση του χειρουργού και αντικειμενικές μετρήσεις δύναμης· η πλήρης δραστηριότητα αρχίζει στους 9-12 μήνες.",
+    "CHOP pediatric/adolescent protocol after elbow ulnar collateral ligament reconstruction (palmaris longus graft or allograft), built for throwers but adaptable to any sport. The brace opens gradually until week 6, hitting starts at week 12, plyometric throws at week 16 and the interval throwing program at 6 months. Every step needs surgeon clearance and objective strength testing; full activity begins at 9-12 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-4: προστασία στον νάρθηκα", "Phase 1 · wk 0-4: protection in the brace"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): εβδ. 0-2 μακρύς νάρθηκας βραχίονα συνέχεια και καμία φόρτιση στο χειρουργημένο χέρι. Από τη 2η εβδ. λειτουργικός νάρθηκας 30-100°, την 3η εβδ. 15-110°, και κάθε εβδομάδα ανοίγει 5° στην έκταση και 10° στην κάμψη. Ισομετρικές μόνο υπομέγιστες και χωρίς πόνο. Επόμενη φάση: με το χρονοδιάγραμμα, με νάρθηκα περίπου 10-120° στην 4η εβδ.",
+        "Phase 1 (wk 0-4): wk 0-2 long arm splint at all times and no weight bearing on the operated arm. From wk 2 hinged brace 30-100°, at wk 3 15-110°, then open 5° of extension and 10° of flexion each week. Isometrics only submaximal and pain-free. Next phase: by the timeline, with the brace at about 10-120° by wk 4."
+      ],
+      "items": [
+        ["Wrist Isometrics (flexion/extension)", 3, "10 × 5″", 30, ["υπομέγιστες, από τη 2η εβδ.", "submaximal, from wk 2"]],
+        ["Elbow Isometrics (flexion/extension)", 3, "10 × 5″", 30, ["υπομέγιστες και χωρίς πόνο, μέσα στον νάρθηκα, από τη 2η εβδ.", "submaximal and pain-free, in the brace, from wk 2"]],
+        ["Hand Grip Squeeze", 3, "15", 30, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["για καρδιο, από τη 2η εβδ., χωρίς στήριξη βάρους στο χέρι", "for cardio, from wk 2, no weight through the arm"]],
+        ["Bodyweight Squat", 3, "10", 45, ["έμφαση στον έλεγχο κορμού και γονάτου", "focus on trunk and knee control"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, ["ανά πόδι, χωρίς να πέφτει το γόνατο προς τα μέσα", "per leg, without the knee caving in"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 4-8: εύρος κίνησης και πρώτη ενδυνάμωση", "Phase 2 · wk 4-8: range of motion and early strength"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-8): νάρθηκας 10-120° στην 4η εβδ. και 0-130° στην 6η· διακόπτεται ως την 6η εβδ. αν το εύρος είναι καλό. Εβδ. 4-5 όχι εξωτερική στροφή ώμου με αντίσταση· από την 6η εβδ. επιτρέπεται σε ουδέτερη θέση. Από την 6η εβδ. ενεργητικό εύρος αγκώνα 0-145° εκτός νάρθηκα. Επόμενη φάση (8η εβδ.) όταν: πλήρες εύρος αγκώνα και έγκριση χειρουργού μετά από αξιολόγηση φυσικοθεραπείας.",
+        "Phase 2 (wk 4-8): brace 10-120° at wk 4 and 0-130° at wk 6; discontinued by wk 6 if range is good. Wk 4-5 no resisted shoulder external rotation; from wk 6 allowed in neutral. From wk 6 active elbow range 0-145° out of the brace. Next phase (wk 8) when: full elbow range and surgeon clearance after a PT assessment."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["υποβοηθούμενη και ενεργητική, στόχος πλήρης έκταση", "assisted and active, aim for full extension"]],
+        ["Wrist Curl", 3, "10", 30, ["βάρος 0,5-1 κιλό", "1-2 lb weight"]],
+        ["Reverse Wrist Curl", 3, "10", 30, ["βάρος 0,5-1 κιλό", "1-2 lb weight"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["βάρος 0,5-1 κιλό", "1-2 lb weight"]],
+        ["Shoulder Isometrics (IR/ER)", 3, "10 × 5″", 30, ["εβδ. 4-5, πριν γίνουν ασκήσεις με λάστιχο", "wk 4-5, before moving to band work"]],
+        ["External Rotation (band)", 3, "10", 30, ["μόνο από την 6η εβδ., σε ουδέτερη θέση ώμου", "only from wk 6, shoulder in neutral"]],
+        ["Internal Rotation (band)", 3, "10", 30, null],
+        ["Dumbbell Curl", 3, "10", 45, ["από την 6η εβδ., σταδιακή αύξηση βάρους", "from wk 6, weight increased gradually"]],
+        ["Triceps Pushdown", 3, "10", 45, ["από την 6η εβδ.", "from wk 6"]],
+        ["Chest-supported Row", 3, "10", 45, ["κωπηλατική μπρούμυτα, από την 6η εβδ.", "prone row, from wk 6"]],
+        ["Lat Pulldown", 3, "10", 45, ["από την 6η εβδ.", "from wk 6"]],
+        ["Full Can Raise", 3, "10", 30, ["από το Thrower's Ten, μόνο ασκήσεις ανοιχτής αλυσίδας", "from the Thrower's Ten, open-chain only"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 9-12: ενδιάμεση ενδυνάμωση", "Phase 3 · wk 9-12: intermediate strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 9-12): αύξηση δύναμης και αντοχής του χεριού και έναρξη τρεξίματος. Επόμενη φάση (12η εβδ.) όταν: έγκριση χειρουργού μετά από αξιολόγηση φυσικοθεραπείας, καθόλου πόνος ή πρήξιμο στον αγκώνα, δύναμη πάνω από 85% σε σχέση με το άλλο χέρι (δυναμόμετρο) σε κάμψη/έκταση αγκώνα και καρπού και σε έσω/έξω στροφή ώμου.",
+        "Phase 3 (wk 9-12): build arm strength and endurance and start running. Next phase (wk 12) when: surgeon clearance after a PT assessment, no elbow pain or swelling, strength above 85% of the other arm (dynamometer) for elbow and wrist flexion/extension and shoulder internal/external rotation."
+      ],
+      "items": [
+        ["Wrist Curl", 3, "12", 30, null],
+        ["Reverse Wrist Curl", 3, "12", 30, null],
+        ["Dumbbell Curl", 3, "10", 45, ["με έμφαση στην αργή επιστροφή και με διαφορετικές ταχύτητες", "slow lowering, varied speed"]],
+        ["Overhead Triceps Extension", 3, "10", 45, ["έκκεντρη έμφαση, ελαφρύ βάρος", "eccentric focus, light weight"]],
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Internal Rotation (band)", 3, "12", 30, null],
+        ["Side-lying External Rotation", 3, "12", 30, null],
+        ["Y-T-W Raise", 3, "10", 30, ["ενδυνάμωση ώμου και ωμοπλάτης", "shoulder and scapular strength"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["έναρξη τρεξίματος", "start of running"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-24: προχωρημένη ενδυνάμωση, χτυπήματα και πλειομετρικά", "Phase 4 · wk 12-24: advanced strength, hitting and plyometrics"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-24): προοδευτικά βάρη χωρίς βλαισή καταπόνηση του αγκώνα· όχι ανοίγματα (flyes) για στήθος. Χτυπήματα με το σταδιακό πρόγραμμα από την 12η εβδ. Αν τα χτυπήματα και τα βάρη γίνονται καλά ανεκτά, πλειομετρικό πρόγραμμα 8 εβδομάδων από την 16η εβδ. (στήθος → πάνω από το κεφάλι → ρίψεις με το ένα χέρι). Επόμενη φάση (6ος μήνας) όταν: έγκριση χειρουργού, κανένας πόνος ή πρήξιμο, δύναμη πάνω από 90% του άλλου χεριού, Y-Balance άνω άκρου (έσω προσέγγιση >95% του μήκους του άκρου, συμμετρία >90%), ρίψη σφαίρας από καθιστή θέση με συμμετρία >90% (ή >105% αν χειρουργήθηκε το κυρίαρχο χέρι) και CKCUEST πάνω από 17 αγγίγματα.",
+        "Phase 4 (wk 12-24): progressive lifting without valgus stress on the elbow; no chest flyes. Hitting via the interval progression from wk 12. If hitting and lifting are well tolerated, an 8-week plyometric program from wk 16 (chest passes → overhead → one-arm throws). Next phase (month 6) when: surgeon clearance, no pain or swelling, strength above 90% of the other arm, upper-quarter Y-Balance (medial reach >95% of limb length, symmetry >90%), seated shot-put symmetry >90% (or >105% if the dominant arm was operated) and CKCUEST above 17 touches."
+      ],
+      "items": [
+        ["Dumbbell Bench Press", 3, "10", 60, ["ή πάγκος με μπάρα· όχι ανοίγματα", "or barbell bench; no flyes"]],
+        ["Overhead Press", 3, "10", 60, null],
+        ["Machine Row", 3, "10", 60, ["μηχανήματα ενδυνάμωσης", "machine strength training"]],
+        ["Interval Hitting Program", 1, "1", 0, ["1 βήμα· από την 12η εβδ., ένα βήμα ανά μέρα με μέρα ξεκούρασης ενδιάμεσα, με ζέσταμα πριν", "1 step; from wk 12, one step per day with a rest day between, warm up first"]],
+        ["Woodchopper", 2, "10", 30, ["ανά πλευρά· πλάγια «τσεκουριά» με ελαφριά μπάλα, ως ζέσταμα πριν τα χτυπήματα", "per side; side chops with a light ball, as a pre-hitting warm-up"]],
+        ["Two-hand Medicine Ball Chest Pass", 3, "12", 45, ["16η-19η εβδ.: γονατιστά, μισο-γονατιστά και μετά όρθια", "wk 16-19: tall kneeling, half kneeling, then standing"]],
+        ["Medicine Ball Slam", 3, "12", 45, ["ως πάσα πάνω από το κεφάλι στον τοίχο, από την 17η εβδ.", "as an overhead pass to the wall, from wk 17"]],
+        ["Plyo Ball Wall Dribble", 3, "12", 30, ["20ή εβδ. με τον βραχίονα σε ουδέτερη θέση, 21η εβδ. σε 90° έξω στροφή· και κυκλικά 3 × 5", "wk 20 arm in neutral, wk 21 at 90° external rotation; plus circles 3 × 5"]],
+        ["Plyo Ball Rebounder Throw", 2, "10", 45, ["ρίψεις από μισο-γονατιστά από την 22η εβδ. και ρίψεις με ταλάντευση από την 23η", "half-kneeling throws from wk 22 and rocker throws from wk 23"]],
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Internal Rotation (band)", 3, "12", 30, null]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 5 · μήνες 6-9: σταδιακές ρίψεις και επιστροφή στο pitching", "Phase 5 · months 6-9: interval throwing and return to pitching"],
+      "criteria": [
+        "Φάση 5 (μήνες 6-9): μήνες 6-7 πρόγραμμα σταδιακών ρίψεων, μήνες 7-9 πρόγραμμα επιστροφής στο pitching (οι υπόλοιπες θέσεις ακολουθούν πρόγραμμα της θέσης τους). Όσοι δεν κάνουν ρίψεις πάνω από το κεφάλι ακολουθούν πρόοδο ειδική για το άθλημά τους. Στόχοι για τον ώμο ρίψης: συνολικό τόξο στροφής σε 90° μέσα σε 5° από τον άλλο ώμο, απώλεια έσω στροφής όχι πάνω από 20°, λόγος δύναμης έξω/έσω στροφής 66-76%. Η πλήρης δραστηριότητα αρχίζει στους 9-12 μήνες, μόνο με έγκριση του χειρουργού.",
+        "Phase 5 (months 6-9): months 6-7 interval throwing program, months 7-9 return-to-pitching program (other positions follow a position-specific plan). Non-overhead athletes follow a sport-specific progression. Throwing-shoulder goals: total rotation arc at 90° within 5° of the other side, no more than 20° loss of internal rotation, external/internal rotation strength ratio 66-76%. Full activity begins at 9-12 months, only with surgeon clearance."
+      ],
+      "items": [
+        ["Interval Throwing Program", 1, "1", 0, ["1 βήμα, σύμφωνα με το πρόγραμμα του θεραπευτή", "1 step, per the therapist's program"]],
+        ["Open Book", 2, "10", 30, ["κινητικότητα θωρακικής πριν και μετά τις ρίψεις", "thoracic mobility before and after throwing"]],
+        ["Sleeper Stretch", 3, "30″", 15, ["για τον οπίσθιο θύλακα, πριν και μετά τις ρίψεις", "posterior cuff, before and after throwing"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, null],
+        ["External Rotation (band)", 3, "15", 30, ["συνέχιση δύναμης και αντοχής", "keep up strength and endurance"]],
+        ["Internal Rotation (band)", 3, "15", 30, null],
+        ["Y-T-W Raise", 3, "10", 30, null],
+        ["Wrist Curl", 3, "15", 30, null]
+      ]
+    }
+  ]
+}

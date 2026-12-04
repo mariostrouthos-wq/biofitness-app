@@ -1,0 +1,120 @@
+{
+  "key": "rehab-mgb-total-knee-arthroplasty",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Total Knee Arthroplasty (TKA)",
+  "revised": "6/2025",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-total-knee-arthroplasty.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ολική αρθροπλαστική γονάτου", "Rehab after total knee arthroplasty"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από ολική αρθροπλαστική (πρόθεση) γονάτου, από την πρώτη εβδομάδα ως τους 6 μήνες. Δίνει βάρος στην πλήρη έκταση νωρίς, στον τετρακέφαλο και στο ήρεμο γόνατο (λίγος πόνος και πρήξιμο). Το τρέξιμο και τα άλματα γενικά αποθαρρύνονται μετά από πρόθεση και γίνονται μόνο με έγκριση του χειρουργού.",
+    "5-phase protocol after total knee replacement, from the first week to 6 months. It stresses early full extension, quadriceps strength and a quiet knee (little pain and swelling). Running and jumping are generally discouraged after a joint replacement and are done only with the surgeon's approval."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · ημέρες 0-7: ήρεμο γόνατο, πρώτη κίνηση", "Phase 1 · days 0-7: quiet knee, first motion"],
+      "criteria": [
+        "Φάση 1 (ημέρες 0-7): φόρτιση όπως ορίζει ο χειρουργός, όχι μαξιλάρι ή ρολό κάτω από το γόνατο, όχι στροφές πάνω στο πόδι, όχι μπάνιο σε μπανιέρα/πισίνα, περιορισμένο κάθισμα και ορθοστασία, έως 700 βήματα την ημέρα. Πάγος 15-20′ κάθε 2-3 ώρες και ανύψωση. Επόμενη φάση όταν: πόνος υπό έλεγχο με λίγο πρήξιμο, σχεδόν πλήρης έκταση και κάμψη πάνω από 70°, ανύψωση τεντωμένου ποδιού χωρίς υστέρηση, ασφαλές βάδισμα στο σπίτι με βοήθημα.",
+        "Phase 1 (days 0-7): weight bearing as the surgeon allows, no pillow or roll under the knee, no twisting on the leg, no bath/pool, limit sitting and standing, up to 700 steps a day. Ice 15-20′ every 2-3 hours and elevation. Next phase when: pain controlled with little swelling, near-full extension and flexion over 70°, straight leg raise without lag, safe walking at home with an aid."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Glute Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["μόνο αν το γόνατο μένει τελείως τεντωμένο", "only if the knee stays fully straight"]],
+        ["Heel Slide", 3, "10", 30, ["ανάσκελα και καθιστός, με βοήθεια", "lying and seated, assisted"]],
+        ["Heel Prop", 3, "5′", 0, ["με πετσέτα κάτω από τη φτέρνα, ποτέ κάτω από το γόνατο", "towel under the heel, never under the knee"]],
+        ["Patellar Mobilization", 1, "2′", 0, ["απαλά", "gently"]]
+      ]
+    },
+    {
+      "week": 2,
+      "title": ["Φάση 2 · εβδ. 1-4: πλήρης έκταση, κάμψη πάνω από 90°", "Phase 2 · wk 1-4: full extension, flexion over 90°"],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-4): όχι βαθιά καθίσματα, στροφές ή κρούσεις, προσοχή σε αύξηση πόνου ή πρηξίματος. Επόμενη φάση όταν: ελεγχόμενο πρήξιμο σε κάθε δραστηριότητα, σχεδόν πλήρης έκταση και κάμψη πάνω από 90°, 10 ανυψώσεις τεντωμένου ποδιού χωρίς υστέρηση, ασφαλές βάδισμα έξω με το πιο ελαφρύ βοήθημα, πόνος 0-3/10 στις καθημερινές δραστηριότητες.",
+        "Phase 2 (wk 1-4): no deep squats, pivoting or impact, watch for more pain or swelling. Next phase when: swelling controlled with all activity, near-full extension and flexion over 90°, 10 straight leg raises without lag, safe community walking with the lightest aid, pain 0-3/10 in daily activities."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10′", 0, ["για εύρος κίνησης, χωρίς ή με ελαφριά αντίσταση", "for range of motion, no or light resistance"]],
+        ["Supine Wall Slide", 3, "10", 30, null],
+        ["Heel Prop", 3, "5′", 0, ["με ελαφρύ βάρος πάνω από το γόνατο", "with a light weight above the knee"]],
+        ["Calf Stretch", 3, "30″", 0, ["ανάσκελα με ιμάντα", "lying with a strap"]],
+        ["Hamstring Stretch", 3, "30″", 0, ["καθιστός", "seated"]],
+        ["Multi-angle Quad Isometrics", 2, "10 × 5″", 30, ["καθιστός, σε διάφορες γωνίες", "seated, at several angles"]],
+        ["Short Arc Quad", 3, "10", 30, null],
+        ["Sit-to-Stand", 3, "10", 45, null],
+        ["Mini Squat", 3, "10", 45, ["με στήριξη στον πάγκο", "holding the counter"]],
+        ["Glute Bridge", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "10", 30, null],
+        ["Standing Hamstring Curl", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3 · εβδ. 4-8: κάμψη 110°, βάδισμα χωρίς βοήθημα", "Phase 3 · wk 4-8: 110° flexion, walking without an aid"],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-8): όχι δραστηριότητες με κρούσεις, σταδιακή αύξηση φορτίου με έλεγχο πόνου και πρηξίματος, το γόνατο σε σωστή ευθυγράμμιση στις ασκήσεις με το πόδι στο έδαφος. Επόμενη φάση όταν: κάμψη τουλάχιστον 110° και πλήρης έκταση, φυσιολογικό βάδισμα χωρίς βοήθημα, ελεγχόμενο ανέβασμα και κατέβασμα σε σκαλί 15 εκ., χωρίς αύξηση πόνου ή πρηξίματος.",
+        "Phase 3 (wk 4-8): no impact activities, raise load gradually while watching pain and swelling, keep the knee aligned in closed-chain exercises. Next phase when: flexion at least 110° and full extension, normal gait without an aid, controlled step-ups and step-downs on a 6-inch (15 cm) step, no increase in pain or swelling."
+      ],
+      "items": [
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Long Arc Quad", 3, "10", 30, null],
+        ["Standing Hip Abduction", 3, "10", 30, ["με λάστιχο, και προς τα μπρος/πίσω", "with a band, also forward/back"]],
+        ["Wall Sit", 3, "20-30″", 45, ["με λάστιχο γύρω από τα γόνατα", "with a band around the knees"]],
+        ["Step-up", 3, "10", 45, ["μπροστά, σκαλί 15 εκ.", "forward, 6-inch step"]],
+        ["Step-down", 3, "10", 45, ["μπροστά και πλάγια", "forward and lateral"]],
+        ["Forward Lunge", 3, "8", 45, ["ξεκινά με μικρό βήμα", "start with a short step"]],
+        ["Single-leg Glute Bridge", 3, "8", 30, null],
+        ["Clamshell", 3, "15", 30, null],
+        ["Hip Hike", 2, "12", 30, null],
+        ["Leg Press", 3, "12", 60, ["ελαφρύ βάρος", "light weight"]],
+        ["Single-leg Stand", 3, "30″", 15, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 4 · εβδ. 8-12: δύναμη και ισορροπία", "Phase 4 · wk 8-12: strength and balance"],
+      "criteria": [
+        "Φάση 4 (εβδ. 8-12): όχι ανεξέλεγκτες στροφές και αλλαγές κατεύθυνσης, όχι δραστηριότητες με κρούσεις, αργή αύξηση φορτίου χωρίς πόνο ή πρήξιμο. Επόμενη φάση όταν: δύναμη τουλάχιστον 80% του υγιούς, πλήρες ή σχεδόν πλήρες εύρος (πάνω από 120° αν το επιτρέπει η πρόθεση), ελεγχόμενο σκαλί 20 εκ., σταθερή ισορροπία έξω από το σπίτι, έγκριση γιατρού για ήπια αναψυχική δραστηριότητα.",
+        "Phase 4 (wk 8-12): no uncontrolled pivoting or cutting, no impact activities, raise load slowly without pain or swelling. Next phase when: strength at least 80% of the other side, full or near-full range (over 120° if the implant allows), controlled 8-inch (20 cm) step, steady balance in the community, doctor's clearance for low-impact recreation."
+      ],
+      "items": [
+        ["Quad Stretch", 2, "30″", 0, ["μπρούμυτα", "prone"]],
+        ["Hip Flexor Stretch", 2, "30″", 0, ["γονατιστός", "kneeling"]],
+        ["Pigeon Stretch", 2, "30″", 0, ["παραλλαγή «τεσσάρι» καθιστός", "seated figure-four version"]],
+        ["Goblet Squat", 3, "10", 60, ["μεγαλύτερο βάθος και φορτίο σταδιακά", "gradually more depth and load"]],
+        ["Reverse Lunge", 3, "8", 45, null],
+        ["Banded Lateral Walk", 3, "15", 30, ["15 βήματα προς κάθε πλευρά", "15 steps each way"]],
+        ["Monster Walk", 3, "15", 30, ["15 βήματα", "15 steps"]],
+        ["Seated Leg Curl", 3, "12", 45, null],
+        ["Leg Extension", 3, "12", 45, null],
+        ["Tandem Walk", 3, "30″", 15, null],
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Incline Treadmill Walk", 1, "15-20′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 5 · 3-6 μήνες: πλήρης δύναμη, ήπια αθλήματα", "Phase 5 · 3-6 months: full strength, low-impact sport"],
+      "criteria": [
+        "Φάση 5 (3-6 μήνες): ελεγχόμενο κάθισμα στο ένα πόδι πριν από κάθε δραστηριότητα με κρούσεις, όχι έντονα αθλήματα χωρίς έγκριση γιατρού ή φυσικοθεραπευτή, αθλητικές ασκήσεις σιγά σιγά και χωρίς πόνο. Ολοκλήρωση όταν: δύναμη τετρακέφαλου, οπίσθιων μηριαίων και μέσου γλουτιαίου τουλάχιστον 95% του υγιούς, ήπιες δραστηριότητες (γκολφ, τένις, πεζοπορία) χωρίς πόνο ή πρήξιμο, έγκριση γιατρού. Δραστηριότητες μέτριας έντασης μόνο μετά τους 6 μήνες και μόνο με προηγούμενη εμπειρία.",
+        "Phase 5 (3-6 months): controlled single-leg squat before any impact activity, no high-impact sport without doctor's or physio's clearance, add sport drills slowly and pain-free. Complete when: quadriceps, hamstring and gluteus medius strength at least 95% of the other side, low-impact activities (golf, tennis, hiking) without pain or swelling, doctor's clearance. Moderate-impact activity only after 6 months and only with prior experience."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "20-30′", 0, ["υψηλή αντίσταση", "high resistance"]],
+        ["Swimming", 1, "20-30′", 0, ["μόνο με κλειστό τραύμα και έγκριση χειρουργού", "only once the incision is healed and the surgeon agrees"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Single-leg Calf Raise", 3, "15", 30, null],
+        ["Rebounding Calf Raise", 3, "15", 45, ["μόνο αν γίνονται 3 × 15 απλές ανυψώσεις, με έγκριση χειρουργού", "only once 3 × 15 plain raises are easy, with the surgeon's approval"]],
+        ["Pogo Hops", 3, "20″", 45, ["στη θέση, μπρος-πίσω και πλάγια, μετά στο ένα πόδι, μόνο με έγκριση χειρουργού", "in place, forward-back and sideways, then single-leg, only with the surgeon's approval"]],
+        ["Walk/Jog Intervals", 1, "20′", 0, ["μόνο με έγκριση χειρουργού", "only with the surgeon's approval"]]
+      ]
+    }
+  ]
+}

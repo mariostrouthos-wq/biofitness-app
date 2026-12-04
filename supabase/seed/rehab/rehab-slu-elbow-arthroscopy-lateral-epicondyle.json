@@ -1,0 +1,240 @@
+{
+  "key": "rehab-slu-elbow-arthroscopy-lateral-epicondyle",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Elbow Arthroscopy and Lateral Epicondyle Debridement of Extensor Origin Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/elbow-arthroscopy-and-lateral-epicondyle-debridement.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση αγκώνα και καθαρισμό έξω επικονδυλίτιδας (SLU)",
+    "Rehab after elbow arthroscopy and lateral epicondyle debridement (SLU)"
+  ],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 3 φάσεων μετά από αρθροσκοπικό καθαρισμό της έκφυσης των εκτεινόντων για έξω επικονδυλίτιδα («tennis elbow»), διάρκειας περίπου 4 μηνών. Το εύρος κίνησης του αγκώνα ελευθερώνεται από την αρχή, αλλά οι εκτείνοντες του καρπού δεν φορτίζονται έντονα στις πρώτες 6 εβδομάδες. Ακολουθούν ενδυνάμωση αγκώνα-πήχη, διαγώνια PNF και τέλος αθλητική προπόνηση.",
+    "3-phase protocol, about 4 months long, after arthroscopic debridement of the extensor origin for lateral epicondylitis (tennis elbow). Elbow motion is free from the start, but the wrist extensors are not loaded heavily for the first 6 weeks. Elbow-forearm strengthening, PNF diagonals and finally sport training follow."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 1-6: οξεία φάση, εύρος κίνησης",
+        "Phase 1 · wk 1-6: acute phase, range of motion"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-6): εύρος κίνησης αγκώνα όσο αντέχεται, χωρίς περιορισμούς. Αποφυγή υπερφόρτωσης των εκτεινόντων του καρπού. Έλεγχος και διόρθωση του ρυθμού ωμοπλάτης-ώμου. Καθημερινό πρόγραμμα στο σπίτι. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 1-6): elbow range of motion as tolerated, no restrictions. Avoid overloading the wrist extensors. Check and correct shoulder blade-shoulder rhythm. Daily home program. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "όσο αντέχεται",
+            "as tolerated"
+          ]
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "10",
+          30,
+          [
+            "χωρίς βάρος",
+            "no weight"
+          ]
+        ],
+        [
+          "Wrist Mobility",
+          3,
+          "10",
+          15,
+          [
+            "ήπια, χωρίς φόρτιση των εκτεινόντων",
+            "gentle, without loading the extensors"
+          ]
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "10′",
+          0,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "για τον ρυθμό ωμοπλάτης-ώμου",
+            "for shoulder blade-shoulder rhythm"
+          ]
+        ],
+        [
+          "Scapular Wall Slide",
+          2,
+          "10",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 2 · εβδ. 6-12: λειτουργική ενδυνάμωση",
+        "Phase 2 · wk 6-12: functional strengthening"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12): συνεχίζονται οι ασκήσεις της φάσης 1 και η έμφαση στο εύρος κίνησης. Ξεκινά ενδυνάμωση αγκώνα και πήχη, διαγώνια PNF και προπόνηση αντοχής. Καθημερινό πρόγραμμα στο σπίτι. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 2 (wk 6-12): continue phase 1 exercises and the focus on range of motion. Start elbow and forearm strengthening, PNF diagonals and endurance training. Daily home program. Next phase: at 12 wk."
+      ],
+      "items": [
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος, αργή επιστροφή",
+            "light weight, slow lowering"
+          ]
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Band Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Triceps Pushdown",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "15′",
+          0,
+          [
+            "για αντοχή",
+            "for endurance"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 12,
+      "title": [
+        "Φάση 3 · 12+ εβδ.: διατήρηση και επιστροφή στο άθλημα",
+        "Phase 3 · 12+ wk: maintenance and return to sport"
+      ],
+      "criteria": [
+        "Φάση 3 (από 12 εβδ.): προοδευτικό πρόγραμμα διατάσεων και ενδυνάμωσης, λειτουργική και αθλητική προπόνηση. Η εποπτευόμενη φυσικοθεραπεία σταματά σταδιακά και το πρόγραμμα στο σπίτι γίνεται καθημερινά.",
+        "Phase 3 (from 12 wk): progressive stretching and strengthening, functional and sport-specific training. Supervised therapy is phased out and the home program is done daily."
+      ],
+      "items": [
+        [
+          "Forearm Flexor/Extensor Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Hammer Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Plate Pinch",
+          3,
+          "20″",
+          45,
+          [
+            "για τη λαβή",
+            "for grip"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Interval Hitting Program",
+          1,
+          "—",
+          0,
+          [
+            "για αθλητές ρακέτας, με οδηγία του θεραπευτή",
+            "for racket athletes, as guided by the therapist"
+          ]
+        ]
+      ]
+    }
+  ]
+}

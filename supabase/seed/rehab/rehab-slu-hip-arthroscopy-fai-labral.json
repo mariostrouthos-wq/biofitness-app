@@ -1,0 +1,397 @@
+{
+  "key": "rehab-slu-hip-arthroscopy-fai-labral",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Rehabilitation After Hip Arthroscopy, Femoroacetabuloplasty with or without Labral Repair",
+  "revised": "7/2021",
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/hip-arthroscopy-with-withoutlabral.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση ισχίου για FAI, με ή χωρίς συρραφή επιχείλιου (SLU)",
+    "Rehab after hip arthroscopy for FAI with or without labral repair (SLU)"
+  ],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από αρθροσκοπική διόρθωση μηροκοτυλιαίας πρόσκρουσης (FAI), με ή χωρίς συρραφή του επιχείλιου χόνδρου. Προστατεύεται ο λαγονοψοΐτης: καμία δυναμική άσκηση κάμψης ισχίου πριν τις 8 εβδομάδες, και η πρόοδος βασίζεται σε μετρήσιμα κριτήρια (καθίσματα, ισορροπία, πρέσα με ένα πόδι). Περιλαμβάνει κανόνες πόνου για την πρόοδο και πρόγραμμα τρεξίματος από τις 12 εβδομάδες.",
+    "4-phase protocol after arthroscopic correction of femoroacetabular impingement (FAI), with or without labral repair. The iliopsoas is protected: no dynamic hip flexion exercise before 8 weeks, and progress is based on measurable criteria (squats, balance, single-leg press). It includes soreness rules for progression and a running program from 12 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-6: προστασία, ισομετρικές",
+        "Phase 1 · wk 0-6: protection, isometrics"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): φόρτιση όσο αντέχεται με πατερίτσες, σταδιακή διακοπή τους από την 3η εβδ. Αποφυγή συνδυασμένων κινήσεων ισχίου, μεγάλης κάμψης και πρώιμης ενεργοποίησης του λαγονοψοΐτη. Εβδ. 1-2 ισομετρικές σε όλα τα επίπεδα εκτός κάμψης· εβδ. 3-4 δυναμικές εκτός κάμψης και ισομετρική κάμψη. Επόμενη φάση όταν: πλήρες παθητικό εύρος (στόχος 2 εβδ.), βάδισμα χωρίς πατερίτσες και χωλότητα, πόνος και φλεγμονή υπό έλεγχο.",
+        "Phase 1 (wk 0-6): weight bearing as tolerated with crutches, weaning from week 3. Avoid combined hip motions, deep flexion and early iliopsoas activation. Wk 1-2 isometrics in all planes except flexion; wk 3-4 dynamic work except flexion, plus isometric flexion. Next phase when: full passive range (goal 2 wk), walking without crutches or a limp, pain and inflammation under control."
+      ],
+      "items": [
+        [
+          "Glute Set",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "εβδ. 1-2",
+            "wk 1-2"
+          ]
+        ],
+        [
+          "Hip Isometrics (abduction/adduction)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "εβδ. 1-2· ισομετρική κάμψη μόνο από την 3η εβδ.",
+            "wk 1-2; isometric flexion only from wk 3"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "από την 3η εβδ.",
+            "from wk 3"
+          ]
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          [
+            "από την 3η εβδ.",
+            "from wk 3"
+          ]
+        ],
+        [
+          "Clamshell",
+          3,
+          "10",
+          30,
+          [
+            "από την 3η εβδ.",
+            "from wk 3"
+          ]
+        ],
+        [
+          "Prone Hip Extension",
+          3,
+          "10",
+          30,
+          [
+            "από την 3η εβδ.",
+            "from wk 3"
+          ]
+        ],
+        [
+          "Abdominal Bracing",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "ψηλή σέλα ή καθιστό με γερτή πλάτη, για να μη γίνεται μεγάλη κάμψη",
+            "high seat or recumbent with a reclined back, to avoid deep flexion"
+          ]
+        ],
+        [
+          "Weight Shift",
+          3,
+          "10",
+          15,
+          [
+            "από τα δύο πόδια προς το ένα",
+            "from two legs toward one"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          2,
+          "30″",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 4,
+      "title": [
+        "Φάση 2 · εβδ. 4-10: βασική ενδυνάμωση",
+        "Phase 2 · wk 4-10: foundational strength"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-10): όχι δυναμική κάμψη ισχίου πριν τις 8 εβδ. Ασκήσεις κλειστής αλυσίδας χωρίς αντισταθμιστικές κινήσεις, ισορροπία από δύο σε ένα πόδι και σε μαλακή επιφάνεια. Επόμενη φάση όταν: 10 καθίσματα με το βάρος σώματος και 30″ στο ένα πόδι σε μαλακή επιφάνεια χωρίς αντιστάθμιση.",
+        "Phase 2 (wk 4-10): no dynamic hip flexion before 8 wk. Closed-chain exercises without compensation, balance from two legs to one and on a soft surface. Next phase when: 10 bodyweight squats and 30″ single-leg stance on a soft surface without compensation."
+      ],
+      "items": [
+        [
+          "Bodyweight Squat",
+          3,
+          "10",
+          45,
+          [
+            "χωρίς αντισταθμιστικές κινήσεις",
+            "without compensation"
+          ]
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          [
+            "15 βήματα",
+            "15 steps"
+          ],
+          30,
+          null
+        ],
+        [
+          "Lateral Step-up",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          [
+            "πρώτα πλάγια, μετά μπροστά",
+            "lateral first, then forward"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "μετά σε αφρώδες",
+            "then on foam"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Side Plank",
+          3,
+          "20″",
+          30,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 3 · εβδ. 6-12: ενδυνάμωση σε ένα πόδι",
+        "Phase 3 · wk 6-12: single-leg strength"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): όχι δυναμική κάμψη ισχίου πριν τις 8 εβδ. Προοδευτική αντίσταση σε κλειστή αλυσίδα με βάση τους κανόνες πόνου· κάθισμα → προβολή (μπρος και πλάγια) → κάθισμα σε ένα πόδι. Ελλειπτικό, ισορροπία με κινήσεις χεριών/κεφαλιού, Y-Balance test. Επόμενη φάση όταν: πρέσα με ένα πόδι >80% του υγιούς (10RM), κάθισμα με ελεύθερα βάρη (π.χ. 60% του σωματικού βάρους × 5 σε 5″) και 10 κατεβάσματα σκαλοπατιού 20 εκ. μπροστά και πλάγια χωρίς αντιστάθμιση.",
+        "Phase 3 (wk 6-12): no dynamic hip flexion before 8 wk. Progressive closed-chain resistance guided by the soreness rules; squat → lunge (forward and lateral) → single-leg squat. Elliptical, balance with arm/head movement, Y-Balance test. Next phase when: single-leg press >80% of the other side (10RM), free-weight squat (e.g. 60% of body weight × 5 in 5″) and 10 forward and lateral step-downs from an 8-inch step without compensation."
+      ],
+      "items": [
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Forward Lunge",
+          3,
+          [
+            "8 ανά πόδι",
+            "8 per leg"
+          ],
+          60,
+          null
+        ],
+        [
+          "Lateral Lunge",
+          3,
+          [
+            "8 ανά πλευρά",
+            "8 per side"
+          ],
+          60,
+          null
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Single-leg Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "για το τεστ >80% του υγιούς",
+            "toward the >80% test"
+          ]
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          [
+            "σκαλοπάτι 20 εκ., μπροστά και πλάγια",
+            "8-inch step, forward and lateral"
+          ]
+        ],
+        [
+          "Star Excursion Balance",
+          3,
+          [
+            "5 ανά πόδι",
+            "5 per leg"
+          ],
+          30,
+          [
+            "Y-Balance",
+            "Y-Balance"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "με κινήσεις χεριών και κεφαλιού",
+            "with arm and head movement"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "15-20′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 4 · 12+ εβδ.: πλειομετρικά, τρέξιμο, άθλημα",
+        "Phase 4 · 12+ wk: plyometrics, running, sport"
+      ],
+      "criteria": [
+        "Φάση 4 (από 12 εβδ.): πλειομετρικά με σωστή απογείωση και προσγείωση. Τρέξιμο όταν γίνονται 200-250 επαφές πλειομετρικών χωρίς πόνο ή πρήξιμο· πρώτα αυξάνεται απόσταση/χρόνος, μετά ταχύτητα, περίπου +10% την εβδομάδα (ποτέ πάνω από 30%). Ασκήσεις αθλήματος από μέτρια σε υψηλή ταχύτητα και από ένα σε πολλά επίπεδα. Ολοκλήρωση όταν: χωρίς πόνο σε καθημερινές και αθλητικές δραστηριότητες, πρέσα με ένα πόδι >90% του υγιούς.",
+        "Phase 4 (from 12 wk): plyometrics with proper takeoff and landing. Running once 200-250 plyometric foot contacts are done without pain or swelling; first increase distance/time, then speed, about +10% a week (never over 30%). Sport drills from moderate to high speed and from single to multiple planes. Discharge when: no pain in daily and sport activities, single-leg press >90% of the other side."
+      ],
+      "items": [
+        [
+          "Box Jump",
+          3,
+          "6",
+          60,
+          [
+            "σωστή προσγείωση",
+            "proper landing"
+          ]
+        ],
+        [
+          "Depth Jump",
+          3,
+          "5",
+          60,
+          [
+            "μικρό ύψος",
+            "low box"
+          ]
+        ],
+        [
+          "Pogo Hops",
+          3,
+          "20″",
+          45,
+          null
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          "6",
+          60,
+          null
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "20-30′",
+          0,
+          [
+            "πρόγραμμα 8 επιπέδων, ως 2 επίπεδα την εβδομάδα",
+            "8-level program, up to 2 levels a week"
+          ]
+        ],
+        [
+          "Lateral Bound",
+          3,
+          [
+            "6 ανά πλευρά",
+            "6 per side"
+          ],
+          60,
+          null
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          45,
+          null
+        ],
+        [
+          "Single-leg Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "για το τεστ >90% του υγιούς",
+            "toward the >90% test"
+          ]
+        ]
+      ]
+    }
+  ]
+}

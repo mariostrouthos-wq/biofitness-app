@@ -1,0 +1,81 @@
+{
+  "key": "rehab-nwm-distal-biceps-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Distal Biceps Tendon Repair",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/shoulder/northwestern-medicine-distal-biceps-tendon-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή περιφερικού τένοντα δικεφάλου (Northwestern Medicine)", "Rehab after distal biceps tendon repair (Northwestern Medicine)"],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρωτόκολλο μετά από επανασύνδεση του τένοντα του δικεφάλου στον αγκώνα. Τις πρώτες 6 εβδομάδες ο αγκώνας μένει σε νάρθηκα που ανοίγει λίγο κάθε εβδομάδα, χωρίς ενεργητική κάμψη ή υπτιασμό. Η αντίσταση ξεκινά στις 8 εβδομάδες και η πλήρης δύναμη επιστρέφει σε 20-24 εβδομάδες, με αθλήματα στους 4-6 μήνες.",
+    "Protocol after reattachment of the biceps tendon at the elbow. For the first 6 weeks the elbow stays in a brace that opens a little each week, with no active bending or palm-up turning. Resistance starts at 8 weeks and full strength returns over 20-24 weeks, with sport at 4-6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: νάρθηκας, παθητική φάση", "Phase 1 · wk 0-6: brace, passive phase"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): νάρθηκας ανάρτησης την 1η εβδ. και μετά νάρθηκας αγκώνα με όρια που ανοίγουν κάθε εβδομάδα (100°, 120°, 140°, 160°, 180° και αφαίρεση στην 6η εβδ.). Για 6 εβδ. όχι ενεργητική κάμψη αγκώνα ή υπτιασμός, και όχι παθητική έκταση ή πρηνισμός. Η φλεγμονή αντιμετωπίζεται με φυσικά μέσα. Τα ράμματα βγαίνουν σε 7-14 ημέρες. Χρήση υπολογιστή από τις 4 εβδ. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 0-6): sling in week 1, then an elbow brace whose stops open each week (100°, 120°, 140°, 160°, 180°, and off at week 6). For 6 wk no active elbow flexion or supination, and no passive extension or pronation. Inflammation is managed with modalities. Stitches come out at 7-14 days. Computer use from 4 wk. Next phase: at 6 wk."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, ["ήπια, για τον ώμο, με τον νάρθηκα στον αγκώνα", "gently, for the shoulder, with the elbow braced"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-8: ενεργητικό εύρος", "Phase 2 · wk 6-8: active range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-8): χωρίς νάρθηκα. Πλήρης ενεργητική κάμψη-έκταση αγκώνα, υπτιασμός-πρηνισμός του πήχη και ενεργητικό εύρος του ώμου, χωρίς αντίσταση. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 2 (wk 6-8): no brace. Full active elbow bending and straightening, forearm supination-pronation and active shoulder range, without resistance. Next phase: at 8 wk."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["χωρίς βάρος, ως το πλήρες", "no weight, to full range"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["χωρίς βάρος, ως το πλήρες", "no weight, to full range"]],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["και οι υπόλοιπες κινήσεις του ώμου, ενεργητικά", "plus the other shoulder movements, actively"]],
+        ["Pendulum Swing", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-12: ενδυνάμωση με αντίσταση", "Phase 3 · wk 8-12: resistance training"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-12): ξεκινά ελαφριά αντίσταση για πήχη, στροφικό και ωμοπλάτη. Τρέξιμο από τις 12 εβδ. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 3 (wk 8-12): light resistance starts for the forearm, rotator cuff and scapula. Running from 12 wk. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Forearm Pronation/Supination", 3, "12", 30, ["με ελαφρύ αλτήρα ή σφυρί", "with a light dumbbell or hammer"]],
+        ["External Rotation (band)", 3, "12", 45, null],
+        ["Internal Rotation (band)", 3, "12", 45, null],
+        ["Standing Band Punch", 3, "12", 45, null],
+        ["Seated Cable Row", 3, "12", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Dumbbell Shrug", 3, "12", 45, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Dynamic Hug (band)", 3, "12", 45, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12+: βάρη και επιστροφή στο τρέξιμο", "Phase 4 · wk 12+: weights and return to running"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12+): η αντίσταση αυξάνεται σταδιακά ως την πλήρη δύναμη σε 20-24 εβδ. Στα βάρη: χέρια μπροστά στο οπτικό πεδίο και αγκώνες λυγισμένοι, όχι πιέσεις πάνω από το κεφάλι, έλξεις πίσω από τον αυχένα ή πάγκο με φαρδιά λαβή, και όσο λιγότερη δουλειά πάνω από το κεφάλι. Τρέξιμο με σειρά ελλειπτικό, διάδρομος, έξω. Αθλήματα στους 4-6 μήνες.",
+        "Phase 4 (wk 12+): resistance rises gradually to full strength over 20-24 wk. With weights: hands in sight and elbows bent, no overhead press, behind-the-neck pulldowns or wide-grip bench, and as little overhead work as possible. Running in the order elliptical, treadmill, outdoors. Sport at 4-6 months."
+      ],
+      "items": [
+        ["Forearm Pronation/Supination", 3, "12", 30, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["External Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Internal Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Standing Band Punch", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Seated Cable Row", 3, "10", 60, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Dumbbell Shrug", 3, "12", 45, null],
+        ["Dynamic Hug (band)", 3, "12", 45, null],
+        ["Elliptical", 1, "15-20′", 0, ["πρώτο βήμα του προγράμματος τρεξίματος", "first step of the running program"]],
+        ["Treadmill Run", 1, "10-20′", 0, ["μετά το ελλειπτικό, χωρίς πόνο", "after the elliptical, pain-free"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["τρέξιμο έξω, τελευταίο βήμα", "outdoor running, last step"]]
+      ]
+    }
+  ]
+}

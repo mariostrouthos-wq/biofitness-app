@@ -1,0 +1,101 @@
+{
+  "key": "rehab-unm-ac-reconstruction",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "AC Reconstruction",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανακατασκευή ακρωμιοκλειδικής άρθρωσης (UNM)", "Rehab after AC joint reconstruction (UNM)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Σύντομο πρωτόκολλο 5 σταδίων μετά από ανακατασκευή της ακρωμιοκλειδικής άρθρωσης. Οι πρώτες 6 εβδομάδες είναι πρόγραμμα στο σπίτι με ανάρτηση, και μετά ακολουθούν λάστιχο, προοδευτική ενδυνάμωση με αντίσταση (PRE), ισοκινητικά και πλειομετρικά για αθλητές πάνω από το κεφάλι από την 9η εβδομάδα. Το πρωτόκολλο δεν ορίζει κριτήρια μετάβασης.",
+    "Short 5-stage protocol after AC joint reconstruction. The first 6 weeks are a home program with a sling, followed by band work, progressive resistance exercise (PRE), isokinetics and plyometrics for overhead athletes from week 9. The protocol does not define progression criteria."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Εβδ. 1-4: πρόγραμμα στο σπίτι", "Wk 1-4: home program"],
+      "criteria": [
+        "Εβδ. 1-4: ανάρτηση 6 εβδ., ασκήσεις στο σπίτι. Παθητική ανύψωση ανάσκελα με το άλλο χέρι, παθητική έξω στροφή ως ουδέτερη. Ενδυνάμωση ωμοπλάτης μόνο σε προστατευμένο εύρος. Κρυοθεραπεία όσο χρειάζεται.",
+        "Wk 1-4: sling for 6 wk, home exercises. Passive supine elevation with the other hand, passive external rotation to neutral. Scapular strengthening only in a protected range. Ice as needed."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "10", 30, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["παθητικά ανάσκελα, με το άλλο χέρι", "passive supine, using the other hand"]],
+        ["Cane External Rotation", 3, "10", 30, ["μόνο ως ουδέτερη θέση", "to neutral only"]],
+        ["Elbow Flexion/Extension AROM", 3, "12", 30, ["χέρι, καρπός, αγκώνας με ελαφριά αντίσταση", "hand, wrist, elbow with light resistance"]],
+        ["Hand Grip Squeeze", 3, "15", 30, null],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 3, "10 × 5″", 30, ["ισομετρικές δελτοειδούς", "deltoid isometrics"]],
+        ["Scapular Retraction", 3, "10", 30, ["σε προστατευμένο εύρος", "in a protected range"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Εβδ. 4-6: ισομετρικές στροφικού", "Wk 4-6: rotator cuff isometrics"],
+      "criteria": [
+        "Εβδ. 4-6: συνεχίζεται η ανάρτηση ως τις 6 εβδ. Κινητοποίηση άρθρωσης και παθητικό εύρος όσο χρειάζεται. Από 5η εβδ. υπομέγιστες ισομετρικές έσω/έξω στροφής σε ουδέτερη θέση, χέρι στο πλάι.",
+        "Wk 4-6: sling continues until 6 wk. Joint mobilization and passive range as needed. From wk 5, submaximal IR/ER isometrics in neutral, arm at the side."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["παθητικό εύρος", "passive range"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 3, "10 × 5″", 30, ["δελτοειδής", "deltoid"]],
+        ["Shoulder Isometrics (IR/ER)", 3, "10 × 5″", 30, ["από 5η εβδ., υπομέγιστες, χέρι στο πλάι", "from wk 5, submaximal, arm at the side"]],
+        ["Scapular Retraction", 3, "12", 30, null],
+        ["Dumbbell Shrug", 3, "12", 30, ["ελαφρύ", "light"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Εβδ. 6-9: λάστιχο και ισοτονικά", "Wk 6-9: bands and isotonics"],
+      "criteria": [
+        "Εβδ. 6-9: τέλος ανάρτησης. Έμφαση στην κάμψη του ώμου, ήπια παθητική διάταση ως εκεί που ανέχεται. Ισοτονικά δελτοειδούς στο επίπεδο της ωμοπλάτης μόνο αφού επιβεβαιωθεί ότι το στροφικό πέταλο έχει καλή δύναμη. Ξεκινούν ασκήσεις για τον δικέφαλο, PRE για μεγάλες μυϊκές ομάδες και ισοκινητικά έσω/έξω στροφής με έμφαση στο έκκεντρο.",
+        "Wk 6-9: sling off. Emphasis on shoulder flexion, gentle passive stretch to tolerance. Deltoid isotonics in the scapular plane only once rotator cuff strength is confirmed. Biceps work, PRE for large muscle groups and IR/ER isokinetics with eccentric emphasis begin."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Internal Rotation (band)", 3, "12", 30, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["έμφαση στην κάμψη, ήπια διάταση", "flexion emphasis, gentle stretch"]],
+        ["Full Can Raise", 3, "12", 30, ["δελτοειδής στο επίπεδο ωμοπλάτης, όταν το στροφικό είναι δυνατό", "deltoid in the scapular plane, once the cuff is strong"]],
+        ["Y-T-W Raise", 3, "10", 30, ["δυνατή δουλειά ωμοπλάτης", "aggressive scapular work"]],
+        ["Dumbbell Curl", 3, "12", 30, null],
+        ["Lat Pulldown", 3, "12", 60, ["PRE μεγάλων μυϊκών ομάδων", "PRE for large muscle groups"]],
+        ["Seated Cable Row", 3, "12", 60, null]
+      ]
+    },
+    {
+      "week": 10,
+      "title": ["Εβδ. 9-16: δυνατή ενδυνάμωση και πλειομετρικά", "Wk 9-16: heavy strengthening and plyometrics"],
+      "criteria": [
+        "Εβδ. 9-16: εντατική PRE για όλο το άνω άκρο, ισοκινητικά έσω/έξω στροφής σε φάσμα ταχυτήτων, διάταση οπίσθιου θυλάκου μετά από ζέσταμα. Πλειομετρικό πρόγραμμα για αθλητές που κάνουν κινήσεις πάνω από το κεφάλι.",
+        "Wk 9-16: intensive PRE for the whole arm, IR/ER isokinetics across a speed spectrum, posterior capsule stretching after warm-up. Plyometric program for overhead athletes."
+      ],
+      "items": [
+        ["Dumbbell Bench Press", 3, "10", 60, null],
+        ["Seated Cable Row", 3, "10", 60, null],
+        ["Lat Pulldown", 3, "10", 60, null],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, ["οπίσθιος θύλακος, μετά το ζέσταμα", "posterior capsule, after warm-up"]],
+        ["Sleeper Stretch", 3, "30″", 15, null],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, ["μόνο για αθλητές πάνω από το κεφάλι", "overhead athletes only"]],
+        ["Plyo Ball Wall Dribble", 3, "30″", 45, ["μόνο για αθλητές πάνω από το κεφάλι", "overhead athletes only"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Εβδ. 16+: λειτουργικές ασκήσεις", "Wk 16+: functional exercises"],
+      "criteria": [
+        "Από 16η εβδ.: λειτουργικές ασκήσεις, πλειομετρικά και συνέχιση ισοκινητικών. Το πρωτόκολλο δεν δίνει κριτήρια επιστροφής· αποφασίζει ο χειρουργός.",
+        "From wk 16: functional exercises, plyometrics and ongoing isokinetics. The protocol gives no return criteria; the surgeon decides."
+      ],
+      "items": [
+        ["Plyo Ball Rebounder Throw", 3, "10", 45, null],
+        ["Medicine Ball Slam", 3, "10", 45, null],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, null],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["Push-up Plus", 3, "12", 30, null]
+      ]
+    }
+  ]
+}
