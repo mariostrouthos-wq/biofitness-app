@@ -28,8 +28,8 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
-  const [{ data: exercises }, { data: activeMembers }] = await Promise.all([
-    supabase.from("exercises").select("id, name, name_en, muscle_group, equipment").order("name").range(0, 4999),
+  const [{ count: exerciseCount }, { data: activeMembers }] = await Promise.all([
+    supabase.from("exercises").select("id", { count: "exact", head: true }),
     program.is_template ? supabase.from("members").select("id, full_name").eq("status", "active").order("full_name").range(0, 4999) : Promise.resolve({ data: [] }),
   ]);
 
@@ -80,7 +80,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         </p>
       )}
       <ErrorNote message={typeof error === "string" ? error : null} />
-      {!exercises?.length && (
+      {!exerciseCount && (
         <p className="mb-4 text-sm text-zinc-500">{t("Προσθέστε πρώτα ασκήσεις στο")} <Link className="underline" href="/exercises">{t("ασκησιολόγιο")}</Link>.</p>
       )}
 
@@ -130,7 +130,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
               {!d.program_exercises.length && <li className="py-2 text-zinc-500">{t("Καμία άσκηση ακόμα.")}</li>}
             </ol>
             <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
-              <div className="sm:col-span-4"><ExercisePicker options={(exercises ?? []).map((e) => ({ ...e, name: exerciseName(e, lang), name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }))} label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} /></div>
+              <div className="sm:col-span-4"><ExercisePicker label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} empty={t("Δεν βρέθηκαν ασκήσεις.")} /></div>
               <PrescriptionFields />
               <Button type="submit">{t("Προσθήκη άσκησης")}</Button>
             </form>

@@ -466,6 +466,8 @@ export const en: Record<string, string> = {
 
   "Αλυσίδες": "Chains",
   "Μπάρα hex": "Hex bar",
+  "Καμπτήρες ισχίου": "Hip flexors",
+  "Δεν βρέθηκαν ασκήσεις.": "No exercises found.",
   "Αρχική θέση": "Start position",
   "Τελική θέση": "End position",
   "Οδηγίες (αγγλικά)": "Instructions (English)",

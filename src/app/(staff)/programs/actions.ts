@@ -6,6 +6,8 @@ import { requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { num, str } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
+import { exerciseName } from "@/lib/i18n/core";
+import { fold, searchTerms } from "@/lib/library";
 
 export async function createProgram(fd: FormData) {
   const { supabase } = await requireStaff();
@@ -204,4 +206,24 @@ export async function assignTemplate(templateId: string, fd: FormData) {
   if (error) fail(back, dbMessage(error));
   revalidatePath(`/members/${memberId}`);
   redirect(`/programs/${data}`);
+}
+
+export type ExerciseOption = { id: string; name: string; name_en: string | null; muscle_group: string | null; equipment: string | null };
+
+/** Exercise search for the program editor's picker: the 30 best matches, in the visitor's language. */
+export async function searchExercises(q: string): Promise<ExerciseOption[]> {
+  const terms = searchTerms(String(q ?? ""));
+  if (!terms.length) return [];
+  const { supabase } = await requireStaff();
+  const { t, lang } = await getI18n();
+  let query = supabase.from("exercises").select("id, name, name_en, muscle_group, equipment").order("name").limit(300);
+  for (const term of terms) query = query.like("search", `%${term}%`);
+  const { data } = await query;
+  const first = terms[0];
+  // Βασικές ασκήσεις πριν από τις παραλλαγές τους: πρώτα όσες ξεκινούν με τον όρο, μετά οι πιο σύντομες.
+  return (data ?? [])
+    .map((e) => ({ e, name: exerciseName(e, lang) }))
+    .sort((a, b) => Number(!fold(a.name).startsWith(first)) - Number(!fold(b.name).startsWith(first)) || a.name.length - b.name.length)
+    .slice(0, 30)
+    .map(({ e, name }) => ({ id: e.id, name, name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }));
 }
