@@ -15,7 +15,7 @@ const IGNORE = new Set(["ΕΛ", "Ελληνικά", "χιλ.", "Δεν υπάρ�
 
 const keys = new Set();
 const missing = new Map();
-for (const f of ["src/lib/i18n/en.ts", "src/lib/i18n/en-library.ts"]) {
+for (const f of ["src/lib/i18n/en.ts", "src/lib/i18n/en-library.ts", "src/lib/i18n/en-rehab.ts", "src/lib/i18n/en-catalog.ts"]) {
   for (const m of readFileSync(f, "utf8").matchAll(/"((?:[^"\\]|\\.)*)"\s*:/g)) keys.add(JSON.parse(`"${m[1]}"`));
 }
 // The library lists are data, but their values are shown through t().

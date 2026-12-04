@@ -2,6 +2,7 @@
 // Keep {placeholders} exactly as in the Greek key.
 import { enLibrary } from "./en-library";
 import { enRehab } from "./en-rehab";
+import { enCatalog } from "./en-catalog";
 
 export const en: Record<string, string> = {
   // ---- Navigation and common
@@ -225,9 +226,15 @@ export const en: Record<string, string> = {
   "Πρωτόκολλα αποκατάστασης (Mass General Brigham, Brigham and Women's, UW Health)": "Rehab protocols (Mass General Brigham, Brigham and Women's, UW Health)",
   "φάσεις": "phases",
   "Κάθε στόχος": "Any goal",
-  "Ανάθεση σε μέλος γίνεται από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.":
-    "Assign a program from the member's page: each member gets their own copy that you can adjust freely.",
+  "Ανάθεση σε μέλος γίνεται από τη σελίδα του προγράμματος ή από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.":
+    "Assign to a member from the program page or from the member's profile: each member gets their own copy that you can adjust freely.",
   "{n} φορές/εβδ. · ": "{n}×/week · ",
+  "{n} φορές/εβδ.": "{n}×/week",
+  "Κάθε άθλημα": "Any sport",
+  "Ελίτ / επαγγελματίας": "Elite / professional",
+  "Ημέρες/εβδ.": "Days/week",
+  "Δείτε όλα ({n}) →": "See all ({n}) →",
+  "Ανάθεση σε μέλος": "Assign to a member",
   "ημέρα": "day",
   "ημέρες": "days",
   "έτοιμο": "ready-made",
@@ -477,6 +484,8 @@ export const en: Record<string, string> = {
 
   "Αλυσίδες": "Chains",
   "Μπάρα hex": "Hex bar",
+  "Καμπτήρες ισχίου": "Hip flexors",
+  "Δεν βρέθηκαν ασκήσεις.": "No exercises found.",
   "Αρχική θέση": "Start position",
   "Τελική θέση": "End position",
   "Οδηγίες (αγγλικά)": "Instructions (English)",
@@ -581,6 +590,7 @@ export const en: Record<string, string> = {
 
   ...enLibrary,
   ...enRehab,
+  ...enCatalog,
   // WhatsApp
   "Ελεύθερο μήνυμα": "Free text",
   "Η συνδρομή έληξε": "Membership ended",

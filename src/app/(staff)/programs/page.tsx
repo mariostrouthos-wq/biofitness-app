@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
-import { Badge, fold, goals, isRehabProtocol, levelLabel, levels } from "@/lib/library";
+import { Badge, fold, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
 import { Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
 import { createProgram } from "./actions";
 import { getI18n } from "@/lib/i18n/server";
@@ -35,12 +35,18 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
   const level = one(sp.level);
   const goal = one(sp.goal);
   const kind = one(sp.kind);
+  const sport = one(sp.sport);
+  const days = Number(one(sp.days)) || 0;
+  const page = Math.max(1, Number(one(sp.page)) || 1);
+  // The library holds 1,000+ templates: ask for more than PostgREST's default 1,000 rows.
   const { data } = await supabase
     .from("programs")
     .select("id, name, description, library_key, level, goal, sport, condition, days_per_week, duration_weeks, program_days(count)")
     .eq("is_template", true)
-    .order("name");
+    .order("name")
+    .range(0, 4999);
   const all = (data ?? []) as unknown as Program[];
+  const sports = [...new Set(all.map((p) => p.sport).filter(Boolean) as string[])].sort((a, b) => t(a).localeCompare(t(b)));
 
   const terms = fold(q).split(/\s+/).filter(Boolean);
   const filtered = all.filter((p) => {
@@ -51,9 +57,19 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
       terms.every((t) => hay.includes(t)) &&
       (!level || p.level === level) &&
       (!goal || p.goal === goal) &&
+      (!sport || p.sport === sport) &&
+      (!days || p.days_per_week === days) &&
       (!kind || SECTIONS.find((s) => s.key === kind)?.test(p))
     );
   });
+  // Without a section filter each section shows a preview; with one, the full list in pages.
+  const PREVIEW = 12;
+  const PER_PAGE = 60;
+  const params = { q, level, goal, sport, days: days ? String(days) : "", kind };
+  const href = (over: Record<string, string>) => {
+    const u = new URLSearchParams(Object.entries({ ...params, ...over }).filter(([, v]) => v));
+    return `/programs${u.size ? `?${u}` : ""}`;
+  };
   const select = "rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950";
 
   return (
@@ -69,26 +85,37 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
         </select>
         <select name="level" defaultValue={level} className={select}>
           <option value="">{t("Κάθε επίπεδο")}</option>
-          {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
+          {Object.entries(programLevels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
         </select>
         <select name="goal" defaultValue={goal} className={select}>
           <option value="">{t("Κάθε στόχος")}</option>
           {goals.map((g) => <option key={g} value={g}>{t(g)}</option>)}
         </select>
+        <select name="sport" defaultValue={sport} className={select}>
+          <option value="">{t("Κάθε άθλημα")}</option>
+          {sports.map((g) => <option key={g} value={g}>{t(g)}</option>)}
+        </select>
+        <select name="days" defaultValue={days || ""} className={select}>
+          <option value="">{t("Ημέρες/εβδ.")}</option>
+          {[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{t("{n} φορές/εβδ.", { n })}</option>)}
+        </select>
         <button className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">{t("Αναζήτηση")}</button>
-        {(q || level || goal || kind) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>}
+        {(q || level || goal || kind || sport || days) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>}
       </form>
 
       <p className="mb-4 text-sm text-zinc-500">
-        {t("Ανάθεση σε μέλος γίνεται από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.")}
+        {t("Ανάθεση σε μέλος γίνεται από τη σελίδα του προγράμματος ή από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.")}
       </p>
 
       {SECTIONS.map((s) => {
-        const list = filtered.filter(s.test);
-        if (!list.length) return null;
+        const found = filtered.filter(s.test);
+        if (!found.length) return null;
+        const pages = Math.ceil(found.length / PER_PAGE);
+        const current = Math.min(page, pages);
+        const list = kind ? found.slice((current - 1) * PER_PAGE, current * PER_PAGE) : found.slice(0, PREVIEW);
         return (
           <section key={s.key} className="mb-6">
-            <h2 className="mb-3 text-lg font-semibold">{t(s.title)} <span className="text-sm font-normal text-zinc-400">{list.length}</span></h2>
+            <h2 className="mb-3 text-lg font-semibold">{t(s.title)} <span className="text-sm font-normal text-zinc-400">{found.length}</span></h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((p) => (
                 <Link key={p.id} href={`/programs/${p.id}`} className="flex flex-col rounded-xl border border-zinc-200 bg-white p-4 hover:shadow dark:border-zinc-800 dark:bg-zinc-900">
@@ -110,6 +137,18 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
                 </Link>
               ))}
             </div>
+            {!kind && found.length > PREVIEW && (
+              <Link href={href({ kind: s.key })} className="mt-3 inline-block text-sm font-medium text-emerald-700 underline dark:text-emerald-400">
+                {t("Δείτε όλα ({n}) →", { n: found.length })}
+              </Link>
+            )}
+            {kind && pages > 1 && (
+              <div className="mt-4 flex items-center gap-4 text-sm">
+                {current > 1 && <Link href={href({ page: String(current - 1) })} className="underline">{t("← Προηγούμενη")}</Link>}
+                <span className="text-zinc-500">{t("Σελίδα {page} από {pages}", { page: current, pages })}</span>
+                {current < pages && <Link href={href({ page: String(current + 1) })} className="underline">{t("Επόμενη →")}</Link>}
+              </div>
+            )}
           </section>
         );
       })}

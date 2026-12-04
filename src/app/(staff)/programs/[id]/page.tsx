@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
-import { Badge, LinkedText, goals, levelLabel, levels } from "@/lib/library";
-import { addDay, addProgramExercise, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
+import { Badge, LinkedText, goals, levelLabel, programLevels } from "@/lib/library";
+import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
 import { PrescriptionFields, prescriptionParts, type Prescription } from "./prescription";
@@ -29,7 +29,10 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
-  const { data: exercises } = await supabase.from("exercises").select("id, name, name_en, muscle_group, equipment").order("name").range(0, 4999);
+  const [{ count: exerciseCount }, { data: activeMembers }] = await Promise.all([
+    supabase.from("exercises").select("id", { count: "exact", head: true }),
+    program.is_template ? supabase.from("members").select("id, full_name").eq("status", "active").order("full_name").range(0, 4999) : Promise.resolve({ data: [] }),
+  ]);
 
   const member = program.members as unknown as { id: string; full_name: string } | null;
   const days = (program.program_days as unknown as Day[]).sort((a, b) => a.week - b.week || a.day - b.day);
@@ -70,13 +73,24 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
           ⚠️ {t(program.notes)}
         </p>
       )}
+      {program.is_template && !!activeMembers?.length && (
+        <form action={assignTemplate.bind(null, id)} className="mb-4 flex max-w-xl flex-wrap items-end gap-2">
+          <div className="min-w-56 flex-1">
+            <Select label={t("Ανάθεση σε μέλος")} name="member_id" required defaultValue="">
+              <option value="" disabled>—</option>
+              {activeMembers.map((m) => <option key={m.id} value={m.id}>{m.full_name}</option>)}
+            </Select>
+          </div>
+          <Button type="submit">{t("Ανάθεση")}</Button>
+        </form>
+      )}
       {member && (
         <p className="-mt-4 mb-4 text-sm text-zinc-600">
           {t("Προσωπικό πρόγραμμα του")} <Link className="underline" href={`/members/${member.id}`}>{member.full_name}</Link>
         </p>
       )}
       <ErrorNote message={typeof error === "string" ? error : null} />
-      {!exercises?.length && (
+      {!exerciseCount && (
         <p className="mb-4 text-sm text-zinc-500">{t("Προσθέστε πρώτα ασκήσεις στο")} <Link className="underline" href="/exercises">{t("ασκησιολόγιο")}</Link>.</p>
       )}
 
@@ -145,7 +159,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
               {!d.program_exercises.length && <li className="py-2 text-zinc-500">{t("Καμία άσκηση ακόμα.")}</li>}
             </ol>
             <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
-              <div className="sm:col-span-4"><ExercisePicker options={(exercises ?? []).map((e) => ({ ...e, name: exerciseName(e, lang), name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }))} label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} /></div>
+              <div className="sm:col-span-4"><ExercisePicker label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} empty={t("Δεν βρέθηκαν ασκήσεις.")} /></div>
               <PrescriptionFields />
               <Button type="submit">{t("Προσθήκη άσκησης")}</Button>
             </form>
@@ -188,7 +202,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
               <div className="sm:col-span-3"><Field label={t("Όνομα *")} name="name" required defaultValue={program.name} /></div>
               <Select label={t("Επίπεδο")} name="level" defaultValue={program.level ?? ""}>
                 <option value="">—</option>
-                {Object.entries(levels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
+                {Object.entries(programLevels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
               </Select>
               <Select label={t("Στόχος")} name="goal" defaultValue={program.goal ?? ""}>
                 <option value="">—</option>
