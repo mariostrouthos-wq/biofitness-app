@@ -1,0 +1,352 @@
+{
+  "key": "rehab-nwm-hip-arthroscopy",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Hip Arthroscopy",
+  "revised": "10/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/hip/northwestern-medicine-hip-arthoscopy.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση ισχίου (Northwestern Medicine)",
+    "Rehab after hip arthroscopy (Northwestern Medicine)"
+  ],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Χρονικό πρόγραμμα μετά από αρθροσκόπηση ισχίου, με πατερίτσες τις πρώτες 2 εβδομάδες και φόρτιση όσο αντέχεται. Η πρόοδος περνά από ισομετρικές σε ποδήλατο με ψηλή σέλα, νερό και καθίσματα στο ένα πόδι, και η επιστροφή στο άθλημα γίνεται στους 3-4 μήνες. Το έγγραφο δεν δίνει μετρήσιμα κριτήρια, οπότε η πρόοδος γίνεται με την έγκριση του θεράποντα.",
+    "Time-based program after hip arthroscopy, with crutches for the first 2 weeks and weight bearing as tolerated. Progression moves from isometrics to a high-seat bike, pool work and single-leg squats, with return to sport at 3-4 months. The document gives no measurable criteria, so progression follows the treating clinician's approval."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-2: πατερίτσες και πρήξιμο",
+        "Phase 1 · wk 0-2: crutches and swelling"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): φόρτιση όσο αντέχεται με πατερίτσες για 2 εβδ. και σταδιακή απογαλάκτιση. Μέτρα για το πρήξιμο όπως χρειάζεται. Αφαίρεση ραμμάτων στις 7-14 ημέρες. Επόμενη φάση: στις 2 εβδ., με την έγκριση του θεράποντα.",
+        "Phase 1 (wk 0-2): weight bearing as tolerated with crutches for 2 wk, then a gradual wean. Swelling measures as needed. Stitches removed at 7-14 days. Next phase: at 2 wk, with the treating clinician's approval."
+      ],
+      "items": [
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "χαλαρή ξαπλωμένη μπρούμυτα θέση",
+            "relaxed lying face down"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "ανυψώσεις σε δάχτυλα και φτέρνες",
+            "toe and heel raises"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 2 · εβδ. 2-8: τετρακέφαλος, ποδήλατο, νερό",
+        "Phase 2 · wk 2-8: quads, bike, pool"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-8): συνεχίζονται οι ασκήσεις της φάσης 1. Ποδήλατο με ψηλή σέλα ώστε να αποφεύγεται η βαθιά κάμψη, περπάτημα σε διάδρομο με κλίση 7%, λυγίσματα στο τελευταίο τρίτο του εύρους, ασκήσεις στο νερό και καθίσματα στο ένα πόδι. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 2 (wk 2-8): phase 1 exercises continue. Bike with a high seat to avoid deep flexion, treadmill walking at a 7% incline, knee bends in the last third of the range, pool exercise and single-leg squats. Next phase: at 8 wk."
+      ],
+      "items": [
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μαζί με σύσπαση τετρακεφάλου",
+            "together with a quad set"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "ψηλή σέλα για να μη λυγίζει πολύ το ισχίο, με τα δύο πόδια, η αντίσταση αυξάνεται σταδιακά",
+            "high seat to avoid deep hip flexion, both legs, resistance raised gradually"
+          ]
+        ],
+        [
+          "Incline Treadmill Walk",
+          1,
+          "10-15′",
+          0,
+          [
+            "κλίση 7%",
+            "7% incline"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          45,
+          [
+            "μόνο το τελευταίο τρίτο της κάμψης, κοντά στην έκταση",
+            "last third of the bend only, near full extension"
+          ]
+        ],
+        [
+          "Deep Water Running",
+          1,
+          "15′",
+          0,
+          [
+            "ή θεραπεία στο νερό",
+            "or aquatic therapy"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "title": [
+        "Φάση 3 · εβδ. 8-10: κάμψεις γονάτου, κολύμπι, κωπηλατική",
+        "Phase 3 · wk 8-10: leg curls, swimming, rowing"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-10): κάμψεις γονάτου χωρίς υπερέκταση, κολύμπι με βατραχοπέδιλα, κωπηλατική και ποδήλατο με μεγαλύτερη αντίσταση. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 8-10): leg curls without hyperextension, swimming with fins, rowing machine and a bike with more resistance. Next phase: at 10 wk."
+      ],
+      "items": [
+        [
+          "Lying Leg Curl",
+          3,
+          "12",
+          45,
+          [
+            "χωρίς υπερέκταση του γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          [
+            "με βατραχοπέδιλα",
+            "with fins"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "μεγαλύτερη αντίσταση",
+            "more resistance"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Φάση 4 · εβδ. 10-16: ποδήλατο έξω και τρέξιμο",
+        "Phase 4 · wk 10-16: outdoor cycling and running"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 10-16): ποδήλατο σε εξωτερικό χώρο και πρόγραμμα επιστροφής στο τρέξιμο με σειρά ελλειπτικό, διάδρομος, τρέξιμο έξω. Επόμενη φάση: στις 16 εβδ.",
+        "Phase 4 (wk 10-16): outdoor cycling and a return-to-run program in the order elliptical, treadmill, outdoor running. Next phase: at 16 wk."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "20′",
+          0,
+          [
+            "ή ποδήλατο σε εξωτερικό χώρο",
+            "or outdoor cycling"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτο βήμα της επιστροφής στο τρέξιμο",
+            "first step of the return to running"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "στον διάδρομο, πριν το τρέξιμο έξω",
+            "on the treadmill, before outdoor running"
+          ]
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 17,
+      "title": [
+        "Φάση 5 · εβδ. 16+: ειδική προπόνηση αθλήματος",
+        "Phase 5 · wk 16+: sport-specific training"
+      ],
+      "criteria": [
+        "Φάση 5 (από την 16η εβδ.): προπόνηση ειδική για το άθλημα με σταδιακή επιστροφή σε ασκήσεις ευκινησίας. Επιστροφή στο άθλημα στους 3-4 μήνες, με την έγκριση του χειρουργού.",
+        "Phase 5 (from wk 16): sport-specific training with a gradual return to agility drills. Return to sport at 3-4 months, with the surgeon's clearance."
+      ],
+      "items": [
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          60,
+          [
+            "σταδιακή επιστροφή στην ευκινησία",
+            "gradual return to agility"
+          ]
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          null
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "15-20′",
+          0,
+          null
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "12",
+          45,
+          null
+        ]
+      ]
+    }
+  ]
+}

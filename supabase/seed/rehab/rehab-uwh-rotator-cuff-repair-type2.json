@@ -1,0 +1,109 @@
+{
+  "key": "rehab-uwh-rotator-cuff-repair-type2",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Type I and Type II Rotator Cuff Repair and Isolated Subscapularis Repair",
+  "revised": "12/2017",
+  "url": "https://bynder.uwhealth.org/m/6a0614ab82d91431/original/Rehab-Guideline-Rotator-Cuff-Repair-and-Isolated-Subscapularis-Repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή στροφικού πετάλου τύπου ΙΙ (UW Health)",
+    "Rehab after type II rotator cuff repair (UW Health)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρόγραμμα 5 φάσεων για την πιο αργή κατηγορία συρραφής στροφικού πετάλου (τύπος ΙΙ). Σε σχέση με τον τύπο Ι, η πρώτη φάση κρατά 3 εβδομάδες, η ανύψωση φτάνει ως 70° στην αρχή και η αντίσταση στον υπερακάνθιο περιμένει 14 εβδομάδες. Ενεργητική κίνηση ξεκινά μετά τις 9 εβδομάδες.",
+    "5-phase program for the slower category of rotator cuff repair (type II). Compared with type I, the first phase lasts 3 weeks, elevation is limited to 70° at first and resistance to the supraspinatus waits 14 weeks. Active motion starts after 9 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία, παθητικό εύρος", "Phase 1 · wk 0-3: protect, passive range"],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 3 εβδ.): νάρθηκας ανάρτησης συνέχεια εκτός από τη φυσικοθεραπεία. Καμία ενεργητική κίνηση ώμου, καμία ανύψωση βάρους, όχι στήριξη στα χέρια. Παθητική ανύψωση ως 70°, σχεδόν χωρίς πόνο. Η απουσία πόνου δεν σημαίνει ότι η συρραφή δεν καταπονείται. Επόμενη φάση όταν: τουλάχιστον 3 εβδ., παθητική ανύψωση 50-60°, παθητική έξω στροφή 10-15° σε απαγωγή 20°.",
+        "Phase 1 (surgery to 3 wk): sling at all times except during physio. No active shoulder motion, no lifting, no weight on the hands. Passive elevation up to 70°, close to pain-free. No pain does not mean the repair is not under stress. Next phase when: at least 3 wk, passive elevation 50-60°, passive external rotation 10-15° at 20° abduction."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 0, null],
+        ["Wrist Mobility", 1, "1′", 0, ["και ενεργητικές κινήσεις αυχένα", "plus active neck movement"]],
+        ["Hand Grip Squeeze", 3, "15", 0, ["σφίξιμο μπαλίτσας", "ball squeeze"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["ως 70°, στο επίπεδο της ωμοπλάτης", "to 70°, in the plane of the shoulder blade"]],
+        ["Cane External Rotation", 2, "10", 0, ["ανάσκελα, με το χέρι σε απαγωγή περίπου 20°", "lying on the back, arm at about 20° abduction"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["με τον νάρθηκα", "with the sling on"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 3-8: πρόοδος παθητικού εύρους", "Phase 2 · wk 3-8: progress passive range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-8): νάρθηκας συνέχεια για 6 εβδ. (συνήθως 6-8), εκτός από φυσικοθεραπεία και υγιεινή. Καμία ενεργητική κίνηση ώμου. Μόνο ασκήσεις χαμηλής ενεργοποίησης του στροφικού (EMG <15%). Όχι διάδρομος, σκάλες, τρέξιμο ή άλματα. Επόμενη φάση όταν: τουλάχιστον 8 εβδ., παθητική ανύψωση 60-90°, παθητική έξω στροφή 20° σε απαγωγή 20°.",
+        "Phase 2 (wk 3-8): sling at all times for 6 wk (usually 6-8), except for physio and hygiene. No active shoulder motion. Only low rotator cuff activation exercises (EMG <15%). No treadmill, stair machine, running or jumping. Next phase when: at least 8 wk, passive elevation 60-90°, passive external rotation 20° at 20° abduction."
+      ],
+      "items": [
+        ["Pendulum Swing", 2, "30″", 0, ["μικροί κύκλοι περίπου 20 εκ.", "small circles of about 20 cm"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, null],
+        ["Cane External Rotation", 3, "10", 0, ["σε απαγωγή 20°", "at 20° abduction"]],
+        ["Side-lying Shoulder Flexion", 2, "10", 30, ["με στήριξη του χεριού", "with the arm supported"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["μαζί με ανύψωση στέρνου για τη στάση", "together with a sternal lift for posture"]],
+        ["Elbow Flexion/Extension AROM", 2, "15", 30, ["με ελαφριά αντίσταση", "with light resistance"]],
+        ["Wrist Curl", 2, "15", 30, ["ελαφριά ενδυνάμωση καρπού και δαχτύλων", "light wrist and finger strengthening"]],
+        ["Open Book", 2, ["8 ανά πλευρά", "8 per side"], 0, ["κινητικότητα θωρακικής μοίρας", "thoracic spine mobility"]],
+        ["Stationary Bike", 1, "15-20′", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-14: υποβοηθούμενο και ενεργητικό εύρος", "Phase 3 · wk 8-14: assisted and active range"],
+      "criteria": [
+        "Φάση 3 (συνήθως από εβδ. 8-9): νάρθηκας όσο χρειάζεται. Καμία ενεργητική απαγωγή ως τις 9-10 εβδ. και καμία αντίσταση σε απαγωγή ή υπερακάνθιο ως τις 14 εβδ. Ελαφριές δουλειές από τη μέση ως τον ώμο, χωρίς απότομες κινήσεις ή βάρη. Αν η ενεργητική ανύψωση υστερεί, ενημερώνεται ο χειρουργός. Επόμενη φάση όταν: παθητική ανύψωση 140-150°, παθητική έξω στροφή ≥30° (στις 20°) και ≥70° (στις 90° απαγωγής), ενεργητική ανύψωση ≥120° χωρίς υποκατάσταση, σωστή θέση ωμοπλάτης.",
+        "Phase 3 (usually from wk 8-9): sling as needed. No active abduction until 9-10 wk and no resistance to abduction or the supraspinatus until 14 wk. Light tasks from waist to shoulder height, no sudden moves or lifting. If active elevation lags, the surgeon is told. Next phase when: passive elevation 140-150°, passive external rotation ≥30° (at 20°) and ≥70° (at 90° abduction), active elevation ≥120° without compensation, good shoulder blade position."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, null],
+        ["Wall Climb", 2, "10", 30, ["ή κύλισμα μπάλας στον τοίχο", "or rolling a ball up the wall"]],
+        ["Cane External Rotation", 2, "10", 30, ["σε αυξανόμενη γωνία απαγωγής", "at increasing abduction angles"]],
+        ["Towel Internal Rotation Stretch", 2, "30″", 0, ["λειτουργική έσω στροφή πίσω από την πλάτη", "functional internal rotation behind the back"]],
+        ["Cross-body Shoulder Stretch", 2, "30″", 0, ["οριζόντια προσαγωγή", "horizontal adduction"]],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["μετά τις 9 εβδομάδες", "after 9 weeks"]],
+        ["Stationary Bike", 1, "20′", 0, null]
+      ]
+    },
+    {
+      "week": 15,
+      "title": ["Φάση 4 · εβδ. 14-20: ενδυνάμωση στροφικού", "Phase 4 · wk 14-20: rotator cuff strength"],
+      "criteria": [
+        "Φάση 4 (συνήθως από εβδ. 14-16): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 12 ώρες. Τρέξιμο μόνο με δύναμη έσω/έξω στροφής 5/5 σε απαγωγή 30° και φυσιολογικό εύρος. Επόμενη φάση όταν: πλήρες ενεργητικό εύρος, δύναμη 5/5 στην ουδέτερη θέση, ενδυνάμωση χωρίς πόνο, χωρίς σημεία πρόσκρουσης. Στη φάση 5 περνούν μόνο όσοι κάνουν άθλημα ή βαριά δουλειά.",
+        "Phase 4 (usually from wk 14-16): soreness after exercise should settle within 12 hours. Running only with 5/5 internal/external rotation strength at 30° abduction and normal range. Next phase when: full active range, 5/5 strength in neutral, pain-free strengthening, no impingement signs. Only people in sport or heavy work go on to phase 5."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90° και πάνω από το κεφάλι", "at 90° abduction and overhead"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Full Can Raise", 3, "12", 30, null],
+        ["Y-T-W Raise", 2, ["8 ανά θέση", "8 per position"], 45, null],
+        ["Push-up Plus", 3, "10", 45, ["κλειστή κινητική αλυσίδα", "closed chain"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, null],
+        ["Goblet Squat", 3, "10", 60, ["κορμός και κάτω άκρα", "core and lower body"]],
+        ["Dead Bug", 3, "10", 30, null],
+        ["Stair Climber", 1, "10-20′", 0, null]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 5 · εβδ. 20-24: επιστροφή σε άθλημα και βαριά δουλειά", "Phase 5 · wk 20-24: return to sport and heavy work"],
+      "criteria": [
+        "Φάση 5 (συνήθως εβδ. 20-24): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 12 ώρες. Στόχος δύναμη 5/5 σε απαγωγή 90° και στον υπερακάνθιο. Ξεκινά αρχικό πρόγραμμα ρίψεων, κολύμβησης ή ρακέτας με έμφαση στην τεχνική. Επιστροφή στο άθλημα με έγκριση χειρουργού και φυσικοθεραπευτή.",
+        "Phase 5 (usually wk 20-24): soreness after exercise should settle within 12 hours. Goal 5/5 strength at 90° abduction and in the supraspinatus. An initial throwing, swimming or racquet program starts with a focus on technique. Return to sport with the surgeon's and physiotherapist's clearance."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°, έκκεντρα, αντοχή και ταχύτητα", "at 90° abduction, eccentrics, endurance and speed"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["PNF Diagonal (band)", 3, "12", 30, null],
+        ["Y-T-W Raise", 3, ["8 ανά θέση", "8 per position"], 45, ["ωμοπλάτη σε θέσεις πάνω από το κεφάλι", "shoulder blade in overhead positions"]],
+        ["Shadow Throwing", 2, "10", 30, ["αρχικό πρόγραμμα ρίψεων, για αθλητές", "initial throwing program, for athletes"]],
+        ["Pallof Press", 3, ["10 ανά πλευρά", "10 per side"], 30, null],
+        ["Walking Lunge", 3, ["10 ανά πόδι", "10 per leg"], 60, null]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "key": "rehab-uwh-distal-biceps-repair",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Distal Bicep Tendon Repair",
+  "revised": "11/2018",
+  "url": "https://bynder.uwhealth.org/m/dcd05f051d3b12a5/original/Rehab-Guideline-Distal-Bicep-Tendon-Repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή περιφερικού τένοντα δικεφάλου (UW Health)", "Rehab after distal biceps tendon repair (UW Health)"],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο για τη συρραφή του τένοντα του δικεφάλου στον αγκώνα. Τις πρώτες 2 εβδομάδες ο αγκώνας μένει σε νάρθηκα στις 90° χωρίς ασκήσεις· μετά η έκταση ανοίγει κατά 10° την εβδομάδα με αρθρωτό νάρθηκα και η αντίσταση μπαίνει σταδιακά (ελαφριά από την 8η εβδομάδα, έκκεντρα μετά τις 12). Επιστροφή χωρίς περιορισμούς με έγκριση χειρουργού και διαφορά δύναμης κάτω από 15%.",
+    "Protocol for repair of the biceps tendon at the elbow. For the first 2 weeks the elbow stays in a splint at 90° with no exercises; then extension opens by 10° a week in a hinged brace and resistance is added gradually (light from week 8, eccentrics after 12). Unrestricted return with the surgeon's clearance and a strength difference under 15%."
+  ],
+  "phases": [
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 2-4: προστασία και αρχή κίνησης", "Phase 2 · wk 2-4: protection and first motion"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας στις 90° με τον πήχη σε ουδέτερη θέση για 10-14 ημέρες, χωρίς ασκήσεις και χωρίς καρδιο. Φάση 2 (εβδ. 2-4): αρθρωτός νάρθηκας με όριο έκτασης που ορίζει ο χειρουργός και ανοίγει 10° την εβδομάδα ως την πλήρη έκταση (σε οξεία ρήξη υγιούς τένοντα χωρίς τάση: μόνο μαλακός φάκελος). Όχι έκταση ώμου πίσω από το σώμα, όριο ανύψωσης 2,5 κιλά (5 lb). Όχι διάδρομος ή ανώμαλο έδαφος. Επόμενη φάση: στις 4 εβδ.",
+        "Phase 1 (wk 0-2): splint at 90° with the forearm neutral for 10-14 days, no exercises and no cardio. Phase 2 (wk 2-4): hinged brace with an extension block set by the surgeon, opened 10° a week until full extension (acute tear of a healthy tendon repaired without tension: soft sling only). No shoulder extension behind the body, lifting limit 5 lb. No treadmill or uneven ground. Next phase: at 4 wk."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["κάμψη παθητικά, έκταση ενεργητικά, μόνο εντός του ορίου του νάρθηκα", "flexion passive, extension active, only within the brace block"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["υπτιασμός παθητικά, πρηνισμός ενεργητικά, χωρίς βάρος", "supination passive, pronation active, no weight"]],
+        ["Elbow Isometrics (flexion/extension)", 3, "10 × 5″", 30, ["υπομέγιστα και χωρίς πόνο· δικέφαλος με τον πήχη ουδέτερο", "submaximal and pain-free; biceps with the forearm neutral"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["ενεργητική κίνηση ώμου, όχι έκταση πίσω, έως 2,5 κιλά", "active shoulder motion, no extension backwards, up to 5 lb"]],
+        ["Hand Grip Squeeze", 3, "10 × 5″", 30, null],
+        ["Stationary Bike", 1, "10-15′", 0, null],
+        ["Brisk Walking", 1, "15-20′", 0, ["σε επίπεδο έδαφος έξω, όχι διάδρομος", "outdoors on level ground, no treadmill"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3 · εβδ. 5-12: πλήρης κίνηση", "Phase 3 · wk 5-12: full motion"],
+      "criteria": [
+        "Φάση 3 (εβδ. 5-12): ο αρθρωτός νάρθηκας συνεχίζει να ανοίγει όπως στη φάση 2. Όχι έκταση ώμου και όχι έκκεντρη φόρτιση του δικεφάλου. Από την 8η εβδ. ελαφριές ασκήσεις με αντίσταση αν οι ισομετρικές είναι ανώδυνες, και κινήσεις σε πολλά επίπεδα αν ο έλεγχος είναι καλός· αν το εύρος δεν είναι πλήρες ως τις 8 εβδ., πιο εντατική δουλειά κινητικότητας. Επόμενη φάση (12 εβδ.) όταν: πλήρες ενεργητικό εύρος αγκώνα και καλός έλεγχος σε κινήσεις πολλών επιπέδων.",
+        "Phase 3 (wk 5-12): the hinged brace keeps opening as in phase 2. No shoulder extension and no eccentric biceps loading. From week 8, light resistance if isometrics are pain-free, and multi-plane motion if control is good; if range is not full by 8 wk, more intensive mobility work. Next phase (12 wk) when: full active elbow range and good control in multi-plane movements."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "15", 30, ["ενεργητικά, σε ένα επίπεδο κίνησης", "active, single plane"]],
+        ["Forearm Pronation/Supination", 3, "15", 30, ["ενεργητικά· ελαφριά αντίσταση από την 8η εβδ.", "active; light resistance from wk 8"]],
+        ["Elbow Isometrics (flexion/extension)", 3, "10 × 5″", 30, ["προοδευτικά πιο έντονες, χωρίς πόνο", "gradually stronger, pain-free"]],
+        ["Band Curl", 3, "15", 30, ["από την 8η εβδ., ελαφριά αντίσταση, αργό και ελεγχόμενο κατέβασμα χωρίς έκκεντρη έμφαση", "from wk 8, light resistance, controlled lowering without eccentric emphasis"]],
+        ["Triceps Pushdown", 3, "15", 30, ["από την 8η εβδ., ελαφρύ λάστιχο ή τροχαλία", "from wk 8, light band or cable"]],
+        ["Wrist Curl", 3, "15", 30, ["από την 8η εβδ., ελαφρύ βάρος", "from wk 8, light weight"]],
+        ["Reverse Wrist Curl", 3, "15", 30, ["από την 8η εβδ., ελαφρύ βάρος", "from wk 8, light weight"]],
+        ["Stationary Bike", 1, "20′", 0, ["μέτρια αντίσταση", "moderate resistance"]],
+        ["Elliptical", 1, "15-20′", 0, ["μέτρια ένταση", "moderate intensity"]],
+        ["Deep Water Running", 1, "15-20′", 0, ["ή κολύμπι", "or swimming"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12+: δύναμη και επιστροφή σε άθλημα/εργασία", "Phase 4 · wk 12+: strength and return to sport/work"],
+      "criteria": [
+        "Φάση 4 (από 12 εβδ.): καθόλου πρήξιμο ή πόνος που διαρκεί πάνω από 12 ώρες. Οι έκκεντρες ασκήσεις ξεκινούν στο μέσο του εύρους και πάνε προς το τέλος μόνο όταν επιβεβαιωθεί η δύναμη και η ανοχή. Επιστροφή χωρίς περιορισμούς όταν: έγκριση από χειρουργό και φυσικοθεραπευτή, διαφορά δύναμης από το υγιές χέρι κάτω από 15% και επιτυχία στα τεστ δύναμης για το άθλημα ή την εργασία.",
+        "Phase 4 (from 12 wk): no swelling or pain lasting over 12 hours. Eccentric work starts in mid-range and moves toward end range only once strength and tolerance are confirmed. Unrestricted return when: clearance from surgeon and physiotherapist, strength within 15% of the other arm, and passing the strength tests for the sport or job."
+      ],
+      "items": [
+        ["Forearm Pronation/Supination", 3, "12", 45, ["με αλτήρα/σφυρί, έμφαση στη δύναμη υπτιασμού", "with a dumbbell/hammer, focus on supination strength"]],
+        ["Dumbbell Curl", 3, "10", 60, ["έκκεντρο κατέβασμα, πρώτα στο μέσο του εύρους", "eccentric lowering, mid-range first"]],
+        ["Hammer Curl", 3, "10", 60, null],
+        ["Overhead Triceps Extension", 3, "12", 45, null],
+        ["PNF Diagonal (band)", 3, "10", 45, ["κινήσεις σε πολλά επίπεδα για όλο το άνω άκρο", "multi-plane movement for the whole upper limb"]],
+        ["Seated Cable Row", 3, "12", 60, null],
+        ["Push-up", 3, "10", 60, null],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Forearm Flexor/Extensor Stretch", 2, "30″", 0, ["όπου υπάρχει περιορισμός", "where tight"]]
+      ]
+    }
+  ]
+}

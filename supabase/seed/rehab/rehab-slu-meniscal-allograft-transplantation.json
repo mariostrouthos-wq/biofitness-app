@@ -1,0 +1,529 @@
+{
+  "key": "rehab-slu-meniscal-allograft-transplantation",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Meniscal Allograft Transplantation Physical Therapy Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/meniscal-allograft-transplantation.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από μεταμόσχευση μηνίσκου (αλλομόσχευμα) (SLU)",
+    "Rehab after meniscal allograft transplantation (SLU)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 52,
+  "summary": [
+    "Μακρύ, συντηρητικό πρωτόκολλο 6 φάσεων (ως 12 μήνες) μετά από μεταμόσχευση έσω ή έξω μηνίσκου από δότη. Κάμψη ως 90° τον πρώτο μήνα, νάρθηκας κλειδωμένος σε έκταση στο βάδισμα και πλήρης φόρτιση μόλις στις 6-8 εβδ.· όλες οι ασκήσεις φόρτισης μένουν στις 0-90° ως τον 5ο μήνα. Τρέξιμο από τον 5ο μήνα και αλλαγές κατεύθυνσης μετά τον 8ο, ενώ τα αθλήματα υψηλής κρούσης αποθαρρύνονται.",
+    "Long, conservative 6-phase protocol (up to 12 months) after medial or lateral meniscus transplant from a donor. Flexion limited to 90° for the first month, brace locked straight for walking and full weight bearing only at 6-8 wk; loaded work stays in 0-90° until month 5. Running from month 5 and cutting after month 8, while high-impact sports are discouraged."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · μήνας 0-1: προστασία και πλήρης έκταση",
+        "Phase 1 · month 0-1: protection and full extension"
+      ],
+      "criteria": [
+        "Φάση 1 (0-4 εβδ.): κάμψη γονάτου ως 90°. Μερική φόρτιση με πατερίτσες και νάρθηκα κλειδωμένο σε έκταση· την 1η εβδ. ο νάρθηκας μένει κλειδωμένος συνέχεια εκτός από ασκήσεις και μπάνιο, μετά μπορεί να ξεκλειδώνει αλλά κλειδώνει πάντα στο βάδισμα με πατερίτσες. Στόχος πλήρης, συμμετρική υπερέκταση με το υγιές γόνατο ως τις 4 εβδ.· αν λείπει, κλείδωμα σε έκταση και τη νύχτα. Πάγος 3-5 φορές τη μέρα, 30′ μετά τις ασκήσεις. Επόμενη φάση: στον 1ο μήνα.",
+        "Phase 1 (0-4 wk): knee flexion up to 90°. Partial weight bearing on crutches with the brace locked straight; in week 1 the brace stays locked except for exercise and showering, after that it may be unlocked but is always locked for crutch walking. Aim for full, symmetric hyperextension versus the healthy knee by 4 wk; if missing, lock it straight at night too. Ice 3-5 times a day, 30′ after exercise. Next phase: at month 1."
+      ],
+      "items": [
+        [
+          "Prone Hang",
+          3,
+          "3-5′",
+          30,
+          [
+            "και ήπιες διατάσεις για πλήρη έκταση",
+            "plus gentle stretching for full extension"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "με ή χωρίς ηλεκτροδιέγερση",
+            "with or without electrical stimulation"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          2,
+          "1′",
+          15,
+          [
+            "ιδίως προς τα πάνω",
+            "especially upward"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "χωρίς βάρος",
+            "no weight"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "μερικό τόξο 0-90°, χωρίς βάρος",
+            "partial arc 0-90°, no weight"
+          ]
+        ],
+        [
+          "Prone Knee Flexion",
+          3,
+          "10",
+          30,
+          [
+            "ως 90°",
+            "up to 90°"
+          ]
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "ως 90°",
+            "up to 90°"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Φάση 2 · μήνας 1-2: πλήρης φόρτιση και κάμψη",
+        "Phase 2 · month 1-2: full weight bearing and flexion"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 5-8): ο νάρθηκας μπορεί να μένει ξεκλείδωτος και δεν χρειάζεται τη νύχτα (εκτός αν λείπει έκταση)· διακοπή στις 8 εβδ. Από μερική σε πλήρη φόρτιση ως τις 6-8 εβδ., χωρίς πατερίτσες ως τις 8. Σταδιακή πρόοδος της κάμψης ως το πλήρες. Εκπαίδευση βάδισης χωρίς χωλότητα. Πρόγραμμα στο σπίτι 5 φορές την εβδομάδα. Επόμενη φάση: στον 2ο μήνα.",
+        "Phase 2 (wk 5-8): the brace may stay unlocked and is not needed at night (unless extension is lacking); stop it at 8 wk. Partial to full weight bearing by 6-8 wk, off crutches by 8. Flexion progresses gradually to full. Gait training to walk without a limp. Home program 5 times a week. Next phase: at month 2."
+      ],
+      "items": [
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "προς πλήρη κάμψη",
+            "toward full flexion"
+          ]
+        ],
+        [
+          "Prone Knee Flexion",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Patellar Mobilization",
+          2,
+          "1′",
+          15,
+          null
+        ],
+        [
+          "Weight Shift",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Gait Drills",
+          2,
+          "3′",
+          30,
+          [
+            "χωρίς χωλότητα",
+            "without a limp"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "title": [
+        "Φάση 3 · μήνας 2-3: ήπια κλειστή αλυσίδα",
+        "Phase 3 · month 2-3: gentle closed-chain work"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 9-12): μίνι καθίσματα, ολισθήσεις στον τοίχο, έκταση γονάτου 0-90° και ελαφριά κάμψη οπίσθιων. Στατικό ποδήλατο χωρίς αντίσταση εντός του επιτρεπτού εύρους, αργό περπάτημα στον διάδρομο. Κολύμβηση επιτρέπεται, αλλά όχι πεταλούδα βατραχοπόδαρου/πρόσθιο. Στόχος πλήρες εύρος ως τον 3ο μήνα. Επόμενη φάση: στον 3ο μήνα.",
+        "Phase 3 (wk 9-12): mini squats, wall-slide mini squats, knee extension 0-90° and light hamstring curls. Stationary bike with no resistance within the allowed range, slow treadmill walking. Swimming is allowed, but no frog kick or breaststroke. Aim for full range by month 3. Next phase: at month 3."
+      ],
+      "items": [
+        [
+          "Mini Squat",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Ball Wall Squat",
+          3,
+          "12",
+          45,
+          [
+            "μίνι κάθισμα με ολίσθηση στον τοίχο",
+            "wall-slide mini squat"
+          ]
+        ],
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          [
+            "0-90°, ελαφρύ",
+            "0-90°, light"
+          ]
+        ],
+        [
+          "Standing Hamstring Curl",
+          3,
+          "12",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Standing Calf Raise",
+          3,
+          "15",
+          30,
+          [
+            "με βάρη",
+            "with weights"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          [
+            "από 5 εκ. (2″) ως ένα πλήρες σκαλί",
+            "from 5 cm (2 in) up to a full step"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "χωρίς αντίσταση",
+            "no resistance"
+          ]
+        ],
+        [
+          "Treadmill Walk",
+          1,
+          "10-15′",
+          0,
+          [
+            "αργά",
+            "slow"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "20′",
+          0,
+          [
+            "όχι πρόσθιο/βατραχοπόδαρο",
+            "no breaststroke/frog kick"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 4 · μήνας 3-5: κλειστή αλυσίδα και αντοχή",
+        "Phase 4 · month 3-5: closed chain and endurance"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 13-20): ενδυνάμωση κλειστής αλυσίδας στις 0-90° (πρέσα, step-up, μίνι καθίσματα, έκταση γονάτου, κάμψη με ελαφρύ βάρος και πολλές επαναλήψεις). Αερόβια κλειστής αλυσίδας 3-4 φορές την εβδομάδα. Από αργό σε γρήγορο περπάτημα. Φυσικοθεραπεία 1-2 φορές την εβδομάδα. Στόχος κανονικό βάδισμα ως το τέλος της φάσης.",
+        "Phase 4 (wk 13-20): closed-chain strengthening in 0-90° (leg press, step-ups, mini squats, knee extension, light high-rep curls). Closed-chain endurance work 3-4 times a week. Walking progresses from slow to fast. Therapy 1-2 times a week. Aim for normal gait by the end of the phase."
+      ],
+      "items": [
+        [
+          "Leg Press",
+          3,
+          "15",
+          60,
+          [
+            "0-90°",
+            "0-90°"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "15",
+          45,
+          [
+            "0-90°",
+            "0-90°"
+          ]
+        ],
+        [
+          "Leg Extension",
+          3,
+          "15",
+          45,
+          [
+            "0-90°, ελαφρύ",
+            "0-90°, light"
+          ]
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "15",
+          45,
+          [
+            "ελαφρύ, πολλές επαναλήψεις",
+            "light, high reps"
+          ]
+        ],
+        [
+          "Stair Climber",
+          1,
+          "15′",
+          0,
+          null
+        ],
+        [
+          "Elliptical",
+          1,
+          "20′",
+          0,
+          null
+        ],
+        [
+          "Treadmill Walk",
+          1,
+          "20′",
+          0,
+          [
+            "γρήγορο περπάτημα",
+            "brisk pace"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 21,
+      "title": [
+        "Φάση 5 · μήνας 5-8: τζόκινγκ και ενδυνάμωση σε όλο το εύρος",
+        "Phase 5 · month 5-8: jogging and full-range strengthening"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 21-32): αργό τζόκινγκ που γίνεται αργό τρέξιμο σε επίπεδο έδαφος ή διάδρομο, χωρίς αλλαγές κατεύθυνσης, άλματα ή περιστροφές. Ενδυνάμωση με βάρη σε όλο το εύρος, με αργές και ομαλές κινήσεις, όχι εκρηκτικές. Μπορεί να ξεκινήσει σχοινάκι. Πρόγραμμα στο σπίτι 4-5 φορές την εβδομάδα.",
+        "Phase 5 (wk 21-32): slow jogging progressing to slow running on level ground or a treadmill, with no cutting, jumping or pivoting. Full-range weighted strengthening, slow and smooth, not explosive. Jump rope may start. Home program 4-5 times a week."
+      ],
+      "items": [
+        [
+          "Walk/Jog Intervals",
+          1,
+          "20′",
+          0,
+          [
+            "σε επίπεδο έδαφος, χωρίς αλλαγές κατεύθυνσης",
+            "on level ground, no cutting"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          [
+            "πλήρες εύρος, αργά",
+            "full range, slow"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          [
+            "αργά, ελεγχόμενα",
+            "slow, controlled"
+          ]
+        ],
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Jump Rope",
+          3,
+          "1′",
+          60,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 33,
+      "title": [
+        "Φάση 6 · μήνας 8-12: επιστροφή σε άθλημα/εργασία",
+        "Phase 6 · month 8-12: return to sport/work"
+      ],
+      "criteria": [
+        "Φάση 6 (εβδ. 33-52): προχωρημένη ενδυνάμωση (πρέσα, καθίσματα, κάμψεις, προβολές), πλειομετρικά ανάλογα με τους στόχους, γρήγορο τρέξιμο, τρέξιμο προς τα πίσω, αλλαγές κατεύθυνσης και καριόκα. Σταδιακή επιστροφή σε ελεγχόμενες συνθήκες· τα αθλήματα υψηλής κρούσης αποθαρρύνονται και η πλήρης επιστροφή χρειάζεται έγκριση του χειρουργού. Κριτήρια: δύναμη τετρακεφάλου και οπίσθιων ≥90% του υγιούς, χωρίς υγρό ή ατροφία, καλή κλινική εξέταση, λειτουργικά τεστ στους 6 και 9 μήνες.",
+        "Phase 6 (wk 33-52): advanced strengthening (leg press, squats, curls, lunges), plyometrics as fits the goals, fast running, backward running, cutting and carioca. Gradual return under controlled conditions; high-impact sports are discouraged and full return needs the surgeon's approval. Criteria: quad and hamstring strength ≥90% of the healthy side, no effusion or atrophy, good clinical exam, functional tests at 6 and 9 months."
+      ],
+      "items": [
+        [
+          "Back Squat",
+          3,
+          "8",
+          90,
+          null
+        ],
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Walking Lunge",
+          3,
+          [
+            "10 ανά πόδι",
+            "10 per leg"
+          ],
+          60,
+          null
+        ],
+        [
+          "Jump Squat",
+          3,
+          "8",
+          60,
+          [
+            "ανάλογα με τους στόχους",
+            "as fits the goals"
+          ]
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "15-20′",
+          0,
+          [
+            "και τρέξιμο προς τα πίσω",
+            "plus backward running"
+          ]
+        ],
+        [
+          "Carioca",
+          3,
+          "20 m",
+          30,
+          null
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "αλλαγές κατεύθυνσης",
+            "cutting"
+          ]
+        ]
+      ]
+    }
+  ]
+}

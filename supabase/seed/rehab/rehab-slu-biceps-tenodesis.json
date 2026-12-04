@@ -1,0 +1,362 @@
+{
+  "key": "rehab-slu-biceps-tenodesis",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Biceps Tenotomy / Tenodesis, Subacromial Decompression, Partial Thickness Rotator Cuff Tear Debridement, Distal Clavicle Excision Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/biceps-tenotomy-and-tenodesis.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από τενοτομή ή τενόδεση μακράς κεφαλής δικεφάλου (SLU)",
+    "Rehab after long head biceps tenotomy or tenodesis (SLU)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από τενοτομή ή τενόδεση της μακράς κεφαλής του δικεφάλου, που μπορεί να συνδυάζεται με υπακρωμιακή αποσυμπίεση, καθαρισμό μερικής ρήξης στροφικού ή εκτομή άκρου κλείδας. Τρεις εβδομάδες με νάρθηκα, μόνο παθητική κίνηση τον πρώτο μήνα και καμία ενδυνάμωση δικεφάλου πριν τους 2 μήνες. Πλήρες εύρος ως τους 3 μήνες και επιστροφή σε άθλημα στους 5-8 μήνες.",
+    "5-phase protocol after tenotomy or tenodesis of the long head of the biceps, which may be combined with subacromial decompression, partial rotator cuff debridement or distal clavicle excision. Three weeks in a sling, passive motion only in the first month and no biceps strengthening before 2 months. Full range by 3 months and return to sport at 5-8 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · 0-1 μήνας: νάρθηκας, μόνο παθητική κίνηση",
+        "Phase 1 · 0-1 month: sling, passive motion only"
+      ],
+      "criteria": [
+        "Φάση 1 (0-1 μήνας): νάρθηκας συνέχεια για 3 εβδ., και στον ύπνο, εκτός από τις ασκήσεις. Αγκώνας μόνο παθητικά, ώμος καθόλου ενεργητικά. Αυχένας, καρπός, χέρι 3-5 φορές τη μέρα. Εκκρεμείς 3 φορές τη μέρα από την αρχή, ήπια παθητική ανύψωση ως πλήρη και έσω στροφή στο πλάι. Πάγος 20′ 3-5 φορές τη μέρα. Επόμενη φάση: στον 1ο μήνα.",
+        "Phase 1 (0-1 month): sling at all times for 3 wk, including sleep, except for exercises. Elbow passive only, shoulder no active motion. Neck, wrist, hand 3-5 times a day. Pendulums 3 times a day from the start, gentle passive elevation to full and internal rotation at the side. Ice 20′ 3-5 times a day. Next phase: at 1 month."
+      ],
+      "items": [
+        [
+          "Pendulum Swing",
+          3,
+          "1′",
+          0,
+          [
+            "3 φορές τη μέρα, παθητικά",
+            "3 times a day, passive"
+          ]
+        ],
+        [
+          "Table Slide (shoulder flexion)",
+          3,
+          "10",
+          30,
+          [
+            "ήπια παθητική ανύψωση ως πλήρη",
+            "gentle passive elevation to full"
+          ]
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "ΜΟΝΟ παθητικά (με το άλλο χέρι)",
+            "passive ONLY (with the other hand)"
+          ]
+        ],
+        [
+          "Wrist Mobility",
+          3,
+          "10",
+          15,
+          [
+            "καρπός σε 6 κατευθύνσεις",
+            "wrist in 6 directions"
+          ]
+        ],
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Chin Tuck",
+          3,
+          "10",
+          15,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Φάση 2 · 1-2 μήνες: ενεργητικό εύρος και ισομετρικές",
+        "Phase 2 · 1-2 months: active range and isometrics"
+      ],
+      "criteria": [
+        "Φάση 2 (1-2 μήνες): παθητικό, υποβοηθούμενο και ενεργητικό εύρος (και αγκώνα) με σταδιακή επιστροφή στο πλήρες. Καμία ενδυνάμωση δικεφάλου. Ενεργητικές κινήσεις ωμοπλάτης, ισομετρικές ώμου σε όλες τις κατευθύνσεις, ελαφριά ενδυνάμωση ωμοπλάτης με λάστιχα. Επόμενη φάση: στους 2 μήνες.",
+        "Phase 2 (1-2 months): passive, assisted and active range (elbow too) with a gradual return to full. No biceps strengthening. Active shoulder blade movements, shoulder isometrics in all directions, light shoulder blade strengthening with bands. Next phase: at 2 months."
+      ],
+      "items": [
+        [
+          "Cane Shoulder Flexion",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Cane External Rotation",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "ενεργητικά, χωρίς αντίσταση",
+            "active, no resistance"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (flexion/extension/abduction)",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "και πρόταξη, κατάσπαση, ανύψωση",
+            "plus protraction, depression, elevation"
+          ]
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ λάστιχο",
+            "light band"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "title": [
+        "Φάση 3 · 2-3 μήνες: στροφικό, ωμοπλάτη, ήπιος δικέφαλος",
+        "Phase 3 · 2-3 months: rotator cuff, shoulder blade, gentle biceps"
+      ],
+      "criteria": [
+        "Φάση 3 (2-3 μήνες): μεγάλη έμφαση στην ωμοπλάτη. Στροφικό με λάστιχα και αλτήρες μόλις το ενεργητικό εύρος γίνει πλήρες. Ήπια ενδυνάμωση δικεφάλου με πολύ ελαφρύ βάρος και πολλές επαναλήψεις. Επόμενη φάση όταν: πλήρες εύρος (στόχος στους 3 μήνες).",
+        "Phase 3 (2-3 months): strong focus on the shoulder blade. Rotator cuff with bands and dumbbells once active range is full. Gentle biceps strengthening with very light weight and high reps. Next phase when: full range (goal at 3 months)."
+      ],
+      "items": [
+        [
+          "Supine Serratus Punch",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Dumbbell Shrug",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "μόλις το ενεργητικό εύρος γίνει πλήρες",
+            "once active range is full"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Band Curl",
+          3,
+          "20",
+          30,
+          [
+            "πολύ ελαφρύ, πολλές επαναλήψεις",
+            "very light, high reps"
+          ]
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 4 · 3-5 μήνες: επαναφορά της δύναμης",
+        "Phase 4 · 3-5 months: restore strength"
+      ],
+      "criteria": [
+        "Φάση 4 (3-5 μήνες): προϋπόθεση το πλήρες εύρος. Πρόγραμμα στο σπίτι 4-5 φορές/εβδ., ενδυνάμωση ώμου και ωμοπλάτης με πολλές επαναλήψεις και μικρό βάρος· ο δικέφαλος προχωρά με ελαφριά βάρη. Επόμενη φάση: στους 5 μήνες.",
+        "Phase 4 (3-5 months): full range is required. Home program 4-5 times a week, shoulder and shoulder blade strengthening with high reps and low weight; biceps progresses with light weights. Next phase: at 5 months."
+      ],
+      "items": [
+        [
+          "Full Can Raise",
+          3,
+          "15",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Lateral Raise",
+          3,
+          "15",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "20",
+          30,
+          null
+        ],
+        [
+          "Y-T-W Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Face Pull",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος, πολλές επαναλήψεις",
+            "light weight, high reps"
+          ]
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          45,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 21,
+      "title": [
+        "Φάση 5 · 5-8 μήνες: προχωρημένη ενδυνάμωση και επιστροφή",
+        "Phase 5 · 5-8 months: advanced strength and return"
+      ],
+      "criteria": [
+        "Φάση 5 (5-8 μήνες): προχωρημένη ενδυνάμωση με βάρη και λάστιχα· τα βαριά βάρη με λίγες επαναλήψεις αποφεύγονται μόνιμα. Λειτουργική προπόνηση (κολύμβηση, τένις, ρίψεις) και σταδιακή επιστροφή. Πλήρης επιστροφή με έγκριση γιατρού όταν: πλήρες λειτουργικό εύρος, χωρίς πόνο, ικανοποιητική δύναμη σε ισοκινητικό τεστ, καλή κλινική εξέταση.",
+        "Phase 5 (5-8 months): advanced strengthening with weights and bands; heavy low-rep lifting is avoided for good. Functional training (swimming, tennis, throwing) and gradual return. Full return with the doctor's approval when: full functional range, no pain, satisfactory isokinetic strength, good clinical exam."
+      ],
+      "items": [
+        [
+          "Seated Dumbbell Shoulder Press",
+          3,
+          "12",
+          60,
+          [
+            "μέτριο βάρος",
+            "moderate weight"
+          ]
+        ],
+        [
+          "One-arm Dumbbell Row",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Hammer Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          null
+        ],
+        [
+          "Interval Throwing Program",
+          1,
+          "—",
+          0,
+          [
+            "για αθλητές ρίψεων",
+            "for throwers"
+          ]
+        ]
+      ]
+    }
+  ]
+}

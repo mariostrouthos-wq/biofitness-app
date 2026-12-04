@@ -1,0 +1,129 @@
+{
+  "key": "rehab-mgb-pediatric-mpfl-reconstruction",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Pediatric Rehabilitation Protocol for MPFL Reconstruction",
+  "revised": "3/2024",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/pediatric-mpfl-protocol.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αποκατάσταση MPFL σε παιδιά και εφήβους", "Rehab after MPFL reconstruction in children and teens"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Παιδιατρική εκδοχή του πρωτοκόλλου μετά από αποκατάσταση του έσω επιγονατιδομηριαίου συνδέσμου (MPFL), σε 6 φάσεις. Είναι πιο συντηρητική στην αρχή: φόρτιση 25% και κάμψη μόνο ως 30° την 1η και 60° τη 2η εβδομάδα. Πλήρης επιστροφή στο άθλημα γύρω στους 6-7 μήνες.",
+    "Pediatric version of the MPFL reconstruction protocol, in 6 phases. It is more cautious early on: 25% weight bearing and flexion only to 30° in week 1 and 60° in week 2. Full return to sport is around 6-7 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: προστασία, κάμψη ως 60°", "Phase 1 · wk 0-2: protect, flexion up to 60°"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας κλειδωμένος σε πλήρη έκταση, φόρτιση 25% με πατερίτσες, κάμψη ως 30° την 1η και ως 60° τη 2η εβδομάδα, το γόνατο τεντωμένο και ψηλά, όχι πετσέτα κάτω από το γόνατο. Επόμενη φάση όταν: έκταση 0°, κάμψη 60°, ο τετρακέφαλος τραβά την επιγονατίδα προς τα πάνω, ανύψωση τεντωμένου ποδιού χωρίς υστέρηση.",
+        "Phase 1 (wk 0-2): brace locked in full extension, 25% weight bearing with crutches, flexion to 30° in week 1 and 60° in week 2, knee straight and raised, no towel under the knee. Next phase when: 0° extension, 60° flexion, quad contraction pulls the kneecap up, straight leg raise without lag."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Heel Slide", 3, "10", 30, ["με πετσέτα, μόνο ως το επιτρεπτό όριο", "with a towel, only to the allowed limit"]],
+        ["Heel Prop", 3, "5′", 0, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Hamstring Stretch", 3, "30″", 0, ["καθιστός", "seated"]],
+        ["Calf Stretch", 3, "30″", 0, ["καθιστός", "seated"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["μόνο αν το γόνατο μένει τελείως τεντωμένο", "only if the knee stays fully straight"]],
+        ["Side-lying Hip Abduction", 3, "10", 30, null],
+        ["Standing Hamstring Curl", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 3-6: κάμψη, βάδισμα, προσαγωγοί", "Phase 2 · wk 3-6: flexion, gait, adductors"],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-6): φόρτιση όσο αντέχεται, ο νάρθηκας ξεκλειδώνει όταν η ανύψωση τεντωμένου ποδιού γίνεται χωρίς υστέρηση και σταματά μετά τις 6 εβδομάδες (ή όπως πει ο χειρουργός) με φυσιολογικό βάδισμα. Κάμψη ως 90° στην 4η και ως 110° στην 6η εβδομάδα. Επόμενη φάση όταν: χωρίς πρήξιμο, κάμψη πάνω από 90°, έκταση ίδια με το υγιές.",
+        "Phase 2 (wk 3-6): weight bearing as tolerated, the brace is unlocked once the straight leg raise has no lag and stops after 6 weeks (or per the surgeon) with a normal gait. Flexion to 90° by week 4 and 110° by week 6. Next phase when: no swelling, flexion over 90°, extension equal to the other side."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, null],
+        ["Patellar Mobilization", 1, "2′", 0, ["μόνο αν υπάρχει δυσκαμψία", "only if stiff"]],
+        ["Ball Squeeze", 3, "10 × 5″", 30, ["ανάσκελα με λυγισμένα γόνατα", "lying with knees bent"]],
+        ["Side-lying Adduction", 3, "10", 30, null],
+        ["Glute Bridge", 3, "10", 30, ["με μπάλα ανάμεσα στα γόνατα", "with a ball between the knees"]],
+        ["Ball Wall Squat", 3, "10", 45, null],
+        ["Mini Squat", 3, "12", 45, "0-60°"],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Single-leg Stand", 3, "30″", 15, ["από σταθερή σε ασταθή επιφάνεια", "from stable to unstable surface"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 7-12: ενδυνάμωση και έλεγχος λεκάνης", "Phase 3 · wk 7-12: strength and hip control"],
+      "criteria": [
+        "Φάση 3 (εβδ. 7-12): πλήρης φόρτιση χωρίς βοήθημα, αποφεύγουμε ό,τι πονά στο σημείο της επέμβασης και πόνο ή πρήξιμο μετά την άσκηση. Καρδιο (ελλειπτικό, σκάλες, κολύμπι με πεδιλιές, τρέξιμο στο νερό) γύρω στις 8 εβδομάδες. Επόμενη φάση όταν: χωρίς πρήξιμο ή πόνο μετά την άσκηση, φυσιολογικό βάδισμα, εύρος ίδιο με το υγιές, δύναμη τετρακέφαλου, οπίσθιων και γλουτών τουλάχιστον 70% του υγιούς.",
+        "Phase 3 (wk 7-12): full weight bearing without an aid, avoid anything painful at the repair site and pain or swelling after exercise. Cardio (elliptical, stair climber, flutter-kick swimming, pool jogging) around 8 weeks. Next phase when: no swelling or pain after exercise, normal gait, range equal to the other side, quad, hamstring and glute strength at least 70% of the other side."
+      ],
+      "items": [
+        ["Elliptical", 1, "15′", 0, ["από τις 8 εβδομάδες περίπου", "from about week 8"]],
+        ["Quad Stretch", 2, "30″", 0, ["μπρούμυτα και όρθιος", "prone and standing"]],
+        ["Leg Press", 3, "12", 60, null],
+        ["Leg Extension", 3, "12", 45, null],
+        ["Lying Leg Curl", 3, "12", 45, null],
+        ["Glute Bridge", 3, "12", 30, ["και με τα πόδια πάνω σε μπάλα", "also with feet on a ball"]],
+        ["Banded Lateral Walk", 3, "15", 30, null],
+        ["Box Squat", 3, "10", 45, ["κάθισμα σε καρέκλα", "squat to a chair"]],
+        ["Lateral Lunge", 3, "8", 45, null],
+        ["Romanian Deadlift", 3, "10", 60, ["και στο ένα πόδι", "also single-leg"]],
+        ["Step-up", 3, "10", 45, ["και με ανύψωση γονάτου στο τέλος", "also with a knee drive at the top"]],
+        ["Step-down", 3, "10", 45, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 13-16: πρώτα πλειομετρικά", "Phase 4 · wk 13-16: first plyometrics"],
+      "criteria": [
+        "Φάση 4 (εβδ. 13-16): αυξάνουμε φορτίο και επαναλήψεις, πλειομετρικά μόνο με τα δύο πόδια, χωρίς πόνο ή πρήξιμο μετά την άσκηση. Επόμενη φάση όταν: έγκριση γιατρού, δύναμη τετρακέφαλου, οπίσθιων και γλουτών τουλάχιστον 80% του υγιούς, λόγος οπίσθιων/τετρακέφαλου τουλάχιστον 66%, τεστ αναπηδήσεων τουλάχιστον 80% του υγιούς με καλή προσγείωση.",
+        "Phase 4 (wk 13-16): raise load and reps, two-leg plyometrics only, no pain or swelling after exercise. Next phase when: doctor's clearance, quad, hamstring and glute strength at least 80% of the other side, hamstring/quad ratio at least 66%, hop tests at least 80% of the other side with good landing."
+      ],
+      "items": [
+        ["Single-leg Leg Press", 3, "10", 60, null],
+        ["Split Squat", 3, "8", 60, null],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Slide Board Lunge", 3, "8", 45, ["προς τα πίσω και πλάγια", "backward and lateral"]],
+        ["Wall Sit", 3, "20-30″", 45, ["και στο ένα πόδι", "also single-leg"]],
+        ["Pogo Hops", 3, "20″", 45, ["με τα δύο πόδια", "two legs"]],
+        ["Box Jump", 3, "6", 60, ["χαμηλό ύψος", "low height"]],
+        ["Wobble Board Balance", 3, "30″", 15, ["με διαταραχές ισορροπίας", "with perturbations"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 5 · 4-5 μήνες: τρέξιμο, ευκινησία", "Phase 5 · 4-5 months: running, agility"],
+      "criteria": [
+        "Φάση 5 (4-5 μήνες): πρόγραμμα επιστροφής στο τρέξιμο (εναλλαγή βάδισης και τρεξίματος, μετά συνεχές τρέξιμο ως 60′, όχι πάνω από +10% την εβδομάδα) και ευκινησία με λειτουργικό νάρθηκα αν έχει δοθεί. Επόμενη φάση όταν: έγκριση γιατρού, τρέξιμο χωρίς πόνο ή πρήξιμο, δύναμη και τεστ αναπηδήσεων τουλάχιστον 95% του υγιούς, λόγος οπίσθιων/τετρακέφαλου τουλάχιστον 66%.",
+        "Phase 5 (4-5 months): return-to-running program (walk-jog intervals, then continuous running up to 60′, no more than +10% a week) and agility with a functional brace if prescribed. Next phase when: doctor's clearance, running without pain or swelling, strength and hop tests at least 95% of the other side, hamstring/quad ratio at least 66%."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "25′", 0, ["ξεκινά με 5′ βάδισμα / 1′ τρέξιμο × 5, μαλακή επιφάνεια", "start with 5′ walk / 1′ jog × 5, soft surface"]],
+        ["Cone Shuttle Run", 3, "4", 60, ["μπρος-πίσω, φρενάρισμα σε 3 βήματα", "forward-back, 3-step deceleration"]],
+        ["Agility Ladder Drills", 3, "30″", 45, ["και πλάγια, καριόκα", "also sideways, carioca"]],
+        ["Broad Jump", 3, "5", 60, null],
+        ["Tuck Jump", 3, "6", 60, null],
+        ["Single-leg Hop", 3, "6", 60, ["μόνο για προχωρημένους αθλητές", "advanced athletes only"]]
+      ]
+    },
+    {
+      "week": 26,
+      "title": ["Φάση 6 · 6+ μήνες: πλήρης επιστροφή στο άθλημα", "Phase 6 · 6+ months: full return to sport"],
+      "criteria": [
+        "Φάση 6 (6+ μήνες): πλειομετρικά και ευκινησία σε όλα τα επίπεδα, απότομες αλλαγές κατεύθυνσης ανάλογα με το άθλημα, προπόνηση χωρίς επαφή, μετά πλήρης προπόνηση και αγώνας (περίπου 6-7 μήνες). Ολοκλήρωση όταν: συμμετρική απόδοση στις ασκήσεις του αθλήματος.",
+        "Phase 6 (6+ months): multi-plane plyometrics and agility, hard cutting depending on the sport, non-contact practice, then full practice and play (about 6-7 months). Complete when: symmetrical performance in sport drills."
+      ],
+      "items": [
+        ["Treadmill Run", 1, "30-60′", 0, null],
+        ["Cone Shuttle Run", 4, "4", 60, ["αλλαγές κατεύθυνσης 90° και 180°", "90° and 180° changes of direction"]],
+        ["Box Jump", 3, "6", 60, ["με γρήγορη αλλαγή κατεύθυνσης", "with a quick change of direction"]],
+        ["Lateral Bound", 3, "8", 60, null],
+        ["Skater Jump", 3, "8", 60, null],
+        ["Star Excursion Balance", 3, "5", 30, null]
+      ]
+    }
+  ]
+}

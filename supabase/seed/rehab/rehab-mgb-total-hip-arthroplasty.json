@@ -1,0 +1,113 @@
+{
+  "key": "rehab-mgb-total-hip-arthroplasty",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Total Hip Arthroplasty (THA)",
+  "revised": "06/2025",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-total-hip-arthroplasty.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ολική αρθροπλαστική ισχίου", "Rehab after total hip replacement"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων (η 2η χωρίζεται σε πρώιμη και όψιμη κινητικότητα) μετά από ολική αντικατάσταση ισχίου, από τις πρώτες ημέρες ως την επιστροφή σε δραστηριότητες χαμηλής καταπόνησης γύρω στις 16 εβδομάδες. Οι περιορισμοί κινήσεων εξαρτώνται από τη χειρουργική προσπέλαση (οπίσθια, πρόσθια κ.λπ.) και τους ορίζει ο χειρουργός. Τρέξιμο και άλματα γενικά δεν συνιστώνται μετά από αρθροπλαστική.",
+    "4-phase protocol (phase 2 split into early and late motion) after total hip replacement, from the first days to a return to low-impact activities around 16 weeks. Movement precautions depend on the surgical approach (posterior, anterior, etc.) and are set by the surgeon. Running and jumping are generally discouraged after joint replacement."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · ημέρες 0-3: άμεσα μετεγχειρητικά", "Phase 1 · days 0-3: immediately after surgery"],
+      "criteria": [
+        "Φάση 1 (ημέρες 0-3): τήρηση των περιορισμών εξάρθρωσης και φόρτισης που ορίζει ο χειρουργός (π.χ. οπίσθια προσπέλαση: όχι κάμψη ισχίου πάνω από 90°, όχι έσω στροφή ή προσαγωγή πέρα από την ουδέτερη θέση). Όχι στροφές του σώματος πάνω στο πόδι, όχι αντίσταση πέρα από το σωματικό βάρος. Επόμενη φάση όταν: ελάχιστος πόνος, ανεξάρτητη κίνηση στο κρεβάτι, μετακινήσεις, περπάτημα ≥30 μ. και σκάλες με βοήθημα, ανεξάρτητη αυτοεξυπηρέτηση.",
+        "Phase 1 (days 0-3): follow the dislocation and weight-bearing precautions set by the surgeon (e.g. posterior approach: no hip flexion past 90°, no internal rotation or adduction past neutral). No twisting on the leg, no resistance beyond body weight. Next phase when: minimal pain, independent bed mobility, transfers, walking ≥30 m and stairs with an aid, independent self-care."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Heel Slide", 3, "10", 30, ["μέσα στους περιορισμούς", "within precautions"]],
+        ["Leg Extension", 3, "10", 30, ["καθιστός, χωρίς βάρος", "seated, no weight"]],
+        ["Standing Hip Abduction", 3, "10", 30, ["ή ανάσκελα", "or lying on the back"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Glute Set", 3, "10 × 5″", 30, ["και ισομετρικά οπισθίων", "plus hamstring sets"]],
+        ["Standing Calf Raise", 2, "10", 30, ["με στήριξη, μόλις ο πόνος το επιτρέπει", "with support, once pain allows"]],
+        ["Sit-to-Stand", 3, "8", 45, ["μόλις ο πόνος το επιτρέπει", "once pain allows"]]
+      ]
+    },
+    {
+      "week": 2,
+      "title": ["Φάση 2α · εβδ. 1-3: πρώιμη κινητικότητα", "Phase 2a · wk 1-3: early motion"],
+      "criteria": [
+        "Φάση 2α (εβδ. 1-3): συνεχίζουν οι περιορισμοί της φάσης 1. Εύρος ισχίου μέσα στους περιορισμούς, ενδυνάμωση, πρώτη ισορροπία και φυσιολογικό βάδισμα. Το βοήθημα σταματά όταν το βάδισμα είναι χωρίς πόνο, χωρίς απώλεια ισορροπίας και χωρίς πτώση της λεκάνης (Trendelenburg).",
+        "Phase 2a (wk 1-3): phase 1 precautions continue. Hip range within precautions, strengthening, first balance work and normal gait. Stop the walking aid when gait is pain-free, without loss of balance and without pelvic drop (Trendelenburg)."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, null],
+        ["Butterfly Stretch", 2, "30″", 0, ["για έξω στροφή, μόνο αν επιτρέπεται", "for external rotation, only if allowed"]],
+        ["Calf Stretch", 2, "30″", 0, null],
+        ["Quad Stretch", 2, "30″", 0, null],
+        ["Standing Hamstring Curl", 3, "10", 30, null],
+        ["Standing Hip Abduction", 3, "10", 30, ["και κάμψη, έκταση, προσαγωγή μέσα στους περιορισμούς", "plus flexion, extension, adduction within precautions"]],
+        ["Standing Hip Extension", 3, "10", 30, null],
+        ["Weight Shift", 3, "10", 30, ["και πλάγια βήματα", "and side-stepping"]],
+        ["Treadmill Walk", 1, "10′", 0, ["ή περπάτημα σε επίπεδο έδαφος, σταδιακή αύξηση", "or walking on flat ground, build up gradually"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2β · εβδ. 3-6: όψιμη κινητικότητα", "Phase 2b · wk 3-6: late motion"],
+      "criteria": [
+        "Φάση 2β (εβδ. 3-6): οι χειρουργικοί περιορισμοί συχνά αίρονται ανάμεσα στην 3η και 6η εβδ., πάντα κατά τις οδηγίες του χειρουργού. Ποδήλατο χωρίς αντίσταση και πισίνα όταν κλείσει το τραύμα. Επόμενη φάση όταν: βάδισμα στο σπίτι χωρίς βοήθημα (ή με το ελάχιστο), ελάχιστος πόνος, ανύψωση τεντωμένου ποδιού χωρίς υστέρηση, ενεργητική κάμψη ισχίου 110°, στάση στο ένα πόδι >20″ χωρίς πτώση της λεκάνης.",
+        "Phase 2b (wk 3-6): surgical precautions are often lifted between weeks 3 and 6, always per the surgeon. Bike with no resistance, and pool once the wound has closed. Next phase when: walking at home without an aid (or with the least one), minimal pain, straight leg raise without lag, active hip flexion 110°, single-leg stance >20″ without pelvic drop."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, ["χωρίς ή με ελάχιστη αντίσταση", "no or minimal resistance"]],
+        ["Supine Piriformis Stretch", 2, "30″", 0, ["τροποποιημένη, μόνο αν επιτρέπεται", "modified, only if allowed"]],
+        ["Marching in Place", 2, "20", 30, ["για κάμψη ισχίου", "for hip flexion"]],
+        ["Step-up", 3, "10", 45, ["μπροστά και πλάγια", "forward and lateral"]],
+        ["Step-down", 3, "10", 45, null],
+        ["Straight Leg Raise", 3, "10", 30, ["4 κατευθύνσεις, μέσα στους περιορισμούς, χωρίς υπερφόρτωση καμπτήρων ισχίου", "4 directions, within precautions, without overworking the hip flexors"]],
+        ["Glute Bridge", 3, "10", 30, null],
+        ["Mini Squat", 3, "10", 45, null],
+        ["Tandem Walk", 2, "10 m", 30, ["και περπάτημα προς τα πίσω, σε ανώμαλο έδαφος", "plus walking backward, on uneven ground"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-12: ενδυνάμωση όλου του ποδιού", "Phase 3 · wk 6-12: strength for the whole leg"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): κάποιοι περιορισμοί αίρονται μετά την 6η εβδ. κατά τον χειρουργό. Όχι δραστηριότητες με κρούσεις και επαναλαμβανόμενες στροφές. Επόμενη φάση όταν: βάδισμα χωρίς βοήθημα (ή με το ελάχιστο) για αποστάσεις έξω από το σπίτι, συμμετρικό εύρος ισχίου χωρίς πόνο, δύναμη όλων των μυών του ποδιού ≥80% του υγιούς, καλός έλεγχος τετρακεφάλου στο πλάγιο κατέβασμα σκαλιού.",
+        "Phase 3 (wk 6-12): some precautions are lifted after week 6 per the surgeon. No high-impact activities or repetitive pivoting. Next phase when: walking without an aid (or with the least one) for community distances, symmetrical pain-free hip range, strength of all leg muscles ≥80% of the other side, good quad control on the lateral step-down."
+      ],
+      "items": [
+        ["Clamshell", 3, "15", 30, null],
+        ["Banded Lateral Walk", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "12", 30, ["με λάστιχο ή βαράκι στον αστράγαλο", "with a band or ankle weight"]],
+        ["Side Plank", 3, "20″", 30, null],
+        ["Hip Hike", 3, "10", 30, null],
+        ["Split Squat", 3, "8", 45, null],
+        ["Single-leg Glute Bridge", 3, "8", 45, null],
+        ["Dumbbell Romanian Deadlift", 3, "10", 60, ["και κλασική άρση θανάτου", "and conventional deadlift"]],
+        ["Single-leg Stand", 3, "30″", 15, ["και σε ανώμαλη επιφάνεια, με σπρωξίματα", "also on an uneven surface, with perturbations"]],
+        ["Wobble Board Balance", 3, "30″", 15, ["με τα δύο πόδια", "two legs"]],
+        ["Elliptical", 1, "15-20′", 0, ["ή ποδήλατο με ήπια αντίσταση, κολύμπι", "or bike with mild resistance, swimming"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-16+: προχωρημένη ενδυνάμωση και επιστροφή σε δραστηριότητες", "Phase 4 · wk 12-16+: advanced strength and return to activity"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-16+): όχι δραστηριότητες με κρούσεις χωρίς έγκριση γιατρού. Άλματα και τρέξιμο μόνο μετά από συζήτηση με τον χειρουργό, γενικά προτιμώνται δραστηριότητες χαμηλής ή μέτριας καταπόνησης. Ολοκλήρωση όταν: δύναμη τετρακεφάλου, οπισθίων και γλουτών ≥95% του υγιούς, λόγος οπισθίων/τετρακεφάλου ≥66%, επιστροφή στη δουλειά, δραστηριότητες χαμηλής καταπόνησης χωρίς πόνο, «ήσυχο» ισχίο.",
+        "Phase 4 (wk 12-16+): no high-impact activity without the doctor's clearance. Jumping and running only after talking to the surgeon, low- to moderate-impact activities are generally preferred. Finish when: quad, hamstring and glute strength ≥95% of the other side, hamstring/quad ratio ≥66%, back at work, pain-free low-impact activities, a \"quiet\" hip."
+      ],
+      "items": [
+        ["Bulgarian Split Squat", 3, "8", 60, ["και με το μπροστινό πόδι ψηλά", "also front-foot elevated"]],
+        ["Hip Thrust", 3, "10", 60, ["με βάρος", "weighted"]],
+        ["Swiss Ball Leg Curl", 3, "10", 45, null],
+        ["Banded Lateral Walk", 3, "12", 30, null],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Plank", 3, "30″", 30, ["και σε BOSU", "also on a BOSU"]],
+        ["Woodchopper", 3, "10", 30, ["διαγώνιες PNF πάνω και κάτω", "PNF chops and lifts"]],
+        ["Wobble Board Balance", 3, "30″", 15, ["με απρόβλεπτα σπρωξίματα και διπλή εργασία", "with perturbations and dual tasks"]]
+      ]
+    }
+  ]
+}

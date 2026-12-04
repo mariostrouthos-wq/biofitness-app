@@ -1,0 +1,350 @@
+{
+  "key": "rehab-slu-ankle-arthroscopy-talar-ocd",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Ankle Arthroscopy with or without Talus OCD Microfracture Rehab Protocol",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/ankle-arthroscopy-w-or-w-o-talar-ocd-microfx.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση ποδοκνημικής με ή χωρίς μικροκατάγματα για οστεοχονδρίτιδα αστραγάλου (SLU)",
+    "Rehab after ankle arthroscopy with or without talar OCD microfracture (SLU)"
+  ],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων, περίπου 3 μηνών, μετά από αρθροσκόπηση ποδοκνημικής για αρθρίτιδα/υμενίτιδα ή οστεοχόνδρινη βλάβη του αστραγάλου. Χωρίς μικροκατάγματα η πατερίτσα κόβεται στις 1-3 εβδ.· με μικροκατάγματα πατά μόνο τα δάχτυλα για 6 εβδ., σταματά τις πατερίτσες ως τις 8 και όλη η ενδυνάμωση γίνεται χωρίς φόρτιση ως τις 6 εβδ. Επιστροφή στο άθλημα με πλήρες εύρος, χωρίς πόνο/πρήξιμο και καλή ισορροπία.",
+    "5-phase, roughly 3-month protocol after ankle arthroscopy for synovitis or a talar osteochondral lesion. Without microfracture crutches go by 1-3 wk; with microfracture it is toe-touch only for 6 wk, crutches off by 8 wk and all strengthening non-weight bearing until 6 wk. Return to sport with full range, no pain/swelling and good balance."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-1: νάρθηκας και χωρίς φόρτιση",
+        "Phase 1 · wk 0-1: splint and no weight bearing"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): ακινητοποίηση σε νάρθηκα, πατερίτσες χωρίς φόρτιση· πάγος, συμπίεση και ανύψωση κάθε μέρα. Με μικροκατάγματα: μόνο ακούμπημα των δαχτύλων με πατερίτσες για 6 εβδ., μετά φόρτιση όσο ανεκτό και τέλος οι πατερίτσες ως τις 8 εβδ.· εύρος και ενδυνάμωση μόνο χωρίς φόρτιση τις 6 πρώτες εβδ. Επόμενη φάση: μετά την 1η εβδ.",
+        "Phase 1 (wk 0-1): splint immobilization, non-weight bearing on crutches; ice, compression and elevation daily. With microfracture: toe-touch only on crutches for 6 wk, then weight bearing as tolerated and off crutches by 8 wk; range and strengthening non-weight bearing only for the first 6 wk. Next phase: after week 1."
+      ],
+      "items": [
+        [
+          "Toe Yoga",
+          2,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Glute Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Φάση 2 · εβδ. 1-3: απογαλακτισμός από νάρθηκα και πατερίτσες",
+        "Phase 2 · wk 1-3: wean off splint and crutches"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-3): σταδιακή διακοπή νάρθηκα και πατερίτσων (με μικροκατάγματα ισχύουν οι περιορισμοί φόρτισης). Πρώιμο ήπιο εύρος κίνησης, υποβοηθούμενες/παθητικές διατάσεις 3 φορές τη μέρα, κανονικό βάδισμα. Συνεχίζουν πάγος, συμπίεση, ανύψωση και πρόγραμμα στο σπίτι. Επόμενη φάση: στις 3 εβδ.",
+        "Phase 2 (wk 1-3): wean off the splint and crutches (weight-bearing limits still apply after microfracture). Early gentle range of motion, assisted/passive stretching 3 times a day, normalize walking. Ice, compression, elevation and the home program continue. Next phase: at 3 wk."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "15",
+          15,
+          null
+        ],
+        [
+          "Ankle Alphabet",
+          2,
+          "1",
+          15,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          15,
+          [
+            "με πετσέτα, καθιστός, 3 φορές τη μέρα",
+            "with a towel, seated, 3 times a day"
+          ]
+        ],
+        [
+          "Ankle Dorsiflexion Mobilization",
+          3,
+          "10",
+          15,
+          [
+            "ήπια",
+            "gentle"
+          ]
+        ],
+        [
+          "Gait Drills",
+          2,
+          "3′",
+          30,
+          [
+            "μόνο χωρίς μικροκατάγματα",
+            "only without microfracture"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "12",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Φάση 3 · εβδ. 3-6: εύρος, ισομετρικές και ισορροπία",
+        "Phase 3 · wk 3-6: range, isometrics and balance"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 3-6): πρόοδος στο εύρος, ενδυνάμωση ενδογενών μυών ποδιού, ισομετρικές αστραγάλου και λάστιχο σε 4 κατευθύνσεις, ισορροπία/ιδιοδεκτικότητα, ποδήλατο ή κολύμβηση και σταδιακή επιστροφή στις λειτουργικές δραστηριότητες. Με μικροκατάγματα όλα χωρίς φόρτιση ως τις 6 εβδ. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 3 (wk 3-6): advance range, foot intrinsic strengthening, ankle isometrics and 4-way band work, balance/proprioception, bike or swimming and gradual return to daily function. With microfracture everything stays non-weight bearing until 6 wk. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Arch Doming (Short Foot)",
+          3,
+          "10 × 5″",
+          15,
+          null
+        ],
+        [
+          "Toe Yoga",
+          2,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          [
+            "πρώτα ισομετρικά, μετά με λάστιχο",
+            "isometric first, then with a band"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "όχι με μικροκατάγματα πριν τις 6 εβδ.",
+            "not before 6 wk after microfracture"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          null
+        ],
+        [
+          "Swimming",
+          1,
+          "20′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 4 · εβδ. 6-12: λειτουργική αποκατάσταση",
+        "Phase 4 · wk 6-12: functional rehab"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 6-12): πρόοδος στην ενδυνάμωση αστραγάλου, έλεγχος και ενδυνάμωση κορμού και ισχίου. Καθίσματα και ανυψώσεις φτέρνας/δαχτύλων στα δύο πόδια, μετά στο ένα. Ελλειπτικό και περπάτημα στον διάδρομο όσο ανεκτό, μετά τζόκινγκ σε ευθεία και ελεγχόμενες πλάγιες κινήσεις. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 4 (wk 6-12): progress ankle strength, check and train core and hip. Squats and heel/toe raises on two legs, then one. Elliptical and treadmill walking as tolerated, then straight-line jogging and controlled lateral agility. Next phase: at 12 wk."
+      ],
+      "items": [
+        [
+          "Bodyweight Squat",
+          3,
+          "12",
+          45,
+          [
+            "μετά σε ένα πόδι (μερικό)",
+            "then single-leg (partial)"
+          ]
+        ],
+        [
+          "Standing Calf Raise",
+          3,
+          "15",
+          45,
+          [
+            "μετά Single-leg",
+            "then single-leg"
+          ]
+        ],
+        [
+          "Tibialis Raise",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Side Plank",
+          3,
+          "30″",
+          30,
+          null
+        ],
+        [
+          "Clamshell",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Elliptical",
+          1,
+          "15-20′",
+          0,
+          null
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "20′",
+          0,
+          [
+            "τζόκινγκ μόνο σε ευθεία",
+            "straight-line jogging only"
+          ]
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          "10 m",
+          30,
+          [
+            "ελεγχόμενες πλάγιες κινήσεις",
+            "controlled lateral agility"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 12,
+      "title": [
+        "Φάση 5 · εβδ. 12+: συντήρηση και επιστροφή στο άθλημα",
+        "Phase 5 · wk 12+: maintenance and return to sport"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 12+): νάρθηκας στο άθλημα αν θέλει ο αθλητής (όχι υποχρεωτικό). Προχωρημένη ισορροπία στο ένα πόδι, προχωρημένες ασκήσεις ευκινησίας και άθλημα, τέλος της επιβλεπόμενης φυσικοθεραπείας και συντήρηση στο γυμναστήριο για αστράγαλο, κορμό και ισχίο. Επιστροφή όταν: πλήρες λειτουργικό εύρος, χωρίς πόνο ή πρήξιμο στις δραστηριότητες, καλός έλεγχος κορμού και ισορροπία.",
+        "Phase 5 (wk 12+): a brace for sport is optional. Advanced single-leg balance, advanced agility and sport drills, supervised therapy phased out and gym maintenance for ankle, core and hip. Return when: full functional range, no pain or swelling with activity, good core control and balance."
+      ],
+      "items": [
+        [
+          "Star Excursion Balance",
+          3,
+          [
+            "5 ανά πόδι",
+            "5 per leg"
+          ],
+          30,
+          null
+        ],
+        [
+          "Single-leg Calf Raise",
+          3,
+          "15",
+          45,
+          null
+        ],
+        [
+          "Lateral Bound",
+          3,
+          "8",
+          60,
+          null
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "2",
+          60,
+          null
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "ασκήσεις του αθλήματος",
+            "sport drills"
+          ]
+        ],
+        [
+          "Pallof Press",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Single-leg Romanian Deadlift",
+          3,
+          "10",
+          60,
+          null
+        ]
+      ]
+    }
+  ]
+}

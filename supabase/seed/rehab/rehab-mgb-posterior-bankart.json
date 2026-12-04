@@ -1,0 +1,487 @@
+{
+  "key": "rehab-mgb-posterior-bankart",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Posterior Bankart Repair",
+  "revised": "10/2021",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-posterior-bankart.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή οπίσθιου επιχείλιου χόνδρου ώμου (posterior Bankart)",
+    "Rehab after posterior Bankart repair"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 28,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από συρραφή του οπίσθιου επιχείλιου χόνδρου για οπίσθια αστάθεια του ώμου. Επειδή η συρραφή είναι πίσω, για αρκετές εβδομάδες αποφεύγονται η έσω στροφή, η οριζόντια προσαγωγή (χέρι απέναντι στο στήθος) και η στήριξη βάρους στα χέρια. Η σταδιακή επιστροφή στο άθλημα ξεκινά γύρω στις 28 εβδομάδες.",
+    "5-phase protocol after repair of the posterior labrum for posterior shoulder instability. Because the repair is at the back, internal rotation, horizontal adduction (arm across the chest) and weight bearing through the arms are avoided for several weeks. Interval return to sport starts at about 28 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-4: προστασία και ελεγχόμενο εύρος",
+        "Phase 1 · wk 0-4: protection and limited range"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): νάρθηκας ανάρτησης όπως ορίσει ο χειρουργός (συνήθως 4-6 εβδ.). Όχι έσω στροφή, οριζόντια προσαγωγή, στήριξη βάρους στο χέρι ή κινήσεις πάνω από το κεφάλι. Παθητική ανύψωση ως 120°. Επόμενη φάση όταν: παθητική κάμψη ώμου 90°, τήρηση των περιορισμών, χωρίς επιπλοκές.",
+        "Phase 1 (wk 0-4): sling as set by the surgeon (usually 4-6 wk). No internal rotation, horizontal adduction, weight bearing on the arm or overhead activity. Passive elevation to 120°. Next phase when: passive shoulder flexion 90°, precautions followed, no complications."
+      ],
+      "items": [
+        [
+          "Pendulum Swing",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Cane External Rotation",
+          3,
+          "10",
+          30,
+          [
+            "ανάσκελα, παθητικά, όσο αντέχεται",
+            "supine, passive, as tolerated"
+          ]
+        ],
+        [
+          "Cane Shoulder Flexion",
+          3,
+          "10",
+          30,
+          [
+            "ανάσκελα, παθητικά, ως 120°",
+            "supine, passive, up to 120°"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "και κάμψη, έκταση, απαγωγή, με το χέρι στο πλάι",
+            "also flexion, extension, abduction, arm at the side"
+          ]
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Hand Grip Squeeze",
+          3,
+          "15",
+          15,
+          [
+            "με μπαλάκι",
+            "with a soft ball"
+          ]
+        ],
+        [
+          "Rhythmic Stabilization",
+          2,
+          "30″",
+          30,
+          [
+            "με τον φυσικοθεραπευτή",
+            "with the physiotherapist"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Φάση 2 · εβδ. 5-6: ενεργητικό εύρος και πρώτη ενδυνάμωση",
+        "Phase 2 · wk 5-6: active range and early strength"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 5-6): σταδιακή διακοπή του νάρθηκα. Όχι έσω στροφή πίσω από την πλάτη, οριζόντια προσαγωγή, στήριξη βάρους στο χέρι ή κινήσεις πάνω από το κεφάλι. Έσω στροφή ως 30° στο επίπεδο της ωμοπλάτης, κάμψη ως 140°. Επόμενη φάση όταν: κάμψη 120-140°, πόνος και φλεγμονή υπό έλεγχο, τήρηση των περιορισμών.",
+        "Phase 2 (wk 5-6): wean off the sling. No internal rotation behind the back, horizontal adduction, weight bearing on the arm or overhead activity. Internal rotation to 30° in the scapular plane, flexion to 140°. Next phase when: flexion 120-140°, pain and inflammation controlled, precautions followed."
+      ],
+      "items": [
+        [
+          "Cane Shoulder Flexion",
+          3,
+          "10",
+          30,
+          [
+            "ενεργητικά υποβοηθούμενη, ως 140°",
+            "active-assisted, up to 140°"
+          ]
+        ],
+        [
+          "Cane External Rotation",
+          3,
+          "10",
+          30,
+          [
+            "όσο αντέχεται",
+            "as tolerated"
+          ]
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Chest-supported Row",
+          3,
+          "10",
+          30,
+          [
+            "μπρούμυτα, χωρίς ή με πολύ ελαφρύ βάρος",
+            "prone, no or very light weight"
+          ]
+        ],
+        [
+          "Band Shoulder Extension",
+          3,
+          "10",
+          30,
+          [
+            "και μπρούμυτα έκταση",
+            "also prone extension"
+          ]
+        ],
+        [
+          "Front Raise",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος, ως τις 90°",
+            "standing, up to 90°"
+          ]
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "10",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "10",
+          30,
+          [
+            "μόνο ως την ουδέτερη θέση",
+            "only up to neutral"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 3 · εβδ. 7-12: εύρος, δύναμη και νευρομυϊκός έλεγχος",
+        "Phase 3 · wk 7-12: range, strength and neuromuscular control"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 7-12): χωρίς νάρθηκα. Όχι έντονη οριζόντια προσαγωγή και έσω στροφή, έσω στροφή πίσω από την πλάτη μόνο ως τη ζώνη, όχι κάμψεις (push-ups). Έσω στροφή σε απαγωγή 90°: 30-45° ως την 10η εβδ., 60-65° ως τη 12η. Επόμενη φάση όταν: έξω στροφή σε 90° απαγωγή 85-90° (110-115° για ρίπτες), έσω στροφή σε 90° απαγωγή 60-65°, έσω στροφή στο επίπεδο της ωμοπλάτης 60°, κάμψη 165°.",
+        "Phase 3 (wk 7-12): no sling. No forceful horizontal adduction or internal rotation, internal rotation behind the back only to the belt line, no push-ups. Internal rotation at 90° abduction: 30-45° by week 10, 60-65° by week 12. Next phase when: external rotation at 90° abduction 85-90° (110-115° for throwers), internal rotation at 90° abduction 60-65°, internal rotation in the scapular plane 60°, flexion 165°."
+      ],
+      "items": [
+        [
+          "Wall Climb",
+          3,
+          "10",
+          30,
+          [
+            "και τροχαλία",
+            "and pulleys"
+          ]
+        ],
+        [
+          "Dynamic Hug (band)",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "10",
+          30,
+          [
+            "και με τα δύο χέρια μαζί, και σε απαγωγή 90°",
+            "also both arms together, and at 90° abduction"
+          ]
+        ],
+        [
+          "Y-T-W Raise",
+          3,
+          "10",
+          30,
+          [
+            "W με λάστιχο, T και Y μπρούμυτα",
+            "W with a band, T and Y prone"
+          ]
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Supine Serratus Punch",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος με λάστιχο, γροθιά μπροστά",
+            "standing with a band, punch forward"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          30,
+          [
+            "διαγώνιες κάμψης και έκτασης",
+            "flexion and extension diagonals"
+          ]
+        ],
+        [
+          "Full Can Raise",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος και στο πλάι",
+            "standing and side-lying"
+          ]
+        ],
+        [
+          "Band Curl",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Rhythmic Stabilization",
+          2,
+          "30″",
+          30,
+          null
+        ],
+        [
+          "Wall Push-up",
+          3,
+          "10",
+          45,
+          [
+            "μόνο από τη 12η εβδ.",
+            "only from week 12"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 4 · εβδ. 13-20: πλήρες εύρος και ενδυνάμωση σε μηχανήματα",
+        "Phase 4 · wk 13-20: full range and machine strength"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 13-20): η συρραφή εξακολουθεί να προστατεύεται, η πρόοδος είναι σταδιακή. Μηχανήματα από τη 16η εβδ., ασκήσεις κλειστής αλυσίδας από την 20ή. Επόμενη φάση όταν: πλήρες εύρος ώμου, δύναμη έσω και έξω στροφής ≥80% του υγιούς (δυναμόμετρο), επιδόσεις ≥80% σε λειτουργικά τεστ.",
+        "Phase 4 (wk 13-20): the repair is still protected and progress is gradual. Machines from week 16, closed-chain work from week 20. Next phase when: full shoulder range, internal and external rotation strength ≥80% of the other side (dynamometer), ≥80% on functional tests."
+      ],
+      "items": [
+        [
+          "Cross-body Shoulder Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "απαλά",
+            "gently"
+          ]
+        ],
+        [
+          "Sleeper Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Lat Pulldown",
+          3,
+          "10",
+          60,
+          [
+            "μπροστά από το κεφάλι, από τη 16η εβδ.",
+            "in front of the head, from week 16"
+          ]
+        ],
+        [
+          "Seated Cable Row",
+          3,
+          "10",
+          60,
+          [
+            "από τη 16η εβδ.",
+            "from week 16"
+          ]
+        ],
+        [
+          "Chest Press Machine",
+          3,
+          "10",
+          60,
+          [
+            "από τη 16η εβδ.",
+            "from week 16"
+          ]
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          45,
+          [
+            "σε ασταθή επιφάνεια, από την 20ή εβδ.",
+            "on an unstable surface, from week 20"
+          ]
+        ],
+        [
+          "Rhythmic Stabilization",
+          2,
+          "30″",
+          30,
+          [
+            "μπάλα στον τοίχο, από την 20ή εβδ.",
+            "ball on the wall, from week 20"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          30,
+          [
+            "και με αντίσταση από τον φυσικοθεραπευτή",
+            "also with manual resistance from the physiotherapist"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "12",
+          30,
+          [
+            "σε απαγωγή 90°",
+            "at 90° abduction"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "12",
+          30,
+          [
+            "σε απαγωγή 90°",
+            "at 90° abduction"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 21,
+      "title": [
+        "Φάση 5 · εβδ. 21-28: πλειομετρικά και πρώιμη επιστροφή στο άθλημα",
+        "Phase 5 · wk 21-28: plyometrics and early return to sport"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 21-28): πλήρης δύναμη ώμου, ελεύθερη δραστηριότητα και πρόγραμμα σταδιακής επιστροφής στο άθλημα από τις 28 εβδ. Επιστροφή όταν: δύναμη έσω και έξω στροφής ≥90% του υγιούς, επιδόσεις ≥90% σε λειτουργικά τεστ, ≥90% στα ερωτηματολόγια DASH και Penn Shoulder Score.",
+        "Phase 5 (wk 21-28): full shoulder strength, unrestricted activity and an interval return-to-sport program from 28 wk. Return when: internal and external rotation strength ≥90% of the other side, ≥90% on functional tests, ≥90% on the DASH and Penn Shoulder Score questionnaires."
+      ],
+      "items": [
+        [
+          "Plyo Ball Rebounder Throw",
+          3,
+          "10",
+          45,
+          [
+            "και πιασίματα με επιβράδυνση",
+            "also deceleration catches"
+          ]
+        ],
+        [
+          "Rhythmic Stabilization",
+          3,
+          "30″",
+          30,
+          [
+            "γρήγορα χτυπήματα μπάλας στον τοίχο πάνω από το κεφάλι",
+            "fast overhead ball dribbles on the wall"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "10",
+          45,
+          [
+            "με επιβράδυνση, σε 90/90",
+            "decelerating, at 90/90"
+          ]
+        ],
+        [
+          "Dumbbell Bench Press",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Lat Pulldown",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Seated Cable Row",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Cross-body Shoulder Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ]
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
-import { Badge, fold, goals, levelLabel, levels } from "@/lib/library";
+import { Badge, fold, goals, isRehabProtocol, levelLabel, levels } from "@/lib/library";
 import { Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
 import { createProgram } from "./actions";
 import { getI18n } from "@/lib/i18n/server";
@@ -23,7 +23,8 @@ const one = (v: string | string[] | undefined) => (typeof v === "string" && v.tr
 const SECTIONS = [
   { key: "general", title: "Γενικά προγράμματα", test: (p: Program) => !p.sport && !p.condition },
   { key: "sport", title: "Ανά άθλημα", test: (p: Program) => !!p.sport },
-  { key: "condition", title: "Ειδικές ανάγκες, παθήσεις και ηλικίες", test: (p: Program) => !p.sport && !!p.condition },
+  { key: "rehab", title: "Πρωτόκολλα αποκατάστασης (Mass General Brigham, Brigham and Women's, UW Health)", test: (p: Program) => isRehabProtocol(p.library_key) },
+  { key: "condition", title: "Ειδικές ανάγκες, παθήσεις και ηλικίες", test: (p: Program) => !p.sport && !!p.condition && !isRehabProtocol(p.library_key) },
 ];
 
 export default async function ProgramsPage({ searchParams }: PageProps<"/programs">) {
@@ -61,7 +62,7 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
       <ErrorNote message={one(sp.error) || null} />
 
       <form className="mb-4 flex flex-wrap gap-2">
-        <input name="q" defaultValue={q} placeholder={t("Αναζήτηση: π.χ. ποδόσφαιρο, μέση, εγκυμοσύνη, αρχάριος…")} className="min-w-64 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
+        <input name="q" defaultValue={q} placeholder={t("Αναζήτηση: π.χ. ποδόσφαιρο, μέση, χιαστός, εγκυμοσύνη, αρχάριος…")} className="min-w-64 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
         <select name="kind" defaultValue={kind} className={select}>
           <option value="">{t("Όλα")}</option>
           {SECTIONS.map((s) => <option key={s.key} value={s.key}>{t(s.title)}</option>)}
@@ -101,7 +102,8 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
                   {p.description && <p className="mt-2 line-clamp-3 text-sm text-zinc-600 dark:text-zinc-400">{t(p.description)}</p>}
                   <p className="mt-auto pt-2 text-xs text-zinc-500">
                     {p.days_per_week ? t("{n} φορές/εβδ. · ", { n: p.days_per_week }) : ""}
-                    {p.program_days[0]?.count ?? 0} {p.program_days[0]?.count === 1 ? t("ημέρα") : t("ημέρες")}
+                    {p.program_days[0]?.count ?? 0}{" "}
+                    {isRehabProtocol(p.library_key) ? t("φάσεις") : p.program_days[0]?.count === 1 ? t("ημέρα") : t("ημέρες")}
                     {p.duration_weeks ? " · " + t("{n} εβδομάδες", { n: p.duration_weeks }) : ""}
                     {p.library_key ? " · " + t("έτοιμο") : ""}
                   </p>

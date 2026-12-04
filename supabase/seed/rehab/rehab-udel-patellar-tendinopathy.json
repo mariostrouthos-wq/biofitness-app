@@ -1,0 +1,82 @@
+{
+  "key": "rehab-udel-patellar-tendinopathy",
+  "org": "University of Delaware Physical Therapy Clinic",
+  "source_title": "Rehab Practice Guidelines for: Patellar Tendinopathy",
+  "revised": "7/2016",
+  "url": "https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/c/3448/files/2016/10/Patellar-Tendinopathy-Treatment-Protocol-21sjaim-yi2e4k.pdf",
+  "surgical": false,
+  "name": ["Συντηρητική αποκατάσταση τενοντοπάθειας επιγονατιδικού τένοντα (γόνατο του άλτη) (Univ. of Delaware)", "Non-surgical rehab for patellar tendinopathy (jumper's knee) (Univ. of Delaware)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρόγραμμα 4 φάσεων για τενοντοπάθεια του επιγονατιδικού τένοντα, βασισμένο στην προοδευτική φόρτιση: ισομετρικά για τον πόνο, βαριά αργή ενδυνάμωση (HSR), έκκεντρα και μονόπλευρα, και τέλος άλματα και αθλητικές κινήσεις. Η πρόοδος δεν έχει σταθερές εβδομάδες αλλά κριτήρια πόνου: στην άσκηση επιτρέπεται πόνος ως 5/10, που πρέπει να επανέρχεται στο αρχικό επίπεδο ως το επόμενο πρωί, και ο πόνος βάσης δεν πρέπει να αυξάνεται από εβδομάδα σε εβδομάδα. Οι εβδομάδες εδώ είναι μόνο ενδεικτικές.",
+    "4-phase program for patellar tendinopathy built on progressive loading: isometrics for pain, heavy slow resistance (HSR), eccentric and single-leg work, and finally jumping and sport movements. Progression has no fixed weeks but pain criteria: pain up to 5/10 is allowed during exercise, it must settle back to baseline by the next morning, and baseline pain must not rise from week to week. The weeks here are only indicative."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · οξεία: ισομετρικά για τον πόνο", "Phase 1 · acute: isometrics for pain"],
+      "criteria": [
+        "Φάση 1 (οξεία, όταν ο πόνος με ασκήσεις αντίστασης είναι πάνω από 5/10): ισομετρικά τετρακεφάλου, 5 × 45″, κάθε μέρα αν ο πόνος επανέρχεται στο αρχικό επίπεδο. Ενδυνάμωση ισχίου ανάλογα με τα ελλείμματα. Ο φυσικοθεραπευτής μπορεί να προσθέσει ηλεκτροθεραπεία για τον πόνο και ηλεκτρομυοδιέγερση τετρακεφάλου αν η δύναμή του είναι κάτω από 80% του υγιούς. Επόμενη φάση όταν: ο πόνος με ασκήσεις αντίστασης πέσει κάτω από 5/10.",
+        "Phase 1 (acute, when pain with resisted exercise is above 5/10): quadriceps isometrics, 5 × 45″, daily if pain settles back to baseline. Hip strengthening according to deficits. The physio may add electrical stimulation for pain and quadriceps NMES if quad strength is below 80% of the healthy side. Next phase when: pain with resisted exercise drops below 5/10."
+      ],
+      "items": [
+        ["Multi-angle Quad Isometrics", 5, "45″", 60, ["έκταση γονάτου σε 30-60°", "knee extension at 30-60°"]],
+        ["Spanish Squat", 5, "45″", 60, ["κράτημα σε 45-90° κάμψη", "hold at 45-90° of bend"]],
+        ["Wall Sit", 5, "45″", 60, ["45-90° κάμψη", "45-90° of bend"]],
+        ["Side-lying Hip Abduction", 3, "15", 30, ["ανάλογα με τα ελλείμματα ισχίου", "according to hip deficits"]],
+        ["Glute Bridge", 3, "12", 30, ["ανάλογα με τα ελλείμματα ισχίου", "according to hip deficits"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · ανάκαμψη: βαριά αργή ενδυνάμωση", "Phase 2 · recovery: heavy slow resistance"],
+      "criteria": [
+        "Φάση 2 (ανάκαμψη, όταν ο πόνος με ασκήσεις αντίστασης είναι κάτω από 5/10): ασκήσεις και με τα δύο πόδια, μέρα παρά μέρα· τις άλλες μέρες μπορούν να συνεχιστούν τα ισομετρικά της φάσης 1. Βαριά αργή ενδυνάμωση: 3-4 σετ, από 15RM προοδευτικά ως 6RM, εύρος 90-0°, 3″ κατέβασμα και 3″ ανέβασμα. Επόμενη φάση όταν: το προσβεβλημένο πόδι αντέχει κάθισμα σε κεκλιμένη σανίδα με πόνο κάτω από 5/10.",
+        "Phase 2 (recovery, when pain with resisted exercise is below 5/10): exercises on both legs, every other day; Phase 1 isometrics may continue on the off days. Heavy slow resistance: 3-4 sets, progressing from a 15RM to a 6RM, range 90-0°, 3″ down and 3″ up. Next phase when: the affected leg tolerates a decline squat with pain below 5/10."
+      ],
+      "items": [
+        ["Leg Extension", 3, "15", 90, ["15RM, 3″ κατέβασμα και 3″ ανέβασμα", "15RM, 3″ down and 3″ up"]],
+        ["Sit-to-Stand", 3, "15", 60, null],
+        ["Leg Press", 4, ["15 → 6", "15 → 6"], 120, ["βαριά αργή ενδυνάμωση: από 15RM ως 6RM, 90-0°, 3″ κάτω - 3″ πάνω", "heavy slow resistance: 15RM to 6RM, 90-0°, 3″ down - 3″ up"]],
+        ["Back Squat", 4, ["15 → 6", "15 → 6"], 120, ["βαριά αργή ενδυνάμωση: από 15RM ως 6RM, 90-0°, 3″ κάτω - 3″ πάνω", "heavy slow resistance: 15RM to 6RM, 90-0°, 3″ down - 3″ up"]],
+        ["Hack Squat", 4, ["15 → 6", "15 → 6"], 120, ["βαριά αργή ενδυνάμωση: από 15RM ως 6RM, 90-0°, 3″ κάτω - 3″ πάνω", "heavy slow resistance: 15RM to 6RM, 90-0°, 3″ down - 3″ up"]],
+        ["Side-lying Hip Abduction", 3, "15", 30, ["ανάλογα με τα ελλείμματα ισχίου", "according to hip deficits"]],
+        ["Spanish Squat", 5, "45″", 60, ["τις μέρες χωρίς προπόνηση, αν χρειάζεται", "on off days if needed"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · επανοικοδόμηση: έκκεντρα και μονόπλευρα", "Phase 3 · rebuilding: eccentric and single-leg work"],
+      "criteria": [
+        "Φάση 3 (επανοικοδόμηση): οι ασκήσεις της φάσης 2 γίνονται έκκεντρες (ανέβασμα με τα δύο, κατέβασμα με το ένα) και μετά μονόπλευρες, με σετ από 3 × 8 ως 3 × 15. Προστίθενται διασκελισμοί και κατεβάσματα από σκαλί, και πρόγραμμα καθισμάτων σε κεκλιμένη σανίδα 3 × 15 μία φορά την ημέρα. Πόνος ως 5/10 στην άσκηση. Επόμενη φάση όταν: ο ασθενής αντέχει πλειομετρική φόρτιση που μοιάζει με τις απαιτήσεις της προπόνησής του.",
+        "Phase 3 (rebuilding): Phase 2 exercises become eccentric (up on two legs, down on one) and then single-leg, with sets from 3 × 8 to 3 × 15. Add split squats and step-downs, plus a decline squat program of 3 × 15 once a day. Pain up to 5/10 during exercise. Next phase when: the patient tolerates plyometric loading that resembles their training demands."
+      ],
+      "items": [
+        ["Decline Squat", 3, "15", 60, ["μία φορά την ημέρα, στο προσβεβλημένο πόδι", "once a day, on the affected leg"]],
+        ["Single-leg Leg Press", 3, ["8 → 15", "8 → 15"], 90, ["πρώτα πάνω με τα δύο, κάτω με το ένα", "first up on two, down on one"]],
+        ["Leg Extension", 3, ["8 → 15", "8 → 15"], 90, ["έκκεντρα: πάνω με τα δύο, κάτω με το ένα, μετά μονόπλευρα", "eccentric: up on two, down on one, then single-leg"]],
+        ["Split Squat", 3, ["8 → 15", "8 → 15"], 60, null],
+        ["Step-down", 3, ["8 → 15", "8 → 15"], 60, ["προς τα εμπρός", "forward"]],
+        ["Lateral Step-up", 3, ["8 → 15", "8 → 15"], 60, ["πλάγιο κατέβασμα από σκαλί", "lateral step-down"]]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 4 · επιστροφή στη δραστηριότητα", "Phase 4 · return to activity"],
+      "criteria": [
+        "Φάση 4 (επιστροφή στη δραστηριότητα): εκπαίδευση αλμάτων και προσγειώσεων, επιτάχυνσης, επιβράδυνσης, αλλαγών κατεύθυνσης και ειδικών κινήσεων του αθλήματος. Αυξάνεται πρώτα ο όγκος και μετά η ένταση, με πρόοδο από ασκήσεις προπόνησης ως τον πλήρη αγώνα. Ο ίδιος κανόνας πόνου ισχύει σε όλη τη διάρκεια.",
+        "Phase 4 (return to activity): jump and landing training, acceleration, deceleration, cutting and sport-specific movements. Increase volume first and then intensity, progressing from training drills to full competition. The same pain rule applies throughout."
+      ],
+      "items": [
+        ["Pogo Hops", 3, "10", 60, ["εκπαίδευση προσγείωσης", "landing training"]],
+        ["Box Jump", 3, "6", 90, ["ήπια προσγείωση", "soft landing"]],
+        ["Broad Jump", 3, "5", 90, null],
+        ["Cone Shuttle Run", 3, "20″", 60, ["επιτάχυνση, επιβράδυνση, αλλαγές κατεύθυνσης", "acceleration, deceleration, cutting"]],
+        ["Decline Squat", 3, "15", 60, ["συνέχεια ως συντήρηση", "continue as maintenance"]],
+        ["Split Squat", 3, "12", 60, null]
+      ]
+    }
+  ]
+}

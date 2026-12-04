@@ -1,0 +1,71 @@
+{
+  "key": "rehab-uwh-lateral-epicondyle-repair",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines For Lateral Epicondyler Debridements And Repairs Of The Elbow",
+  "revised": "11/2019",
+  "url": "https://bynder.uwhealth.org/m/77e5e4d90b8f1c68/original/Rehab-Guideline-Lateral-Epicondyler-Debridements-and-Elbow-Repairs.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από χειρουργείο επικονδυλίτιδας (καθαρισμός/συρραφή έξω επικονδύλου) (UW Health)", "Rehab after lateral epicondyle debridement or repair (tennis elbow surgery) (UW Health)"],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Πρωτόκολλο 3 φάσεων μετά από χειρουργείο για «tennis elbow» (καθαρισμός ή συρραφή των εκτεινόντων στον έξω επικόνδυλο). Νάρθηκας καρπού για τις 4 πρώτες εβδομάδες, μετά ενδυνάμωση των μυών του πήχη από ισομετρικές προς έκκεντρες, με κανόνα πόνου κάτω από 4/10. Επιστροφή σε άθλημα ή εργασία περίπου στις 7-12 εβδομάδες.",
+    "3-phase protocol after surgery for tennis elbow (debridement or repair of the extensors at the lateral epicondyle). Wrist splint for the first 4 weeks, then forearm strengthening from isometrics to eccentrics, keeping pain under 4/10. Return to sport or work at about 7-12 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-4: προστασία με νάρθηκα καρπού", "Phase 1 · wk 0-4: protection in a wrist splint"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): φυσικοθεραπεία 1-3 ημέρες μετά την πρώτη επίσκεψη στον χειρουργό. Νάρθηκας καρπού τις 4 πρώτες εβδ., όριο ανύψωσης 2,5 κιλά (5 lb) για 2 εβδ., αποφυγή πληκτρολόγησης αν πονά. Καρδιο χωρίς σφίξιμο λαβής και χωρίς κρούσεις. Επόμενη φάση όταν: 4 εβδ. από το χειρουργείο, καθόλου υγρό στην άρθρωση και πλήρης έκταση αγκώνα.",
+        "Phase 1 (wk 0-4): therapy starts 1-3 days after the first visit to the surgeon. Wrist splint for the first 4 wk, lifting limit 5 lb for 2 wk, avoid typing if painful. Cardio without gripping and without impact. Next phase when: 4 wk after surgery, no joint fluid and full elbow extension."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["υποβοηθούμενη, χωρίς πόνο", "assisted, pain-free"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["υποβοηθούμενη, χωρίς πόνο", "assisted, pain-free"]],
+        ["Wrist Mobility", 2, "10", 15, ["υποβοηθούμενες κινήσεις καρπού και χεριού, χωρίς πόνο", "assisted wrist and hand movement, pain-free"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["ενεργητική κίνηση ώμου του χειρουργημένου χεριού", "active shoulder motion on the operated side"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Brisk Walking", 1, "15-20′", 0, ["χωρίς να κρατάς τίποτα", "without holding anything"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 5-7: δύναμη και αντοχή πήχη", "Phase 2 · wk 5-7: forearm strength and endurance"],
+      "criteria": [
+        "Φάση 2 (εβδ. 5-7): πάγος 20′ μετά την άσκηση. Ο πόνος στην άσκηση να μένει κάτω από 4/10, να μην κρατά πάνω από 12 ώρες και ο πόνος από δραστηριότητες να μην αυξάνεται για πάνω από 4 ώρες μετά. Επόμενη φάση όταν: 7 εβδ. από το χειρουργείο, καθόλου υγρό στην άρθρωση, πλήρης δύναμη (5/5) χωρίς πόνο σε καμπτήρες και εκτείνοντες, με αγκώνα λυγισμένο και τεντωμένο, για μία επανάληψη.",
+        "Phase 2 (wk 5-7): ice 20′ after exercise. Pain during exercise below 4/10, not lasting more than 12 hours, and activity soreness not rising for more than 4 hours afterwards. Next phase when: 7 wk after surgery, no joint fluid, full strength (5/5) without pain in flexors and extensors, elbow bent and straight, for one repetition."
+      ],
+      "items": [
+        ["Wrist Isometrics (flexion/extension)", 3, "10 × 5″", 30, ["ξεκίνα υπομέγιστα και αύξανε σταδιακά την ένταση, χωρίς πόνο", "start submaximal and build intensity gradually, pain-free"]],
+        ["Wrist Curl", 3, "15", 30, ["ελαφρύ βάρος όταν οι ισομετρικές είναι ανώδυνες", "light weight once isometrics are pain-free"]],
+        ["Reverse Wrist Curl", 3, "15", 30, ["ελαφρύ βάρος όταν οι ισομετρικές είναι ανώδυνες", "light weight once isometrics are pain-free"]],
+        ["Elbow Flexion/Extension AROM", 3, "15", 30, ["ενεργητικά και παθητικά, πλήρες εύρος", "active and passive, full range"]],
+        ["Forearm Pronation/Supination", 3, "15", 30, ["ενεργητικά", "active"]],
+        ["Low Row (band)", 3, "15", 30, ["ωμοπλάτη και στάση σώματος", "shoulder blade and posture"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["χέρια στηριγμένα, χωρίς πίεση ή σφίξιμο λαβής", "arms supported, no pressure or gripping"]]
+      ]
+    },
+    {
+      "week": 8,
+      "title": ["Φάση 3 · εβδ. 8-12: έκκεντρα και επιστροφή", "Phase 3 · wk 8-12: eccentrics and return"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-12): πόνος κάτω από 4/10, ο πόνος μετά την άσκηση να περνά μέσα σε 24 ώρες, καθόλου πρήξιμο μετά. Στόχος: καλός έλεγχος χωρίς πόνο σε κινήσεις του αθλήματος ή της εργασίας, μαζί με κρούσεις και γρήγορες κινήσεις. Επιστροφή όταν ο θεραπευτής το εγκρίνει με βάση τη δύναμη, την αντοχή και την κινητικότητα, σε σύγκριση με το υγιές χέρι ή τις απαιτήσεις της δουλειάς.",
+        "Phase 3 (wk 8-12): pain below 4/10, soreness after exercise gone within 24 hours, no swelling afterwards. Goal: good, pain-free control in sport or work movements, including impact and fast movements. Return when the therapist clears it based on strength, endurance and mobility, compared with the other arm or the job's demands."
+      ],
+      "items": [
+        ["Reverse Wrist Curl", 3, "15", 45, ["έμφαση στο αργό κατέβασμα (έκκεντρο)", "focus on the slow lowering (eccentric)"]],
+        ["Wrist Curl", 3, "15", 45, ["έμφαση στο αργό κατέβασμα (έκκεντρο)", "focus on the slow lowering (eccentric)"]],
+        ["Forearm Pronation/Supination", 3, "15", 45, ["με αλτήρα ή σφυρί", "with a dumbbell or hammer"]],
+        ["Plate Pinch", 3, "20-30″", 45, ["για αντοχή λαβής, αν το χρειάζεται το άθλημα/η δουλειά", "for grip endurance, if the sport/job needs it"]],
+        ["Forearm Flexor/Extensor Stretch", 2, "30″", 0, null],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["Y-T-W Raise", 3, "10", 45, ["ώμος, ωμοπλάτη και στάση σώματος", "shoulder, shoulder blade and posture"]],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Glute Bridge", 3, "12", 30, null]
+      ]
+    }
+  ]
+}

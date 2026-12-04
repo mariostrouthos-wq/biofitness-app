@@ -1,0 +1,76 @@
+{
+  "key": "rehab-chop-fai-labral-nonop",
+  "org": "Children's Hospital of Philadelphia (CHOP) Sports Medicine and Performance Center",
+  "source_title": "Non-Operative Hip Rehabilitation Protocol: Non-Operative FAI and/or Labral Tear",
+  "revised": "2021",
+  "url": "https://www.chop.edu/sites/default/files/non-operative-femoral-acetabular-impingement-labral-tear-protocol.pdf",
+  "surgical": false,
+  "name": ["Συντηρητική αποκατάσταση για μηροκοτυλιαία πρόσκρουση (FAI) ή ρήξη επιχείλιου χόνδρου ισχίου (CHOP)", "Non-operative rehab for hip FAI and/or labral tear (CHOP)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Παιδιατρικό/εφηβικό πρωτόκολλο του CHOP για συντηρητική αντιμετώπιση της μηροκοτυλιαίας πρόσκρουσης ή της ρήξης του επιχείλιου χόνδρου, χωρίς χειρουργείο. Η πρόοδος βασίζεται αποκλειστικά σε κριτήρια και όχι σε εβδομάδες (οι εβδομάδες εδώ είναι ενδεικτικές), με έμφαση στη στάση της λεκάνης, τον κορμό και τους απαγωγούς, αποφεύγοντας τη βαθιά κάμψη και την έσω στροφή που πονούν. Αν ο πόνος εμποδίζει την πρόοδο για 4 εβδομάδες, χρειάζεται επανεκτίμηση από τον γιατρό.",
+    "CHOP pediatric/adolescent protocol for non-operative care of femoroacetabular impingement and/or labral tear. Progress is purely criteria-based rather than by week (weeks here are indicative), focusing on pelvic posture, core and hip abductors while avoiding painful deep flexion and internal rotation. If pain blocks progress for 4 weeks, the referring doctor should reassess."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Αρχική φάση: πόνος, στάση και κινητικότητα", "Initial phase: pain, posture and mobility"],
+      "criteria": [
+        "Αρχική φάση: αποφυγή επώδυνης βαθιάς κάμψης και έσω στροφής του ισχίου, καθίσματα όχι πέρα από 90° κάμψη ισχίου, ελάχιστη φόρτιση των καμπτήρων του ισχίου, όχι πρόσθια κλίση της λεκάνης. Αν ο πόνος δεν αφήνει πρόοδο για 4 εβδομάδες, επικοινωνία με τον γιατρό (πιθανή ένεση). Επόμενη φάση όταν: λιγότερος πόνος σε περπάτημα πάνω από 20′, καθιστή θέση πάνω από 60′ και επαναλαμβανόμενες αλλαγές θέσης, καλή ευλυγισία (αρνητικά Thomas και Ober), επίπεδο 3 στο τεστ σταθερότητας κορμού Sahrmann.",
+        "Initial phase: avoid painful deep hip flexion and internal rotation, squats no deeper than 90° hip flexion, minimal hip flexor loading, no anterior pelvic tilt. If pain blocks progress for 4 weeks, contact the doctor (possible injection). Next phase when: less pain walking over 20′, sitting over 60′ and with repeated position changes, good flexibility (negative Thomas and Ober), level 3 on the Sahrmann core stability test."
+      ],
+      "items": [
+        ["Hamstring Stretch", 3, "30″", 15, ["στόχος ιγνυακή γωνία κάτω από 20°", "target popliteal angle under 20°"]],
+        ["Hip Flexor Stretch", 3, "30″", 15, ["χωρίς πόνο μπροστά στο ισχίο", "without front-of-hip pain"]],
+        ["Foam Roll IT Band", 1, "1′", 0, null],
+        ["Supine Piriformis Stretch", 3, "30″", 15, ["χωρίς βαθιά επώδυνη κάμψη", "no painful deep flexion"]],
+        ["Pelvic Tilt", 3, "10", 30, ["εκπαίδευση ουδέτερης θέσης λεκάνης", "neutral pelvis training"]],
+        ["Dead Bug", 3, "8", 30, ["σταθερότητα κορμού χωρίς υπερβολική χρήση των καμπτήρων ισχίου", "core stability without overusing the hip flexors"]],
+        ["Clamshell", 3, "12", 30, null],
+        ["Side-lying Hip Abduction", 3, "10", 30, null],
+        ["Glute Bridge", 3, "10", 45, null],
+        ["Mini Squat", 3, "10", 45, ["γόνατα σε ευθεία, χωρίς πτώση της λεκάνης, όχι πέρα από 90°", "knees aligned, no pelvic drop, not past 90°"]],
+        ["Stationary Bike", 1, "15-20′", 0, ["ψηλή σέλα· ή κολύμπι, ελλειπτικό, σκάλα", "seat raised; or swimming, elliptical, stair climber"]],
+        ["Single-leg Stand", 3, "30″", 15, ["σε σταθερή και μετά ασταθή επιφάνεια", "stable then unstable surface"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Ενδιάμεση φάση: δύναμη και έναρξη κρούσεων", "Intermediate phase: strength and starting impact"],
+      "criteria": [
+        "Ενδιάμεση φάση: κρούσεις (τρέξιμο/άλματα) μόνο όταν: ελάχιστος ή καθόλου πόνος, δύναμη τετρακεφάλου και οπίσθιων μηριαίων πάνω από 70% του άλλου ποδιού, δύναμη ισχίου πάνω από 75%, μονοποδικό κάθισμα ή πλάγιο κατέβασμα χωρίς Trendelenburg, βλαισό γόνατο ή κλίση κορμού, Y-balance μπροστά μέσα σε 4 cm. Τρέξιμο πρώτα σε επίπεδο και μετά σε ανώμαλο έδαφος. Επόμενη φάση όταν: τρέξιμο 1 μιλίου (περίπου 1,6 km) χωρίς επιδείνωση.",
+        "Intermediate phase: impact (running/jumping) only when: minimal or no pain, quad and hamstring strength above 70% of the other leg, hip strength above 75%, single-leg squat or lateral step-down without Trendelenburg, knee valgus or trunk lean, Y-balance anterior within 4 cm. Run on level ground before uneven terrain. Next phase when: running 1 mile (about 1.6 km) without flare-up."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "8", 45, ["με ουδέτερη λεκάνη και κορμό", "with neutral pelvis and trunk"]],
+        ["Forward Lunge", 3, "8", 45, null],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, null],
+        ["Woodchopper", 3, "10", 30, ["με τροχαλία, κορμός σταθερός", "cable, trunk stable"]],
+        ["Leg Press", 3, "10", 60, ["και μηχανήματα απαγωγών, προσαγωγών, έκτασης και κάμψης γονάτου", "plus abductor, adductor, knee extension and leg curl machines"]],
+        ["Step-down", 3, "10", 45, null],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["πρόγραμμα επιστροφής στο τρέξιμο, όταν πληρούνται τα κριτήρια", "return-to-run program, once criteria are met"]],
+        ["Jump Squat", 3, "8", 60, ["από τα δύο πόδια στο ένα, από μία κατεύθυνση σε πολλές", "double then single leg, one direction then multidirectional"]],
+        ["Wobble Board Balance", 3, "30″", 30, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Προχωρημένη φάση: ευκινησία και επιστροφή στο άθλημα", "Advanced phase: agility and return to sport"],
+      "criteria": [
+        "Προχωρημένη φάση: ειδική προπόνηση αθλήματος μόνο όταν: ελάχιστος ή καθόλου πόνος, δύναμη τετρακεφάλου, οπίσθιων και ισχίου πάνω από 90% του άλλου ποδιού, συμμετρικό Y-balance (μπροστά <4 cm, άλλες κατευθύνσεις <6 cm, σύνθετο >90%), δοκιμασίες αλμάτων πάνω από 90% χωρίς πόνο, LESS κάτω από 2 λάθη. Στόχος: δραστηριότητες του αθλήματος πάνω από 30′ χωρίς πόνο και πρόγραμμα πρόληψης τραυματισμών.",
+        "Advanced phase: sport-specific training only when: minimal or no pain, quad, hamstring and hip strength above 90% of the other leg, symmetrical Y-balance (anterior <4 cm, other directions <6 cm, composite >90%), hop tests above 90% without pain, LESS under 2 errors. Goal: sport activities over 30′ without pain and an injury-prevention program."
+      ],
+      "items": [
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Cone Shuttle Run", 3, "20″", 60, ["αλλαγές κατεύθυνσης και περιστροφές", "cutting and pivoting"]],
+        ["Sprint Intervals", 1, "10-15′", 0, ["υψηλής έντασης, ειδικά για το άθλημα", "high intensity, sport-specific"]],
+        ["Lateral Bound", 3, "6", 60, null],
+        ["Single-leg Hop", 3, "6", 60, null],
+        ["Bulgarian Split Squat", 3, "8", 60, ["δύναμη και ισχύς ανάλογα με το άθλημα", "strength and power matched to the sport"]],
+        ["Side Plank", 3, "30″", 30, null]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "key": "rehab-nwm-fulkerson-anteromedialization",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Anteromedialization of the Patella (Fulkerson Procedure) Rehabilitation Protocol",
+  "revised": "8/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-fulkerson-procedure.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από προσθιοέσω μετάθεση κνημιαίου κυρτώματος (επέμβαση Fulkerson) (Northwestern Medicine)",
+    "Rehab after anteromedialization of the patella (Fulkerson procedure) (Northwestern Medicine)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Πρωτόκολλο 6 σταδίων μετά από επέμβαση Fulkerson για την επιγονατίδα, ως την επιστροφή στο άθλημα στους 6 μήνες. Τις πρώτες 3 εβδομάδες μόνο ακούμπημα των δαχτύλων με πατερίτσες, και για 6 εβδομάδες νάρθηκας κλειδωμένος σε έκταση στο περπάτημα. Οι ασκήσεις τετρακεφάλου ξεκινούν από την 5η εβδομάδα και γίνονται ακτινογραφίες στις 2, 6 και 12 εβδομάδες. Το πρωτόκολλο προχωρά με βάση τον χρόνο και την ανοχή, χωρίς αντικειμενικά κριτήρια δύναμης ή εύρους, και δεν δίνει σετ και επαναλήψεις, άρα αυτά είναι ενδεικτικά.",
+    "6-stage protocol after a Fulkerson procedure for the patella, up to return to sport at 6 months. Toe-touch weight bearing with crutches for the first 3 weeks, and a brace locked straight for walking for 6 weeks. Quad exercises start at week 5 and X-rays are taken at 2, 6 and 12 weeks. The protocol advances by time and tolerance rather than objective strength or range criteria, and gives no sets or reps, so those are typical values."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Στάδιο 1 · εβδ. 0-2: προστασία και εύρος ως 90°",
+        "Stage 1 · wk 0-2: protection and range to 90°"
+      ],
+      "criteria": [
+        "Στάδιο 1 (εβδ. 0-2): μόνο ακούμπημα των δαχτύλων με πατερίτσες (ως την 3η εβδ.), νάρθηκας κλειδωμένος σε έκταση στο περπάτημα. Μηχάνημα συνεχούς παθητικής κίνησης (CPM) 0-30°, με αύξηση ως 0-90° όσο αντέχει. Μέσα για το πρήξιμο όπως χρειάζεται. Τα ράμματα αφαιρούνται στις 7-14 ημέρες.",
+        "Stage 1 (wk 0-2): toe-touch weight bearing with crutches (until wk 3), brace locked straight for walking. Continuous passive motion (CPM) 0-30°, advancing to 0-90° as tolerated. Modalities for swelling as needed. Sutures are removed at 7-14 days."
+      ],
+      "items": [
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "κάμψη έως 90°",
+            "flexion up to 90°"
+          ]
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "για πλήρη έκταση",
+            "for full extension"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "καθιστά, με πετσέτα στο πέλμα",
+            "seated sit-and-reach with a towel"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Στάδιο 2 · εβδ. 2-5: εύρος ως 90°",
+        "Stage 2 · wk 2-5: range to 90°"
+      ],
+      "criteria": [
+        "Στάδιο 2 (εβδ. 2-5): συνεχίζουν όλα του σταδίου 1. Κάμψη-έκταση ως 90° με ολισθήσεις στον τοίχο και καθιστές ασκήσεις. Φόρτιση μόνο με ακούμπημα των δαχτύλων ως την 3η εβδομάδα, νάρθηκας κλειδωμένος στο περπάτημα.",
+        "Stage 2 (wk 2-5): continue everything from stage 1. Flexion/extension to 90° with wall slides and seated exercises. Toe-touch weight bearing until week 3, brace locked for walking."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "κάμψη έως 90°",
+            "flexion up to 90°"
+          ]
+        ],
+        [
+          "Long Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "καθιστή κάμψη-έκταση έως 90°",
+            "seated flexion/extension up to 90°"
+          ]
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "για πλήρη έκταση",
+            "for full extension"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "καθιστά, με πετσέτα στο πέλμα",
+            "seated sit-and-reach with a towel"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Στάδιο 3 · εβδ. 5-10: τετρακέφαλος, ποδήλατο και νερό",
+        "Stage 3 · wk 5-10: quads, bike and water"
+      ],
+      "criteria": [
+        "Στάδιο 3 (εβδ. 5-10): συνεχίζουν οι προηγούμενες ασκήσεις. Ο νάρθηκας σταματά στις 6 εβδομάδες. Προστίθενται κινητοποίηση επιγονατίδας, ισομετρικές τετρακεφάλου, ποδήλατο, κωπηλατική με ένα πόδι και ασκήσεις στο νερό.",
+        "Stage 3 (wk 5-10): previous exercises continue. The brace stops at 6 weeks. Add patellar mobilization, quad isometrics, bike, single-leg rowing and water exercises."
+      ],
+      "items": [
+        [
+          "Patellar Mobilization",
+          1,
+          "2′",
+          0,
+          null
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και στις φτέρνες",
+            "toe raises and heel raises"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μόνο αν το γόνατο μένει τεντωμένο",
+            "only if the knee stays straight"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "με τα δύο πόδια, με σταδιακή αύξηση της αντίστασης",
+            "both legs, with gradually increasing resistance"
+          ]
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10′",
+          0,
+          [
+            "με ένα πόδι",
+            "single leg"
+          ]
+        ],
+        [
+          "Deep Water Running",
+          1,
+          "15-20′",
+          0,
+          [
+            "τρέξιμο και ασκήσεις στο νερό",
+            "aqua jogging and aquatic therapy"
+          ]
+        ],
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "κάμψη",
+            "flexion"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "καθιστά, με πετσέτα στο πέλμα",
+            "seated sit-and-reach with a towel"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Στάδιο 4 · εβδ. 10-12: βάδισμα, καθίσματα και κολύμπι",
+        "Stage 4 · wk 10-12: walking, squats and swimming"
+      ],
+      "criteria": [
+        "Στάδιο 4 (εβδ. 10-12): βάδισμα σε ανηφόρα, κάμψεις στο τελευταίο τρίτο του εύρους, καθίσματα με τα δύο πόδια, ενδυνάμωση τετρακεφάλου και κολύμπι με βατραχοπέδιλα.",
+        "Stage 4 (wk 10-12): incline walking, knee bends in the last third of the range, double-leg knee bends, quad strengthening and swimming with fins."
+      ],
+      "items": [
+        [
+          "Incline Treadmill Walk",
+          1,
+          "10-20′",
+          0,
+          [
+            "κλίση 7%",
+            "7% incline"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "10",
+          30,
+          [
+            "μόνο στο τελευταίο τρίτο του εύρους",
+            "last third of the range only"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο πόδια",
+            "double-leg knee bends"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "ενδυνάμωση τετρακεφάλου όπως δείξει ο φυσικοθεραπευτής",
+            "quad strengthening as the physio shows"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          [
+            "με βατραχοπέδιλα",
+            "with fins"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "με τα δύο πόδια, με σταδιακή αύξηση της αντίστασης",
+            "both legs, with gradually increasing resistance"
+          ]
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και στις φτέρνες",
+            "toe raises and heel raises"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μόνο αν το γόνατο μένει τεντωμένο",
+            "only if the knee stays straight"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Στάδιο 5 · εβδ. 12-16: ένα πόδι και επιστροφή στο τρέξιμο",
+        "Stage 5 · wk 12-16: single leg and return to running"
+      ],
+      "criteria": [
+        "Στάδιο 5 (εβδ. 12-16): καθίσματα στο ένα πόδι και ποδήλατο έξω. Τρέξιμο σταδιακά: ελλειπτικό, μετά διάδρομος, μετά έξω.",
+        "Stage 5 (wk 12-16): single-leg knee bends and outdoor cycling. Running in steps: elliptical, then treadmill, then outdoors."
+      ],
+      "items": [
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή ποδήλατο σε εξωτερικό χώρο",
+            "or outdoor cycling"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "10-15′",
+          0,
+          [
+            "1ο βήμα της επιστροφής στο τρέξιμο",
+            "step 1 of the return-to-run program"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτα στον διάδρομο, μετά τρέξιμο έξω",
+            "treadmill first, then outdoor running"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο πόδια",
+            "double-leg knee bends"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "ενδυνάμωση τετρακεφάλου όπως δείξει ο φυσικοθεραπευτής",
+            "quad strengthening as the physio shows"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          [
+            "με βατραχοπέδιλα",
+            "with fins"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 17,
+      "title": [
+        "Στάδιο 6 · από εβδ. 16: βάρη, άθλημα και ευκινησία",
+        "Stage 6 · from wk 16: weights, sport and agility"
+      ],
+      "criteria": [
+        "Στάδιο 6 (από την 16η εβδ.): πρέσα ποδιών ως 90° με βάρος, κάμψεις γονάτου χωρίς υπερέκταση, προπόνηση ειδική για το άθλημα και σταδιακή επιστροφή στην ευκινησία. Επιστροφή στο άθλημα περίπου στους 6 μήνες.",
+        "Stage 6 (from wk 16): leg press to 90° with weight, leg curls without hyperextension, sport-specific training and a gradual return to agility. Return to sport at about 6 months."
+      ],
+      "items": [
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "ως 90° κάμψη, με βάρος",
+            "to 90° flexion, with weight"
+          ]
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "10",
+          45,
+          [
+            "χωρίς υπερέκταση του γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          60,
+          [
+            "σταδιακή επιστροφή στην ευκινησία",
+            "gradual return to agility"
+          ]
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "ασκήσεις ειδικές για το άθλημα",
+            "sport-specific drills"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτα στον διάδρομο, μετά τρέξιμο έξω",
+            "treadmill first, then outdoor running"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ]
+      ]
+    }
+  ]
+}

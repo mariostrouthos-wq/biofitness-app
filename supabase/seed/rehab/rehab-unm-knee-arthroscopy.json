@@ -1,0 +1,74 @@
+{
+  "key": "rehab-unm-knee-arthroscopy",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Post-operative Rehabilitation Protocol: Knee Arthroscopy - General (Partial Meniscectomy / Loose Body Removal / Shaving Chondroplasty)",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκόπηση γονάτου: μερική μηνισκεκτομή, αφαίρεση ελεύθερου σώματος ή χονδροπλαστική (UNM)", "Rehab after knee arthroscopy: partial meniscectomy, loose body removal or chondroplasty (UNM)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 8,
+  "summary": [
+    "Απλό πρωτόκολλο 3 φάσεων μετά από αρθροσκόπηση γονάτου χωρίς συρραφή (μερική μηνισκεκτομή, αφαίρεση ελεύθερου σώματος, χονδροπλαστική). Φόρτιση όσο ανέχεται από την αρχή, χωρίς νάρθηκα, με στόχο εύρος 0-115°. Το πρωτόκολλο δεν ορίζει εβδομάδες: οι εβδομάδες εδώ είναι ενδεικτικές και η πρόοδος γίνεται με βάση τη λειτουργία.",
+    "Simple 3-phase protocol after knee arthroscopy without a repair (partial meniscectomy, loose body removal, chondroplasty). Weight bearing as tolerated from the start, no brace, aiming for 0-115° range. The protocol sets no weeks: weeks here are a guide and progress is based on function."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1: οξεία", "Phase 1: acute"],
+      "criteria": [
+        "Φάση 1: φόρτιση όσο ανέχεται, οι πατερίτσες σταματούν όταν το επιτρέπουν το πρήξιμο, ο τετρακέφαλος και το βάδισμα. Πάγος 15′ τέσσερις φορές τη μέρα, ηλεκτροδιέγερση τετρακεφάλου και για το οίδημα. Έμφαση στην πλήρη έκταση. Ποδήλατο μόλις το επιτρέψει το εύρος (αρχικά μισές περιστροφές). Επόμενη φάση όταν: εύρος τουλάχιστον 0-90° και άρση τεντωμένου ποδιού χωρίς υστέρηση.",
+        "Phase 1: weight bearing as tolerated, crutches stop when swelling, quad control and gait allow. Ice 15′ four times a day, NMES for the quad and swelling. Emphasis on full extension. Bike once range allows (partial turns at first). Next phase when: range at least 0-90° and straight leg raise without lag."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "10", 30, ["και προσαγωγή, έκταση ισχίου", "plus hip adduction and extension"]],
+        ["Ankle Pumps", 3, "20", 15, null],
+        ["Glute Set", 3, "10 × 5″", 15, null],
+        ["Heel Slide", 3, "10", 30, null],
+        ["Mini Squat", 3, "10", 30, ["μισά καθίσματα", "half squats"]],
+        ["Heel Prop", 3, "2′", 15, ["έμφαση στην πλήρη έκταση", "focus on full extension"]],
+        ["Hamstring Stretch", 3, "30″", 15, ["και γάμπα, τετρακέφαλος", "plus calf and quad"]],
+        ["Stationary Bike", 1, "10′", 0, ["όταν το επιτρέπει το εύρος", "once range allows"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2: ενδιάμεση", "Phase 2: intermediate"],
+      "criteria": [
+        "Φάση 2: πλήρης φόρτιση όσο ανέχεται, με μία πατερίτσα ή μπαστούνι μέχρι να γίνει φυσιολογικό το βάδισμα. Έκταση γονάτου στο μηχάνημα μόνο από 90° ως 40°. Το πρωτόκολλο δεν δίνει κριτήρια για τη φάση 3.",
+        "Phase 2: full weight bearing as tolerated, with one crutch or cane until gait is normal. Machine knee extension only from 90° to 40°. The protocol gives no criteria for phase 3."
+      ],
+      "items": [
+        ["Elliptical", 1, "15′", 0, ["ή stairmaster, διάδρομος, ποδήλατο", "or stair climber, treadmill, bike"]],
+        ["Lateral Lunge", 3, "10", 45, ["και μπροστινό", "plus forward lunge"]],
+        ["Leg Press", 3, "12", 45, null],
+        ["Lateral Step-up", 3, "10", 30, null],
+        ["Step-down", 3, "10", 30, null],
+        ["Leg Extension", 3, "12", 45, ["μόνο 90°-40°", "90°-40° only"]],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Standing Hip Abduction", 3, "12", 30, ["ισχίο 4 κατευθύνσεων όρθια", "standing 4-way hip"]],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, null],
+        ["Hip Flexor Stretch", 3, "30″", 15, ["και λαγονοκνημιαία ταινία αν χρειάζεται", "plus IT band if needed"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3: προχωρημένη δραστηριότητα", "Phase 3: advanced activity"],
+      "criteria": [
+        "Φάση 3: έμφαση στην κλειστή αλυσίδα, πλειομετρικά και κάθετα άλματα, πρόγραμμα βάδισης-τρεξίματος και ευκινησίας, ασκήσεις αθλήματος. Τέλος φυσικοθεραπείας όταν: βάδισμα χωρίς χωλότητα, πλήρες ανώδυνο εύρος, δύναμη τουλάχιστον 4+/5, ανεξάρτητος στο πρόγραμμα σπιτιού, φυσιολογική ισορροπία, χωρίς πρήξιμο.",
+        "Phase 3: emphasis on closed chain, plyometrics and vertical jumps, walk-jog and agility program, sport drills. Discharge when: gait without a limp, full pain-free range, strength at least 4+/5, independent with the home program, normal balance, no swelling."
+      ],
+      "items": [
+        ["Jump Squat", 3, "8", 60, ["κάθετα άλματα", "vertical jumps"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["και τρέξιμο προς τα πίσω", "plus backward running"]],
+        ["Carioca", 3, "20 m", 45, null],
+        ["Cone Shuttle Run", 3, "1", 60, ["αλλαγές κατεύθυνσης και οκτάρι", "cutting and figure-8"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Leg Press", 3, "10", 60, null]
+      ]
+    }
+  ]
+}

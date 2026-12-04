@@ -1,0 +1,83 @@
+{
+  "key": "rehab-nwm-rotator-cuff-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Arthroscopic Rotator Cuff Repair",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/shoulder/northwestern-medicine-arthroscopic-rotator-cuff-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκοπική συρραφή στροφικού πετάλου (Northwestern Medicine)", "Rehab after arthroscopic rotator cuff repair (Northwestern Medicine)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Σύντομο, χρονικά δομημένο πρωτόκολλο μετά από αρθροσκοπική συρραφή του στροφικού πετάλου. Ο νάρθηκας μένει 6 εβδομάδες, η αντίσταση με λάστιχο ξεκινά στις 8 εβδομάδες και τα βάρη στις 10. Γκολφ (μόνο κοντινά χτυπήματα) στις 12 εβδομάδες, αθλήματα στις 12-16 εβδομάδες και σκι στους 3-4 μήνες.",
+    "Short, time-based protocol after arthroscopic rotator cuff repair. The sling stays on for 6 weeks, band resistance starts at 8 weeks and weights at 10. Golf (chipping and putting only) at 12 weeks, sports at 12-16 weeks and skiing at 3-4 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-4: νάρθηκας, αγκώνας και πήχης", "Phase 1 · wk 0-4: sling, elbow and forearm"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): νάρθηκας ανάρτησης για 6 εβδ. Μόνο ήπιο εκκρεμές για τον ώμο, και πλήρες παθητικό και ενεργητικό εύρος στον αγκώνα και τον πήχη. Τα ράμματα βγαίνουν σε 7-14 ημέρες. Επόμενη φάση: στις 4 εβδ.",
+        "Phase 1 (wk 0-4): sling for 6 wk. Only gentle pendulums for the shoulder, plus full passive and active elbow and forearm range. Stitches come out at 7-14 days. Next phase: at 4 wk."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, ["ήπια", "gently"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, null],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["χωρίς βάρος", "no weight"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 4-8: εύρος κίνησης ώμου", "Phase 2 · wk 4-8: shoulder range of motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-6 και ως τις 8): ο νάρθηκας μένει ως τις 6 εβδ. Πλήρες παθητικό εύρος ανάσκελα σε ανύψωση, έξω και έσω στροφή, και ενεργητικό εύρος ανάσκελα και καθιστός στις ίδιες κινήσεις. Χρήση υπολογιστή από τις 4 εβδ. Το έγγραφο δεν γράφει τι γίνεται στις εβδ. 6-8· συνεχίζεται η δουλειά στο εύρος ως την έναρξη της αντίστασης στις 8 εβδ.",
+        "Phase 2 (wk 4-6 and up to 8): the sling stays on until 6 wk. Full passive range lying on the back in elevation, external and internal rotation, and active range lying and sitting in the same movements. Computer use from 4 wk. The document does not describe wk 6-8; range work continues until resistance starts at 8 wk."
+      ],
+      "items": [
+        ["Pendulum Swing", 2, "30″", 0, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ανάσκελα, ως το πλήρες εύρος", "lying on the back, to full range"]],
+        ["Cane External Rotation", 3, "10", 30, ["ανάσκελα, ως το πλήρες εύρος", "lying on the back, to full range"]],
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, ["ανάσκελα και μετά καθιστός, ως το πλήρες", "lying, then seated, to full range"]],
+        ["Side-lying External Rotation", 2, "10", 30, ["ενεργητικά, χωρίς βάρος", "active, no weight"]],
+        ["Towel Internal Rotation Stretch", 2, "30″", 0, ["για την έσω στροφή, ήπια", "for internal rotation, gently"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-10: αντίσταση με λάστιχο", "Phase 3 · wk 8-10: band resistance"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-10): ξεκινούν ασκήσεις με αντίσταση για ωμοπλάτη και στροφικό, με σταδιακά πιο σκληρό λάστιχο για έξω στροφή, έσω στροφή και πρόσθια ανύψωση. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 8-10): resistance exercises start for the scapula and rotator cuff, with gradually stronger bands for external rotation, internal rotation and forward elevation. Next phase: at 10 wk."
+      ],
+      "items": [
+        ["Standing Band Punch", 3, "12", 45, null],
+        ["Seated Cable Row", 3, "12", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Dumbbell Shrug", 3, "12", 45, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Dynamic Hug (band)", 3, "12", 45, null],
+        ["External Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Internal Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Front Raise", 3, "10", 45, ["με λάστιχο, πρόσθια ανύψωση", "with a band, forward elevation"]]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 4 · εβδ. 10-12: βάρη και τρέξιμο", "Phase 4 · wk 10-12: weights and running"],
+      "criteria": [
+        "Φάση 4 (εβδ. 10-12): προοδευτική αύξηση της αντίστασης. Στα βάρη: χέρια μπροστά στο οπτικό πεδίο και αγκώνες λυγισμένοι, όχι πιέσεις πάνω από το κεφάλι, έλξεις πίσω από τον αυχένα ή πάγκο με φαρδιά λαβή, και όσο λιγότερη δουλειά πάνω από το κεφάλι. Ξεκινά το πρόγραμμα επιστροφής στο τρέξιμο. Γκολφ (μόνο κοντινά χτυπήματα) στις 12 εβδ., αθλήματα στις 12-16 εβδ., σκι στους 3-4 μήνες.",
+        "Phase 4 (wk 10-12): resistance increases progressively. With weights: hands in sight and elbows bent, no overhead press, behind-the-neck pulldowns or wide-grip bench, and as little overhead work as possible. The return-to-run program starts. Golf (chipping and putting only) at 12 wk, sports at 12-16 wk, skiing at 3-4 months."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Internal Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Front Raise", 3, "10", 45, ["ως το ύψος του ώμου", "up to shoulder height"]],
+        ["Standing Band Punch", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Seated Cable Row", 3, "10", 60, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Dumbbell Shrug", 3, "12", 45, null],
+        ["Dynamic Hug (band)", 3, "12", 45, null],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["πρόγραμμα επιστροφής στο τρέξιμο", "return-to-run program"]]
+      ]
+    }
+  ]
+}

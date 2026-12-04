@@ -1,0 +1,78 @@
+{
+  "key": "rehab-mgb-iliotibial-band-syndrome",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Iliotibial Band Syndrome",
+  "revised": "11/2021",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-iliotibial-band-syndrome.pdf",
+  "surgical": false,
+  "name": ["Αποκατάσταση για σύνδρομο λαγονοκνημιαίας ταινίας (χωρίς χειρουργείο)", "Rehab for iliotibial band syndrome (non-surgical)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 8,
+  "summary": [
+    "Συντηρητικό πρόγραμμα 3 φάσεων για πόνο στην έξω πλευρά του γονάτου από τη λαγονοκνημιαία ταινία, συχνό σε δρομείς και ποδηλάτες. Ξεκινά με ήπια ενδυνάμωση ισχίου και κορμού, προχωρά σε φόρτιση με το γόνατο τεντωμένο και μετά με κάμψη, ως την επιστροφή στο τρέξιμο. Ο πόνος συνήθως εμφανίζεται γύρω στις 30° κάμψης και μπορεί να χτίζεται σταδιακά.",
+    "3-phase non-surgical program for pain on the outside of the knee from the iliotibial band, common in runners and cyclists. It starts with gentle hip and core strengthening, moves to loading with the knee straight and then bent, up to the return to running. Pain usually appears around 30° of knee flexion and may build up over time."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: ηρεμία πόνου, ήπια ενδυνάμωση", "Phase 1 · wk 0-2: settle pain, gentle strength"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): λιγότερο ό,τι προκαλεί πόνο (κατέβασμα σκάλας, πολύ κάθισμα, τρέξιμο, άλματα, κατάβαση στο σκι, βάρη, ποδήλατο). Στο foam roller αποφεύγουμε το οστό στο πλάι του ισχίου και του γονάτου. Επόμενη φάση όταν: πλήρης κίνηση γονάτου όπως το υγιές, καλή σύσπαση τετρακέφαλου με πλήρη ενεργητική έκταση, πλήρης φόρτιση με το γόνατο σχετικά τεντωμένο χωρίς πόνο.",
+        "Phase 1 (wk 0-2): cut back on what triggers pain (going down stairs, long sitting, running, jumping, downhill skiing, weights, cycling). When foam rolling, avoid the bony points at the side of the hip and knee. Next phase when: full knee motion like the other side, good quad contraction with full active extension, full weight bearing with the knee fairly straight without pain."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10′", 0, ["ελάχιστη αντίσταση", "minimal resistance"]],
+        ["Glute Bridge", 3, "12", 30, ["και στο ένα πόδι", "also single-leg"]],
+        ["Clamshell", 3, "15", 30, null],
+        ["Side-lying Hip Abduction", 3, "12", 30, null],
+        ["Abdominal Bracing", 3, "10 × 5″", 30, null],
+        ["Bird Dog", 3, "10", 30, null],
+        ["Plank", 3, "20-30″", 30, null],
+        ["Side Plank", 3, "20″", 30, null],
+        ["Hip Flexor Stretch", 2, "30″", 0, ["με το πόδι σε προσαγωγή", "with the leg crossed inward"]],
+        ["Hamstring Stretch", 2, "30″", 0, null],
+        ["Foam Roll IT Band", 1, "1-2′", 0, ["όχι πάνω στα οστέινα σημεία ισχίου και γονάτου", "not over the bony points of hip and knee"]],
+        ["Calf Stretch", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 2-4: φόρτιση με τεντωμένο γόνατο", "Phase 2 · wk 2-4: loading with a straight knee"],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-4): ασκήσεις όρθιοι για ισχίο και ισορροπία χωρίς φόρτιση του γονάτου σε κάμψη, διόρθωση κακών κινήσεων στις καθημερινές δραστηριότητες. Επόμενη φάση όταν: ανοχή στις δραστηριότητες με φόρτιση, διατηρείται πλήρες εύρος, φυσιολογικό μήκος μυών (ή οι στόχοι διάτασης επιτεύχθηκαν).",
+        "Phase 2 (wk 2-4): standing hip and balance work without loading the knee in flexion, correct faulty movement in daily tasks. Next phase when: tolerates weight-bearing activity, full range kept, normal muscle length (or stretch goals met)."
+      ],
+      "items": [
+        ["Banded Lateral Walk", 3, "15", 30, ["με φαρδιά στάση (sumo)", "wide (sumo) stance"]],
+        ["Monster Walk", 3, "15", 30, null],
+        ["Standing Hip Abduction", 3, "12", 30, ["με λάστιχο, προς τις 4 κατευθύνσεις", "with a band, in 4 directions"]],
+        ["Standing Hip Extension", 3, "12", 30, ["με λάστιχο", "with a band"]],
+        ["Single-leg Stand", 3, "30″", 15, null],
+        ["Star Excursion Balance", 3, "5", 30, ["αγγίγματα «ρολογιού» με το άλλο πόδι", "clock taps with the other foot"]],
+        ["Clamshell", 3, "15", 30, null],
+        ["Side Plank", 3, "30″", 30, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3 · εβδ. 4-8: φόρτιση σε κάμψη, επιστροφή στο τρέξιμο", "Phase 3 · wk 4-8: loading in flexion, return to running"],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-8): ενδυνάμωση με το γόνατο λυγισμένο και καλό έλεγχο στο κατέβασμα, χωρίς πόνο ή πρήξιμο μετά την άσκηση, διόρθωση του γονάτου που πέφτει προς τα μέσα και της λεκάνης που γέρνει. Επιστροφή στο τρέξιμο σταδιακά. Ολοκλήρωση όταν: ο ασκούμενος διαχειρίζεται μόνος του τα συμπτώματα και ξέρει πώς να προλαμβάνει υποτροπή.",
+        "Phase 3 (wk 4-8): strengthening with the knee bent and good control on the way down, no pain or swelling after exercise, correct the knee falling inward and the pelvis dropping. Return to running gradually. Complete when: the person manages symptoms on their own and knows how to prevent a relapse."
+      ],
+      "items": [
+        ["Box Squat", 3, "10", 45, ["από μισό κάθισμα και κάθισμα σε καρέκλα ως πλήρες κάθισμα", "from partial squat and squat to chair up to a full squat"]],
+        ["Reverse Lunge", 3, "8", 45, null],
+        ["Slide Board Lunge", 3, "8", 45, null],
+        ["Step-up", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, ["αργό κατέβασμα", "slow lowering"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Jump Squat", 3, "8", 60, null],
+        ["Box Jump", 3, "6", 60, ["ανέβασμα και κατέβασμα με τα δύο πόδια", "up and down on two legs"]],
+        ["Single-leg Hop", 3, "6", 60, ["κατέβασμα από σκαλί και μπροστά", "hop down from a step and forward"]],
+        ["Walk/Jog Intervals", 1, "20′", 0, null]
+      ]
+    }
+  ]
+}

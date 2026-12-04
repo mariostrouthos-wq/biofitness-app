@@ -1,6 +1,7 @@
 // English translations. Key = the Greek text used in the code, value = English.
 // Keep {placeholders} exactly as in the Greek key.
 import { enLibrary } from "./en-library";
+import { enRehab } from "./en-rehab";
 
 export const en: Record<string, string> = {
   // ---- Navigation and common
@@ -220,7 +221,9 @@ export const en: Record<string, string> = {
   "Γενικά προγράμματα": "General programs",
   "Ανά άθλημα": "By sport",
   "Ειδικές ανάγκες, παθήσεις και ηλικίες": "Special needs, conditions and age groups",
-  "Αναζήτηση: π.χ. ποδόσφαιρο, μέση, εγκυμοσύνη, αρχάριος…": "Search: e.g. football, back pain, pregnancy, beginner…",
+  "Αναζήτηση: π.χ. ποδόσφαιρο, μέση, χιαστός, εγκυμοσύνη, αρχάριος…": "Search: e.g. football, back pain, ACL, pregnancy, beginner…",
+  "Πρωτόκολλα αποκατάστασης (Mass General Brigham, Brigham and Women's, UW Health)": "Rehab protocols (Mass General Brigham, Brigham and Women's, UW Health)",
+  "φάσεις": "phases",
   "Κάθε στόχος": "Any goal",
   "Ανάθεση σε μέλος γίνεται από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.":
     "Assign a program from the member's page: each member gets their own copy that you can adjust freely.",
@@ -559,6 +562,7 @@ export const en: Record<string, string> = {
   "Ολοκλήρωση προπόνησης": "Finish workout",
 
   ...enLibrary,
+  ...enRehab,
   // WhatsApp
   "Ελεύθερο μήνυμα": "Free text",
   "Η συνδρομή έληξε": "Membership ended",

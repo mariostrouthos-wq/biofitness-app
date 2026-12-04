@@ -1,0 +1,106 @@
+{
+  "key": "rehab-nwm-partial-meniscectomy",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Partial Meniscectomy",
+  "revised": "8/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-partial-meniscectomy.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από μερική μηνισκεκτομή (Northwestern Medicine)",
+    "Rehab after partial meniscectomy (Northwestern Medicine)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 14,
+  "summary": [
+    "Σύντομο χρονικό πρόγραμμα μετά από αρθροσκοπική αφαίρεση μέρους του μηνίσκου, χωρίς νάρθηκα και με φόρτιση όσο αντέχεται από την αρχή. Το πλήρες παθητικό εύρος επιτρέπεται, η ενδυνάμωση προχωρά από ισομετρικές σε καθίσματα στο ένα πόδι, και η ειδική προπόνηση αθλήματος αρχίζει στις 12 εβδομάδες.",
+    "Short time-based program after arthroscopic removal of part of the meniscus, with no brace and weight bearing as tolerated from the start. Full passive range is allowed, strength moves from isometrics to single-leg knee bends, and sport-specific training starts at 12 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-1: εύρος και ενεργοποίηση", "Phase 1 · wk 0-1: range and activation"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): φόρτιση όσο αντέχεται, πλήρες παθητικό εύρος, χωρίς νάρθηκα. Μέτρα για το πρήξιμο όπως χρειάζεται. Αφαίρεση ραμμάτων στις 7-14 ημέρες. Επόμενη φάση: με το χρονοδιάγραμμα και την έγκριση του θεράποντα.",
+        "Phase 1 (wk 0-1): weight bearing as tolerated, full passive range, no brace. Swelling measures as needed. Stitches removed at 7-14 days. Next phase: by the timeline and the treating clinician's approval."
+      ],
+      "items": [
+        ["Supine Wall Slide", 3, "10", 30, ["για κάμψη του γονάτου", "for knee flexion"]],
+        ["Prone Hang", 2, "3-5′", 0, ["για πλήρη έκταση", "for full extension"]],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["μαζί με σύσπαση τετρακεφάλου", "together with a quad set"]],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Calf Stretch", 3, "30″", 0, ["γάμπα και αχίλλειος", "calf and Achilles"]]
+      ]
+    },
+    {
+      "week": 2,
+      "title": ["Φάση 2 · εβδ. 1-6: ποδήλατο και έσω πλατύς", "Phase 2 · wk 1-6: bike and VMO"],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-6): συνεχίζονται οι ασκήσεις της 1ης εβδ. Προστίθενται ανυψώσεις σε δάχτυλα και φτέρνες, στατικό ποδήλατο με σταδιακή αύξηση της αντίστασης και ειδική ενδυνάμωση του έσω πλατέος (VMO). Επόμενη φάση: στις 6 εβδ.",
+        "Phase 2 (wk 1-6): week 1 exercises continue. Toe and heel raises, a stationary bike with gradually higher resistance and specific VMO strengthening are added. Next phase: at 6 wk."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, ["η αντίσταση αυξάνεται σταδιακά", "resistance raised gradually"]],
+        ["Heel-to-Toe Raise", 3, "15", 30, ["ανυψώσεις σε δάχτυλα και φτέρνες", "toe and heel raises"]],
+        ["Terminal Knee Extension", 3, "15", 30, ["ενδυνάμωση έσω πλατέος (VMO)", "VMO strengthening"]],
+        ["Short Arc Quad", 3, "12", 30, ["ενδυνάμωση έσω πλατέος (VMO)", "VMO strengthening"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Supine Wall Slide", 3, "10", 30, null],
+        ["Calf Stretch", 3, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-10: καθίσματα και κολύμπι", "Phase 3 · wk 6-10: knee bends and swimming"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-10): περπάτημα σε διάδρομο με κλίση 7%, λυγίσματα στο τελευταίο τρίτο του εύρους, καθίσματα με τα δύο πόδια και κολύμπι με βατραχοπέδιλα. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 6-10): treadmill walking at a 7% incline, knee bends in the last third of the range, two-leg knee bends and swimming with fins. Next phase: at 10 wk."
+      ],
+      "items": [
+        ["Incline Treadmill Walk", 1, "10-15′", 0, ["κλίση 7%", "7% incline"]],
+        ["Mini Squat", 3, "12", 45, ["μόνο το τελευταίο τρίτο της κάμψης, κοντά στην έκταση", "last third of the bend only, near full extension"]],
+        ["Bodyweight Squat", 3, "10", 45, ["με τα δύο πόδια", "on both legs"]],
+        ["Swimming", 1, "15-20′", 0, ["με βατραχοπέδιλα", "with fins"]],
+        ["Stationary Bike", 1, "15′", 0, null],
+        ["Heel-to-Toe Raise", 3, "15", 30, null],
+        ["Terminal Knee Extension", 3, "15", 30, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 4 · εβδ. 10-12: ένα πόδι και επιστροφή στο τρέξιμο", "Phase 4 · wk 10-12: single leg and return to running"],
+      "criteria": [
+        "Φάση 4 (εβδ. 10-12): καθίσματα στο ένα πόδι, κωπηλατική, ποδήλατο σε εξωτερικό χώρο, κάμψεις γονάτου χωρίς υπερέκταση και πρόγραμμα επιστροφής στο τρέξιμο με σειρά ελλειπτικό, διάδρομος, τρέξιμο έξω. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 4 (wk 10-12): single-leg knee bends, rowing machine, outdoor cycling, leg curls without hyperextension and a return-to-run program in the order elliptical, treadmill, outdoor running. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Rowing Machine", 1, "10-15′", 0, null],
+        ["Stationary Bike", 1, "20′", 0, ["ή ποδήλατο σε εξωτερικό χώρο", "or outdoor cycling"]],
+        ["Lying Leg Curl", 3, "12", 45, ["χωρίς υπερέκταση του γονάτου", "no knee hyperextension"]],
+        ["Elliptical", 1, "15-20′", 0, ["πρώτο βήμα της επιστροφής στο τρέξιμο", "first step of the return to running"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["στον διάδρομο, πριν το τρέξιμο έξω", "on the treadmill, before outdoor running"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 5 · εβδ. 12+: ειδική προπόνηση αθλήματος", "Phase 5 · wk 12+: sport-specific training"],
+      "criteria": [
+        "Φάση 5 (από την 12η εβδ.): προπόνηση ειδική για το άθλημα με σταδιακή επιστροφή σε ασκήσεις ευκινησίας. Επιστροφή στο άθλημα με την έγκριση του χειρουργού.",
+        "Phase 5 (from wk 12): sport-specific training with a gradual return to agility drills. Return to sport with the surgeon's clearance."
+      ],
+      "items": [
+        ["Agility Ladder Drills", 3, "30″", 60, ["σταδιακή επιστροφή στην ευκινησία", "gradual return to agility"]],
+        ["Cone Shuttle Run", 3, "4", 60, null],
+        ["Treadmill Run", 1, "15-20′", 0, null],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Lying Leg Curl", 3, "12", 45, null]
+      ]
+    }
+  ]
+}

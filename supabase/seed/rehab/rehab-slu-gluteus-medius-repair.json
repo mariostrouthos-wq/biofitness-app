@@ -1,0 +1,496 @@
+{
+  "key": "rehab-slu-gluteus-medius-repair",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Arthroscopic Gluteus Medius Repair Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/gluteus-medius-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκοπική συρραφή μέσου γλουτιαίου (SLU)",
+    "Rehab after arthroscopic gluteus medius repair (SLU)"
+  ],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 6 φάσεων μετά από αρθροσκοπική συρραφή ρήξης του μέσου γλουτιαίου (συχνά μαζί με τον επιχείλιο χόνδρο). Φόρτιση μόνο 20 lb (~9 kg) για 6 εβδομάδες με νάρθηκα και πατερίτσες, και καθόλου ενεργητική απαγωγή, έσω στροφή ή προσαγωγή ούτε παθητική έξω στροφή για τουλάχιστον 6 εβδ. Η απαγωγή ξεκινά ισομετρικά στις 8 εβδ., τρέξιμο και ευκινησία μετά τις 12.",
+    "6-phase protocol after arthroscopic repair of a gluteus medius tear (often with the labrum). Only 20 lb (~9 kg) of weight bearing for 6 weeks with brace and crutches, and no active abduction, internal rotation or adduction nor passive external rotation for at least 6 wk. Abduction starts isometrically at 8 wk, running and agility after 12."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-4: προστασία της συρραφής",
+        "Phase 1 · wk 0-4: protect the repair"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): νάρθηκας και πατερίτσες με φόρτιση 20 lb (~9 kg). CPM 4 ώρες τη μέρα (ή 2 ώρες αν γίνεται ποδήλατο), ποδήλατο 20′ τη μέρα. Παθητική κάμψη ισχίου ως 90°, απαγωγή όσο ανεκτό· καθόλου παθητική έξω στροφή ή προσαγωγή για 6 εβδ. και καθόλου ενεργητική απαγωγή/έσω στροφή/προσαγωγή. Προσοχή σε τενοντίτιδα καμπτήρων ισχίου, θυλακίτιδα και ουλές. Επόμενη φάση: στις 4 εβδ.",
+        "Phase 1 (wk 0-4): brace and crutches, 20 lb (~9 kg) weight bearing. CPM 4 hours a day (or 2 hours if biking), bike 20′ a day. Passive hip flexion to 90°, abduction as tolerated; no passive external rotation or adduction for 6 wk and no active abduction/internal rotation/adduction. Watch for hip flexor tendinitis, bursitis and scarring. Next phase: at 4 wk."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "20′",
+          0,
+          [
+            "χωρίς αντίσταση, μπορεί σε 2 δόσεις",
+            "no resistance, may split in 2 sessions"
+          ]
+        ],
+        [
+          "Quadruped Rocking",
+          3,
+          "10",
+          30,
+          [
+            "για κάμψη ισχίου",
+            "for hip flexion"
+          ]
+        ],
+        [
+          "Glute Set",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "ισομετρική έκταση ισχίου",
+            "isometric hip extension"
+          ]
+        ],
+        [
+          "Ball Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "ισομετρική προσαγωγή, ήπια",
+            "isometric adduction, gentle"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "ισοτονικές οπίσθιων κατά το πρωτόκολλο",
+            "hamstring isotonics per the protocol"
+          ]
+        ],
+        [
+          "Pelvic Tilt",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "και ηλεκτροδιέγερση τετρακεφάλου",
+            "plus electrical stimulation of the quad"
+          ]
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "15",
+          15,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 4,
+      "title": [
+        "Φάση 2 · εβδ. 4-6: γέφυρες και ήπια ενδυνάμωση",
+        "Phase 2 · wk 4-6: bridges and gentle strengthening"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-6): συνεχίζει η φόρτιση 20 lb με πατερίτσες και οι περιορισμοί στροφής/απαγωγής. Παθητική κάμψη πέρα από τις 90°. Υπομέγιστη, ανώδυνη ισομετρική κάμψη ισχίου από τις 3-4 εβδ., κορμός χωρίς ερεθισμό των καμπτήρων, ασκήσεις στα ρηχά της πισίνας. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 2 (wk 4-6): 20 lb weight bearing on crutches and the rotation/abduction limits continue. Passive flexion beyond 90°. Submaximal pain-free isometric hip flexion from wk 3-4, core work without irritating the hip flexors, exercise in the shallow end of the pool. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "ανάσκελα, στα δύο πόδια",
+            "supine, both legs"
+          ]
+        ],
+        [
+          "Ball Squeeze",
+          3,
+          "10",
+          30,
+          [
+            "ισοτονική προσαγωγή κατά το πρωτόκολλο, ήπια",
+            "isotonic adduction per the protocol, gentle"
+          ]
+        ],
+        [
+          "Abdominal Bracing",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Dead Bug",
+          3,
+          "8",
+          30,
+          [
+            "χωρίς ερεθισμό καμπτήρων ισχίου",
+            "without irritating the hip flexors"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Pool Walking",
+          1,
+          "15′",
+          0,
+          [
+            "στα ρηχά",
+            "in the shallow end"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "20′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "title": [
+        "Φάση 3 · εβδ. 6-8: πλήρης φόρτιση και στροφές",
+        "Phase 3 · wk 6-8: full weight bearing and rotation"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-8): αύξηση της φόρτισης ως 100% με πατερίτσες ως την 8η εβδ. Ξεκινά παθητική έξω και έσω στροφή: πρώτα κύλιση του ποδιού ανάσκελα, μετά στροφές σε σκαμπό, μετά όρθια σε σανίδα BAPS. Κινητοποιήσεις άρθρωσης με ιμάντα αν χρειάζεται. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 3 (wk 6-8): weight bearing rises to 100% on crutches by week 8. Passive external and internal rotation begins: first supine log rolling, then rotation on a stool, then standing on a BAPS board. Joint mobilization with a belt if needed. Next phase: at 8 wk."
+      ],
+      "items": [
+        [
+          "Weight Shift",
+          3,
+          "10",
+          30,
+          [
+            "ως 100% φόρτιση",
+            "up to 100% load"
+          ]
+        ],
+        [
+          "Seated Hip Rotation on Stool",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Bird Dog",
+          3,
+          "8",
+          30,
+          null
+        ],
+        [
+          "Quadruped Rocking",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "20′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 8,
+      "title": [
+        "Φάση 4 · εβδ. 8-10: χωρίς πατερίτσες, έναρξη απαγωγής",
+        "Phase 4 · wk 8-10: off crutches, abduction begins"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 8-10): σταδιακή διακοπή πατερίτσων (2 → 1 → 0). Απαγωγή ισχίου πρώτα ισομετρικά και μετά ισοτονικά. Πρέσα ποδιών με τα δύο πόδια, ισοκινητική κάμψη/έκταση γονάτου, ισορροπία σε σανίδα και στο ένα πόδι, στροφές σε τροχαλία με τα δύο χέρια, ελλειπτικό. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 4 (wk 8-10): wean crutches (2 → 1 → 0). Hip abduction first isometric, then isotonic. Two-leg leg press, isokinetic knee flexion/extension, balance board and single-leg stance, two-arm cable column rotations, elliptical. Next phase: at 10 wk."
+      ],
+      "items": [
+        [
+          "Hip Isometrics (abduction/adduction)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "πρώτα ισομετρικά",
+            "isometric first"
+          ]
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          [
+            "μετά τις ισομετρικές, χωρίς βάρος",
+            "after the isometrics, no weight"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          [
+            "με τα δύο πόδια",
+            "both legs"
+          ]
+        ],
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Pallof Press",
+          3,
+          "10",
+          30,
+          [
+            "στροφές σε τροχαλία, και τα δύο χέρια",
+            "cable rotations, both arms"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "15′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 10,
+      "title": [
+        "Φάση 5 · εβδ. 10-12: μονόπλευρη ενδυνάμωση και διατάσεις",
+        "Phase 5 · wk 10-12: single-leg strength and stretching"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 10-12): προοδευτικές ασκήσεις αντίστασης ισχίου και μηχάνημα ισχίου, πρέσα με ένα πόδι, ανύψωση λεκάνης, κατεβάσματα από σκαλί. Διατάσεις καμπτήρων ισχίου, γλουτών/απιοειδούς και λαγονοκνημιαίας ταινίας. Ισορροπία από δύο σε ένα πόδι, σε αφρώδες και Dynadisc. Πλάγια βήματα στον διάδρομο (με στήριξη, μετά με κλίση) και με λάστιχο, ανύψωση λεκάνης σε stepper την 12η εβδ. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 5 (wk 10-12): progressive hip resistance work and hip machine, single-leg press, hip hikes, step-downs. Stretch the hip flexors, glutes/piriformis and IT band. Balance from two legs to one, on foam and a Dynadisc. Side-stepping on the treadmill (holding on, then on an incline) and with a band, hip hikes on the StairMaster in week 12. Next phase: at 12 wk."
+      ],
+      "items": [
+        [
+          "Hip Abduction Machine",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Single-leg Leg Press",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Hip Hike",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Hip Flexor Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Supine Piriformis Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Foam Roll IT Band",
+          1,
+          "1′",
+          0,
+          null
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          "10 m",
+          30,
+          null
+        ],
+        [
+          "Woodchopper",
+          3,
+          "10",
+          30,
+          [
+            "με το ένα χέρι",
+            "single-arm"
+          ]
+        ],
+        [
+          "Star Excursion Balance",
+          3,
+          "5",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 12,
+      "title": [
+        "Φάση 6 · εβδ. 12+: τρέξιμο και επιστροφή στο άθλημα",
+        "Phase 6 · wk 12+: running and return to sport"
+      ],
+      "criteria": [
+        "Φάση 6 (εβδ. 12+): προοδευτικό εύρος, διατάσεις και ενδυνάμωση κάτω άκρων/κορμού, αντοχή ισχίου, δυναμική ισορροπία, πρόγραμμα τρεξίματος στον διάδρομο, ευκινησία και πλειομετρικά. Επανεκτίμηση/εξιτήριο στους 3-6 μήνες: πόνος απών ή διαχειρίσιμος, μυϊκή δύναμη εντός 10% του υγιούς, ροπή τετρακεφάλου/οπίσθιων εντός 15%, crossover triple hop ≥85% και καλό step-down test.",
+        "Phase 6 (wk 12+): progressive range, stretching and leg/core strengthening, hip endurance, dynamic balance, treadmill running program, agility and plyometrics. Re-assessment/discharge at 3-6 months: pain absent or manageable, muscle strength within 10% of the healthy side, quad/hamstring torque within 15%, crossover triple hop ≥85% and a good step-down test."
+      ],
+      "items": [
+        [
+          "Bulgarian Split Squat",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Single-leg Romanian Deadlift",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Side Plank",
+          3,
+          "30″",
+          30,
+          null
+        ],
+        [
+          "Lateral Step-up",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "20′",
+          0,
+          [
+            "πρόγραμμα τρεξίματος στον διάδρομο",
+            "treadmill running program"
+          ]
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "2",
+          60,
+          null
+        ],
+        [
+          "Lateral Bound",
+          3,
+          "8",
+          60,
+          null
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          [
+            "8 ανά πόδι",
+            "8 per leg"
+          ],
+          60,
+          null
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "key": "rehab-slu-achilles-nonop",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Achilles Tendon Rupture Non-Operative Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/achilles-tear-non-op-rehab-protocol.pdf",
+  "surgical": false,
+  "name": [
+    "Συντηρητική αποκατάσταση ρήξης αχίλλειου τένοντα (SLU)",
+    "Non-operative rehab for Achilles tendon rupture (SLU)"
+  ],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρόγραμμα 6 φάσεων για ρήξη αχίλλειου που αντιμετωπίζεται χωρίς χειρουργείο, με γύψο ή μπότα σε θέση πελματιαίας κάμψης και σφήνες στη φτέρνα. Οι σφήνες αφαιρούνται μία την εβδομάδα ώσπου το πέλμα να πατά επίπεδα στις 6-8 εβδ., η μπότα κόβεται ως τη 12η εβδ. και η ραχιαία κάμψη δεν πιέζεται ποτέ πέρα από τη θέση της μπότας. Τρέξιμο και πλειομετρικά από τις 12 εβδ., πλήρης επιστροφή μετά τις 24.",
+    "6-phase plan for an Achilles rupture treated without surgery, in a cast or boot with the foot pointed down and heel wedges. Wedges come out one per week until the foot is flat by 6-8 wk, the boot is weaned by week 12 and dorsiflexion is never pushed past the boot position. Running and plyometrics from 12 wk, full return after 24."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-2: ξεκούραση και ακινητοποίηση",
+        "Phase 1 · wk 0-2: rest and immobilization"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): γύψος ή σκληρή μπότα με το πόδι σε πελματιαία κάμψη (3 σφήνες) όλο το 24ωρο, χωρίς φόρτιση με πατερίτσες· μπάνιο μόνο με αδιάβροχο κάλυμμα. Ανύψωση του ποδιού όσο γίνεται και έλεγχος πόνου. Διατηρούμε την κίνηση σε ισχίο, γόνατο και δάχτυλα. Επόμενη φάση: στις 2 εβδ.",
+        "Phase 1 (wk 0-2): cast or rigid boot with the foot pointed down (3 wedges) 24 hours a day, non-weight bearing on crutches; shower only with a waterproof cover. Elevate the leg as much as possible and manage pain. Keep hip, knee and toes moving. Next phase: at 2 wk."
+      ],
+      "items": [
+        [
+          "Toe Yoga",
+          2,
+          "10",
+          15,
+          [
+            "κίνηση δαχτύλων μέσα στον γύψο/μπότα",
+            "toe movement inside the cast/boot"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "με τη μπότα, για να μένει ενεργό το ισχίο και το γόνατο",
+            "with the boot on, to keep hip and knee active"
+          ]
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "10",
+          30,
+          [
+            "με τη μπότα",
+            "with the boot on"
+          ]
+        ],
+        [
+          "Glute Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Abdominal Bracing",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Φάση 2 · εβδ. 2-4: ήπιο βάδισμα στη μπότα",
+        "Phase 2 · wk 2-4: easy walking in the boot"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-4): σκληρή μπότα βάδισης με σφήνες όλο το 24ωρο· φόρτιση όσο επιτρέπει ο πόνος με πατερίτσες. Μπάνιο εκτός μπότας μόνο με μεγάλη προσοχή να μην πατήσει ή σκοντάψει το πόδι. Εκτός μπότας: ήπια, υπό επίβλεψη, πελματιαία κάμψη ως το τέλος του εύρους, αλλά ραχιαία κάμψη μόνο ως τη θέση της μπότας, ποτέ πιο πέρα. Μάλαξη τενόντων FHL, FDL και οπίσθιου κνημιαίου, έλεγχος οιδήματος. Επόμενη φάση: στις 4 εβδ.",
+        "Phase 2 (wk 2-4): rigid walking boot with wedges 24 hours a day; weight bearing as pain allows on crutches. Shower out of the boot only with great care not to stand on or stumble on the foot. Out of the boot: gentle, supervised plantarflexion to full range, but dorsiflexion only back to the boot position, never beyond. Massage of the FHL, FDL and tibialis posterior tendons, swelling control. Next phase: at 4 wk."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "10",
+          15,
+          [
+            "μόνο προς τα κάτω (πελματιαία κάμψη)· επιστροφή ως τη θέση της μπότας, όχι πιο πάνω",
+            "pointing down only (plantarflexion); return only to the boot position, not further"
+          ]
+        ],
+        [
+          "Toe Yoga",
+          2,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "με τη μπότα",
+            "with the boot on"
+          ]
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "12",
+          30,
+          [
+            "με τη μπότα",
+            "with the boot on"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "10",
+          30,
+          [
+            "με το υγιές πόδι να φέρει το βάρος",
+            "with the healthy leg taking the load"
+          ]
+        ],
+        [
+          "Dead Bug",
+          3,
+          "8",
+          30,
+          null
+        ],
+        [
+          "Seated Dumbbell Shoulder Press",
+          3,
+          "10",
+          45,
+          [
+            "διατήρηση δύναμης άνω άκρων, καθιστός",
+            "keep upper-body strength, seated"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 4,
+      "title": [
+        "Φάση 3 · εβδ. 4-8: πλήρης φόρτιση και αφαίρεση σφηνών",
+        "Phase 3 · wk 4-8: full weight bearing, wedges out"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-8): μπότα βάδισης, αφαιρείται μία σφήνα την εβδομάδα ώσπου το πέλμα να είναι επίπεδο (στόχος στις 6-8 εβδ.). Πλήρης φόρτιση, πατερίτσες μόνο για ισορροπία αν χρειάζεται. Ενεργητική ραχιαία κάμψη μόνο ως τη θέση που επιτρέπουν οι σφήνες· στόχος πλήρης έσω/έξω στροφή. Επανεκπαίδευση βάδισης χωρίς υπερέκταση γονάτου για να «κλέψει» ραχιαία κάμψη. Ποδήλατο με τη μπότα. Επόμενη φάση: στις 8 εβδ., με επίπεδο πέλμα στη μπότα.",
+        "Phase 3 (wk 4-8): walking boot, one wedge removed each week until the foot is flat (target 6-8 wk). Full weight bearing, crutches only for balance if needed. Active dorsiflexion only to the position the wedges allow; aim for full inversion/eversion. Gait retraining without hyperextending the knee to make up for missing dorsiflexion. Bike with the boot on. Next phase: at 8 wk, with the foot flat in the boot."
+      ],
+      "items": [
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          [
+            "πελματιαία κάμψη, έσω και έξω στροφή με λάστιχο· ραχιαία κάμψη μόνο ενεργητικά ως το όριο των σφηνών",
+            "plantarflexion, inversion and eversion with a band; dorsiflexion only active, to the wedge limit"
+          ]
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          30,
+          [
+            "χωρίς βάρος στην αρχή",
+            "no weight at first"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "με τη μπότα",
+            "with the boot on"
+          ]
+        ],
+        [
+          "Gait Drills",
+          2,
+          "3′",
+          30,
+          [
+            "με τη μπότα, χωρίς υπερέκταση γονάτου",
+            "in the boot, no knee hyperextension"
+          ]
+        ],
+        [
+          "Toe Yoga",
+          2,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "12",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 8,
+      "title": [
+        "Φάση 4 · εβδ. 8-12: κανονικό βάδισμα και απογαλακτισμός από τη μπότα",
+        "Phase 4 · wk 8-12: normal walking, weaning the boot"
+      ],
+      "criteria": [
+        "Φάση 4 (εβδ. 8-12): μπότα με επίπεδο πέλμα, σταδιακή διακοπή της ως τη 12η εβδ. Προσοχή στο μπάνιο να μην πιεστεί η ραχιαία κάμψη. Η ραχιαία κάμψη επανέρχεται μόνη της, μόνο ως την ουδέτερη θέση, χωρίς διατάσεις. Ισορροπία στα δύο πόδια χωρίς μπότα και στο ένα πόδι πρώτα με μπότα. Επόμενη φάση: στις 12 εβδ., με κανονικό βάδισμα χωρίς μπότα.",
+        "Phase 4 (wk 8-12): boot with the foot flat, weaned off by week 12. Take care in the shower not to force dorsiflexion. Dorsiflexion is allowed to return on its own, only to neutral, without stretching. Two-leg balance out of the boot and single-leg balance in the boot first. Next phase: at 12 wk, with normal walking out of the boot."
+      ],
+      "items": [
+        [
+          "Ankle 4-way (band)",
+          3,
+          "15",
+          30,
+          [
+            "πελματιαία κάμψη σε όλο το εύρος· ραχιαία κάμψη μόνο ως την ουδέτερη θέση",
+            "plantarflexion through full range; dorsiflexion only to neutral"
+          ]
+        ],
+        [
+          "Seated Calf Raise",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "με τη μπότα",
+            "with the boot on"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          [
+            "30″ ανά πόδι",
+            "30″ per leg"
+          ],
+          15,
+          [
+            "πρώτα στα δύο πόδια χωρίς μπότα, στο ένα με μπότα, μετά στο ένα χωρίς μπότα",
+            "first two legs out of the boot, one leg in the boot, then one leg out of it"
+          ]
+        ],
+        [
+          "Gait Drills",
+          2,
+          "3′",
+          30,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          30,
+          [
+            "βάθος μόνο όσο δεν πιέζεται η ραχιαία κάμψη",
+            "only as deep as dorsiflexion is not forced"
+          ]
+        ],
+        [
+          "Glute Bridge",
+          3,
+          "12",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 12,
+      "title": [
+        "Φάση 5 · εβδ. 12-24: δύναμη, ιδιοδεκτικότητα, τρέξιμο",
+        "Phase 5 · wk 12-24: strength, proprioception, running"
+      ],
+      "criteria": [
+        "Φάση 5 (εβδ. 12-24): κανονικά παπούτσια με καλή στήριξη φτέρνας. Λάστιχο σε όλο το ενεργητικό εύρος, ραχιαία κάμψη όσο ανεκτό χωρίς να πιέζεται· στόχος συμμετρική ραχιαία κάμψη με το υγιές πόδι. Πρόοδος από ανοικτή σε κλειστή κινητική αλυσίδα, από ανυψώσεις φτέρνας στα δύο πόδια στο ένα, με ομόκεντρη και έκκεντρη φάση. Ιδιοδεκτικότητα με κλειστά μάτια, σανίδα ισορροπίας ή BOSU. Τρέξιμο, άλματα, πλειομετρικά και αθλητικές ασκήσεις. Επόμενη φάση: μετά τις 24 εβδ.",
+        "Phase 5 (wk 12-24): normal shoes with good heel support. Band work through full active range, dorsiflexion as tolerated without forcing it; aim to match the healthy side. Progress from open to closed chain, from two-leg to single-leg heel raises, concentric and eccentric. Proprioception with eyes closed, wobble board or BOSU. Running, jumps, plyometrics and sport drills. Next phase: after 24 wk."
+      ],
+      "items": [
+        [
+          "Standing Calf Raise",
+          3,
+          "15",
+          45,
+          [
+            "πρώτα στα δύο πόδια",
+            "two legs first"
+          ]
+        ],
+        [
+          "Single-leg Calf Raise",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Eccentric Calf Raise",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "και ισορροπία στο ένα πόδι με κλειστά μάτια ή σε BOSU",
+            "also single-leg balance eyes closed or on a BOSU"
+          ]
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "10-20′",
+          0,
+          [
+            "τρέξιμο σε ευθεία, ξεκινώντας σε μαλακή επιφάνεια/τραμπολίνο",
+            "straight-line running, starting on a soft surface/trampette"
+          ]
+        ],
+        [
+          "Pogo Hops",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Jump Squat",
+          3,
+          "8",
+          60,
+          [
+            "πλειομετρικά καθίσματα και προβολές",
+            "plyometric squats and lunges"
+          ]
+        ],
+        [
+          "Carioca",
+          3,
+          "20 m",
+          30,
+          null
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "αλλαγές κατεύθυνσης, οκτάρια, επιτάχυνση-επιβράδυνση",
+            "cutting, figure-8s, acceleration-deceleration"
+          ]
+        ],
+        [
+          "Lateral Bound",
+          3,
+          "8",
+          60,
+          [
+            "πλάγια άλματα και μικρά εμπόδια",
+            "side-to-side jumps and mini hurdles"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 24,
+      "title": [
+        "Φάση 6 · εβδ. 24+: πλήρης δραστηριότητα",
+        "Phase 6 · wk 24+: full activity"
+      ],
+      "criteria": [
+        "Φάση 6 (εβδ. 24+): κανονικά παπούτσια, κανονική δραστηριότητα, εκρηκτικές κινήσεις και επιστροφή στο άθλημα.",
+        "Phase 6 (wk 24+): normal footwear, normal activity, explosive movements and return to sport."
+      ],
+      "items": [
+        [
+          "Single-leg Calf Raise",
+          3,
+          "15",
+          45,
+          [
+            "με βάρος",
+            "weighted"
+          ]
+        ],
+        [
+          "Box Jump",
+          3,
+          "6",
+          60,
+          null
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          [
+            "8 ανά πόδι",
+            "8 per leg"
+          ],
+          60,
+          null
+        ],
+        [
+          "Sprint Intervals",
+          6,
+          "15-20″",
+          60,
+          null
+        ],
+        [
+          "Cone Shuttle Run",
+          4,
+          "4",
+          60,
+          [
+            "ασκήσεις του αθλήματος",
+            "sport-specific drills"
+          ]
+        ]
+      ]
+    }
+  ]
+}

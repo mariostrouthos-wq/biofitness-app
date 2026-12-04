@@ -1,0 +1,547 @@
+{
+  "key": "rehab-slu-ucl-reconstruction",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "UCL Ligament Reconstruction Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/ucl-ligament-reconstruction-22.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από ανακατασκευή έσω πλάγιου συνδέσμου αγκώνα (UCL) (SLU)",
+    "Rehab after elbow UCL reconstruction (SLU)"
+  ],
+  "condition": "Αγκώνας",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρωτόκολλο 7 σταδίων μετά από ανακατασκευή του έσω πλάγιου συνδέσμου του αγκώνα, κυρίως για αθλητές ρίψεων. Ο αγκώνας περνά από νάρθηκα στις 70° σε αρθρωτό νάρθηκα που ανοίγει σταδιακά ως τις 6-8 εβδομάδες, με αποφυγή βλαισής (valgus) καταπόνησης. Πλειομετρικά από τη 10η εβδομάδα και πρόγραμμα ρίψεων από τη 14η, με εντολή γιατρού.",
+    "7-stage protocol after elbow ulnar collateral ligament reconstruction, mainly for throwing athletes. The elbow moves from a splint at 70° to a hinged brace opened gradually until 6-8 weeks, avoiding valgus stress. Plyometrics from week 10 and an interval throwing program from week 14, per the doctor."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Στάδιο 1 · εβδ. 0-1: νάρθηκας στις 70°",
+        "Stage 1 · wk 0-1: splint at 70°"
+      ],
+      "criteria": [
+        "Στάδιο 1 (εβδ. 0-1): ακινητοποίηση σε νάρθηκα στις 70°, όπως ορίσει ο γιατρός. Σφίξιμο χεριού και ήπιο εύρος καρπού. Επόμενο στάδιο: στην 1η εβδ., με αρθρωτό νάρθηκα.",
+        "Stage 1 (wk 0-1): immobilized in a splint at 70°, as the doctor directs. Grip work and gentle wrist range. Next stage: at week 1, in a hinged brace."
+      ],
+      "items": [
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Ball Squeeze",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Wrist Mobility",
+          3,
+          "10",
+          15,
+          [
+            "ήπια",
+            "gentle"
+          ]
+        ],
+        [
+          "Chin Tuck",
+          2,
+          "10",
+          15,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "title": [
+        "Στάδιο 2 · εβδ. 1-4: νάρθηκας 40°-80°, ισομετρικές",
+        "Stage 2 · wk 1-4: brace 40°-80°, isometrics"
+      ],
+      "criteria": [
+        "Στάδιο 2 (εβδ. 1-4): ο νάρθηκας ακινητοποίησης αντικαθίσταται από αρθρωτό στις 40°-80°. Ισομετρικές χωρίς πόνο για καρπό, αγκώνα και ώμο (και έσω/έξω στροφή), σταθεροποίηση ωμοπλάτης με τα χέρια του θεραπευτή. Επόμενο στάδιο: στις 4 εβδ.",
+        "Stage 2 (wk 1-4): the splint is replaced by a hinged brace at 40°-80°. Pain-free isometrics for wrist, elbow and shoulder (including internal/external rotation), manual shoulder blade stabilization by the therapist. Next stage: at 4 wk."
+      ],
+      "items": [
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Wrist Isometrics (flexion/extension)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "χωρίς πόνο",
+            "pain-free"
+          ]
+        ],
+        [
+          "Elbow Isometrics (flexion/extension)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "χωρίς πόνο, με τον νάρθηκα",
+            "pain-free, with the brace on"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "χωρίς πόνο",
+            "pain-free"
+          ]
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "σταθεροποίηση ωμοπλάτης με αντίσταση από τον θεραπευτή",
+            "shoulder blade stabilization against therapist resistance"
+          ]
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          2,
+          "10",
+          30,
+          [
+            "μόνο 40°-80°",
+            "40°-80° only"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Στάδιο 3 · εβδ. 4-6: νάρθηκας 20°-90°, ελαφριά ενδυνάμωση",
+        "Stage 3 · wk 4-6: brace 20°-90°, light strengthening"
+      ],
+      "criteria": [
+        "Στάδιο 3 (εβδ. 4-6): ο νάρθηκας ανοίγει στις 20°-90° κατά τον γιατρό και το εύρος αυξάνεται σταδιακά. Ελαφριές ασκήσεις με βάρος για καρπό και αγκώνα, πρόοδος στην ωμοπλάτη, ελαφριά έξω στροφή ώμου. Αποφυγή βλαισής καταπόνησης του αγκώνα. Επόμενο στάδιο: στις 6 εβδ.",
+        "Stage 3 (wk 4-6): the brace opens to 20°-90° per the doctor and range increases gradually. Light weighted wrist and elbow exercises, progressed shoulder blade work, light shoulder external rotation. Avoid valgus stress on the elbow. Next stage: at 6 wk."
+      ],
+      "items": [
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          [
+            "μέσα στα όρια 20°-90°",
+            "within 20°-90°"
+          ]
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Band Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφριά αντίσταση",
+            "light resistance"
+          ]
+        ],
+        [
+          "Triceps Pushdown",
+          3,
+          "15",
+          30,
+          [
+            "ελαφριά αντίσταση",
+            "light resistance"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ λάστιχο, χωρίς βλαισή πίεση στον αγκώνα",
+            "light band, no valgus stress on the elbow"
+          ]
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Στάδιο 4 · εβδ. 6-8: χωρίς νάρθηκα, πρόοδος ενδυνάμωσης",
+        "Stage 4 · wk 6-8: brace off, progressive strengthening"
+      ],
+      "criteria": [
+        "Στάδιο 4 (εβδ. 6-8): ο νάρθηκας σταματά με εντολή γιατρού. Συνεχίζεται η αποκατάσταση του εύρους, πρόοδος στις ασκήσεις με βάρος για καρπό, αγκώνα και ώμο, έξω στροφή σε ουδέτερη θέση, εργόμετρο χεριών. Επόμενο στάδιο: στις 8 εβδ.",
+        "Stage 4 (wk 6-8): the brace stops per the doctor. Keep restoring range, progress weighted wrist, elbow and shoulder exercises, external rotation in neutral, arm bike. Next stage: at 8 wk."
+      ],
+      "items": [
+        [
+          "Upper Body Ergometer",
+          1,
+          "10′",
+          0,
+          null
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Overhead Triceps Extension",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Forearm Pronation/Supination",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "15",
+          30,
+          [
+            "έξω στροφή σε ουδέτερη θέση",
+            "external rotation in neutral"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "title": [
+        "Στάδιο 5 · εβδ. 8-10: έκκεντρη φόρτιση και PNF",
+        "Stage 5 · wk 8-10: eccentric loading and PNF"
+      ],
+      "criteria": [
+        "Στάδιο 5 (εβδ. 8-10): πρόοδος στην ενδυνάμωση αγκώνα και καρπού με έκκεντρη φόρτιση, διαγώνια PNF, πιο έντονη ενδυνάμωση ώμου και στροφικού πετάλιου ως πάνω από το κεφάλι, εργόμετρο για αντοχή. Επόμενο στάδιο: στις 10 εβδ.",
+        "Stage 5 (wk 8-10): progress elbow and wrist strengthening with eccentric loading, PNF diagonals, harder shoulder and rotator cuff work up to overhead, arm bike for endurance. Next stage: at 10 wk."
+      ],
+      "items": [
+        [
+          "Upper Body Ergometer",
+          1,
+          "15′",
+          0,
+          [
+            "για αντοχή",
+            "for endurance"
+          ]
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "12",
+          45,
+          [
+            "έμφαση στο αργό κατέβασμα",
+            "focus on slow lowering"
+          ]
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "12",
+          45,
+          [
+            "έκκεντρη έμφαση",
+            "eccentric emphasis"
+          ]
+        ],
+        [
+          "Reverse Wrist Curl",
+          3,
+          "12",
+          45,
+          [
+            "έκκεντρη έμφαση",
+            "eccentric emphasis"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "προοδευτικά ως τη θέση 90/90 πάνω από το κεφάλι",
+            "progress toward the 90/90 overhead position"
+          ]
+        ],
+        [
+          "Full Can Raise",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Y-T-W Raise",
+          2,
+          "10",
+          45,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Στάδιο 6 · εβδ. 10-13: έντονη ενδυνάμωση και πλειομετρικά",
+        "Stage 6 · wk 10-13: intensive strengthening and plyometrics"
+      ],
+      "criteria": [
+        "Στάδιο 6 (εβδ. 10-13): πιο έντονη ενδυνάμωση όλου του άνω άκρου. Πλειομετρικά μόνο όταν δεν υπάρχει πόνος και υπάρχει καλή βάση δύναμης. Πλήρης ευλυγισία και συνέχιση της αντοχής. Επόμενο στάδιο: στις 14 εβδ.",
+        "Stage 6 (wk 10-13): more intensive strengthening of the whole upper limb. Plyometrics only once pain-free with a good strength base. Full flexibility and continued endurance work. Next stage: at 14 wk."
+      ],
+      "items": [
+        [
+          "Two-hand Medicine Ball Chest Pass",
+          3,
+          "10",
+          45,
+          [
+            "μόνο χωρίς πόνο και με καλή δύναμη",
+            "only when pain-free with good strength"
+          ]
+        ],
+        [
+          "Plyo Ball Rebounder Throw",
+          3,
+          "10",
+          45,
+          [
+            "πρώτα με τα δύο χέρια",
+            "two hands first"
+          ]
+        ],
+        [
+          "Plyo Ball Wall Dribble",
+          3,
+          "30″",
+          45,
+          null
+        ],
+        [
+          "Dumbbell Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Overhead Triceps Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Sleeper Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Upper Body Ergometer",
+          1,
+          "15′",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 14,
+      "title": [
+        "Στάδιο 7 · εβδ. 14-24: πρόγραμμα ρίψεων",
+        "Stage 7 · wk 14-24: interval throwing program"
+      ],
+      "criteria": [
+        "Στάδιο 7 (εβδ. 14-24): πρόγραμμα σταδιακών ρίψεων με εντολή του γιατρού, συνέχιση της ευλυγισίας και πλήρες πρόγραμμα ενδυνάμωσης άνω άκρου με τις αρχές της προπόνησης.",
+        "Stage 7 (wk 14-24): interval throwing program as directed by the doctor, continued flexibility and a full upper-limb strengthening program using training principles."
+      ],
+      "items": [
+        [
+          "Interval Throwing Program",
+          1,
+          "—",
+          0,
+          [
+            "με εντολή γιατρού",
+            "as directed by the doctor"
+          ]
+        ],
+        [
+          "Shadow Throwing",
+          2,
+          "10",
+          30,
+          [
+            "ζέσταμα πριν τις ρίψεις",
+            "warm-up before throwing"
+          ]
+        ],
+        [
+          "Plyo Ball Rebounder Throw",
+          3,
+          "10",
+          45,
+          [
+            "με ένα χέρι",
+            "one-handed"
+          ]
+        ],
+        [
+          "Sleeper Stretch",
+          3,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Wrist Curl",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Face Pull",
+          3,
+          "15",
+          45,
+          null
+        ]
+      ]
+    }
+  ]
+}
