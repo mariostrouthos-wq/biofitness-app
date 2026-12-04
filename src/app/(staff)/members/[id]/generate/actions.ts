@@ -1,0 +1,160 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { requireStaff } from "@/lib/auth";
+import { dbMessage } from "@/lib/actions";
+import { today } from "@/lib/format";
+import { getI18n } from "@/lib/i18n/server";
+import { exerciseName, makeT } from "@/lib/i18n/core";
+import {
+  ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
+  generate, hasHealthData, render, sanitizeProfile, splitProfile, type Item, type Result,
+} from "@/lib/engine";
+import { prescriptionParts } from "../../../programs/[id]/prescription";
+
+type Supabase = Awaited<ReturnType<typeof requireStaff>>["supabase"];
+type Ex = { id: string; name: string; name_en: string };
+
+/** The engine's exercises that exist in the database, by lower-case English name. */
+async function catalog(supabase: Supabase) {
+  const { data } = await supabase.from("exercises").select("id, name, name_en").in("name_en", ENGINE_EXERCISES);
+  return new Map((data ?? []).map((e) => [e.name_en!.toLowerCase(), e as Ex]));
+}
+
+const dose = (x: Item) => ({
+  sets: x.sets, reps: x.reps, duration: x.duration, distance: x.distance, load: x.load, tempo: x.tempo, rest_seconds: x.rest, superset: x.superset, note: x.note,
+});
+
+export type Preview = {
+  name: string;
+  meta: string;
+  needsClearance: boolean;
+  warnings: string[];
+  reasons: string[];
+  progression: string[];
+  weeklySets: [string, number][];
+  rehab: { region: string; programs: { id: string; name: string }[] }[];
+  days: { title: string; muscles: string[]; items: { name: string; dose: string; superset: string | null; why: string | null; warm: boolean }[] }[];
+};
+
+async function run(supabase: Supabase, raw: unknown, variant: number) {
+  const profile = sanitizeProfile(raw);
+  const exercises = await catalog(supabase);
+  const result = generate({ profile, catalog: exercises.keys(), variant: Math.max(0, Math.floor(variant) || 0), today: today() });
+  return { profile, result, exercises };
+}
+
+/** Program preview in the visitor's language (nothing is saved). */
+export async function previewProgram(raw: unknown, variant: number): Promise<Preview> {
+  const { supabase } = await requireStaff();
+  const { t, lang } = await getI18n();
+  const { result, exercises } = await run(supabase, raw, variant);
+  const nameOf = (n: string) => { const e = exercises.get(n.toLowerCase()); return e ? exerciseName(e, lang) : n; };
+  const r = (msg: Parameters<typeof render>[0]) => render(msg, t, nameOf);
+
+  const rehab: Preview["rehab"] = [];
+  if (result.rehab.length) {
+    const { data } = await supabase.from("programs").select("id, name, condition").eq("is_template", true).like("library_key", "rehab-%").in("condition", result.rehab.map((x) => REGION_LABEL[x]));
+    for (const region of result.rehab) {
+      rehab.push({ region: t(REGION_LABEL[region]), programs: (data ?? []).filter((p) => p.condition === REGION_LABEL[region]).map((p) => ({ id: p.id, name: t(p.name) })) });
+    }
+  }
+  return {
+    name: r(result.name),
+    meta: t("{weeks} εβδομάδες · {days} ημέρες/εβδομάδα · επίπεδο: {level}", { weeks: result.weeks, days: result.days_per_week, level: t(LEVEL_LABEL[result.level]) }),
+    needsClearance: result.needsClearance,
+    warnings: result.warnings.map(r),
+    reasons: result.reasons.map(r),
+    progression: result.progression.map(r),
+    weeklySets: Object.entries(result.weeklySets).sort((a, b) => b[1] - a[1]).map(([k, v]) => [t(k), v]),
+    rehab,
+    days: result.days.map((d) => ({
+      title: t(d.title),
+      muscles: d.muscles.map((x) => t(x)),
+      items: d.items.map((x) => ({
+        name: nameOf(x.ex),
+        dose: [...prescriptionParts(dose(x), t), x.note ? t(x.note) : null].filter(Boolean).join(" · "),
+        superset: x.superset,
+        why: x.why ? r(x.why) : null,
+        warm: x.role === "warm" || x.role === "cool",
+      })),
+    })),
+  };
+}
+
+/** Saves the profile. Health data only with consent. Returns an error message or null. */
+async function store(supabase: Supabase, memberId: string, raw: unknown, consent: boolean) {
+  const profile = sanitizeProfile(raw);
+  if (hasHealthData(profile) && !consent) return "Για τα στοιχεία υγείας χρειάζεται η συγκατάθεση του μέλους.";
+  const { general, health } = splitProfile(profile);
+  const { error } = await supabase.from("member_profiles").upsert({
+    member_id: memberId,
+    profile: general,
+    health,
+    health_consent_at: Object.keys(health).length ? new Date().toISOString() : null,
+    updated_at: new Date().toISOString(),
+  });
+  if (error) return error.code === "42P01" || error.code === "PGRST205" ? "Το προφίλ δεν αποθηκεύτηκε: λείπει ο πίνακας member_profiles (τρέξτε το νέο SQL στο Supabase)." : dbMessage(error);
+  return null;
+}
+
+export async function saveProfile(memberId: string, raw: unknown, consent: boolean): Promise<{ error: string | null }> {
+  const { supabase } = await requireStaff();
+  const error = await store(supabase, memberId, raw, consent);
+  if (!error) revalidatePath(`/members/${memberId}`);
+  return { error };
+}
+
+/** Saves the profile and creates the member's program from the engine. Opens it in the program builder. */
+export async function createFromProfile(memberId: string, raw: unknown, variant: number, consent: boolean): Promise<{ error: string | null }> {
+  const { supabase } = await requireStaff();
+  const profileError = await store(supabase, memberId, raw, consent);
+  // A missing profiles table must not stop the program: it is reported on the program page instead.
+  if (profileError && !profileError.includes("member_profiles")) return { error: profileError };
+  const { profile, result, exercises } = await run(supabase, raw, variant);
+  const program = await insertProgram(supabase, memberId, result, exercises);
+  if ("error" in program) return { error: program.error };
+  await supabase.from("program_generations").insert({
+    member_id: memberId, program_id: program.id, engine_version: ENGINE_VERSION, seed: result.seed, variant, profile, result,
+  });
+  revalidatePath(`/members/${memberId}`);
+  redirect(`/programs/${program.id}${profileError ? `?error=${encodeURIComponent(profileError)}` : ""}`);
+}
+
+async function insertProgram(supabase: Supabase, memberId: string, result: Result, exercises: Map<string, Ex>): Promise<{ id: string } | { error: string }> {
+  // Stored in Greek like every other program; the app translates on display.
+  const el = makeT("el");
+  const nameOf = (n: string) => exercises.get(n.toLowerCase())?.name ?? n;
+  const r = (msg: Parameters<typeof render>[0]) => render(msg, el, nameOf);
+  const description = [
+    el("Εξατομικευμένο πρόγραμμα από το προφίλ του μέλους."),
+    ...(result.warnings.length ? ["", el("Προσοχή:"), ...result.warnings.map((w) => "• " + r(w))] : []),
+    "", el("Γιατί έτσι:"), ...result.reasons.map((w) => "• " + r(w)),
+    "", el("Πρόοδος ανά εβδομάδα:"), ...result.progression.map((w) => "• " + r(w)),
+  ].join("\n");
+  const { data: program, error } = await supabase.from("programs").insert({
+    name: r(result.name),
+    description,
+    is_template: false,
+    member_id: memberId,
+    level: LEVEL_DB[result.level],
+    goal: GOAL_LABEL[result.goal],
+    days_per_week: result.days_per_week,
+    duration_weeks: result.weeks,
+  }).select("id").single();
+  if (error) return { error: dbMessage(error) };
+  for (const [i, d] of result.days.entries()) {
+    const { data: day, error: dayError } = await supabase.from("program_days").insert({ program_id: program.id, week: 1, day: i + 1, title: d.title }).select("id").single();
+    if (dayError) return { error: dbMessage(dayError) };
+    const rows = d.items.flatMap((x) => {
+      const e = exercises.get(x.ex.toLowerCase());
+      if (!e) return [];
+      const note = [x.note, x.why ? r(x.why) : null].filter(Boolean).join(" · ") || null;
+      return [{ program_day_id: day.id, exercise_id: e.id, ...dose(x), note }];
+    }).map((row, position) => ({ ...row, position }));
+    const { error: exError } = await supabase.from("program_exercises").insert(rows);
+    if (exError) return { error: dbMessage(exError) };
+  }
+  return { id: program.id };
+}

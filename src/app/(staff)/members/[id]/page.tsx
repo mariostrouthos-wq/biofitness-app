@@ -183,6 +183,12 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
         </Card>
 
         <Card title={t("Προγράμματα προπόνησης")}>
+          <Link
+            href={`/members/${id}/generate`}
+            className="mb-4 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700"
+          >
+            {t("⚡ Δημιουργία από το προφίλ")}
+          </Link>
           <form action={assignProgram.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
             <div className="flex-1">
               <Select label={t("Ανάθεση από πρότυπο")} name="program_id" required>

@@ -21,6 +21,9 @@ function lookup(text: string, lang: Lang) {
   const hit = en[text];
   if (hit !== undefined) return hit;
   for (const p of PREFIXES) if (text.startsWith(p) && en[p]) return en[p] + text.slice(p.length);
+  // Doses like "8-12 ανά πόδι" / "30″ ανά πλευρά"
+  const per = /^([\d\-–″′ ]+) ανά (πόδι|πλευρά|χέρι)$/.exec(text);
+  if (per) return `${per[1]} per ${{ "πόδι": "leg", "πλευρά": "side", "χέρι": "arm" }[per[2]]}`;
   return text;
 }
 
