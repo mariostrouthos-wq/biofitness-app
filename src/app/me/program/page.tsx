@@ -17,6 +17,9 @@ export default async function ProgramPage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-semibold">{t(plan.name)}</h1>
+        {plan.days_per_week && plan.duration_weeks && (
+          <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("{d} ημέρες/εβδομάδα · {w} εβδομάδες", { d: plan.days_per_week, w: plan.duration_weeks })}</p>
+        )}
         {plan.description && <LinkedText text={t(plan.description)} className="mt-1 text-sm text-zinc-600 dark:text-zinc-400" />}
         {plan.notes && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
       </div>

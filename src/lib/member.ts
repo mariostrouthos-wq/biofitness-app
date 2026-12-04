@@ -42,7 +42,7 @@ export type PlanExercise = {
   };
 };
 export type PlanDay = { id: string; week: number; day: number; title: string | null; program_exercises: PlanExercise[] };
-export type Plan = { id: string; name: string; description: string | null; notes: string | null; days: PlanDay[] };
+export type Plan = { id: string; name: string; description: string | null; notes: string | null; days_per_week: number | null; duration_weeks: number | null; days: PlanDay[] };
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -51,7 +51,7 @@ export async function currentPlan(supabase: Supabase, memberId: string): Promise
   const { data } = await supabase
     .from("programs")
     .select(
-      "id, name, description, notes, program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(id, name, name_en, youtube_url, image_urls, instructions, instructions_en, muscle_group, equipment)))",
+      "id, name, description, notes, days_per_week, duration_weeks, program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(id, name, name_en, youtube_url, image_urls, instructions, instructions_en, muscle_group, equipment)))",
     )
     .eq("member_id", memberId)
     .eq("is_template", false)
@@ -61,7 +61,7 @@ export async function currentPlan(supabase: Supabase, memberId: string): Promise
   if (!data) return null;
   const days = (data.program_days as unknown as PlanDay[]).sort((a, b) => a.week - b.week || a.day - b.day);
   for (const d of days) d.program_exercises.sort((a, b) => a.position - b.position);
-  return { id: data.id, name: data.name, description: data.description, notes: data.notes, days };
+  return { id: data.id, name: data.name, description: data.description, notes: data.notes, days_per_week: data.days_per_week, duration_weeks: data.duration_weeks, days };
 }
 
 /** The day after the last one the member completed (wraps around); the first day if none. */

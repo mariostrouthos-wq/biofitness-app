@@ -4,6 +4,7 @@ import { requireStaff } from "@/lib/auth";
 import { today } from "@/lib/format";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea } from "@/components/ui";
 import { MemberForm } from "../member-form";
+import { NewProgramForm } from "../../programs/new-program-form";
 import { WhatsAppComposer } from "../whatsapp-composer";
 import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
@@ -197,6 +198,10 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             </div>
             <Button type="submit">{t("Ανάθεση")}</Button>
           </form>
+          <details className="mb-4 rounded-lg border border-emerald-200 p-3 dark:border-emerald-900">
+            <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("+ Νέο πρόγραμμα από την αρχή για αυτό το μέλος")}</summary>
+            <div className="mt-3"><NewProgramForm memberId={id} /></div>
+          </details>
           <ul className="space-y-1 text-sm">
             {programs.data?.map((p) => (
               <li key={p.id}><Link className="underline" href={`/programs/${p.id}`}>{t(p.name)}</Link> <span className="text-zinc-500">· {date(p.created_at)}</span></li>
