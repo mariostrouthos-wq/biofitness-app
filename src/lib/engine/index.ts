@@ -5,6 +5,8 @@ import type { Msg } from "./types";
 export { generate, libraryStress, ENGINE_VERSION, ENGINE_EXERCISES, GOAL_LABEL, LEVEL_LABEL, LEVEL_DB } from "./generate";
 export * from "./profile";
 export * from "./pools";
+export * from "./weeks";
+export * from "./adjust";
 export type * from "./types";
 
 /** Text of a message. exName gives the display name of an exercise key (name_en). */

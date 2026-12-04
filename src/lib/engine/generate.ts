@@ -6,9 +6,9 @@ import {
   ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, POOLS, POOL_MUSCLES, REGION_LABEL, stress,
   type Condition, type Pool, type PoolItem, type Region,
 } from "./pools";
-import type { Day, Goal, Item, LibraryEntry, Level, Msg, Profile, Result, Role } from "./types";
+import type { Day, Goal, Item, LibraryEntry, Level, Model, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "1.1.0";
+export const ENGINE_VERSION = "1.2.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -469,7 +469,8 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   }
   const progression: Msg[] = [];
   const block = li >= 2 || (!!p.target_date && weeks >= 6);
-  if (lowIntensity || gentle) {
+  const model: Model = lowIntensity || gentle ? "gentle" : block ? "block" : li === 1 ? "dup" : "linear";
+  if (model === "gentle") {
     progression.push(m("Εβδ. 1-2: εκμάθηση τεχνικής με άνετο βάρος."), m("Κάθε εβδομάδα +1 επανάληψη· όταν βγαίνει το πάνω όριο άνετα, λίγο περισσότερο βάρος, χωρίς να ξεπερνιέται η ένταση στόχος."), m("Αποφόρτιση κάθε 4η εβδομάδα (1 σετ λιγότερο ανά άσκηση)."));
   } else if (block) {
     const a = Math.max(Math.round(weeks * 0.5), 2);
@@ -495,6 +496,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     goal: p.goal,
     days_per_week: days,
     weeks,
+    model,
     days: out,
     reasons,
     progression,

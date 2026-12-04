@@ -1,6 +1,7 @@
 // Checks the program engine (src/lib/engine): every exercise it can write exists in the seed files
 // (hand-picked groups and the tagged library), and thousands of random profiles give sensible days
-// (3+ exercises, no repeats, health rules kept), with and without the library.
+// (3+ exercises, no repeats, health rules kept), with and without the library. Also checks the week-by-week
+// plan (weeks.ts) and the automatic adjustment (adjust.ts).
 // Run: npm run engine:check
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -9,10 +10,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const out = mkdtempSync(join(tmpdir(), "engine-"));
-execFileSync("npx", ["tsc", "src/lib/engine/generate.ts", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--strict", "--skipLibCheck", "--moduleResolution", "node"], { stdio: "inherit" });
+execFileSync("npx", ["tsc", "src/lib/engine/generate.ts", "src/lib/engine/weeks.ts", "src/lib/engine/adjust.ts", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--strict", "--skipLibCheck", "--moduleResolution", "node"], { stdio: "inherit" });
 const require = createRequire(import.meta.url);
 const { generate, libraryStress, ENGINE_EXERCISES } = require(join(out, "generate.js"));
 const { stress, CONDITION_AVOID, POOLS } = require(join(out, "pools.js"));
+const { expandWeeks } = require(join(out, "weeks.js"));
+const { nextLoad, attendance, easierVariants } = require(join(out, "adjust.js"));
 const LIBRARY = JSON.parse(readFileSync(new URL("../src/lib/engine/library.json", import.meta.url), "utf8"));
 rmSync(out, { recursive: true, force: true });
 
@@ -66,6 +69,15 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
   const withLib = i % 2 === 0;
   const r = generate({ profile: p, ...(withLib ? { library: LIBRARY } : { catalog: known }), variant: i % 3, today: "2026-12-04" });
   const tag = JSON.stringify(p);
+  const weeks = expandWeeks(r);
+  if (weeks.length !== r.weeks || !weeks.some((w) => w.phase === "deload") && r.weeks >= 6) errors.push(`Weeks: ${weeks.map((w) => w.phase)} for ${r.weeks} (${r.model}): ${tag}`);
+  for (const w of weeks) for (const [di, d] of w.days.entries()) for (const [xi, x] of d.items.entries()) {
+    const base = r.days[di].items[xi];
+    if (x.ex !== base.ex) errors.push(`Week ${w.week} changed the exercise ${base.ex}: ${tag}`);
+    if (base.sets != null && (x.sets < 1 || x.sets > base.sets)) errors.push(`Week ${w.week} (${w.phase}): ${x.sets} sets of ${x.ex} (base ${base.sets}): ${tag}`);
+    if (w.phase === "deload" && base.sets > 1 && ["main", "sec", "acc", "iso"].includes(x.role) && x.sets >= base.sets) errors.push(`Deload week ${w.week} kept ${x.sets} sets of ${x.ex}: ${tag}`);
+    if (base.reps && !x.reps) errors.push(`Week ${w.week} lost the reps of ${x.ex}: ${tag}`);
+  }
   if (r.days.length !== p.days) errors.push(`${r.days.length} days instead of ${p.days}: ${tag}`);
   for (const d of r.days) {
     const work = d.items.filter((x) => !["warm", "cond", "cool"].includes(x.role));
@@ -85,6 +97,30 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
     }
   }
 }
+// Automatic adjustment: fixed cases.
+const S = (reps, kg, pain) => ({ date: "2026-12-01", sets: reps.map((n) => ({ reps: n, kg, secs: null })), pain });
+const expect = (name, got, action, kg) => { if (got?.action !== action || (kg !== undefined && got?.kg !== kg)) errors.push(`nextLoad ${name}: ${JSON.stringify(got)}`); };
+const rx = { sets: 3, reps: "8-12" };
+expect("top of range", nextLoad(rx, [S([12, 12, 12], 60)]), "up", 61.5);
+expect("top of range, light", nextLoad(rx, [S([12, 12, 12], 10)]), "up", 11);
+expect("bodyweight", nextLoad(rx, [S([12, 12, 12], null)]), "reps");
+expect("one set short", nextLoad(rx, [S([12, 12], 60)]), "hold", 60);
+expect("in range", nextLoad(rx, [S([10, 9, 8], 60)]), "hold", 60);
+expect("missed once", nextLoad(rx, [S([8, 7, 6], 60)]), "hold", 60);
+expect("missed twice", nextLoad(rx, [S([8, 7, 6], 60), S([8, 7, 7], 60)]), "down", 57);
+expect("missed after going up", nextLoad(rx, [S([8, 7, 6], 60), S([12, 12, 7], 70)]), "hold", 60);
+expect("pain", nextLoad(rx, [S([], null, true)]), "pain");
+if (nextLoad(rx, []) !== null) errors.push("nextLoad without logs");
+if (nextLoad({ sets: 3, reps: null }, [S([10], 20)]) !== null) errors.push("nextLoad without reps");
+if (attendance(4, ["2026-11-17", "2026-11-19", "2026-11-24"], "2026-12-04")?.v?.fits !== 2) errors.push(`attendance low: ${JSON.stringify(attendance(4, ["2026-11-17", "2026-11-19", "2026-11-24"], "2026-12-04"))}`);
+if (attendance(3, ["2026-11-16", "2026-11-18", "2026-11-20", "2026-11-23", "2026-11-25"], "2026-12-04") !== null) errors.push("attendance ok");
+for (const n of ["Back Squat", "Barbell Bench Press", "Deadlift"]) {
+  const e = easierVariants(n);
+  if (!e.length || e.includes(n)) errors.push(`easierVariants ${n}: ${e}`);
+}
+const libOnly = LIBRARY.find((e) => e.m && !curated.has(e.n));
+if (!easierVariants(libOnly.n, 3, LIBRARY).length) errors.push(`easierVariants of a library exercise (${libOnly.n})`);
+
 if (errors.length) {
   console.log(errors.slice(0, 20).join("\n"));
   process.exit(1);

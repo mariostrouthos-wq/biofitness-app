@@ -33,11 +33,12 @@ export async function finishWorkout(dayId: string, fd: FormData) {
 
   const rows = [];
   for (const pe of day.program_exercises as { id: string; exercise_id: string }[]) {
+    const pain = fd.get(`pain:${pe.id}`) === "on";
     for (let s = 1; s <= 10; s++) {
       const weight = number(fd.get(`kg:${pe.id}:${s}`));
       const reps = number(fd.get(`reps:${pe.id}:${s}`));
       const secs = number(fd.get(`sec:${pe.id}:${s}`));
-      if (weight == null && reps == null && secs == null) continue;
+      if (weight == null && reps == null && secs == null && !(s === 1 && pain)) continue;
       rows.push({
         member_id: member.id,
         session_id: session.id,
@@ -47,11 +48,16 @@ export async function finishWorkout(dayId: string, fd: FormData) {
         weight_kg: weight != null ? Math.min(weight, 9999) : null,
         reps: reps != null ? Math.round(reps) : null,
         duration_seconds: secs != null ? Math.round(secs) : null,
+        ...(pain ? { pain: true } : {}),
       });
     }
   }
   if (rows.length) {
-    const { error: logError } = await supabase.from("workout_logs").insert(rows);
+    let { error: logError } = await supabase.from("workout_logs").insert(rows);
+    // Before migration 20261205000100 there is no pain column: save the sets without it.
+    if (logError && (logError.code === "PGRST204" || logError.code === "42703")) {
+      ({ error: logError } = await supabase.from("workout_logs").insert(rows.map((x) => { const y = { ...x }; delete y.pain; return y; })));
+    }
     if (logError) {
       await supabase.from("workout_sessions").delete().eq("id", session.id);
       fail(back, "Δεν αποθηκεύτηκε. Ελέγξτε τους αριθμούς και δοκιμάστε ξανά.");

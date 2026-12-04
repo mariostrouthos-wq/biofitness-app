@@ -287,6 +287,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
               <details>
                 <summary className="cursor-pointer font-medium">{s.progression}</summary>
                 <ul className="mt-2 list-disc space-y-1 pl-5">{preview.progression.map((w) => <li key={w}>{w}</li>)}</ul>
+                <p className="mt-2 text-xs text-zinc-500">{preview.phases.join(" · ")}</p>
               </details>
               <details>
                 <summary className="cursor-pointer font-medium">{s.weeklySets}</summary>
