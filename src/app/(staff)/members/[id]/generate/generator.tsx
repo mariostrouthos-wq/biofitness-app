@@ -6,8 +6,10 @@ import type { GeneratorLabels } from "./labels";
 import { box, Chips, Label, numOrNull, Section } from "@/components/form-bits";
 import { aiPlan, createFromProfile, nextBlock, previewProgram, saveProfile, saveTemplate, type Preview } from "./actions";
 
-export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L }: {
+export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L, startVariant = 0 }: {
   memberId: string;
+  /** The variant to start from: after an earlier program, the next one, so the new cycle gets other exercises. */
+  startVariant?: number;
   templates: { id: string; name: string; profile: Partial<Profile> }[];
   initial: Profile;
   consentGiven: boolean;
@@ -18,13 +20,13 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   const s = L.s;
   const [p, setP] = useState<Profile>(initial);
   const [consent, setConsent] = useState(consentGiven);
-  const [variant, setVariant] = useState(0);
+  const [variant, setVariant] = useState(startVariant);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [loading, startPreview] = useTransition();
   const [busy, startAction] = useTransition();
   const req = useRef(0);
-  const set = <K extends keyof Profile>(k: K, v: Profile[K]) => { setP((x) => ({ ...x, [k]: v })); setVariant(0); };
+  const set = <K extends keyof Profile>(k: K, v: Profile[K]) => { setP((x) => ({ ...x, [k]: v })); setVariant(startVariant); };
 
   // The preview runs once when the page opens, then only when asked (the button), so typing stays fast.
   const [shown, setShown] = useState<{ p: Profile; variant: number } | null>(null);
@@ -36,7 +38,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
       if (n === req.current) { setPreview(r); setShown(snap); }
     });
   };
-  useEffect(() => { refresh(0); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { refresh(startVariant); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const stale = !!shown && (shown.p !== p || shown.variant !== variant);
   const another = () => { const v = variant + 1; setVariant(v); refresh(v); };
 
@@ -65,8 +67,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
       const r = await aiPlan(p, turns);
       if ("error" in r) { setChat([...turns, { role: "ai", text: "⚠️ " + r.error }]); return; }
       setP(r.profile);
-      setVariant(0);
-      refresh(0, r.profile);
+      setVariant(startVariant);
+      refresh(startVariant, r.profile);
       setChat([...turns, { role: "ai", text: [r.reply, r.question].filter(Boolean).join("\n") }]);
     });
   };
@@ -99,7 +101,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   });
   const create = () => startAction(async () => {
     if (health && !consent) return setMsg({ ok: false, text: s.consentNeeded });
-    const r = await createFromProfile(memberId, p, stale ? 0 : variant, consent);
+    const r = await createFromProfile(memberId, p, stale ? startVariant : variant, consent);
     if (r?.error) setMsg({ ok: false, text: r.error });
   });
 
