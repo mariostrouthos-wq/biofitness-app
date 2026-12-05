@@ -8,7 +8,7 @@ import {
 } from "./pools";
 import type { Check, Day, Goal, Item, LibraryEntry, Level, Model, Move, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "2.0.0";
+export const ENGINE_VERSION = "2.1.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -225,8 +225,11 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   const curated = new Set(Object.values(POOLS).flatMap((l) => (l as PoolItem[]).map((x) => x.name.toLowerCase())));
   const lib = new Map<string, LibraryEntry>();
   const extras = new Map<Pool, LibItem[]>();
+  // Beginners learn the plain movement first: no intensity techniques (slow eccentrics, pauses, 1½ reps, partials).
+  const TECHNIQUE = /\((?:[^)]*, )?(?:3-Second Eccentric|Paused|1½ Reps|Partial Range|Isometric Hold)\)\s*$/;
   for (const e of library ?? []) {
     if (curated.has(e.n.toLowerCase()) || lib.has(e.n)) continue;
+    if (li === 0 && TECHNIQUE.test(e.n)) continue;
     lib.set(e.n, e);
     for (const pool of e.p) {
       if (!(pool in POOLS)) continue;
@@ -596,7 +599,9 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
         const v = sets[g] ?? 0;
         const own = out.flatMap((d) => d.items).filter((x) => (POOL_MUSCLES[poolOf.get(x)!] ?? [])[0] === g && x.sets);
         if (v < lo) {
-          const x = own.filter((y) => y.sets! < (y.role === "main" ? 5 : 4)).sort((a, b) => a.sets! - b.sets!)[0];
+          // Beginners: at most 4 sets of a main lift and 3 of the rest (gentle programs 3); then a second exercise spreads the volume.
+          const cap = (y: Item) => (gentle ? 3 : (y.role === "main" ? 4 : 3) + (li > 0 ? 1 : 0));
+          const x = own.filter((y) => y.sets! < cap(y)).sort((a, b) => a.sets! - b.sets!)[0];
           if (x) { x.sets! += 1; fixedUp++; continue; }
           // No room in its exercises: one more exercise for the group, on the day that trains it with the fewest exercises.
           const fp = FOCUS_POOLS[g]?.pools ?? [];
@@ -645,7 +650,8 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     const PUSH = new Set<string>(["hpush", "hpushB", "inclinePush", "vpush", "chestIso"]), PULL = new Set<string>(["hpull", "vpull", "latIso", "rear"]);
     const count = (set: Set<string>) => out.flatMap((d) => d.items).filter((x) => set.has(poolOf.get(x) ?? "") && x.sets).reduce((a, x) => a + x.sets!, 0);
     let push = count(PUSH), pull = count(PULL), added = 0;
-    for (const d of out) {
+    // The shortest days first, so the week stays even.
+    for (const d of [...out].sort((a, b) => a.items.length - b.items.length)) {
       if (pull >= push || added >= 2) break;
       if (!d.items.some((x) => PUSH.has(poolOf.get(x) ?? ""))) continue;
       const today = new Set(d.items.map((x) => x.ex));
@@ -672,7 +678,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   if (out.some((d) => d.items.some((x) => ["squat", "squat2", "squatB", "hinge", "hingeB", "glute"].includes(poolOf.get(x) ?? "")))) {
     const isUni = (x: Item) => UNI_LEG.has(ruleName(x.ex)) || /single-leg|one-leg|split|lunge|step-up/i.test(x.ex);
     let uni = out.some((d) => d.items.some(isUni)), added = false;
-    if (!uni) for (const d of out) {
+    if (!uni) for (const d of [...out].sort((a, b) => a.items.length - b.items.length)) {
       if (!d.items.some((x) => ["squat", "squat2", "squatB", "hinge", "hingeB", "glute"].includes(poolOf.get(x) ?? ""))) continue;
       const today = new Set(d.items.map((x) => x.ex));
       const c = choose("lunge", today, 2, "acc");
