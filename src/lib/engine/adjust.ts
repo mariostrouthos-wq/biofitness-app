@@ -85,3 +85,22 @@ export function easierVariants(exercise: string, n = 3, library: readonly Librar
   const lvl = (x: string) => Math.min(...(Object.values(POOLS) as PoolItem[][]).flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
   return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
 }
+
+/** How the member feels before the workout: 1 = bad, 2 = so-so, 3 = good. */
+export type Readiness = { sleep: number; soreness: number; energy: number };
+export type ReadinessPlan = { level: "low" | "normal" | "high"; setsDelta: number; kgFactor: number; msg: Msg };
+
+/**
+ * Today's adjustment from a quick check before the workout (autoregulation, RIR/RPE based).
+ * Low (two or more answers bad): one set less per exercise and about 10% less weight.
+ * High (all good): the plan as written, with one more rep on the last set if it goes well.
+ */
+export function readiness(r: Readiness): ReadinessPlan {
+  const v = [r.sleep, r.soreness, r.energy].map((x) => Math.min(Math.max(Math.round(x) || 2, 1), 3));
+  const bad = v.filter((x) => x === 1).length, sum = v.reduce((a, b) => a + b, 0);
+  if (bad >= 2 || sum <= 4) {
+    return { level: "low", setsDelta: -1, kgFactor: 0.9, msg: { k: "Δύσκολη μέρα: ένα σετ λιγότερο σε κάθε άσκηση και περίπου 10% λιγότερο βάρος. Η προπόνηση μετράει κι έτσι.", src: ["helms2016"] } };
+  }
+  if (sum === 9) return { level: "high", setsDelta: 0, kgFactor: 1, msg: { k: "Νιώθετε καλά: κάντε το πρόγραμμα όπως είναι· αν το τελευταίο σετ βγαίνει άνετα, +1 επανάληψη.", src: ["helms2016"] } };
+  return { level: "normal", setsDelta: 0, kgFactor: 1, msg: { k: "Κανονική μέρα: το πρόγραμμα όπως είναι.", src: ["helms2016"] } };
+}
