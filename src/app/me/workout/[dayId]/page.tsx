@@ -115,6 +115,14 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           // The kg to aim for today: the suggestion, else last time's.
           const aim = next?.kg != null ? Math.round(next.kg * (ready?.kgFactor ?? 1) * 2) / 2 : null;
           const warmup = i === firstHeavy ? warmupSets(aim) : [];
+          // Warm-up and cool-down of generated programs: nothing to log.
+          if (/^(ζέσταμα|αποθεραπεία)/.test(r.note ?? "")) {
+            return (
+              <section key={r.id} className="rounded-2xl border border-dashed border-zinc-200 bg-white/60 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                <ExerciseInfo row={r} index={i + 1} />
+              </section>
+            );
+          }
           return (
             <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <ExerciseInfo row={r} index={i + 1} />
