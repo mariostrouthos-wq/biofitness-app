@@ -82,6 +82,10 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
   const withLib = i % 2 === 0;
   const r = generate({ profile: p, ...(withLib ? { library: LIBRARY } : { catalog: known }), variant: i % 3, today: "2026-12-04" });
   const tag = JSON.stringify(p);
+  for (const x of r.days.flatMap((d) => d.items)) {
+    if (r.level === "b" && /\((?:[^)]*, )?(?:3-Second Eccentric|Paused|1½ Reps|Partial Range|Isometric Hold)\)\s*$/.test(x.ex)) errors.push(`Beginner got an intensity technique: ${x.ex}: ${tag}`);
+    if (r.level === "b" && ["main", "sec", "acc", "iso"].includes(x.role) && x.sets > (x.role === "main" ? 4 : 3) + 1) errors.push(`Beginner got ${x.sets} sets of ${x.ex}: ${tag}`);
+  }
   const weeks = expandWeeks(r);
   if (weeks.length !== r.weeks || !weeks.some((w) => w.phase === "deload") && r.weeks >= 6) errors.push(`Weeks: ${weeks.map((w) => w.phase)} for ${r.weeks} (${r.model}): ${tag}`);
   for (const w of weeks) for (const [di, d] of w.days.entries()) for (const [xi, x] of d.items.entries()) {

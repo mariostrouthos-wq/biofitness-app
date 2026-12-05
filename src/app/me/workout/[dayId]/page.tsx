@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, requireMember } from "@/lib/member";
-import { nextLoad, render, warmupSets } from "@/lib/engine";
+import { easierVariants, nextLoad, render, warmupSets, type LibraryEntry } from "@/lib/engine";
+import LIBRARY from "@/lib/engine/library.json";
+import { exerciseName } from "@/lib/i18n/core";
 import { historyByExercise, type LogRow } from "@/lib/progress";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../../not-linked";
@@ -16,7 +18,7 @@ const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-
 export default async function WorkoutPage({ params, searchParams }: PageProps<"/me/workout/[dayId]">) {
   const { dayId } = await params;
   const { error } = await searchParams;
-  const { t } = await getI18n();
+  const { t, lang } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
   const plan = await currentPlan(supabase, member.id);
@@ -46,8 +48,20 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
     }
   }
 
+  // After pain last time: easier exercises of the same movement, by name in the member's language.
+  const easier = new Map<string, string[]>();
+  for (const r of day.program_exercises) {
+    if (nextLoad(r, history.get(r.exercises.id) ?? [])?.action === "pain" && r.exercises.name_en) easier.set(r.id, easierVariants(r.exercises.name_en, 3, LIBRARY as LibraryEntry[]));
+  }
+  const wanted = [...new Set([...easier.values()].flat())];
+  const { data: found } = wanted.length ? await supabase.from("exercises").select("name, name_en").in("name_en", wanted) : { data: [] };
+  const easyName = new Map((found ?? []).map((e) => [e.name_en!, exerciseName(e, lang)]));
+
   // Warm-up sets go before the first exercise done with real weight (20 kg and over).
-  const firstHeavy = day.program_exercises.findIndex((r) => !(r.duration && !r.reps) && (nextLoad(r, history.get(r.exercises.id) ?? [])?.kg ?? 0) >= 20);
+  const firstHeavy = day.program_exercises.findIndex((r) => {
+    const tip = r.duration && !r.reps ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
+    return tip?.action !== "pain" && (tip?.kg ?? 0) >= 20;
+  });
 
   return (
     <div>
@@ -105,6 +119,11 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                 </p>
               )}
               {tip && <p className={`mt-2 rounded-lg px-3 py-2 text-sm ${tip.action === "pain" || tip.action === "down" ? "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>💡 {render(tip.msg, t)}</p>}
+              {!!easier.get(r.id)?.some((n) => easyName.has(n)) && (
+                <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">
+                  {t("Ευκολότερες παραλλαγές")}: {easier.get(r.id)!.filter((n) => easyName.has(n)).map((n) => easyName.get(n)).join(", ")}
+                </p>
+              )}
               <label className="mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
                 <input type="checkbox" name={`pain:${r.id}`} className="h-4 w-4" />
                 {t("Ένιωσα πόνο σε αυτή την άσκηση")}
