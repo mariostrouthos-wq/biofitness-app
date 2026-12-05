@@ -13,6 +13,7 @@ export const en: Record<string, string> = {
   "Προγράμματα": "Programs",
   "Πακέτα": "Packages",
   "Μηνύματα": "Messages",
+  "Διατροφή": "Nutrition",
   "Αναφορές": "Reports",
   "Έξοδα": "Expenses",
   "Καταστήματα": "Locations",
