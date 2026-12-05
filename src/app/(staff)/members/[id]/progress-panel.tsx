@@ -92,7 +92,7 @@ export async function ProgressPanel({ supabase, memberId }: { supabase: Supabase
                 <li key={x.id} className="flex items-center gap-3">
                   <span className="min-w-0 flex-1 truncate">{x.name}</span>
                   <Spark values={x.v} />
-                  <span className="w-28 shrink-0 text-right">{a} → <b>{b} kg</b> <span className={change > 0 ? "text-emerald-600" : change < 0 ? "text-amber-600" : "text-zinc-500"}>{change > 0 ? "+" : ""}{change}%</span></span>
+                  <span className="shrink-0 whitespace-nowrap text-right">{a} → <b>{b} kg</b> <span className={change > 0 ? "text-emerald-600" : change < 0 ? "text-amber-600" : "text-zinc-500"}>{change > 0 ? "+" : ""}{change}%</span></span>
                 </li>
               );
             })}

@@ -937,4 +937,5 @@ export const en: Record<string, string> = {
   "Νιώθετε καλά: κάντε το πρόγραμμα όπως είναι· αν το τελευταίο σετ βγαίνει άνετα, +1 επανάληψη.": "You feel good: do the plan as written; if the last set feels easy, add 1 rep.",
   "Κανονική μέρα: το πρόγραμμα όπως είναι.": "Normal day: the plan as written.",
   "Δύναμη (εκτιμώμενο μέγιστο)": "Strength (estimated max)",
+  "και {n} ακόμα ρεκόρ στο Ιστορικό": "and {n} more records in History",
 };

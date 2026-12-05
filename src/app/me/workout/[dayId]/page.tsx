@@ -109,9 +109,11 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           const planned = Math.min(Math.max(r.sets ?? 1, 1), 10);
           const sets = ready && planned > 1 ? Math.max(planned + ready.setsDelta, 1) : planned;
           const timed = !!r.duration && !r.reps;
-          const tip = timed ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
+          const next = timed ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
+          // On a hard day "go up" is not today's advice.
+          const tip = ready?.level === "low" && (next?.action === "up" || next?.action === "reps") ? null : next;
           // The kg to aim for today: the suggestion, else last time's.
-          const aim = tip?.kg != null ? Math.round(tip.kg * (ready?.kgFactor ?? 1) * 2) / 2 : null;
+          const aim = next?.kg != null ? Math.round(next.kg * (ready?.kgFactor ?? 1) * 2) / 2 : null;
           const warmup = i === firstHeavy ? warmupSets(aim) : [];
           return (
             <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
@@ -131,7 +133,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                       <tr key={s}>
                         <td className="py-1 text-zinc-500">{s + 1}</td>
                         <td className="px-1 py-1">
-                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={aim != null && tip?.action !== "pain" ? String(aim) : prev?.weight_kg != null ? String(prev.weight_kg) : (r.load?.match(/^\d+([.,]\d+)?/)?.[0] ?? "")} className={input} />
+                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={aim != null && next?.action !== "pain" ? String(aim) : prev?.weight_kg != null ? String(prev.weight_kg) : (r.load?.match(/^\d+([.,]\d+)?/)?.[0] ?? "")} className={input} />
                         </td>
                         <td className="px-1 py-1">
                           {timed ? (

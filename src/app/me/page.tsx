@@ -37,9 +37,10 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
       {done && (
         <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
           🎉 {t("Μπράβο! Η προπόνηση αποθηκεύτηκε.")}
-          {records.map((r) => (
+          {records.slice(0, 3).map((r) => (
             <span key={r.name} className="mt-1 block font-medium">🏆 {r.name}: {render(r.msg, t)}</span>
           ))}
+          {records.length > 3 && <span className="mt-1 block">{t("και {n} ακόμα ρεκόρ στο Ιστορικό", { n: records.length - 3 })}</span>}
         </p>
       )}
 
