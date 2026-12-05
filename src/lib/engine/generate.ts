@@ -3,12 +3,12 @@
 // No database, no screens, so the same code can run in BioFitness and later in Anatomy 3D.
 // Text is Greek with {placeholders} (Msg); the app translates it with t().
 import {
-  ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, POOLS, POOL_MUSCLES, REGION_LABEL, stress,
+  ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, POOLS, POOL_MUSCLES, REGION_LABEL, REHAB_SAFE, STRESS_NAMES, groupStress, stress,
   type Condition, type Pool, type PoolItem, type Region,
 } from "./pools";
 import type { Day, Goal, Item, LibraryEntry, Level, Model, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "1.2.0";
+export const ENGINE_VERSION = "1.3.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -237,7 +237,17 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   }
   for (const list of extras.values()) list.sort((a, b) => a.w - b.w || a.name.localeCompare(b.name));
   /** Joint stress of any exercise: hand-picked value, or the model exercise's raised by what the name says. */
-  const stressOf = (name: string, r: Region) => { const e = lib.get(name); return e ? libraryStress(e, r) : stress(name, r); };
+  const groupsOf = new Map<string, { pools: string[]; req: string }>();
+  for (const [pool, list] of Object.entries(POOLS)) for (const x of list as PoolItem[]) {
+    const g = groupsOf.get(x.name) ?? { pools: [], req: x.req.join(" ") };
+    g.pools.push(pool);
+    groupsOf.set(x.name, g);
+  }
+  const stressOf = (name: string, r: Region) => {
+    const e = lib.get(name);
+    const g = e ? { pools: e.p, req: e.r } : groupsOf.get(name);
+    return Math.max(e ? libraryStress(e, r) : stress(name, r), g ? groupStress(g.pools, g.req, r) : 0);
+  };
   const ruleName = (name: string) => lib.get(name)?.m ?? name;
   const never = new Set((p.never ?? []).map((n) => n.toLowerCase()));
   const favorites = new Set((p.favorites ?? []).map((n) => n.toLowerCase()));
@@ -252,12 +262,13 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       undefined, { tv: { region: label, hint: REGION_HINT[inj.region] } },
     ));
     if ((inj.pain ?? 0) >= 7) warnings.push(m("Πόνος {pain}/10 ({region}): πρώτα αξιολόγηση από φυσικοθεραπευτή ή γιατρό.", { pain: inj.pain! }, { tv: { region: label } }));
-    for (const list of [...Object.values(POOLS), ...extras.values()]) for (const x of list as PoolItem[]) {
-      if (stressOf(x.name, inj.region) >= limit && !avoid.has(x.name)) avoid.set(x.name, m("{region}", undefined, { tv: { region: label } }));
-    }
+    const names = [...[...Object.values(POOLS), ...extras.values()].flatMap((l) => (l as PoolItem[]).map((x) => x.name)), ...STRESS_NAMES()];
+    for (const n of names) if (stressOf(n, inj.region) >= limit && !avoid.has(n)) avoid.set(n, m("{region}", undefined, { tv: { region: label } }));
   }
-  const rehab = (p.injuries ?? []).filter((i) => i.surgery && i.status !== "healed").map((i) => i.region);
-  for (const r of rehab) warnings.push(m("Χειρουργείο ({region}): ξεκινήστε από τη σωστή φάση του πρωτοκόλλου αποκατάστασης και περάστε σε αυτό το πρόγραμμα με έγκριση του θεράποντα.", undefined, { tv: { region: REGION_LABEL[r] } }));
+  const acute = (p.injuries ?? []).filter((i) => i.status === "active").map((i) => i.region);
+  if (acute.length) reasons.push(m("Ενεργός τραυματισμός: στη θέση των ασκήσεων που εξαιρούνται μπαίνουν ήπιες ασκήσεις για την περιοχή (ισομετρικές, κινητικότητα χωρίς πόνο). Για πλήρη αποκατάσταση, δείτε το πρωτόκολλο αποκατάστασης."));
+  const rehab = (p.injuries ?? []).filter((i) => (i.surgery && i.status !== "healed") || i.status === "active").map((i) => i.region);
+  for (const r of (p.injuries ?? []).filter((i) => i.surgery && i.status !== "healed").map((i) => i.region)) warnings.push(m("Χειρουργείο ({region}): ξεκινήστε από τη σωστή φάση του πρωτοκόλλου αποκατάστασης και περάστε σε αυτό το πρόγραμμα με έγκριση του θεράποντα.", undefined, { tv: { region: REGION_LABEL[r] } }));
   for (const c of cond) for (const n of CONDITION_AVOID[c] ?? []) if (!avoid.has(n)) avoid.set(n, m("{condition}", undefined, { tv: { condition: CONDITION_LABEL[c] } }));
   if (youth && (age ?? 99) < 16) for (const n of ["Hang Snatch", "Power Snatch", "Depth Jump"]) avoid.set(n, m("ηλικία"));
   if (senior) for (const n of ["Depth Jump", "Hurdle Hops", "Tuck Jump", "Hang Snatch", "Power Snatch", "Single-Leg Lateral Hop"]) if (!avoid.has(n)) avoid.set(n, m("ηλικία"));
@@ -362,8 +373,8 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     out.push(item(pulse, "warm", { sets: 1, reps: null, rest: 0, load: null, tempo: null, duration: w, distance: null, note: "ζέσταμα, χαλαρός ρυθμός" }));
     const drills = focus === "lower" ? ["Leg Swings", "World's Greatest Stretch"] : focus === "upper" ? [tokens.has("BD") ? "Band Pull-apart" : "Arm Circles", "Scapular Wall Slide"] : ["World's Greatest Stretch", "Inchworm"];
     for (const d of drills) {
-      const n = avoid.has(d) || !exists(d) ? "Arm Circles" : d;
-      if (out.some((x) => x.ex === n)) continue;
+      const n = [d, "Arm Circles", "Cat-Cow", "Leg Swings"].find((x) => !avoid.has(x) && exists(x));
+      if (!n || out.some((x) => x.ex === n)) continue;
       out.push(item(n, "warm", { sets: 1, reps: n === "World's Greatest Stretch" ? "3 ανά πλευρά" : n === "Leg Swings" ? "10 ανά πόδι" : "10", rest: 0, load: null, tempo: null, duration: null, distance: null, note: "ζέσταμα" }));
     }
     return out;
@@ -414,11 +425,17 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     const warmItems = warmup(tpl.focus);
     const today = new Set(warmItems.map((x) => x.ex));
     // Too little equipment for this day's plan: fill up with basic full-body movements.
-    const filler: Slot[] = [["squatB", "main"], ["hpushB", "main"], ["hingeB", "sec"], ["hpull", "sec"], ["glute", "acc"], ["coreAntiExt", "core"], ["coreAntiRot", "core"]];
-    for (const [pool, role] of [...slots, ...filler]) {
+    // A filler group whose movement the day already has is skipped, so an injury does not leave two squats in one day.
+    const filler: Slot[] = [["squatB", "main"], ["hpushB", "main"], ["hingeB", "sec"], ["hpull", "sec"], ["glute", "acc"], ["hamCurl", "iso"], ["quadIso", "iso"],
+      ["abd", "acc"], ["calf", "iso"], ["coreAntiExt", "core"], ["coreAntiRot", "core"]];
+    const family = (pool: string) => pool.replace(/(B|2)$/, "");
+    const families = new Set<string>();
+    for (const [pool, role, fill] of [...slots.map(([a, b]) => [a, b, false] as const), ...filler.map(([a, b]) => [a, b, true] as const)]) {
       if (chosen.length >= n) break;
+      if (fill && families.has(family(pool))) continue;
       const c = choose(pool, today);
       if (!c) continue;
+      families.add(family(c.pool));
       const it = item(c.name, role, dose(c.name, role), c.why);
       today.add(c.name);
       chosen.push(it);
@@ -444,6 +461,15 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       }
     }
     const items = [...warmItems, ...chosen];
+    // Acute injury: one gentle exercise a day for each such area (3 at most), in place of the ones left out.
+    for (const r of acute.slice(0, 3)) {
+      const list = REHAB_SAFE[r].filter((n) => exists(n) && !items.some((x) => x.ex === n));
+      if (!list.length) continue;
+      const n = list[di % list.length];
+      const iso = /Isometrics|Quad Set/.test(n);
+      items.push(item(n, "mob", { sets: iso ? 5 : 2, reps: iso ? null : "10-15", rest: 30, load: null, tempo: null, duration: iso ? "10″" : null, distance: null, note: "χωρίς πόνο (έως 3/10), με την έγκριση του φυσικοθεραπευτή" },
+        m("ήπια άσκηση για: {region}", undefined, { tv: { region: REGION_LABEL[r] } })));
+    }
     const c = cardio(di, today);
     if (c) items.push(c);
     if (gentle || p.goal === "mob" || p.goal === "health") {

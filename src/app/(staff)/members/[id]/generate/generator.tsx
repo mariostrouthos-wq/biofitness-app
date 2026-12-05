@@ -272,7 +272,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                     {d.items.map((x, i) => (
                       <li key={i} className={x.warm ? "text-zinc-500" : ""}>
                         {x.superset && <span className="mr-1 rounded bg-violet-100 px-1 text-xs font-semibold text-violet-800 dark:bg-violet-950 dark:text-violet-300">{x.superset}</span>}
-                        <span className={x.warm ? "" : "font-medium"}>{x.name}</span>
+                        <span className={x.warm ? "" : "font-medium"}>{x.name}</span>{" "}
+                        <a href={x.video} target="_blank" rel="noreferrer" className="text-xs text-red-600" title={s.video}>▶</a>
                         <span className="text-zinc-500"> · {x.dose}</span>
                         {x.why && <span className="block text-xs text-emerald-700 dark:text-emerald-400">↳ {x.why}</span>}
                       </li>
