@@ -1027,4 +1027,12 @@ export const en: Record<string, string> = {
   "αποκατάσταση στην προθέρμανση, χωρίς πόνο (έως 3/10)": "rehab in the warm-up, pain-free (up to 3/10)",
   "αποκατάσταση στην προθέρμανση: {region}": "rehab in the warm-up: {region}",
   "Στο τέλος των {w} εβδομάδων: επανεκτίμηση και νέο μπλοκ με +{pct}% δυσκολία.": "At the end of the {w} weeks: reassessment and a new block with +{pct}% difficulty.",
+  "Τα βασικά": "The basics",
+  "Περισσότερα (προαιρετικά)": "More (optional)",
+  "Επίπεδο αναλυτικά, άθλημα, παθήσεις, PAR-Q+, σωματικά στοιχεία, τρόπος ζωής, προτιμήσεις.": "Level details, sport, health conditions, PAR-Q+, body details, lifestyle, preferences.",
+  "Τραυματισμοί": "Injuries",
+  "Πατήστε την περιοχή που έχει πρόβλημα.": "Tap the area that has a problem.",
+  "Λεπτομέρειες": "Details",
+  "🔄 Ενημέρωση προεπισκόπησης": "🔄 Update preview",
+  "Αλλάξατε στοιχεία. Πατήστε «Ενημέρωση προεπισκόπησης» για να δείτε το νέο πρόγραμμα.": "You changed some answers. Press “Update preview” to see the new program.",
 };
