@@ -21,7 +21,7 @@ const nav = [
 export default function StaffLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="min-h-screen">
-      <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <header className="border-b border-zinc-200 bg-white print:hidden dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <Link href="/" className="text-lg font-bold text-emerald-600">BioFitness</Link>
           <Suspense fallback={<div className="flex-1" />}>
@@ -29,7 +29,7 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">
+      <main className="mx-auto max-w-6xl px-4 py-6 print:max-w-none print:p-0">
         <Suspense fallback={<p className="text-sm text-zinc-500">…</p>}>{children}</Suspense>
       </main>
     </div>
