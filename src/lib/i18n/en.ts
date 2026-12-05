@@ -938,4 +938,6 @@ export const en: Record<string, string> = {
   "Κανονική μέρα: το πρόγραμμα όπως είναι.": "Normal day: the plan as written.",
   "2 φορές την εβδομάδα για: {group}": "twice a week for: {group}",
   "Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα (διορθώθηκε).": "Frequency: every major muscle group is trained at least twice a week (fixed).",
+  "Δύναμη (εκτιμώμενο μέγιστο)": "Strength (estimated max)",
+  "και {n} ακόμα ρεκόρ στο Ιστορικό": "and {n} more records in History",
 };
