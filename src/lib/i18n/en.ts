@@ -868,4 +868,12 @@ export const en: Record<string, string> = {
   "Εβδομάδα αποφόρτισης: λιγότερα σετ, ίδια τεχνική, χωρίς κούραση.": "Deload week: fewer sets, same technique, no fatigue.",
   "Εβδ. {from}: {phase}": "Wk {from}: {phase}",
   "Εβδ. {from}-{to}: {phase}": "Wk {from}-{to}: {phase}",
+  "Τα βασικά": "The basics",
+  "Περισσότερα (προαιρετικά)": "More (optional)",
+  "Επίπεδο αναλυτικά, άθλημα, παθήσεις, PAR-Q+, σωματικά στοιχεία, τρόπος ζωής, προτιμήσεις.": "Level details, sport, health conditions, PAR-Q+, body details, lifestyle, preferences.",
+  "Τραυματισμοί": "Injuries",
+  "Πατήστε την περιοχή που έχει πρόβλημα.": "Tap the area that has a problem.",
+  "Λεπτομέρειες": "Details",
+  "🔄 Ενημέρωση προεπισκόπησης": "🔄 Update preview",
+  "Αλλάξατε στοιχεία. Πατήστε «Ενημέρωση προεπισκόπησης» για να δείτε το νέο πρόγραμμα.": "You changed some answers. Press “Update preview” to see the new program.",
 };

@@ -60,15 +60,19 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   const req = useRef(0);
   const set = <K extends keyof Profile>(k: K, v: Profile[K]) => { setP((x) => ({ ...x, [k]: v })); setVariant(0); };
 
-  // Preview follows the form, a moment after the last change.
-  useEffect(() => {
+  // The preview runs once when the page opens, then only when asked (the button), so typing stays fast.
+  const [shown, setShown] = useState<{ p: Profile; variant: number } | null>(null);
+  const refresh = (v = variant) => {
     const n = ++req.current;
-    const timer = setTimeout(() => startPreview(async () => {
-      const r = await previewProgram(p, variant);
-      if (n === req.current) setPreview(r);
-    }), 350);
-    return () => clearTimeout(timer);
-  }, [p, variant]);
+    const snap = { p, variant: v };
+    startPreview(async () => {
+      const r = await previewProgram(snap.p, snap.variant);
+      if (n === req.current) { setPreview(r); setShown(snap); }
+    });
+  };
+  useEffect(() => { refresh(0); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const stale = !!shown && (shown.p !== p || shown.variant !== variant);
+  const another = () => { const v = variant + 1; setVariant(v); refresh(v); };
 
   const health = p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes;
   const injury = (r: Region) => p.injuries.find((i) => i.region === r);
@@ -87,14 +91,14 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   });
   const create = () => startAction(async () => {
     if (health && !consent) return setMsg({ ok: false, text: s.consentNeeded });
-    const r = await createFromProfile(memberId, p, variant, consent);
+    const r = await createFromProfile(memberId, p, stale ? 0 : variant, consent);
     if (r?.error) setMsg({ ok: false, text: r.error });
   });
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
       <div className="space-y-3">
-        <Section title={s.goalSection}>
+        <Section title={s.main}>
           <Label text={s.goal} wide>
             <select className={box} value={p.goal} onChange={(e) => set("goal", e.target.value as Profile["goal"])}>
               {L.goals.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
@@ -106,6 +110,94 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
               {L.levels.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
             </select>
           </Label>
+          <Label text={s.days} wide>
+            <Chips value={p.days} options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: String(n) }))} onChange={(v) => set("days", v)} />
+          </Label>
+          <Label text={s.minutes} wide>
+            <Chips value={p.minutes} options={[30, 45, 60, 75, 90].map((n) => ({ value: n, label: `${n}′` }))} onChange={(v) => set("minutes", v)} />
+          </Label>
+          <div className="sm:col-span-2">
+            <Chips value={p.place} options={[{ value: "gym", label: s.gym }, { value: "home", label: s.home }, { value: "outdoor", label: s.outdoor }] as const as { value: Profile["place"]; label: string }[]} onChange={(v) => set("place", v)} />
+          </div>
+          {p.place === "gym" ? (
+            <p className="text-sm text-zinc-500 sm:col-span-2">{s.gymAll}</p>
+          ) : (
+            <fieldset className="sm:col-span-2">
+              <legend className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{s.equipment}</legend>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {L.equipment.map((e) => (
+                  <label key={e.value} className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" className="size-4" checked={p.equipment.includes(e.value as EquipmentKey)} onChange={() => set("equipment", toggle(p.equipment, e.value as EquipmentKey))} />
+                    {e.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          <div className="sm:col-span-2">
+            <p className="mb-1 text-sm text-zinc-600 dark:text-zinc-400">{s.injuries}</p>
+            <p className="mb-2 text-xs text-zinc-500">{s.injuriesHint}</p>
+            <div className="flex flex-wrap gap-2">
+              {L.regions.map((r) => {
+                const on = !!injury(r.value as Region);
+                return (
+                  <button key={r.value} type="button" onClick={() => setInjury(r.value as Region, on ? null : { status: "chronic" })}
+                    className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-amber-600 bg-amber-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{r.label}</button>
+                );
+              })}
+            </div>
+            <div className="mt-2 space-y-2">
+              {L.regions.filter((r) => injury(r.value as Region)).map((r) => {
+                const i = injury(r.value as Region)!;
+                return (
+                  <div key={r.value} className="rounded-lg border border-amber-200 p-2 text-sm dark:border-amber-900">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="w-28 shrink-0 font-medium">{r.label}</span>
+                      <select className={box} value={i.status} onChange={(e) => setInjury(r.value as Region, { status: e.target.value as InjuryStatus })}>
+                        <option value="active">{s.active}</option>
+                        <option value="chronic">{s.chronic}</option>
+                        <option value="healed">{s.healed}</option>
+                      </select>
+                    </div>
+                    <details className="mt-1">
+                      <summary className="cursor-pointer text-xs text-zinc-500">{s.details}</summary>
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <input className={`${box} w-20`} inputMode="numeric" placeholder={s.pain} aria-label={s.pain} value={i.pain ?? ""} onChange={(e) => setInjury(r.value as Region, { pain: numOrNull(e.target.value) })} />
+                        <input className={`${box} w-24`} inputMode="numeric" placeholder={s.injuryWeeks} aria-label={s.injuryWeeks} title={s.injuryWeeks} value={i.weeks ?? ""} onChange={(e) => setInjury(r.value as Region, { weeks: numOrNull(e.target.value) })} />
+                        <label className="flex items-center gap-1">
+                          <input type="checkbox" className="size-4" checked={!!i.surgery} onChange={(e) => setInjury(r.value as Region, { surgery: e.target.checked })} />
+                          {s.surgery}
+                        </label>
+                        <div className="flex w-full flex-wrap items-center gap-1">
+                          <span className="text-xs text-zinc-500">{s.moves}</span>
+                          {L.moves.map((mv) => {
+                            const on = (i.moves ?? []).includes(mv.value as Move);
+                            return (
+                              <button key={mv.value} type="button" onClick={() => setInjury(r.value as Region, { moves: toggle(i.moves ?? [], mv.value as Move) })}
+                                className={`rounded-md border px-2 py-0.5 text-xs ${on ? "border-amber-600 bg-amber-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{mv.label}</button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          {health && (
+            <label className="flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900 sm:col-span-2 dark:bg-amber-950 dark:text-amber-200">
+              <input type="checkbox" className="mt-0.5 size-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              {s.consent}
+            </label>
+          )}
+        </Section>
+
+        <details open={(p.conditions.length > 0 || !!p.parq_yes || !!p.sport || !!p.target_date || (p.focus ?? []).length > 0 || p.style === "supersets" || p.style === "circuit" || (p.favorites ?? []).length > 0 || (p.never ?? []).length > 0)} className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <summary className="cursor-pointer font-semibold">{s.more}</summary>
+          <p className="mt-1 text-xs text-zinc-500">{s.moreHint}</p>
+          <div className="mt-3 space-y-3">
+            <Section title={s.goalSection}>
           <Label text={s.years}>
             <input className={box} inputMode="decimal" value={p.years_training ?? ""} onChange={(e) => set("years_training", numOrNull(e.target.value))} />
           </Label>
@@ -138,39 +230,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
               })}
             </div>
           </div>
-        </Section>
-
-        <Section title={s.time}>
-          <Label text={s.days} wide>
-            <Chips value={p.days} options={[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: String(n) }))} onChange={(v) => set("days", v)} />
-          </Label>
-          <Label text={s.minutes} wide>
-            <Chips value={p.minutes} options={[30, 45, 60, 75, 90].map((n) => ({ value: n, label: `${n}′` }))} onChange={(v) => set("minutes", v)} />
-          </Label>
-        </Section>
-
-        <Section title={s.place}>
-          <div className="sm:col-span-2">
-            <Chips value={p.place} options={[{ value: "gym", label: s.gym }, { value: "home", label: s.home }, { value: "outdoor", label: s.outdoor }] as const as { value: Profile["place"]; label: string }[]} onChange={(v) => set("place", v)} />
-          </div>
-          {p.place === "gym" ? (
-            <p className="text-sm text-zinc-500 sm:col-span-2">{s.gymAll}</p>
-          ) : (
-            <fieldset className="sm:col-span-2">
-              <legend className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{s.equipment}</legend>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {L.equipment.map((e) => (
-                  <label key={e.value} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="size-4" checked={p.equipment.includes(e.value as EquipmentKey)} onChange={() => set("equipment", toggle(p.equipment, e.value as EquipmentKey))} />
-                    {e.label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
-        </Section>
-
-        <Section title={s.health}>
+            </Section>
+            <Section title={s.health}>
           <label className="flex items-start gap-2 text-sm sm:col-span-2">
             <input type="checkbox" className="mt-0.5 size-4" checked={!!p.parq_yes} onChange={(e) => set("parq_yes", e.target.checked)} />
             {s.parq}
@@ -179,42 +240,6 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
             <input type="checkbox" className="size-4" checked={!!p.cleared} onChange={(e) => set("cleared", e.target.checked)} />
             {s.cleared}
           </label>
-          <div className="space-y-2 sm:col-span-2">
-            {L.regions.map((r) => {
-              const i = injury(r.value as Region);
-              return (
-                <div key={r.value} className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="w-32 shrink-0">{r.label}</span>
-                  <select className={box} value={i?.status ?? ""} onChange={(e) => setInjury(r.value as Region, e.target.value ? { status: e.target.value as InjuryStatus } : null)}>
-                    <option value="">{s.none}</option>
-                    <option value="active">{s.active}</option>
-                    <option value="chronic">{s.chronic}</option>
-                    <option value="healed">{s.healed}</option>
-                  </select>
-                  {i && (
-                    <>
-                      <input className={`${box} w-20`} inputMode="numeric" placeholder={s.pain} aria-label={s.pain} value={i.pain ?? ""} onChange={(e) => setInjury(r.value as Region, { pain: numOrNull(e.target.value) })} />
-                      <input className={`${box} w-24`} inputMode="numeric" placeholder={s.injuryWeeks} aria-label={s.injuryWeeks} title={s.injuryWeeks} value={i.weeks ?? ""} onChange={(e) => setInjury(r.value as Region, { weeks: numOrNull(e.target.value) })} />
-                      <label className="flex items-center gap-1">
-                        <input type="checkbox" className="size-4" checked={!!i.surgery} onChange={(e) => setInjury(r.value as Region, { surgery: e.target.checked })} />
-                        {s.surgery}
-                      </label>
-                      <div className="flex w-full flex-wrap items-center gap-1 pl-0 sm:pl-34">
-                        <span className="text-xs text-zinc-500">{s.moves}</span>
-                        {L.moves.map((mv) => {
-                          const on = (i.moves ?? []).includes(mv.value as Move);
-                          return (
-                            <button key={mv.value} type="button" onClick={() => setInjury(r.value as Region, { moves: toggle(i.moves ?? [], mv.value as Move) })}
-                              className={`rounded-md border px-2 py-0.5 text-xs ${on ? "border-amber-600 bg-amber-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{mv.label}</button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </div>
           <fieldset className="sm:col-span-2">
             <legend className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{s.conditions}</legend>
             <div className="grid grid-cols-2 gap-2">
@@ -226,15 +251,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
               ))}
             </div>
           </fieldset>
-          {health && (
-            <label className="flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900 sm:col-span-2 dark:bg-amber-950 dark:text-amber-200">
-              <input type="checkbox" className="mt-0.5 size-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              {s.consent}
-            </label>
-          )}
-        </Section>
-
-        <Section title={s.basics} open={false}>
+            </Section>
+            <Section title={s.basics}>
           <Label text={s.age}>
             <input className={box} inputMode="numeric" value={p.age ?? ""} readOnly={ageFromCard} onChange={(e) => set("age", numOrNull(e.target.value))} />
           </Label>
@@ -247,9 +265,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
           </Label>
           <Label text={s.height}><input className={box} inputMode="numeric" value={p.height_cm ?? ""} onChange={(e) => set("height_cm", numOrNull(e.target.value))} /></Label>
           <Label text={s.weight}><input className={box} inputMode="decimal" value={p.weight_kg ?? ""} onChange={(e) => set("weight_kg", numOrNull(e.target.value))} /></Label>
-        </Section>
-
-        <Section title={s.lifestyle} open={false}>
+            </Section>
+            <Section title={s.lifestyle} open={false}>
           <Label text={s.sleep}><input className={box} inputMode="decimal" value={p.sleep_hours ?? ""} onChange={(e) => set("sleep_hours", numOrNull(e.target.value))} /></Label>
           <Label text={s.stress}>
             <Chips value={p.stress ?? 0} options={[1, 2, 3, 4, 5].map((n) => ({ value: n, label: String(n) }))} onChange={(v) => set("stress", v)} />
@@ -257,15 +274,16 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
           <Label text={s.job} wide>
             <Chips value={p.job ?? ""} options={[{ value: "", label: s.unknown }, { value: "sedentary", label: s.sedentary }, { value: "active", label: s.activeJob }]} onChange={(v) => set("job", (v || null) as Profile["job"])} />
           </Label>
-        </Section>
-
-        <Section title={s.prefs} open={false}>
+            </Section>
+            <Section title={s.prefs} open={false}>
           <Label text={s.style} wide>
             <Chips value={p.style ?? "normal"} options={[{ value: "normal", label: s.normal }, { value: "supersets", label: s.supersets }, { value: "circuit", label: s.circuit }] as { value: NonNullable<Profile["style"]>; label: string }[]} onChange={(v) => set("style", v)} />
           </Label>
           <ExerciseList text={s.favorites} values={p.favorites ?? []} onChange={(v) => set("favorites", v)} exercises={exercises} label={label} s={s} />
           <ExerciseList text={s.never} values={p.never ?? []} onChange={(v) => set("never", v)} exercises={exercises} label={label} s={s} />
-        </Section>
+            </Section>
+          </div>
+        </details>
       </div>
 
       <a href="#preview" className="fixed right-4 bottom-4 z-10 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg lg:hidden">
@@ -275,12 +293,15 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
         <section id="preview" className="scroll-mt-4 rounded-xl border border-emerald-200 bg-white p-4 shadow-sm dark:border-emerald-900 dark:bg-zinc-900">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold">{s.preview}</h2>
-            <span className="text-xs text-zinc-500">{loading ? s.updating : ""}</span>
+            <button type="button" disabled={loading} onClick={() => refresh()} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${stale ? "bg-emerald-600 text-white hover:bg-emerald-700" : "border border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"}`}>
+              {loading ? s.updating : s.refresh}
+            </button>
           </div>
+          {stale && !loading && <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">{s.stale}</p>}
           {!preview ? (
             <p className="text-sm text-zinc-500">{s.updating}</p>
           ) : (
-            <div className={`space-y-4 text-sm ${loading ? "opacity-60" : ""}`}>
+            <div className={`space-y-4 text-sm ${loading || stale ? "opacity-60" : ""}`}>
               <div>
                 <p className="text-base font-semibold">{preview.name}</p>
                 <p className="text-zinc-500">{preview.meta}</p>
@@ -360,7 +381,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
         <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           {msg && <p className={`mb-3 rounded-lg px-3 py-2 text-sm ${msg.ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"}`}>{msg.text}</p>}
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={() => setVariant((v) => v + 1)} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.another}</button>
+            <button type="button" disabled={busy} onClick={another} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.another}</button>
             <button type="button" disabled={busy} onClick={save} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.save}</button>
             <button type="button" disabled={busy || !preview} onClick={create} className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60 sm:w-auto">{busy ? s.creating : s.create}</button>
           </div>
