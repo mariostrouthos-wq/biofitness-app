@@ -26,7 +26,7 @@ export default async function MemberNutritionPage({ params, searchParams }: Page
   ]);
   const plan = row as PlanRow | null;
   const title = <PageTitle action={<Link href={`/members/${id}`} className="text-sm underline">← {member.full_name}</Link>}>🥗 {nt("Nutrition")} – {member.full_name}</PageTitle>;
-  if (error) return <div>{title}<p className="text-sm text-amber-700">{nt("Run the new SQL (20261206000000_nutrition.sql) in Supabase first.")}</p></div>;
+  if (error) return <div>{title}<p className="text-sm text-amber-700">{nt("Run the new SQL (20261206000100_nutrition.sql) in Supabase first.")}</p></div>;
   if (!plan) return <div>{title}<p className="text-sm text-zinc-500">{nt("This client has not filled in the nutrition form yet. They do it in the app: Nutrition → Setup.")}</p></div>;
 
   const { settings: s, targets: t } = planTargets(plan);
