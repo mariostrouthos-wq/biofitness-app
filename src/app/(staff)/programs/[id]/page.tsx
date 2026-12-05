@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
-import { Badge, LinkedText, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
+import { Badge, LinkedText, goals, isRehabProtocol, levelLabel, programLevels, youtubeSearchUrl } from "@/lib/library";
 import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
@@ -168,7 +168,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
                       )}
                       {r.superset && <Badge tone="violet">{t("Υπερσειρά")} {r.superset}</Badge>}
                       <Link href={`/exercises/${r.exercises.id}`} className="font-medium underline">{exerciseName(r.exercises, lang)}</Link>
-                      {r.exercises.youtube_url && <a href={r.exercises.youtube_url} target="_blank" rel="noreferrer" className="text-xs text-red-600">▶ YouTube</a>}
+                      <a href={r.exercises.youtube_url || youtubeSearchUrl(r.exercises.name, r.exercises.name_en)} target="_blank" rel="noreferrer" className="text-xs text-red-600">▶ YouTube</a>
                       <span>{prescriptionParts(r, t).join(" · ")}</span>
                       {r.note && <span className="text-zinc-500">{t(r.note)}</span>}
                       <span className="ml-auto flex items-center gap-2 text-xs">

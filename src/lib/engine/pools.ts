@@ -187,6 +187,62 @@ for (const r of REGIONS) for (const lv of [1, 2, 3] as const) for (const n of ST
 }
 export const stress = (name: string, r: Region) => STRESS_MAP.get(name)?.[r] ?? 0;
 
+// Warm-up, cardio and cool-down exercises are not in any group, so their stress is listed here.
+export const OTHER_STRESS: Record<string, Partial<Record<Region, number>>> = {
+  "Arm Circles": { shoulder: 2 }, "Scapular Wall Slide": { shoulder: 2 }, "Band Pull-apart": { shoulder: 2, elbow: 1, wrist: 1 },
+  Inchworm: { shoulder: 2, wrist: 2, elbow: 1, lowback: 1 }, "World's Greatest Stretch": { wrist: 1, shoulder: 1, hip: 2 },
+  "Rowing Machine": { shoulder: 2, elbow: 2, wrist: 2, lowback: 1 }, "Air Bike": { shoulder: 2, elbow: 2, wrist: 2, knee: 1 },
+  Elliptical: { shoulder: 1, elbow: 1, wrist: 1 }, "Battle Rope Waves": { shoulder: 2, elbow: 2, wrist: 2 }, "Child's Pose": { shoulder: 1, wrist: 1 },
+  "Cat-Cow": { wrist: 1 }, "Pull Through": { wrist: 2, elbow: 1 }, "Smith Machine Squat": { shoulder: 2, wrist: 1 }, "Smith Single-Leg Split Squat": { shoulder: 2, wrist: 1 }, "Leg Swings": { hip: 1 }, "Jumping Jacks": { shoulder: 1 },
+  // core work on the hands or forearms carries body weight through the shoulder and arm
+  Plank: { shoulder: 2, elbow: 1 }, "Side Plank": { shoulder: 2, elbow: 1 }, "Knee Plank": { shoulder: 1, elbow: 1 }, "Bear Crawl": { shoulder: 2 },
+  "Ab Wheel Rollout": { shoulder: 3, wrist: 2, elbow: 1 }, "Mountain Climber": { shoulder: 2 }, Burpee: { shoulder: 2, elbow: 1 },
+  "Copenhagen Plank": { shoulder: 2, elbow: 1 }, "Pallof Press": { shoulder: 1, wrist: 1 }, Superman: { shoulder: 1 }, "Bird Dog": { wrist: 1, shoulder: 1 },
+};
+for (const [n, v] of Object.entries(OTHER_STRESS)) {
+  const m = STRESS_MAP.get(n) ?? {};
+  for (const [r, lv] of Object.entries(v) as [Region, number][]) m[r] = Math.max(m[r] ?? 0, lv);
+  STRESS_MAP.set(n, m);
+}
+
+/** Every exercise with a listed stress, groups or not (warm-up, cardio). */
+export const STRESS_NAMES = () => [...STRESS_MAP.keys()];
+
+// Least stress of every exercise in a group: pressing, pulling and arm work always load the shoulder,
+// elbow and wrist, so a variant that is not listed above still counts.
+const UPPER = (sh: number, el: number, wr: number) => ({ shoulder: sh, elbow: el, wrist: wr });
+const POOL_STRESS: Record<string, Partial<Record<Region, number>>> = {
+  hpush: UPPER(2, 2, 2), hpushB: UPPER(2, 2, 2), inclinePush: UPPER(2, 2, 2), vpush: UPPER(3, 2, 2), chestIso: UPPER(2, 1, 1),
+  hpull: UPPER(2, 2, 2), vpull: UPPER(2, 2, 2), latIso: UPPER(2, 1, 1), lat: UPPER(2, 1, 1), rear: UPPER(2, 1, 1),
+  biceps: UPPER(1, 2, 2), triceps: UPPER(1, 2, 1), traps: { ...UPPER(2, 1, 2), neck: 2 }, carry: UPPER(1, 2, 2),
+  mbThrow: { ...UPPER(2, 2, 2), lowback: 1 }, olympic: { ...UPPER(2, 2, 2), lowback: 2, knee: 1 }, rotation: UPPER(1, 1, 1),
+};
+const LOWER = new Set(["squat", "squat2", "squatB", "hinge", "hingeB", "lunge", "glute", "calf"]);
+
+/** Joint stress of an exercise from its groups and the equipment held: the least it can be, whatever its name. */
+export function groupStress(pools: readonly string[], req: string, r: Region): number {
+  let s = 0;
+  for (const p of pools) s = Math.max(s, POOL_STRESS[p]?.[r] ?? 0);
+  // Legs with a weight in the hands or on the back still load the arms: the grip loads the wrist and elbow, a bar on the back the shoulder.
+  if (pools.some((p) => LOWER.has(p))) {
+    const held = /\b(DB|KB|MB)\b/.test(req), bar = /\bBB\b/.test(req) && !/\b(MC|BN)\b/.test(req) || /\bHX\b/.test(req);
+    if (held || bar) s = Math.max(s, { wrist: 2, elbow: 1, shoulder: bar && pools.some((p) => p.startsWith("squat") || p === "lunge") ? 2 : 1 }[r as "wrist"] ?? 0);
+  }
+  return s;
+}
+
+/** Gentle exercises for a region with an acute injury (only with the physiotherapist's go-ahead), best first. */
+export const REHAB_SAFE: Record<Region, string[]> = {
+  shoulder: ["Pendulum Swing", "Shoulder Isometrics (flexion/extension/abduction)", "Table Slide (shoulder flexion)"],
+  elbow: ["Elbow Isometrics (flexion/extension)", "Elbow Flexion/Extension AROM", "Forearm Pronation/Supination"],
+  wrist: ["Wrist Isometrics (flexion/extension)", "Forearm Pronation/Supination"],
+  knee: ["Quad Set", "Heel Slide", "Straight Leg Raise"],
+  ankle: ["Ankle Pumps", "Ankle Alphabet"],
+  lowback: ["Pelvic Tilt", "Cat-Cow"],
+  neck: ["Chin Tuck", "Neck Isometrics"],
+  hip: ["Heel Slide", "Pelvic Tilt"],
+};
+
 // ---------------------------------------------------------------- health conditions
 export const CONDITIONS = ["hypertension", "diabetes", "heart", "osteoporosis", "asthma", "pregnancy", "postpartum"] as const;
 export type Condition = (typeof CONDITIONS)[number];

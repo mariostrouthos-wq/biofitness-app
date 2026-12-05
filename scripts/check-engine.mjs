@@ -13,7 +13,7 @@ const out = mkdtempSync(join(tmpdir(), "engine-"));
 execFileSync("npx", ["tsc", "src/lib/engine/generate.ts", "src/lib/engine/weeks.ts", "src/lib/engine/adjust.ts", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--strict", "--skipLibCheck", "--moduleResolution", "node"], { stdio: "inherit" });
 const require = createRequire(import.meta.url);
 const { generate, libraryStress, ENGINE_EXERCISES } = require(join(out, "generate.js"));
-const { stress, CONDITION_AVOID, POOLS } = require(join(out, "pools.js"));
+const { stress, groupStress, CONDITION_AVOID, POOLS } = require(join(out, "pools.js"));
 const { expandWeeks } = require(join(out, "weeks.js"));
 const { nextLoad, attendance, easierVariants } = require(join(out, "adjust.js"));
 const LIBRARY = JSON.parse(readFileSync(new URL("../src/lib/engine/library.json", import.meta.url), "utf8"));
@@ -44,7 +44,14 @@ for (const e of LIBRARY) {
   for (const pool of e.p) if (!(pool in POOLS)) errors.push(`Unknown group ${pool} for ${e.n}`);
   libByName.set(e.n, e);
 }
-const stressOf = (n, r) => (libByName.has(n) && !curated.has(n) ? libraryStress(libByName.get(n), r) : stress(n, r));
+// Groups of each hand-picked exercise, so the least stress of its movement (pressing, pulling, held weights) counts too.
+const groupsOf = new Map();
+for (const [pool, list] of Object.entries(POOLS)) for (const x of list) { const g = groupsOf.get(x.name) ?? { pools: [], req: x.req.join(" ") }; g.pools.push(pool); groupsOf.set(x.name, g); }
+const stressOf = (n, r) => {
+  const lib = libByName.has(n) && !curated.has(n) ? libByName.get(n) : null;
+  const g = lib ? { pools: lib.p, req: lib.r } : groupsOf.get(n);
+  return Math.max(lib ? libraryStress(lib, r) : stress(n, r), g ? groupStress(g.pools, g.req, r) : 0);
+};
 const avoidedFor = (n, c) => (CONDITION_AVOID[c] ?? []).includes(n) || (libByName.get(n)?.m && (CONDITION_AVOID[c] ?? []).includes(libByName.get(n).m));
 const FLAG_AVOID = { pregnancy: "JSF", postpartum: "J", heart: "J", osteoporosis: "JF" };
 
@@ -84,11 +91,12 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
     if (work.length < 3) errors.push(`Only ${work.length} exercises on "${d.title}": ${tag}`);
     const ns = work.map((x) => x.ex);
     if (new Set(ns).size !== ns.length) errors.push(`Repeated exercise on "${d.title}": ${tag}`);
+    // Every item, warm-up and cardio too, must spare an area with an active injury.
+    for (const x of d.items) for (const inj of p.injuries) {
+      if (inj.status === "active" && stressOf(x.ex, inj.region) >= 2) errors.push(`${x.ex} with an active ${inj.region} injury: ${tag}`);
+    }
     for (const x of work) {
       if (!curated.has(x.ex) && libByName.has(x.ex)) fromLibrary++;
-      for (const inj of p.injuries) {
-        if (inj.status === "active" && stressOf(x.ex, inj.region) >= 2) errors.push(`${x.ex} with an active ${inj.region} injury: ${tag}`);
-      }
       for (const c of p.conditions) {
         if (avoidedFor(x.ex, c)) errors.push(`${x.ex} with ${c}: ${tag}`);
         const f = libByName.get(x.ex)?.f ?? "";

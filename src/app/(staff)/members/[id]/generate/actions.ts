@@ -12,14 +12,15 @@ import {
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
 } from "@/lib/engine";
 import LIBRARY from "@/lib/engine/library.json";
+import { youtubeSearchUrl } from "@/lib/library";
 import { prescriptionParts } from "../../../programs/[id]/prescription";
 
 type Supabase = Awaited<ReturnType<typeof requireStaff>>["supabase"];
-type Ex = { id: string; name: string; name_en: string };
+type Ex = { id: string; name: string; name_en: string; youtube_url: string | null };
 
 /** The engine's exercises that exist in the database, by lower-case English name. */
 async function catalog(supabase: Supabase) {
-  const { data } = await supabase.from("exercises").select("id, name, name_en").in("name_en", ENGINE_EXERCISES);
+  const { data } = await supabase.from("exercises").select("id, name, name_en, youtube_url").in("name_en", ENGINE_EXERCISES);
   return new Map((data ?? []).map((e) => [e.name_en!.toLowerCase(), e as Ex]));
 }
 
@@ -37,7 +38,7 @@ export type Preview = {
   phases: string[];
   weeklySets: [string, number][];
   rehab: { region: string; programs: { id: string; name: string }[] }[];
-  days: { title: string; muscles: string[]; items: { name: string; dose: string; superset: string | null; why: string | null; warm: boolean }[] }[];
+  days: { title: string; muscles: string[]; items: { name: string; video: string; dose: string; superset: string | null; why: string | null; warm: boolean }[] }[];
 };
 
 /**
@@ -53,7 +54,7 @@ async function run(supabase: Supabase, raw: unknown, variant: number) {
   for (let tries = 0; tries < 4; tries++) {
     const unknown = [...new Set(result.days.flatMap((d) => d.items.map((x) => x.ex)))].filter((n) => !exercises.has(n.toLowerCase()));
     if (!unknown.length) break;
-    const { data } = await supabase.from("exercises").select("id, name, name_en").in("name_en", unknown);
+    const { data } = await supabase.from("exercises").select("id, name, name_en, youtube_url").in("name_en", unknown);
     for (const e of data ?? []) exercises.set(e.name_en!.toLowerCase(), e as Ex);
     const notFound = unknown.filter((n) => !exercises.has(n.toLowerCase()));
     if (!notFound.length) break;
@@ -93,6 +94,7 @@ export async function previewProgram(raw: unknown, variant: number): Promise<Pre
       muscles: d.muscles.map((x) => t(x)),
       items: d.items.map((x) => ({
         name: nameOf(x.ex),
+        video: exercises.get(x.ex.toLowerCase())?.youtube_url || youtubeSearchUrl(x.ex, x.ex),
         dose: [...prescriptionParts(dose(x), t), x.note ? t(x.note) : null].filter(Boolean).join(" · "),
         superset: x.superset,
         why: x.why ? r(x.why) : null,
