@@ -14,7 +14,8 @@ const mondayOf = (d: string) => addDays(d, -((new Date(d + "T00:00:00Z").getUTCD
  * Progress charts for a member (client app and coach): workouts and sets per week (12 weeks),
  * estimated 1RM per session for the most trained exercises, and body weight. Works for staff and for the member (RLS).
  */
-export async function ProgressCharts({ supabase, memberId, card }: { supabase: Supabase; memberId: string; card: string }) {
+/** compact: only sets per week and body weight (the member's history page shows workouts and strength itself). */
+export async function ProgressCharts({ supabase, memberId, card, compact }: { supabase: Supabase; memberId: string; card: string; compact?: boolean }) {
   const { t, lang, date } = await getI18n();
   const day = today();
   const from = addDays(mondayOf(day), -77);
@@ -56,13 +57,15 @@ export async function ProgressCharts({ supabase, memberId, card }: { supabase: S
     <div className="space-y-4">
       {rows.length > 0 && (
         <section className={card}>
-          <h2 className="mb-2 font-semibold">📈 {t("Προπονήσεις ανά εβδομάδα")}</h2>
-          <BarChart lang={lang} height={160} labels={weekLabels} bars={{ name: t("Προπονήσεις"), values: days.map((x) => x.size), color: "var(--viz-1)" }} />
-          <h2 className="mt-4 mb-2 font-semibold">{t("Σετ ανά εβδομάδα")}</h2>
+          {!compact && <>
+            <h2 className="mb-2 font-semibold">📈 {t("Προπονήσεις ανά εβδομάδα")}</h2>
+            <BarChart lang={lang} height={160} labels={weekLabels} bars={{ name: t("Προπονήσεις"), values: days.map((x) => x.size), color: "var(--viz-1)" }} />
+          </>}
+          <h2 className={`${compact ? "" : "mt-4 "}mb-2 font-semibold`}>{t("Σετ ανά εβδομάδα")}</h2>
           <BarChart lang={lang} height={160} labels={weekLabels} bars={{ name: t("Σετ"), values: sets, color: "var(--viz-2)" }} />
         </section>
       )}
-      {top.map(([id, per]) => {
+      {!compact && top.map(([id, per]) => {
         const list = [...per.entries()].slice(-10);
         const first = list[0][1], last = list[list.length - 1][1];
         const change = Math.round(((last - first) / first) * 100);

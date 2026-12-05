@@ -1,6 +1,8 @@
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
 import { requireMember } from "@/lib/member";
+import { e1rm } from "@/lib/engine";
+import { today } from "@/lib/format";
 import { NotLinked } from "../not-linked";
 import { deleteWorkout } from "../actions";
 import { ProgressCharts } from "@/components/progress-charts";
@@ -28,13 +30,73 @@ export default async function HistoryPage() {
       if (l.weight_kg != null && l.weight_kg > (best.get(l.exercise_id)?.kg ?? 0))
         best.set(l.exercise_id, { name: exerciseName(l.exercises, lang), kg: Number(l.weight_kg), reps: l.reps, on: s.performed_on });
 
+  // Strength over time: best estimated max of each session, for the exercises logged with kg at least 3 times.
+  const trend = new Map<string, { name: string; points: { on: string; v: number }[] }>();
+  for (const s of [...sessions].reverse()) {
+    const bestOf = new Map<string, number>();
+    for (const l of s.workout_logs) {
+      const v = e1rm(l.weight_kg != null ? Number(l.weight_kg) : null, l.reps);
+      if (v != null && v > (bestOf.get(l.exercise_id) ?? 0)) bestOf.set(l.exercise_id, v);
+    }
+    for (const [id, v] of bestOf) {
+      const name = exerciseName(s.workout_logs.find((l) => l.exercise_id === id)!.exercises, lang);
+      const x = trend.get(id) ?? { name, points: [] };
+      x.points.push({ on: s.performed_on, v });
+      trend.set(id, x);
+    }
+  }
+  const trends = [...trend.values()].filter((x) => x.points.length >= 3).sort((a, b) => b.points.length - a.points.length).slice(0, 6);
+
+  // Workouts per week, the last 8 weeks.
+  const monday = (d: string) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const thisWeek = monday(today());
+  const weeks = Array.from({ length: 8 }, (_, i) => { const x = new Date(thisWeek + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() - 7 * (7 - i)); return x.toISOString().slice(0, 10); });
+  const perWeek = weeks.map((w) => new Set(sessions.filter((s) => monday(s.performed_on) === w).map((s) => s.id)).size);
+  const maxWeek = Math.max(...perWeek, 1);
+
   const setText = (l: Log) =>
     [l.weight_kg != null ? `${Number(l.weight_kg)} kg` : null, l.reps != null ? `× ${l.reps}` : null, l.duration_seconds != null ? `${l.duration_seconds}″` : null].filter(Boolean).join(" ");
 
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">{t("Ιστορικό")}</h1>
-      <ProgressCharts supabase={supabase} memberId={member.id} card="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" />
+      {sessions.length > 0 && (
+        <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <h2 className="mb-2 font-semibold">📅 {t("Προπονήσεις ανά εβδομάδα")}</h2>
+          <div className="flex h-20 items-end gap-1.5" role="img" aria-label={perWeek.join(", ")}>
+            {perWeek.map((n, i) => (
+              <div key={weeks[i]} className="flex flex-1 flex-col items-center gap-1">
+                <span className="text-xs text-zinc-500">{n || ""}</span>
+                <div className={`w-full rounded-t ${i === 7 ? "bg-emerald-500" : "bg-emerald-300 dark:bg-emerald-800"}`} style={{ height: `${(n / maxWeek) * 48 + (n ? 4 : 1)}px` }} />
+              </div>
+            ))}
+          </div>
+          <p className="mt-1 flex justify-between text-[10px] text-zinc-400"><span>{date(weeks[0])}</span><span>{t("αυτή η εβδομάδα")}</span></p>
+        </section>
+      )}
+      {trends.length > 0 && (
+        <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <h2 className="font-semibold">📈 {t("Η δύναμή μου")}</h2>
+          <p className="mb-3 text-xs text-zinc-500">{t("Εκτιμώμενο μέγιστο (1 επανάληψη) από τα κιλά και τις επαναλήψεις σας.")}</p>
+          <ul className="space-y-3">
+            {trends.map((x) => {
+              const first = x.points[0].v, last = x.points[x.points.length - 1].v;
+              const change = Math.round(((last - first) / first) * 100);
+              return (
+                <li key={x.name} className="flex items-center gap-3 text-sm">
+                  <span className="min-w-0 flex-1 truncate">{x.name}</span>
+                  <Spark values={x.points.map((p) => p.v)} />
+                  <span className="w-24 shrink-0 text-right">
+                    <span className="font-medium">{last} kg</span>
+                    <span className={`ml-1 text-xs ${change > 0 ? "text-emerald-600" : change < 0 ? "text-amber-600" : "text-zinc-500"}`}>{change > 0 ? "+" : ""}{change}%</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      <ProgressCharts compact supabase={supabase} memberId={member.id} card="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" />
       {best.size > 0 && (
         <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <h2 className="mb-2 font-semibold">🏆 {t("Τα ρεκόρ μου")}</h2>
@@ -75,5 +137,16 @@ export default async function HistoryPage() {
       })}
       {!sessions.length && <p className="text-sm text-zinc-500">{t("Δεν έχετε καταγράψει προπόνηση ακόμα.")}</p>}
     </div>
+  );
+}
+
+/** A tiny line of the values, oldest to newest. */
+function Spark({ values }: { values: number[] }) {
+  const lo = Math.min(...values), hi = Math.max(...values), w = 64, h = 20;
+  const pts = values.map((v, i) => `${((i / (values.length - 1)) * w).toFixed(1)},${(hi === lo ? h / 2 : h - ((v - lo) / (hi - lo)) * h).toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} className="h-6 w-16 shrink-0" aria-hidden>
+      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="text-emerald-600" />
+    </svg>
   );
 }

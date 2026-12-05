@@ -96,3 +96,23 @@ export function reassessment(
   if (plan.duration_weeks && daysBetween(plan.created_at, today) >= plan.duration_weeks * 7 && daysBetween(since, today) >= 7) return "due";
   return null;
 }
+
+/** Deload weeks of a generated program: the engine notes the deload on their first exercise (see DELOAD_NOTE in weeks.ts). */
+export const isDeload = (d: PlanDay) => d.program_exercises.some((r) => r.note?.startsWith("Εβδομάδα αποφόρτισης")); // i18n-ignore
+
+/**
+ * Where the member is in the program: the weeks, the days done (with the date of the last time),
+ * and the week of the next workout.
+ */
+export function planProgress(plan: Plan, sessions: { program_day_id: string | null; performed_on: string }[]) {
+  const ids = new Set(plan.days.map((d) => d.id));
+  const done = new Map<string, string>();
+  for (const s of sessions) if (s.program_day_id && ids.has(s.program_day_id) && !done.has(s.program_day_id)) done.set(s.program_day_id, s.performed_on);
+  const last = sessions.find((s) => s.program_day_id && ids.has(s.program_day_id));
+  const next = nextDay(plan, last?.program_day_id ?? null);
+  const weeks = [...new Set(plan.days.map((d) => d.week))].map((w) => {
+    const days = plan.days.filter((d) => d.week === w);
+    return { week: w, days, deload: days.some(isDeload), done: days.every((d) => done.has(d.id)) };
+  });
+  return { weeks, done, next, total: plan.days.length, finished: plan.days.length > 0 && plan.days.every((d) => done.has(d.id)) };
+}

@@ -2,6 +2,7 @@
 // Pure functions: the apps read the logs and show the suggestions.
 import { POOLS, type PoolItem } from "./pools";
 import type { LibraryEntry, Msg } from "./types";
+import { e1rm } from "./records";
 
 export type SetLog = { reps: number | null; kg: number | null; secs: number | null };
 /** One session of one exercise. pain = the member reported pain in it. */
@@ -84,12 +85,6 @@ export function easierVariants(exercise: string, n = 3, library: readonly Librar
   // Lower level first, then the groups' own order.
   const lvl = (x: string) => Math.min(...(Object.values(POOLS) as PoolItem[][]).flatMap((l) => l.filter((y) => y.name === x).map((y) => y.lvl)));
   return out.map((x, i) => ({ x, i, l: lvl(x) })).sort((a, b) => a.l - b.l || a.i - b.i).slice(0, n).map((y) => y.x);
-}
-
-/** Estimated one-rep max from a set taken close to failure (Epley). Null above 15 reps, where it stops being reliable. */
-export function e1rm(kg: number, reps: number): number | null {
-  if (!(kg > 0) || !(reps >= 1) || reps > 15) return null;
-  return reps === 1 ? kg : kg * (1 + reps / 30);
 }
 
 /**

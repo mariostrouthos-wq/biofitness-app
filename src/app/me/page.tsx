@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
-import { currentPlan, dayLabel, nextDay, reassessment, requireMember } from "@/lib/member";
+import { currentPlan, dayLabel, planProgress, reassessment, requireMember, type MemberRow } from "@/lib/member";
 import { today } from "@/lib/format";
+import { exerciseName } from "@/lib/i18n/core";
+import { newRecords, recordMsg, render } from "@/lib/engine";
+import { historyByExercise, type LogRow } from "@/lib/progress";
 import { NotLinked } from "./not-linked";
 
 export default async function TodayPage({ searchParams }: PageProps<"/me">) {
@@ -19,7 +22,13 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
     supabase.from("profile_requests").select("status, created_at").eq("member_id", member.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
   const check = reassessment(plan, request, today());
-  const next = plan ? nextDay(plan, last?.program_day_id ?? null) : null;
+  const { data: planSessions } = plan
+    ? await supabase.from("workout_sessions").select("program_day_id, performed_on").eq("member_id", member.id).in("program_day_id", plan.days.map((d) => d.id))
+        .order("performed_on", { ascending: false }).order("created_at", { ascending: false })
+    : { data: null };
+  const progress = plan ? planProgress(plan, planSessions ?? []) : null;
+  const next = progress?.next ?? null;
+  const records = typeof done === "string" && /^[0-9a-f-]{36}$/.test(done) ? await sessionRecords(supabase, member, done) : [];
   const doneToday = last?.performed_on === today();
   const firstName = member.full_name.split(/\s+/)[0];
   const ends = membership?.ends_on;
@@ -31,6 +40,9 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
       {done && (
         <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
           🎉 {t("Μπράβο! Η προπόνηση αποθηκεύτηκε.")}
+          {records.map((r) => (
+            <span key={r.name} className="mt-1 block font-medium">🏆 {r.name}: {render(r.msg, t)}</span>
+          ))}
         </p>
       )}
 
@@ -39,8 +51,19 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           <p className="text-sm opacity-90">{doneToday ? t("Επόμενη προπόνηση") : t("Η σημερινή προπόνηση")}</p>
           <h2 className="mt-1 text-xl font-semibold">{dayLabel(next, t)}</h2>
           <p className="mt-1 text-sm opacity-90">
-            {plan.name} · {t("{n} ασκήσεις", { n: next.program_exercises.length })}
+            {t(plan.name)} · {t("{n} ασκήσεις", { n: next.program_exercises.length })}
           </p>
+          {progress && progress.weeks.length > 1 && (
+            <p className="mt-1 text-sm opacity-90">
+              {t("Εβδομάδα {w} από {n}", { w: next.week, n: progress.weeks.length })}
+              {progress.weeks.find((x) => x.week === next.week)?.deload ? ` · 🌿 ${t("αποφόρτιση")}` : ""}
+            </p>
+          )}
+          {progress && progress.total > 0 && (
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/30" aria-label={t("{done} από {total} προπονήσεις", { done: progress.done.size, total: progress.total })}>
+              <div className="h-full rounded-full bg-white" style={{ width: `${Math.round((progress.done.size / progress.total) * 100)}%` }} />
+            </div>
+          )}
           <Link href={`/me/workout/${next.id}`} className="mt-4 inline-block rounded-xl bg-white px-5 py-2.5 font-semibold text-emerald-700">
             {t("Ξεκίνα")} →
           </Link>
@@ -89,6 +112,26 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
       )}
     </div>
   );
+}
+
+type Supabase = Awaited<ReturnType<typeof requireMember>>["supabase"];
+
+/** The records the member set in one session (heaviest kg, best estimated max, most reps), with the exercise's name. */
+async function sessionRecords(supabase: Supabase, member: MemberRow, sessionId: string) {
+  const { data: mine } = await supabase.from("workout_logs").select("exercise_id, exercises(name, name_en)").eq("session_id", sessionId).eq("member_id", member.id);
+  const ids = [...new Set((mine ?? []).map((l) => l.exercise_id))];
+  if (!ids.length) return [];
+  const { data: logs } = await supabase.from("workout_logs").select("exercise_id, session_id, set_number, reps, weight_kg, duration_seconds, performed_on, created_at")
+    .eq("member_id", member.id).in("exercise_id", ids).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(3000);
+  const rows = (logs ?? []) as LogRow[];
+  const history = historyByExercise(rows);
+  const { lang } = await getI18n();
+  return ids.flatMap((id) => {
+    // Only when this session is the newest one of the exercise.
+    if (rows.find((l) => l.exercise_id === id)?.session_id !== sessionId) return [];
+    const ex = (mine ?? []).find((l) => l.exercise_id === id)?.exercises as unknown as { name: string; name_en: string | null };
+    return newRecords(history.get(id) ?? []).slice(0, 1).map((r) => ({ name: exerciseName(ex, lang), msg: recordMsg(r) }));
+  });
 }
 
 /** Monday of the current week (Cyprus time), as yyyy-mm-dd. */

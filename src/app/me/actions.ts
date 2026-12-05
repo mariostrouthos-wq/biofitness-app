@@ -67,7 +67,7 @@ export async function finishWorkout(dayId: string, fd: FormData) {
     }
   }
   revalidatePath("/me");
-  redirect("/me?done=1");
+  redirect(`/me?done=${session.id}`);
 }
 
 export async function deleteWorkout(sessionId: string) {
