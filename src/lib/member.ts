@@ -72,7 +72,7 @@ export function nextDay(plan: Plan, lastDayId: string | null) {
 }
 
 export const dayLabel = (d: { week: number; day: number; title: string | null }, t: (s: string, v?: Record<string, string | number>) => string) =>
-  d.title ?? t("Ημέρα {n}", { n: d.day });
+  (d.title ? t(d.title) : t("Ημέρα {n}", { n: d.day }));
 
 /** Deload weeks of a generated program: the engine notes the deload on their first exercise (see DELOAD_NOTE in weeks.ts). */
 export const isDeload = (d: PlanDay) => d.program_exercises.some((r) => r.note?.startsWith("Εβδομάδα αποφόρτισης")); // i18n-ignore
