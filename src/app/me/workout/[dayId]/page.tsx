@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, requireMember } from "@/lib/member";
-import { nextLoad, render } from "@/lib/engine";
+import { nextLoad, render, warmupSets } from "@/lib/engine";
 import { historyByExercise, type LogRow } from "@/lib/progress";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../../not-linked";
 import { ExerciseInfo } from "../../exercise-info";
 import { finishWorkout } from "../../actions";
+import { RestTimer } from "./rest-timer";
+import { FillTargets } from "./fill-targets";
 
 const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-center text-base dark:border-zinc-700 dark:bg-zinc-950";
 
@@ -44,6 +46,9 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
     }
   }
 
+  // Warm-up sets go before the first exercise done with real weight (20 kg and over).
+  const firstHeavy = day.program_exercises.findIndex((r) => !(r.duration && !r.reps) && (nextLoad(r, history.get(r.exercises.id) ?? [])?.kg ?? 0) >= 20);
+
   return (
     <div>
       <Link href="/me" className="text-sm text-zinc-500">← {t("Πίσω")}</Link>
@@ -57,6 +62,9 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           const sets = Math.min(Math.max(r.sets ?? 1, 1), 10);
           const timed = !!r.duration && !r.reps;
           const tip = timed ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
+          // The kg to aim for today: the suggestion, else last time's.
+          const aim = tip?.kg ?? null;
+          const warmup = i === firstHeavy ? warmupSets(aim) : [];
           return (
             <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <ExerciseInfo row={r} index={i + 1} />
@@ -75,7 +83,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                       <tr key={s}>
                         <td className="py-1 text-zinc-500">{s + 1}</td>
                         <td className="px-1 py-1">
-                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={prev?.weight_kg != null ? String(prev.weight_kg) : (r.load?.match(/^\d+([.,]\d+)?/)?.[0] ?? "")} className={input} />
+                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={aim != null && tip?.action !== "pain" ? String(aim) : prev?.weight_kg != null ? String(prev.weight_kg) : (r.load?.match(/^\d+([.,]\d+)?/)?.[0] ?? "")} className={input} />
                         </td>
                         <td className="px-1 py-1">
                           {timed ? (
@@ -89,12 +97,21 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                   })}
                 </tbody>
               </table>
-              {lastDate.has(r.exercises.id) && <p className="mt-1 text-xs text-zinc-400">{t("Οι γκρι αριθμοί είναι της προηγούμενης φοράς.")}</p>}
+              <FillTargets label={t("✓ Τα έκανα όπως ο στόχος")} />
+              {lastDate.has(r.exercises.id) && <p className="mt-1 text-xs text-zinc-400">{t("Οι γκρι αριθμοί δείχνουν τον στόχο για σήμερα, από την προηγούμενη φορά.")}</p>}
+              {warmup.length > 0 && (
+                <p className="mt-2 rounded-lg bg-zinc-50 px-3 py-2 text-sm text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                  🔥 {t("Ζέσταμα πριν τα σετ")}: {warmup.map((w) => `${w.kg} kg × ${w.reps}`).join(" → ")}
+                </p>
+              )}
               {tip && <p className={`mt-2 rounded-lg px-3 py-2 text-sm ${tip.action === "pain" || tip.action === "down" ? "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>💡 {render(tip.msg, t)}</p>}
               <label className="mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
                 <input type="checkbox" name={`pain:${r.id}`} className="h-4 w-4" />
                 {t("Ένιωσα πόνο σε αυτή την άσκηση")}
               </label>
+              {!!r.rest_seconds && r.rest_seconds >= 15 && (
+                <RestTimer seconds={r.rest_seconds} label={t("Διάλειμμα")} stopLabel={t("Σταμάτα")} doneLabel={t("Τέλος διαλείμματος: επόμενο σετ")} />
+              )}
             </section>
           );
         })}
