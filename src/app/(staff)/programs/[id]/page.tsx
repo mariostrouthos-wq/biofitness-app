@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
 import { Badge, LinkedText, goals, isRehabProtocol, levelLabel, programLevels, youtubeSearchUrl } from "@/lib/library";
-import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
+import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, showWeek, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
 import { PrescriptionFields, prescriptionParts, type Prescription } from "./prescription";
 import { getI18n } from "@/lib/i18n/server";
+import { cookies } from "next/headers";
 import { exerciseName } from "@/lib/i18n/core";
 
 type Row = Prescription & {
@@ -40,6 +41,11 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   const weeks = [...new Set(days.map((d) => d.week))];
   const nextWeek = (weeks.at(-1) ?? 0) + 1;
   const isRehab = isRehabProtocol(program.library_key);
+  // Long programs (3+ weeks) show one week at a time; the choice is kept per program (see WeekTabs).
+  const kept = (await cookies()).get("pweek")?.value?.split(":");
+  const keptWeek = kept?.[0] === id ? kept[1] : undefined;
+  const shownWeek = weeks.length < 3 || keptWeek === "all" ? null : weeks.includes(Number(keptWeek)) ? Number(keptWeek) : weeks[0];
+  const shownDays = shownWeek == null ? days : days.filter((d) => d.week === shownWeek);
 
   return (
     <>
@@ -126,8 +132,19 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         <p className="mb-4 text-sm text-zinc-500">{t("Προσθέστε πρώτα ασκήσεις στο")} <Link className="underline" href="/exercises">{t("ασκησιολόγιο")}</Link>.</p>
       )}
 
+      {weeks.length >= 3 && (
+        <div className="sticky top-0 z-10 -mx-1 mb-3 flex gap-1.5 overflow-x-auto bg-zinc-50/90 px-1 py-2 backdrop-blur dark:bg-zinc-950/90">
+          {[...weeks, null].map((w) => (
+            <form key={w ?? "all"} action={showWeek.bind(null, id, w)}>
+              <button className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm ${shownWeek === w ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 bg-white hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"}`}>
+                {w == null ? t("Όλες") : t("Εβδ. {n}", { n: w })}
+              </button>
+            </form>
+          ))}
+        </div>
+      )}
       <div className="space-y-4">
-        {days.map((d) => (
+        {shownDays.map((d) => (
           <Card
             key={d.id}
             title={

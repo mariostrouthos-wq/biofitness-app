@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/auth";
@@ -355,4 +356,11 @@ export async function searchExercises(q: string): Promise<ExerciseOption[]> {
     .sort((a, b) => Number(!fold(a.name).startsWith(first)) - Number(!fold(b.name).startsWith(first)) || a.name.length - b.name.length)
     .slice(0, 30)
     .map(({ e, name }) => ({ id: e.id, name, name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }));
+}
+
+/** Which week of a long program the builder shows (kept for a day, so it stays after every save). */
+export async function showWeek(programId: string, week: number | null) {
+  await requireStaff();
+  (await cookies()).set("pweek", `${programId}:${week ?? "all"}`, { path: "/programs", maxAge: 86400, sameSite: "lax" });
+  revalidatePath(`/programs/${programId}`);
 }
