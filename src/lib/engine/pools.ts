@@ -316,7 +316,7 @@ export const SPORTS: Record<SportKey, { label: string; words: RegExp; slots: [Po
     why: "Κολύμβηση: έλξεις, οπίσθιος ώμος και σταθερότητα κορμού, για ισορροπία με τους έσω στροφείς του ώμου.", src: ["nsca2016"] },
   racket: { label: "Τένις / ρακέτα", words: /τενις|tenn|padel|παντελ|squash|badminton|ρακετ/i, slots: [["rotation", "core"], ["rear", "iso"], ["jumpH", "plyo"]],
     why: "Τένις/ρακέτα: στροφή κορμού, οπίσθιος ώμος και πλάγιες κινήσεις.", src: ["nsca2016"] },
-  combat: { label: "Πολεμικές τέχνες", words: /πυγμ|μποξ|box|mma|καρατε|karate|judo|τζουντο|ταεκβο|taekwon|παλη|wrestl|kick/i, slots: [["rotation", "core"], ["carry", "core"], ["mbThrow", "power"]],
+  combat: { label: "Πολεμικές τέχνες", words: /πολεμικ|πυγμ|μποξ|box|mma|καρατε|karate|judo|τζουντο|ταεκβο|taekwon|παλη|wrestl|kick/i, slots: [["rotation", "core"], ["carry", "core"], ["mbThrow", "power"]],
     why: "Πολεμικές τέχνες: ισχύς από τον κορμό, ρίψεις και κράτημα.", src: ["nsca2016"] },
   cycling: { label: "Ποδηλασία", words: /ποδηλ|cycl|bike|spinning/i, slots: [["hinge", "acc"], ["coreAntiExt", "core"], ["glute", "acc"]],
     why: "Ποδηλασία: γλουτοί, οπίσθιοι και κορμός, για ισορροπία με τους τετρακέφαλους και τη στάση στο ποδήλατο.", src: ["nsca2016"] },
