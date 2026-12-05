@@ -46,6 +46,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       <PageTitle
         action={
           <div className="flex gap-2">
+            <Link href={`/print/program/${id}`} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">🖨️ PDF</Link>
             <form action={duplicateProgram.bind(null, id)}><Button variant="ghost" type="submit">{t("Αντίγραφο για προσαρμογή")}</Button></form>
             <form action={deleteProgram.bind(null, id)}>
               <ConfirmButton

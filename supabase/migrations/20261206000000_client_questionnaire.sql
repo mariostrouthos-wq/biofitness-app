@@ -102,3 +102,23 @@ begin
 end $$;
 revoke execute on function public.swap_my_exercise(uuid, uuid, text) from public, anon;
 grant execute on function public.swap_my_exercise(uuid, uuid, text) to authenticated;
+
+-- Ρυθμίσεις της μηχανής για όλο το γυμναστήριο (π.χ. προτιμήσεις ασκήσεων) και έτοιμα προφίλ (πρότυπα).
+create table public.engine_settings (
+  key text primary key,
+  value jsonb not null default '{}'::jsonb,
+  updated_by uuid references public.profiles (id) on delete set null default auth.uid(),
+  updated_at timestamptz not null default now()
+);
+create table public.profile_templates (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (length(name) between 1 and 120),
+  profile jsonb not null default '{}'::jsonb,
+  created_by uuid references public.profiles (id) on delete set null default auth.uid(),
+  created_at timestamptz not null default now()
+);
+alter table public.engine_settings enable row level security;
+alter table public.profile_templates enable row level security;
+create policy engine_settings_staff on public.engine_settings for all using (public.is_staff()) with check (public.is_staff());
+create policy profile_templates_staff on public.profile_templates for all using (public.is_staff()) with check (public.is_staff());
+grant select, insert, update, delete on public.engine_settings, public.profile_templates to authenticated;

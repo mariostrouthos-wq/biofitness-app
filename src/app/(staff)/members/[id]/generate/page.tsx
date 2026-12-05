@@ -22,13 +22,14 @@ export default async function GeneratePage({ params }: PageProps<"/members/[id]/
   const { data: member } = await supabase.from("members").select("id, full_name, birth_date").eq("id", id).maybeSingle();
   if (!member) notFound();
 
-  const [saved, measurement, exercises, request] = await Promise.all([
+  const [saved, measurement, exercises, request, templates] = await Promise.all([
     // Before the new SQL is run this table does not exist: the form still works, it just starts empty.
     supabase.from("member_profiles").select("profile, health, health_consent_at").eq("member_id", id).maybeSingle(),
     supabase.from("measurements").select("weight_kg").eq("member_id", id).not("weight_kg", "is", null).order("measured_on", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("exercises").select("name, name_en").in("name_en", ENGINE_EXERCISES).order("name"),
     // The member's latest questionnaire that the coach has not reviewed yet (table missing before the new SQL: none).
     supabase.from("profile_requests").select("id, profile, health, health_consent_at, note, created_at").eq("member_id", id).eq("status", "pending").order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("profile_templates").select("id, name, profile").order("name"),
   ]);
   const asked = request.data;
 
@@ -60,6 +61,7 @@ export default async function GeneratePage({ params }: PageProps<"/members/[id]/
         initial={initial}
         consentGiven={!!saved.data?.health_consent_at || !!asked?.health_consent_at}
         ageFromCard={!!member.birth_date}
+        templates={(templates.data ?? []).map((x) => ({ id: x.id, name: x.name, profile: x.profile as Partial<Profile> }))}
         exercises={(exercises.data ?? []).map((e) => ({ key: e.name_en!, label: exerciseName(e, lang) }))}
         L={generatorLabels(t)}
       />

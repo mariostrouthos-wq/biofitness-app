@@ -10,11 +10,13 @@ import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
-  citedSources, loadFromTest, sourceLabel, type Source,
+  citedSources, learnPrefs, loadFromTest, nextLoad, sourceLabel, type Source,
 } from "@/lib/engine";
 import LIBRARY from "@/lib/engine/library.json";
 import { youtubeSearchUrl } from "@/lib/library";
 import { prescriptionParts } from "../../../programs/[id]/prescription";
+import { currentPlan } from "@/lib/member";
+import { historyByExercise, type LogRow } from "@/lib/progress";
 
 type Supabase = Awaited<ReturnType<typeof requireStaff>>["supabase"];
 type Ex = { id: string; name: string; name_en: string; youtube_url: string | null };
@@ -36,6 +38,7 @@ export type Preview = {
   warnings: string[];
   reasons: string[];
   progression: string[];
+  learned: string[];
   phases: string[];
   weeklySets: [string, number][];
   rehab: { region: string; programs: { id: string; name: string }[] }[];
@@ -48,8 +51,10 @@ export type Preview = {
  * Runs the engine with the whole tagged library. Library variants are looked up only once chosen
  * (the database may not hold all of them yet): any that is missing is left out and the engine runs again.
  */
-async function run(supabase: Supabase, raw: unknown, variant: number) {
-  const profile = sanitizeProfile(raw);
+async function run(supabase: Supabase, raw: unknown, variant: number, memberId?: string) {
+  const base = sanitizeProfile(raw);
+  const learnt = await learned(supabase, memberId, base.prefs);
+  const profile = { ...base, prefs: learnt.prefs };
   const exercises = await catalog(supabase);
   const missing = new Set(ENGINE_EXERCISES.map((n) => n.toLowerCase()).filter((n) => !exercises.has(n)));
   const input = { profile, library: LIBRARY as LibraryEntry[], variant: Math.max(0, Math.floor(variant) || 0), today: today() };
@@ -64,14 +69,50 @@ async function run(supabase: Supabase, raw: unknown, variant: number) {
     notFound.forEach((n) => missing.add(n.toLowerCase()));
     result = generate({ ...input, missing });
   }
-  return { profile, result, exercises };
+  return { profile, result, exercises, learnt: learnt.msgs };
+}
+
+/**
+ * What the engine learns before it chooses: the member's swaps, pain reports and stalls, plus the gym's
+ * exercise preferences (coach settings). Tables that do not exist yet give nothing.
+ */
+async function learned(supabase: Supabase, memberId: string | undefined, own: Record<string, number> | undefined) {
+  const since = new Date(Date.parse(today()) - 120 * 86400000).toISOString().slice(0, 10);
+  const nameOf = (e: unknown) => (e as { name_en: string | null } | null)?.name_en ?? null;
+  const [settings, swaps, logs, plan] = await Promise.all([
+    supabase.from("engine_settings").select("value").eq("key", "prefs").maybeSingle(),
+    memberId ? supabase.from("exercise_swaps").select("reason, from:exercises!exercise_swaps_from_exercise_id_fkey(name_en), to:exercises!exercise_swaps_to_exercise_id_fkey(name_en)").eq("member_id", memberId).gte("created_at", since) : Promise.resolve({ data: [] }),
+    // "*": the pain column may not exist yet.
+    memberId ? supabase.from("workout_logs").select("*, exercises(name_en)").eq("member_id", memberId).gte("performed_on", since).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(3000) : Promise.resolve({ data: [] }),
+    memberId ? currentPlan(supabase, memberId) : Promise.resolve(null),
+  ]);
+  const gym = (settings.data?.value ?? {}) as Record<string, number>;
+  const swapRows = (swaps.data ?? []) as { reason: string; from: unknown; to: unknown }[];
+  const logRows = (logs.data ?? []) as (LogRow & { exercises: unknown })[];
+  const enOf = new Map(logRows.map((l) => [l.exercise_id, nameOf(l.exercises)]));
+  const history = historyByExercise(logRows);
+  const stalled: string[] = [];
+  for (const d of plan?.days ?? []) {
+    for (const r of d.program_exercises) {
+      const tip = nextLoad(r, history.get(r.exercises.id) ?? []);
+      if (tip?.action === "down" && r.exercises.name_en) stalled.push(r.exercises.name_en);
+    }
+  }
+  return learnPrefs({
+    gym,
+    swappedFrom: swapRows.map((s) => ({ name: nameOf(s.from) ?? "", reason: s.reason })).filter((s) => s.name),
+    swappedTo: swapRows.map((s) => nameOf(s.to)).filter((n): n is string => !!n),
+    pain: logRows.filter((l) => l.pain).map((l) => enOf.get(l.exercise_id)).filter((n): n is string => !!n),
+    stalled,
+    own,
+  });
 }
 
 /** Program preview in the visitor's language (nothing is saved). */
-export async function previewProgram(raw: unknown, variant: number): Promise<Preview> {
+export async function previewProgram(memberId: string, raw: unknown, variant: number): Promise<Preview> {
   const { supabase } = await requireStaff();
   const { t, lang } = await getI18n();
-  const { result, exercises } = await run(supabase, raw, variant);
+  const { result, exercises, learnt } = await run(supabase, raw, variant, memberId);
   const nameOf = (n: string) => { const e = exercises.get(n.toLowerCase()); return e ? exerciseName(e, lang) : n; };
   const r = (msg: Parameters<typeof render>[0]) => render(msg, t, nameOf);
   // With its sources: "… [ACSM 2009, Schoenfeld 2017]".
@@ -92,6 +133,7 @@ export async function previewProgram(raw: unknown, variant: number): Promise<Pre
     warnings: result.warnings.map(rs),
     reasons: result.reasons.map(rs),
     progression: result.progression.map(rs),
+    learned: learnt.map(r),
     checks: checks.map((c) => ({ text: rs(c.msg), status: c.status })),
     sources: citedSources([...result.warnings, ...result.reasons, ...result.progression, ...checks.map((c) => c.msg)]).map((x) => ({ ...x, short: t(x.short), cite: t(x.cite) })),
     phases: phaseSummary(result).map(r),
@@ -143,7 +185,7 @@ export async function createFromProfile(memberId: string, raw: unknown, variant:
   const profileError = await store(supabase, staff.id, memberId, raw, consent);
   // A missing profiles table must not stop the program: it is reported on the program page instead.
   if (profileError && !profileError.includes("member_profiles")) return { error: profileError };
-  const { profile, result, exercises } = await run(supabase, raw, variant);
+  const { profile, result, exercises } = await run(supabase, raw, variant, memberId);
   const program = await insertProgram(supabase, memberId, result, exercises);
   if ("error" in program) return { error: program.error };
   await supabase.from("program_generations").insert({
@@ -207,4 +249,16 @@ async function insertProgram(supabase: Supabase, memberId: string, result: Resul
     if (exError) return { error: dbMessage(exError) };
   }
   return { id: program.id };
+}
+
+/** Saves the form as a ready-made profile (no health data: templates are shared by the whole staff). */
+export async function saveTemplate(name: string, raw: unknown): Promise<{ error: string | null }> {
+  const { supabase } = await requireStaff();
+  const { t } = await getI18n();
+  const clean = name.trim().slice(0, 120);
+  if (!clean) return { error: t("Γράψτε όνομα για το πρότυπο.") };
+  const { general } = splitProfile(sanitizeProfile(raw));
+  const { error } = await supabase.from("profile_templates").insert({ name: clean, profile: general });
+  if (error) return { error: error.code === "42P01" || error.code === "PGRST205" ? t("Τρέξτε το νέο SQL στο Supabase για να ενεργοποιηθούν.") : t(dbMessage(error)) };
+  return { error: null };
 }

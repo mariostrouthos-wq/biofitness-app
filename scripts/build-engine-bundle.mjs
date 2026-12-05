@@ -42,12 +42,14 @@ ${modules}
     var vars = Object.assign({}, msg.v || {});
     Object.keys(msg.tv || {}).forEach(function (k) { vars[k] = t(msg.tv[k]); });
     Object.keys(msg.ex || {}).forEach(function (k) { vars[k] = exName(msg.ex[k]); });
+    Object.keys(msg.exList || {}).forEach(function (k) { vars[k] = msg.exList[k].map(exName).join(", "); });
     return t(t(msg.k, vars), vars);
   }
   window.ProgramEngine = {
     version: ${JSON.stringify(version)},
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
     nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
+    swapOptions: a.swapOptions, e1rm: a.e1rm, loadFromTest: a.loadFromTest, learnPrefs: a.learnPrefs,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,
     CONDITIONS: p.CONDITIONS, CONDITION_LABEL: p.CONDITION_LABEL, POOL_MUSCLES: p.POOL_MUSCLES,

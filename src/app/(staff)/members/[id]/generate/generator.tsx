@@ -4,11 +4,12 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import type { Condition, EquipmentKey, Injury, InjuryStatus, Move, Profile, Region } from "@/lib/engine";
 import type { GeneratorLabels } from "./labels";
 import { box, Chips, Label, numOrNull, Section } from "@/components/form-bits";
-import { createFromProfile, previewProgram, saveProfile, type Preview } from "./actions";
+import { createFromProfile, previewProgram, saveProfile, saveTemplate, type Preview } from "./actions";
 
 
-export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, L }: {
+export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L }: {
   memberId: string;
+  templates: { id: string; name: string; profile: Partial<Profile> }[];
   initial: Profile;
   consentGiven: boolean;
   ageFromCard: boolean;
@@ -30,7 +31,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   useEffect(() => {
     const n = ++req.current;
     const timer = setTimeout(() => startPreview(async () => {
-      const r = await previewProgram(p, variant);
+      const r = await previewProgram(memberId, p, variant);
       if (n === req.current) setPreview(r);
     }), 350);
     return () => clearTimeout(timer);
@@ -47,6 +48,17 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const label = (key: string) => exercises.find((e) => e.key === key)?.label ?? key;
 
+  const [tplName, setTplName] = useState("");
+  const applyTemplate = (id: string) => {
+    const tpl = templates.find((x) => x.id === id);
+    // A template holds no health data: the member's injuries, conditions, age and weight stay.
+    if (tpl) { setP((x) => ({ ...x, ...tpl.profile, injuries: x.injuries, conditions: x.conditions, parq_yes: x.parq_yes, cleared: x.cleared, age: x.age, weight_kg: x.weight_kg, sex: x.sex, height_cm: x.height_cm })); setVariant(0); }
+  };
+  const keepTemplate = () => startAction(async () => {
+    const r = await saveTemplate(tplName, p);
+    setMsg(r.error ? { ok: false, text: r.error } : { ok: true, text: s.templateSaved });
+    if (!r.error) setTplName("");
+  });
   const save = () => startAction(async () => {
     const r = await saveProfile(memberId, p, consent);
     setMsg(r.error ? { ok: false, text: r.error } : { ok: true, text: s.saved });
@@ -60,6 +72,12 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
       <div className="space-y-3">
+        {templates.length > 0 && (
+          <select className={`${box} w-full`} value="" aria-label={s.template} onChange={(e) => applyTemplate(e.target.value)}>
+            <option value="">📋 {s.loadTemplate}</option>
+            {templates.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        )}
         <Section title={s.goalSection}>
           <Label text={s.goal} wide>
             <select className={box} value={p.goal} onChange={(e) => set("goal", e.target.value as Profile["goal"])}>
@@ -258,6 +276,12 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                   <ul className="list-disc space-y-1 pl-5">{preview.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
                 </div>
               )}
+              {preview.learned.length > 0 && (
+                <div className="rounded-lg bg-violet-50 p-3 text-violet-900 dark:bg-violet-950 dark:text-violet-200">
+                  <p className="mb-1 font-medium">🧠 {s.learned}</p>
+                  <ul className="list-disc space-y-1 pl-5">{preview.learned.map((w) => <li key={w}>{w}</li>)}</ul>
+                </div>
+              )}
               {preview.rehab.map((r) => r.programs.length > 0 && (
                 <div key={r.region} className="rounded-lg bg-sky-50 p-3 dark:bg-sky-950">
                   <p className="mb-1 font-medium">{s.rehab}: {r.region}</p>
@@ -316,7 +340,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-2 text-xs text-zinc-500">{s.grades}</p>
+                  <p className="mt-2 text-xs text-zinc-500">{s.grades} · <a className="underline" href="/rules" target="_blank" rel="noreferrer">{s.rulesLink}</a></p>
                 </details>
               )}
             </div>
@@ -331,6 +355,10 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
             <button type="button" disabled={busy || !preview} onClick={create} className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60 sm:w-auto">{busy ? s.creating : s.create}</button>
           </div>
           <p className="mt-2 text-xs text-zinc-500">{s.createHint}</p>
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+            <input className={`${box} flex-1`} placeholder={s.templateName} aria-label={s.templateName} value={tplName} onChange={(e) => setTplName(e.target.value)} />
+            <button type="button" disabled={busy || !tplName.trim()} onClick={keepTemplate} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.saveTemplate}</button>
+          </div>
         </div>
       </div>
     </div>

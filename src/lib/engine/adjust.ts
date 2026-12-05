@@ -137,3 +137,43 @@ export function swapOptions(exercise: string, reason: string, library: readonly 
   if (name !== exercise && inPools(name)) found.set(name, -1000);
   return [...found.entries()].sort((a, b) => a[1] - b[1]).slice(0, n).map(([x]) => x);
 }
+
+export type Learned = {
+  /** Exercises the member swapped away from, with the reason ("pain", "dislike", ...). */
+  swappedFrom?: { name: string; reason: string }[];
+  /** Exercises the member chose instead. */
+  swappedTo?: string[];
+  /** Exercises where the member reported pain. */
+  pain?: string[];
+  /** Exercises where the member missed the target reps twice in a row. */
+  stalled?: string[];
+  /** The gym's own preferences (coach settings), −3…3. */
+  gym?: Record<string, number>;
+  /** Preferences already in the profile (they win last). */
+  own?: Record<string, number>;
+};
+
+/**
+ * Preferences for the next program, learned from what the member did: swapped away (−2, −3 after pain),
+ * chosen instead (+1), pain (−2), stalled (−1), plus the gym's settings. Clamped to −3…3.
+ * The engine's score() uses them (Profile.prefs) without ever overriding the safety rules.
+ */
+export function learnPrefs(x: Learned): { prefs: Record<string, number>; msgs: Msg[] } {
+  const score = new Map<string, number>();
+  const add = (name: string, v: number) => score.set(name, (score.get(name) ?? 0) + v);
+  for (const [k, v] of Object.entries(x.gym ?? {})) add(k, v);
+  for (const s of x.swappedFrom ?? []) add(s.name, s.reason === "pain" ? -3 : -2);
+  for (const n of x.swappedTo ?? []) add(n, 1);
+  for (const n of new Set(x.pain ?? [])) add(n, -2);
+  for (const n of new Set(x.stalled ?? [])) add(n, -1);
+  for (const [k, v] of Object.entries(x.own ?? {})) score.set(k, v);
+  const prefs: Record<string, number> = {};
+  for (const [k, v] of score) if (v) prefs[k] = Math.max(-3, Math.min(3, v));
+  const msgs: Msg[] = [];
+  const avoided = [...new Set([...(x.swappedFrom ?? []).map((s) => s.name), ...(x.pain ?? [])])].filter((n) => (prefs[n] ?? 0) < 0);
+  const liked = [...new Set(x.swappedTo ?? [])].filter((n) => (prefs[n] ?? 0) > 0);
+  if (avoided.length) msgs.push({ k: "Από τα αποτελέσματα του μέλους: λιγότερο {list} (αλλαγή ή πόνος).", exList: { list: avoided.slice(0, 6) } });
+  if (liked.length) msgs.push({ k: "Από τις επιλογές του μέλους: προτίμηση σε {list}.", exList: { list: liked.slice(0, 6) } });
+  if (x.stalled?.length) msgs.push({ k: "Στασιμότητα σε {list}: προτιμάται άλλη παραλλαγή.", exList: { list: [...new Set(x.stalled)].slice(0, 6) } });
+  return { prefs, msgs };
+}

@@ -50,7 +50,7 @@ export type Profile = {
 export type LibraryEntry = { n: string; p: string[]; l: number; r: string; w: number; m?: string; f?: string };
 
 /** A sentence in Greek with {placeholders}. ex = values that are exercise keys (name_en), tv = values that are Greek words to translate. */
-export type Msg = { k: string; v?: Record<string, string | number>; tv?: Record<string, string>; ex?: Record<string, string>; src?: string[] };
+export type Msg = { k: string; v?: Record<string, string | number>; tv?: Record<string, string>; ex?: Record<string, string>; exList?: Record<string, string[]>; src?: string[] };
 
 export type Role = "warm" | "power" | "plyo" | "main" | "sec" | "acc" | "iso" | "core" | "bal" | "mob" | "cond" | "cool";
 
