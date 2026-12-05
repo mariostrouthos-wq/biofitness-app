@@ -10,6 +10,7 @@ import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
+  citedSources, sourceLabel, type Source,
 } from "@/lib/engine";
 import LIBRARY from "@/lib/engine/library.json";
 import { youtubeSearchUrl } from "@/lib/library";
@@ -38,6 +39,8 @@ export type Preview = {
   phases: string[];
   weeklySets: [string, number][];
   rehab: { region: string; programs: { id: string; name: string }[] }[];
+  checks: { text: string; status: "ok" | "fixed" | "warn" }[];
+  sources: Source[];
   days: { title: string; muscles: string[]; items: { name: string; video: string; dose: string; superset: string | null; why: string | null; warm: boolean }[] }[];
 };
 
@@ -52,7 +55,7 @@ async function run(supabase: Supabase, raw: unknown, variant: number) {
   const input = { profile, library: LIBRARY as LibraryEntry[], variant: Math.max(0, Math.floor(variant) || 0), today: today() };
   let result = generate({ ...input, missing });
   for (let tries = 0; tries < 4; tries++) {
-    const unknown = [...new Set(result.days.flatMap((d) => d.items.map((x) => x.ex)))].filter((n) => !exercises.has(n.toLowerCase()));
+    const unknown = [...new Set(result.days.flatMap((d) => d.items.flatMap((x) => [x.ex, ...(x.alt ?? [])])))].filter((n) => !exercises.has(n.toLowerCase()));
     if (!unknown.length) break;
     const { data } = await supabase.from("exercises").select("id, name, name_en, youtube_url").in("name_en", unknown);
     for (const e of data ?? []) exercises.set(e.name_en!.toLowerCase(), e as Ex);
@@ -71,6 +74,9 @@ export async function previewProgram(raw: unknown, variant: number): Promise<Pre
   const { result, exercises } = await run(supabase, raw, variant);
   const nameOf = (n: string) => { const e = exercises.get(n.toLowerCase()); return e ? exerciseName(e, lang) : n; };
   const r = (msg: Parameters<typeof render>[0]) => render(msg, t, nameOf);
+  // With its sources: "… [ACSM 2009, Schoenfeld 2017]".
+  const rs = (msg: Parameters<typeof render>[0]) => (msg.src?.length ? `${r(msg)} [${t(sourceLabel(msg.src))}]` : r(msg));
+  const checks = result.checks ?? [];
 
   const rehab: Preview["rehab"] = [];
   if (result.rehab.length) {
@@ -83,9 +89,11 @@ export async function previewProgram(raw: unknown, variant: number): Promise<Pre
     name: r(result.name),
     meta: t("{weeks} εβδομάδες · {days} ημέρες/εβδομάδα · επίπεδο: {level}", { weeks: result.weeks, days: result.days_per_week, level: t(LEVEL_LABEL[result.level]) }),
     needsClearance: result.needsClearance,
-    warnings: result.warnings.map(r),
-    reasons: result.reasons.map(r),
-    progression: result.progression.map(r),
+    warnings: result.warnings.map(rs),
+    reasons: result.reasons.map(rs),
+    progression: result.progression.map(rs),
+    checks: checks.map((c) => ({ text: rs(c.msg), status: c.status })),
+    sources: citedSources([...result.warnings, ...result.reasons, ...result.progression, ...checks.map((c) => c.msg)]).map((x) => ({ ...x, short: t(x.short), cite: t(x.cite) })),
     phases: phaseSummary(result).map(r),
     weeklySets: Object.entries(result.weeklySets).sort((a, b) => b[1] - a[1]).map(([k, v]) => [t(k), v]),
     rehab,
@@ -147,12 +155,14 @@ async function insertProgram(supabase: Supabase, memberId: string, result: Resul
   // Stored in Greek like every other program; the app translates on display.
   const el = makeT("el");
   const nameOf = (n: string) => exercises.get(n.toLowerCase())?.name ?? n;
-  const r = (msg: Parameters<typeof render>[0]) => render(msg, el, nameOf);
+  const r = (msg: Parameters<typeof render>[0]) => (msg.src?.length ? `${render(msg, el, nameOf)} [${sourceLabel(msg.src)}]` : render(msg, el, nameOf));
   const description = [
     el("Εξατομικευμένο πρόγραμμα από το προφίλ του μέλους."),
     ...(result.warnings.length ? ["", el("Προσοχή:"), ...result.warnings.map((w) => "• " + r(w))] : []),
     "", el("Γιατί έτσι:"), ...result.reasons.map((w) => "• " + r(w)),
     "", el("Πρόοδος ανά εβδομάδα:"), ...result.progression.map((w) => "• " + r(w)),
+    ...((result.checks ?? []).length ? ["", el("Έλεγχος εβδομάδας:"), ...(result.checks ?? []).map((c) => (c.status === "warn" ? "⚠️ " : "✓ ") + r(c.msg))] : []),
+    "", el("Πηγές:"), ...citedSources([...result.warnings, ...result.reasons, ...result.progression]).map((x) => `• ${x.cite}${x.url ? " " + x.url : ""}`),
   ].join("\n");
   const { data: program, error } = await supabase.from("programs").insert({
     name: r(result.name),

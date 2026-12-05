@@ -7,6 +7,7 @@ export * from "./profile";
 export * from "./pools";
 export * from "./weeks";
 export * from "./adjust";
+export * from "./evidence";
 export type * from "./types";
 
 /** Text of a message. exName gives the display name of an exercise key (name_en). */

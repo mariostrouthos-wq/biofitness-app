@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
-import type { Condition, EquipmentKey, Injury, InjuryStatus, Profile, Region } from "@/lib/engine";
+import type { Condition, EquipmentKey, Injury, InjuryStatus, Move, Profile, Region } from "@/lib/engine";
 import type { GeneratorLabels } from "./labels";
 import { createFromProfile, previewProgram, saveProfile, type Preview } from "./actions";
 
@@ -113,8 +113,31 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
             <input className={box} type="date" value={p.target_date ?? ""} onChange={(e) => set("target_date", e.target.value || null)} />
           </Label>
           <Label text={s.sport}>
-            <input className={box} value={p.sport ?? ""} onChange={(e) => set("sport", e.target.value || null)} />
+            <input className={box} list="sports" value={p.sport ?? ""} onChange={(e) => set("sport", e.target.value || null)} />
+            <datalist id="sports">{L.sports.map((x) => <option key={x} value={x} />)}</datalist>
           </Label>
+          {p.sport && (
+            <Label text={s.season}>
+              <select className={box} value={p.season ?? ""} onChange={(e) => set("season", (e.target.value || null) as Profile["season"])}>
+                <option value="">{s.unknown}</option>
+                <option value="off">{s.seasonOff}</option>
+                <option value="pre">{s.seasonPre}</option>
+                <option value="in">{s.seasonIn}</option>
+              </select>
+            </Label>
+          )}
+          <div className="sm:col-span-2">
+            <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{s.focus}</p>
+            <div className="flex flex-wrap gap-2">
+              {L.focus.map((f) => {
+                const on = (p.focus ?? []).includes(f.value);
+                return (
+                  <button key={f.value} type="button" onClick={() => set("focus", toggle(p.focus ?? [], f.value).slice(0, 4))}
+                    className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{f.label}</button>
+                );
+              })}
+            </div>
+          </div>
         </Section>
 
         <Section title={s.time}>
@@ -171,10 +194,21 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                   {i && (
                     <>
                       <input className={`${box} w-20`} inputMode="numeric" placeholder={s.pain} aria-label={s.pain} value={i.pain ?? ""} onChange={(e) => setInjury(r.value as Region, { pain: numOrNull(e.target.value) })} />
+                      <input className={`${box} w-24`} inputMode="numeric" placeholder={s.injuryWeeks} aria-label={s.injuryWeeks} title={s.injuryWeeks} value={i.weeks ?? ""} onChange={(e) => setInjury(r.value as Region, { weeks: numOrNull(e.target.value) })} />
                       <label className="flex items-center gap-1">
                         <input type="checkbox" className="size-4" checked={!!i.surgery} onChange={(e) => setInjury(r.value as Region, { surgery: e.target.checked })} />
                         {s.surgery}
                       </label>
+                      <div className="flex w-full flex-wrap items-center gap-1 pl-0 sm:pl-34">
+                        <span className="text-xs text-zinc-500">{s.moves}</span>
+                        {L.moves.map((mv) => {
+                          const on = (i.moves ?? []).includes(mv.value as Move);
+                          return (
+                            <button key={mv.value} type="button" onClick={() => setInjury(r.value as Region, { moves: toggle(i.moves ?? [], mv.value as Move) })}
+                              className={`rounded-md border px-2 py-0.5 text-xs ${on ? "border-amber-600 bg-amber-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{mv.label}</button>
+                          );
+                        })}
+                      </div>
                     </>
                   )}
                 </div>
@@ -281,6 +315,18 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                   </ol>
                 </div>
               ))}
+              {preview.checks.length > 0 && (
+                <div className="rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
+                  <p className="mb-1 font-medium">{s.checks}</p>
+                  <ul className="space-y-1">
+                    {preview.checks.map((c) => (
+                      <li key={c.text} className={c.status === "warn" ? "text-amber-700 dark:text-amber-400" : ""}>
+                        {c.status === "ok" ? "✓" : c.status === "fixed" ? "🔧" : "⚠️"} {c.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <details>
                 <summary className="cursor-pointer font-medium">{s.why}</summary>
                 <ul className="mt-2 list-disc space-y-1 pl-5">{preview.reasons.map((w) => <li key={w}>{w}</li>)}</ul>
@@ -294,6 +340,19 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                 <summary className="cursor-pointer font-medium">{s.weeklySets}</summary>
                 <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">{preview.weeklySets.map(([k, v]) => <li key={k} className="flex justify-between"><span>{k}</span><span className="tabular-nums">{v}</span></li>)}</ul>
               </details>
+              {preview.sources.length > 0 && (
+                <details>
+                  <summary className="cursor-pointer font-medium">{s.sources}</summary>
+                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs">
+                    {preview.sources.map((x) => (
+                      <li key={x.id}>
+                        <span className="font-medium">{x.short}</span> ({x.grade}): {x.url ? <a className="underline" href={x.url} target="_blank" rel="noreferrer">{x.cite}</a> : x.cite}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-2 text-xs text-zinc-500">{s.grades}</p>
+                </details>
+              )}
             </div>
           )}
         </section>

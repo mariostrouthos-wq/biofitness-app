@@ -12,7 +12,7 @@ import { join, resolve } from "node:path";
 
 const root = new URL("..", import.meta.url);
 const outDir = resolve(process.argv[2] ?? new URL("dist/engine/", root).pathname);
-const FILES = ["types", "pools", "profile", "generate", "weeks", "adjust"];
+const FILES = ["types", "evidence", "pools", "profile", "generate", "weeks", "adjust"];
 
 // 1. Compile to CommonJS and join the modules behind a small require().
 const tmp = mkdtempSync(join(tmpdir(), "engine-bundle-"));
@@ -35,7 +35,7 @@ ${modules}
     defs[key](module, module.exports, req);
     return module.exports;
   }
-  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), p = req("./pools"), pr = req("./profile");
+  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), p = req("./pools"), pr = req("./profile"), ev = req("./evidence");
   /** Text of an engine message. t(greek, vars) translates a Greek sentence; exName gives an exercise's display name. */
   function render(msg, t, exName) {
     exName = exName || function (n) { return n; };
@@ -51,6 +51,8 @@ ${modules}
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,
     CONDITIONS: p.CONDITIONS, CONDITION_LABEL: p.CONDITION_LABEL, POOL_MUSCLES: p.POOL_MUSCLES,
+    MOVES: p.MOVES, MOVE_LABEL: p.MOVE_LABEL, FOCUS: p.FOCUS, SPORTS: p.SPORTS,
+    SOURCES: ev.SOURCES, sourceLabel: ev.sourceLabel, citedSources: ev.citedSources,
     render: render,
   };
 })();
