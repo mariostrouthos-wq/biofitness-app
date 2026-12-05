@@ -12,6 +12,10 @@ const number = (v: FormDataEntryValue | null) => {
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
 
+/** The coach sees a hard day (from the check before the workout) in the session's note. */
+const withReadiness = (note: string | null, ready: FormDataEntryValue | null) =>
+  ready === "low" ? ["🌙 Δύσκολη μέρα (ύπνος/πιάσιμο/ενέργεια): πιο ελαφριά προπόνηση.", note].filter(Boolean).join(" ") : note;
+
 /** Saves a finished workout: one session plus one log row per set the member filled in. */
 export async function finishWorkout(dayId: string, fd: FormData) {
   const { supabase, member } = await requireMember();
@@ -26,7 +30,7 @@ export async function finishWorkout(dayId: string, fd: FormData) {
 
   const { data: session, error } = await supabase
     .from("workout_sessions")
-    .insert({ member_id: member.id, program_day_id: dayId, title: day.title ?? `Ημέρα ${day.day}`, note: str(fd, "note") })
+    .insert({ member_id: member.id, program_day_id: dayId, title: day.title ?? `Ημέρα ${day.day}`, note: withReadiness(str(fd, "note"), fd.get("ready")) })
     .select("id")
     .single();
   if (error || !session) fail(back, "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");

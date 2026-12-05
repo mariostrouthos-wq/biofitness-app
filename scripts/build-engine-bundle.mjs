@@ -48,7 +48,7 @@ ${modules}
   window.ProgramEngine = {
     version: ${JSON.stringify(version)},
     generate: g.generate, expandWeeks: w.expandWeeks, phaseSummary: w.phaseSummary, PHASE_LABEL: w.PHASE_LABEL,
-    nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants,
+    nextLoad: a.nextLoad, attendance: a.attendance, easierVariants: a.easierVariants, readiness: a.readiness,
     e1rm: rc.e1rm, sessionE1rm: rc.sessionE1rm, newRecords: rc.newRecords, recordMsg: rc.recordMsg, warmupSets: rc.warmupSets,
     sanitizeProfile: pr.sanitizeProfile, GOALS: pr.GOALS, LEVELS: pr.LEVELS, DEFAULT_PROFILE: pr.DEFAULT_PROFILE,
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL,

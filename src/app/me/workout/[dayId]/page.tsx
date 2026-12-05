@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, requireMember } from "@/lib/member";
-import { easierVariants, nextLoad, render, warmupSets, type LibraryEntry } from "@/lib/engine";
+import { easierVariants, nextLoad, readiness, render, sourceLabel, warmupSets, type LibraryEntry } from "@/lib/engine";
 import LIBRARY from "@/lib/engine/library.json";
 import { exerciseName } from "@/lib/i18n/core";
 import { historyByExercise, type LogRow } from "@/lib/progress";
@@ -17,7 +17,11 @@ const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-
 
 export default async function WorkoutPage({ params, searchParams }: PageProps<"/me/workout/[dayId]">) {
   const { dayId } = await params;
-  const { error } = await searchParams;
+  const { error, sl, so, en } = await searchParams;
+  // The quick check before the workout (sleep, soreness, energy: 1-3), sent with the GET form below.
+  const answer = (v: unknown) => (typeof v === "string" && /^[123]$/.test(v) ? Number(v) : null);
+  const [a1, a2, a3] = [answer(sl), answer(so), answer(en)];
+  const ready = a1 && a2 && a3 ? readiness({ sleep: a1, soreness: a2, energy: a3 }) : null;
   const { t, lang } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
@@ -71,13 +75,43 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
       {plan.notes && <p className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
       <ErrorNote message={typeof error === "string" ? error : null} />
 
+      {ready ? (
+        <p className={`mb-4 rounded-xl px-3 py-2 text-sm ${ready.level === "low" ? "bg-sky-50 text-sky-900 dark:bg-sky-950 dark:text-sky-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>
+          {ready.level === "low" ? "🌙" : "✅"} {render(ready.msg, t)} <span className="text-xs opacity-70">[{sourceLabel(ready.msg.src ?? [])}]</span>{" "}
+          <Link href={`/me/workout/${day.id}`} className="underline">{t("Αλλαγή")}</Link>
+        </p>
+      ) : (
+        <form className="mb-4 space-y-2 rounded-2xl border border-zinc-200 bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <p className="font-semibold">{t("Πώς νιώθετε σήμερα;")} <span className="font-normal text-zinc-500">{t("(προαιρετικό)")}</span></p>
+          {([
+            ["sl", t("😴 Ύπνος"), [t("Κακός"), t("Μέτριος"), t("Καλός")]],
+            ["so", t("💪 Πιάσιμο μυών"), [t("Πολύ"), t("Λίγο"), t("Καθόλου")]],
+            ["en", t("⚡ Ενέργεια"), [t("Χαμηλή"), t("Μέτρια"), t("Υψηλή")]],
+          ] as const).map(([name, label, opts]) => (
+            <fieldset key={name} className="flex items-center gap-2">
+              <legend className="sr-only">{label}</legend>
+              <span className="w-32 shrink-0 text-zinc-600 dark:text-zinc-400" aria-hidden>{label}</span>
+              {opts.map((o, i) => (
+                <label key={o} className="flex-1 cursor-pointer rounded-lg border border-zinc-300 px-1 py-1.5 text-center has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-600 has-[:checked]:text-white dark:border-zinc-700">
+                  <input type="radio" name={name} value={i + 1} required defaultChecked={i === 1} className="sr-only" />
+                  {o}
+                </label>
+              ))}
+            </fieldset>
+          ))}
+          <button className="w-full rounded-lg border border-emerald-600 py-2 font-medium text-emerald-700 dark:text-emerald-400">{t("Προσαρμογή της σημερινής προπόνησης")}</button>
+        </form>
+      )}
+
       <form action={finishWorkout.bind(null, day.id)} className="space-y-3">
         {day.program_exercises.map((r, i) => {
-          const sets = Math.min(Math.max(r.sets ?? 1, 1), 10);
+          // A hard day: one set less (exercises of 2+ sets).
+          const planned = Math.min(Math.max(r.sets ?? 1, 1), 10);
+          const sets = ready && planned > 1 ? Math.max(planned + ready.setsDelta, 1) : planned;
           const timed = !!r.duration && !r.reps;
           const tip = timed ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
           // The kg to aim for today: the suggestion, else last time's.
-          const aim = tip?.kg ?? null;
+          const aim = tip?.kg != null ? Math.round(tip.kg * (ready?.kgFactor ?? 1) * 2) / 2 : null;
           const warmup = i === firstHeavy ? warmupSets(aim) : [];
           return (
             <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
@@ -135,6 +169,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           );
         })}
         {!day.program_exercises.length && <p className="text-sm text-zinc-500">{t("Καμία άσκηση ακόμα.")}</p>}
+        {ready && <input type="hidden" name="ready" value={ready.level} />}
 
         <label className="block text-sm">
           <span className="text-zinc-600 dark:text-zinc-400">{t("Σχόλιο για τον προπονητή (προαιρετικό)")}</span>

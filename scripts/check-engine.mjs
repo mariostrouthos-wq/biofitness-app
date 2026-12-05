@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const { generate, libraryStress, ENGINE_EXERCISES } = require(join(out, "generate.js"));
 const { stress, groupStress, CONDITION_AVOID, POOLS } = require(join(out, "pools.js"));
 const { expandWeeks } = require(join(out, "weeks.js"));
-const { nextLoad, attendance, easierVariants } = require(join(out, "adjust.js"));
+const { nextLoad, attendance, easierVariants, readiness } = require(join(out, "adjust.js"));
 const { e1rm, newRecords, warmupSets } = require(join(out, "records.js"));
 const LIBRARY = JSON.parse(readFileSync(new URL("../src/lib/engine/library.json", import.meta.url), "utf8"));
 rmSync(out, { recursive: true, force: true });
@@ -158,6 +158,8 @@ if (rec([S([15, 12], null), S([12, 10], null)]) !== "reps:15") errors.push("newR
 if (rec([S([8, 8], 60)]) !== "" || rec([S([6, 6], 55), S([8, 8], 60)]) !== "") errors.push("newRecords none");
 if (JSON.stringify(warmupSets(100)) !== '[{"kg":40,"reps":8},{"kg":60,"reps":5},{"kg":80,"reps":3}]') errors.push(`warmupSets 100: ${JSON.stringify(warmupSets(100))}`);
 if (warmupSets(15).length || warmupSets(null).length || warmupSets(40).some((w) => w.kg >= 40)) errors.push("warmupSets light");
+
+if (readiness({ sleep: 1, soreness: 1, energy: 3 }).level !== "low" || readiness({ sleep: 2, soreness: 1, energy: 1 }).level !== "low" || readiness({ sleep: 2, soreness: 2, energy: 2 }).level !== "normal" || readiness({ sleep: 3, soreness: 3, energy: 3 }).level !== "high") errors.push("readiness");
 
 if (errors.length) {
   console.log(errors.slice(0, 20).join("\n"));
