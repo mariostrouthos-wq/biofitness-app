@@ -57,7 +57,12 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
   for (const r of day.program_exercises) {
     if (nextLoad(r, history.get(r.exercises.id) ?? [])?.action === "pain" && r.exercises.name_en) easier.set(r.id, easierVariants(r.exercises.name_en, 3, LIBRARY as LibraryEntry[]));
   }
-  const wanted = [...new Set([...easier.values()].flat())];
+  // Every exercise: up to 3 others of the same movement, for when the machine is taken.
+  const swaps = new Map<string, string[]>();
+  for (const r of day.program_exercises) {
+    if (r.exercises.name_en && !/^(ζέσταμα|αποθεραπεία)/.test(r.note ?? "")) swaps.set(r.id, easierVariants(r.exercises.name_en, 3, LIBRARY as LibraryEntry[]));
+  }
+  const wanted = [...new Set([...easier.values(), ...swaps.values()].flat())];
   const { data: found } = wanted.length ? await supabase.from("exercises").select("name, name_en").in("name_en", wanted) : { data: [] };
   const easyName = new Map((found ?? []).map((e) => [e.name_en!, exerciseName(e, lang)]));
 
@@ -167,6 +172,12 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                 <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">
                   {t("Ευκολότερες παραλλαγές")}: {easier.get(r.id)!.filter((n) => easyName.has(n)).map((n) => easyName.get(n)).join(", ")}
                 </p>
+              )}
+              {!easier.has(r.id) && !!swaps.get(r.id)?.some((n) => easyName.has(n)) && (
+                <details className="mt-2 text-xs text-zinc-500">
+                  <summary className="cursor-pointer">🔁 {t("Πιασμένο μηχάνημα; Εναλλακτικές")}</summary>
+                  <p className="mt-1">{swaps.get(r.id)!.filter((n) => easyName.has(n)).map((n) => easyName.get(n)).join(" · ")}</p>
+                </details>
               )}
               <label className="mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
                 <input type="checkbox" name={`pain:${r.id}`} className="h-4 w-4" />

@@ -940,4 +940,5 @@ export const en: Record<string, string> = {
   "Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα (διορθώθηκε).": "Frequency: every major muscle group is trained at least twice a week (fixed).",
   "Δύναμη (εκτιμώμενο μέγιστο)": "Strength (estimated max)",
   "και {n} ακόμα ρεκόρ στο Ιστορικό": "and {n} more records in History",
+  "Πιασμένο μηχάνημα; Εναλλακτικές": "Machine taken? Alternatives",
 };
