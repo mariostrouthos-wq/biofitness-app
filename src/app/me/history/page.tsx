@@ -115,7 +115,7 @@ export default async function HistoryPage() {
         return (
           <details key={s.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
             <summary className="cursor-pointer">
-              <span className="font-semibold">{s.title ?? t("Προπόνηση")}</span>
+              <span className="font-semibold">{s.title ? t(s.title) : t("Προπόνηση")}</span>
               <span className="ml-2 text-sm text-zinc-500">{date(s.performed_on)}</span>
             </summary>
             <ul className="mt-3 space-y-1 text-sm">

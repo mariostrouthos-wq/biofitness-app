@@ -76,7 +76,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
     <div>
       <Link href="/me" className="text-sm text-zinc-500">← {t("Πίσω")}</Link>
       <h1 className="mt-1 text-2xl font-semibold">{dayLabel(day, t)}</h1>
-      <p className="mb-4 text-sm text-zinc-500">{plan.name}</p>
+      <p className="mb-4 text-sm text-zinc-500">{t(plan.name)}</p>
       {plan.notes && <p className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
       <ErrorNote message={typeof error === "string" ? error : null} />
 
