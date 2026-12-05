@@ -2,19 +2,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, requireMember } from "@/lib/member";
-import { nextLoad, render } from "@/lib/engine";
+import { loadFromTest, nextLoad, render } from "@/lib/engine";
+import { exerciseName } from "@/lib/i18n/core";
+import { swapChoices } from "@/lib/swap";
 import { historyByExercise, type LogRow } from "@/lib/progress";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../../not-linked";
 import { ExerciseInfo } from "../../exercise-info";
-import { finishWorkout } from "../../actions";
+import { finishWorkout, swapExercise } from "../../actions";
 
 const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-center text-base dark:border-zinc-700 dark:bg-zinc-950";
 
 export default async function WorkoutPage({ params, searchParams }: PageProps<"/me/workout/[dayId]">) {
   const { dayId } = await params;
-  const { error } = await searchParams;
-  const { t } = await getI18n();
+  const { error, swapped } = await searchParams;
+  const { t, lang } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
   const plan = await currentPlan(supabase, member.id);
@@ -35,6 +37,19 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
         .limit(500)
     : { data: [] };
   const history = historyByExercise((logs ?? []) as LogRow[]);
+
+  // Strength tests (latest per exercise): they set the first load when there is no log yet.
+  const { data: testRows } = exerciseIds.length
+    ? await supabase.from("fitness_tests").select("exercise_id, weight_kg, reps").eq("member_id", member.id).in("exercise_id", exerciseIds).order("tested_on", { ascending: false }).order("created_at", { ascending: false })
+    : { data: [] };
+  const test = new Map<string, { kg: number; reps: number }>();
+  for (const x of testRows ?? []) if (!test.has(x.exercise_id) && x.weight_kg != null && x.reps != null) test.set(x.exercise_id, { kg: Number(x.weight_kg), reps: x.reps });
+
+  // Swap options for each exercise: same movement, same level or easier, only those in the database.
+  const choiceNames = new Map(day.program_exercises.map((r) => [r.id, swapChoices(r.exercises.name_en ?? r.exercises.name)]));
+  const allNames = [...new Set([...choiceNames.values()].flat())];
+  const { data: optionRows } = allNames.length ? await supabase.from("exercises").select("id, name, name_en").in("name_en", allNames) : { data: [] };
+  const optionOf = new Map((optionRows ?? []).map((e) => [e.name_en!.toLowerCase(), e]));
   const lastDate = new Map<string, string>();
   const lastSet = new Map<string, { reps: number | null; weight_kg: number | null; duration_seconds: number | null }>();
   for (const l of logs ?? []) {
@@ -51,12 +66,16 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
       <p className="mb-4 text-sm text-zinc-500">{plan.name}</p>
       {plan.notes && <p className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
       <ErrorNote message={typeof error === "string" ? error : null} />
+      {swapped && <p className="mb-4 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">🔄 {t("Η άσκηση άλλαξε, σε αυτή και στις επόμενες εβδομάδες. Ο προπονητής σου ενημερώθηκε.")}</p>}
 
       <form action={finishWorkout.bind(null, day.id)} className="space-y-3">
         {day.program_exercises.map((r, i) => {
           const sets = Math.min(Math.max(r.sets ?? 1, 1), 10);
           const timed = !!r.duration && !r.reps;
           const tip = timed ? null : nextLoad(r, history.get(r.exercises.id) ?? []);
+          const tested = test.get(r.exercises.id);
+          const fromTest = !timed && !history.get(r.exercises.id)?.length && tested ? loadFromTest(tested, r.reps, r.load) : null;
+          const options = (choiceNames.get(r.id) ?? []).map((n) => optionOf.get(n.toLowerCase())).filter((e) => !!e);
           return (
             <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <ExerciseInfo row={r} index={i + 1} />
@@ -75,7 +94,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
                       <tr key={s}>
                         <td className="py-1 text-zinc-500">{s + 1}</td>
                         <td className="px-1 py-1">
-                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={prev?.weight_kg != null ? String(prev.weight_kg) : (r.load?.match(/^\d+([.,]\d+)?/)?.[0] ?? "")} className={input} />
+                          <input name={`kg:${r.id}:${s + 1}`} inputMode="decimal" aria-label={t("Κιλά σετ {n}", { n: s + 1 })} placeholder={prev?.weight_kg != null ? String(prev.weight_kg) : fromTest != null ? String(fromTest) : (r.load?.match(/^(?:≈\s*)?(\d+(?:[.,]\d+)?)/)?.[1] ?? "")} className={input} />
                         </td>
                         <td className="px-1 py-1">
                           {timed ? (
@@ -91,10 +110,36 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
               </table>
               {lastDate.has(r.exercises.id) && <p className="mt-1 text-xs text-zinc-400">{t("Οι γκρι αριθμοί είναι της προηγούμενης φοράς.")}</p>}
               {tip && <p className={`mt-2 rounded-lg px-3 py-2 text-sm ${tip.action === "pain" || tip.action === "down" ? "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>💡 {render(tip.msg, t)}</p>}
+              {fromTest != null && <p className="mt-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">💡 {t("Από το τεστ δύναμής σου: ξεκίνα με περίπου {kg} kg.", { kg: fromTest })}</p>}
               <label className="mt-2 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
                 <input type="checkbox" name={`pain:${r.id}`} className="h-4 w-4" />
                 {t("Ένιωσα πόνο σε αυτή την άσκηση")}
               </label>
+              {options.length > 0 && (
+                <details className="mt-2 text-sm">
+                  <summary className="cursor-pointer text-zinc-600 dark:text-zinc-400">🔄 {t("Αλλαγή άσκησης")}</summary>
+                  <div className="mt-2 space-y-2 rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950">
+                    <label className="flex flex-col gap-1">
+                      <span className="text-xs text-zinc-500">{t("Γιατί;")}</span>
+                      <select name={`why:${r.id}`} className="rounded-lg border border-zinc-300 bg-white px-2 py-2 dark:border-zinc-700 dark:bg-zinc-900">
+                        <option value="pain">{t("Πονάω")}</option>
+                        <option value="equipment">{t("Δεν υπάρχει ο εξοπλισμός")}</option>
+                        <option value="hard">{t("Είναι πολύ δύσκολη")}</option>
+                        <option value="dislike">{t("Δεν μου αρέσει")}</option>
+                        <option value="other">{t("Άλλο")}</option>
+                      </select>
+                    </label>
+                    <p className="text-xs text-zinc-500">{t("Διάλεξε άσκηση με την ίδια κίνηση (ίδια δυσκολία ή ευκολότερη):")}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {options.map((e) => (
+                        <button key={e!.id} formAction={swapExercise.bind(null, day.id, r.id, e!.id)} formNoValidate className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-left dark:border-zinc-700 dark:bg-zinc-900">
+                          {exerciseName(e!, lang)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </details>
+              )}
             </section>
           );
         })}

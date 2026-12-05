@@ -2,6 +2,7 @@ import { getI18n } from "@/lib/i18n/server";
 import { requireMember } from "@/lib/member";
 import { LangSwitch } from "@/components/lang-switch";
 import { signOut } from "@/app/login/actions";
+import Link from "next/link";
 import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
 
@@ -27,6 +28,11 @@ export default async function AccountPage() {
         <p className="text-sm text-zinc-500">{profile.email}</p>
       </div>
       {!member && <NotLinked email={profile.email} />}
+      {member && (
+        <Link href="/me/check" className={`${card} block text-sm font-medium text-emerald-700 dark:text-emerald-400`}>
+          📝 {t("Ερωτηματολόγιο και τεστ δύναμης")} →
+        </Link>
+      )}
 
       {memberships && (
         <section className={card}>

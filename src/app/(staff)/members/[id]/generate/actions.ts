@@ -10,7 +10,7 @@ import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
-  citedSources, sourceLabel, type Source,
+  citedSources, loadFromTest, sourceLabel, type Source,
 } from "@/lib/engine";
 import LIBRARY from "@/lib/engine/library.json";
 import { youtubeSearchUrl } from "@/lib/library";
@@ -113,7 +113,7 @@ export async function previewProgram(raw: unknown, variant: number): Promise<Pre
 }
 
 /** Saves the profile. Health data only with consent. Returns an error message or null. */
-async function store(supabase: Supabase, memberId: string, raw: unknown, consent: boolean) {
+async function store(supabase: Supabase, staffId: string, memberId: string, raw: unknown, consent: boolean) {
   const profile = sanitizeProfile(raw);
   if (hasHealthData(profile) && !consent) return "Για τα στοιχεία υγείας χρειάζεται η συγκατάθεση του μέλους.";
   const { general, health } = splitProfile(profile);
@@ -125,20 +125,22 @@ async function store(supabase: Supabase, memberId: string, raw: unknown, consent
     updated_at: new Date().toISOString(),
   });
   if (error) return error.code === "42P01" || error.code === "PGRST205" ? "Το προφίλ δεν αποθηκεύτηκε: λείπει ο πίνακας member_profiles (τρέξτε το νέο SQL στο Supabase)." : dbMessage(error);
+  // The member's questionnaire is now reviewed (no table before the new SQL: nothing to do).
+  await supabase.from("profile_requests").update({ status: "approved", reviewed_by: staffId, reviewed_at: new Date().toISOString() }).eq("member_id", memberId).eq("status", "pending");
   return null;
 }
 
 export async function saveProfile(memberId: string, raw: unknown, consent: boolean): Promise<{ error: string | null }> {
-  const { supabase } = await requireStaff();
-  const error = await store(supabase, memberId, raw, consent);
+  const { supabase, profile } = await requireStaff();
+  const error = await store(supabase, profile.id, memberId, raw, consent);
   if (!error) revalidatePath(`/members/${memberId}`);
   return { error };
 }
 
 /** Saves the profile and creates the member's program from the engine. Opens it in the program builder. */
 export async function createFromProfile(memberId: string, raw: unknown, variant: number, consent: boolean): Promise<{ error: string | null }> {
-  const { supabase } = await requireStaff();
-  const profileError = await store(supabase, memberId, raw, consent);
+  const { supabase, profile: staff } = await requireStaff();
+  const profileError = await store(supabase, staff.id, memberId, raw, consent);
   // A missing profiles table must not stop the program: it is reported on the program page instead.
   if (profileError && !profileError.includes("member_profiles")) return { error: profileError };
   const { profile, result, exercises } = await run(supabase, raw, variant);
@@ -183,12 +185,21 @@ async function insertProgram(supabase: Supabase, memberId: string, result: Resul
     .select("id, week, day");
   if (dayError || !days) return { error: dayError ? dbMessage(dayError) : el("Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.") };
   const dayId = new Map(days.map((d) => [`${d.week}:${d.day}`, d.id]));
+  // Strength tests set the load: "≈ 60 kg · RIR 2" (latest test per exercise; none before the new SQL).
+  const { data: testRows } = await supabase.from("fitness_tests").select("exercise_id, weight_kg, reps").eq("member_id", memberId).order("tested_on", { ascending: false }).order("created_at", { ascending: false });
+  const test = new Map<string, { kg: number; reps: number }>();
+  for (const x of testRows ?? []) if (!test.has(x.exercise_id) && x.weight_kg != null && x.reps != null) test.set(x.exercise_id, { kg: Number(x.weight_kg), reps: x.reps });
+  const withTest = (exerciseId: string, x: Item) => {
+    const t = test.get(exerciseId);
+    const kg = t && x.reps && !x.duration ? loadFromTest(t, x.reps, x.load) : null;
+    return kg != null ? `≈ ${kg} kg${x.load ? ` · ${x.load}` : ""}` : x.load;
+  };
   const rows = weeks.flatMap((w) => w.days.flatMap((d, i) =>
     d.items.flatMap((x) => {
       const e = exercises.get(x.ex.toLowerCase());
       if (!e) return [];
       const note = [x.note, x.why ? r(x.why) : null].filter(Boolean).join(" · ") || null;
-      return [{ program_day_id: dayId.get(`${w.week}:${i + 1}`)!, exercise_id: e.id, ...dose(x), note }];
+      return [{ program_day_id: dayId.get(`${w.week}:${i + 1}`)!, exercise_id: e.id, ...dose(x), load: withTest(e.id, x), note }];
     }).map((row, position) => ({ ...row, position })),
   ));
   for (let i = 0; i < rows.length; i += 1000) {
