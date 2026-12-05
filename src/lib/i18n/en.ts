@@ -911,4 +911,9 @@ export const en: Record<string, string> = {
   "Καμία προπόνηση από τις {date}.": "No workout since {date}.",
   "Προγράμματα: χρειάζονται προσοχή": "Programs: need attention",
   "και {n} ακόμα": "and {n} more",
+  "🖨 Εκτύπωση": "🖨 Print",
+  "Πίσω στο πρόγραμμα": "Back to the program",
+  "🖨 Εκτύπωση / PDF": "🖨 Print / PDF",
+  "Τι κάνω": "What to do",
+  "kg / επαν. ανά σετ": "kg / reps per set",
 };
