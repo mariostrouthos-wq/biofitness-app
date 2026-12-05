@@ -39,6 +39,14 @@ export type Profile = {
   focus?: string[];
   /** Learned preferences, -3…+3 by exercise name (name_en): + liked or doing well, − changed, painful or stalled. */
   prefs?: Record<string, number>;
+  /** Program length in weeks, when the coach asks for one (else the engine picks it from the level). */
+  weeks?: number | null;
+  /** Regions whose gentle rehab exercises always go in the warm-up, every day. */
+  rehab_warmup?: Region[];
+  /** Which block of the member's plan this is (1 = first). From block 2 on, difficulty rises by progress_pct per block. */
+  block?: number | null;
+  /** Difficulty increase per block, in % (e.g. 10). */
+  progress_pct?: number | null;
 };
 
 /**

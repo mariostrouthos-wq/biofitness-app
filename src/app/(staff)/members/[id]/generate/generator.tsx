@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import type { Condition, EquipmentKey, Injury, InjuryStatus, Move, Profile, Region } from "@/lib/engine";
 import type { GeneratorLabels } from "./labels";
 import { box, Chips, Label, numOrNull, Section } from "@/components/form-bits";
-import { createFromProfile, previewProgram, saveProfile, saveTemplate, type Preview } from "./actions";
+import { aiPlan, createFromProfile, nextBlock, previewProgram, saveProfile, saveTemplate, type Preview } from "./actions";
 
 
 export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L }: {
@@ -48,6 +48,33 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const label = (key: string) => exercises.find((e) => e.key === key)?.label ?? key;
 
+  // AI assistant: the coach's text becomes the profile; the conversation lets them correct it.
+  const [chat, setChat] = useState<{ role: "coach" | "ai"; text: string }[]>([]);
+  const [draft, setDraft] = useState("");
+  const [thinking, startAi] = useTransition();
+  const ask = () => {
+    const text = draft.trim();
+    if (!text) return;
+    const turns = [...chat, { role: "coach" as const, text }];
+    setChat(turns);
+    setDraft("");
+    startAi(async () => {
+      const r = await aiPlan(p, turns);
+      if ("error" in r) { setChat([...turns, { role: "ai", text: "⚠️ " + r.error }]); return; }
+      setP(r.profile);
+      setVariant(0);
+      setChat([...turns, { role: "ai", text: [r.reply, r.question].filter(Boolean).join("\n") }]);
+    });
+  };
+  const pct = p.progress_pct || 10;
+  const goNext = () => startAction(async () => {
+    const r = await nextBlock(memberId, pct);
+    if ("error" in r) return setMsg({ ok: false, text: r.error });
+    setP({ ...r.profile, age: p.age, weight_kg: p.weight_kg });
+    setVariant(0);
+    setMsg({ ok: true, text: `${s.block} ${r.profile.block}` });
+  });
+
   const [tplName, setTplName] = useState("");
   const applyTemplate = (id: string) => {
     const tpl = templates.find((x) => x.id === id);
@@ -72,6 +99,36 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
       <div className="space-y-3">
+        <div className="rounded-xl border border-emerald-300 bg-white p-4 shadow-sm dark:border-emerald-800 dark:bg-zinc-900">
+          <p className="font-semibold">{s.aiTitle}</p>
+          <p className="mt-1 text-xs text-zinc-500">{s.aiHint}</p>
+          {chat.length > 0 && (
+            <div className="mt-3 max-h-80 space-y-2 overflow-y-auto text-sm">
+              {chat.map((c, i) => (
+                <p key={i} className={`whitespace-pre-line rounded-lg px-3 py-2 ${c.role === "coach" ? "ml-8 bg-emerald-50 dark:bg-emerald-950" : "mr-8 bg-zinc-100 dark:bg-zinc-800"}`}>
+                  {c.role === "coach" ? <b>{s.aiYou}: </b> : "🤖 "}{c.text}
+                </p>
+              ))}
+              {thinking && <p className="mr-8 rounded-lg bg-zinc-100 px-3 py-2 text-zinc-500 dark:bg-zinc-800">🤖 {s.aiThinking}</p>}
+            </div>
+          )}
+          <textarea className={`${box} mt-3 min-h-24 w-full`} value={draft} disabled={thinking} aria-label={s.aiTitle}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); }} />
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button type="button" disabled={thinking || !draft.trim()} onClick={ask} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60">{thinking ? s.aiThinking : s.aiSend}</button>
+            {chat.length > 0 && <button type="button" disabled={thinking} onClick={() => setChat([])} className="text-sm text-zinc-500 underline">{s.aiClear}</button>}
+          </div>
+          <p className="mt-2 text-xs text-zinc-500">{s.aiNote}</p>
+          <div className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+            <button type="button" disabled={busy} onClick={goNext} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.nextBlock.replace("{pct}", String(pct))}</button>
+            {(p.block ?? 1) > 1 && <span className="ml-2 text-sm font-medium">{s.block} {p.block}</span>}
+            <p className="mt-1 text-xs text-zinc-500">{s.nextBlockHint}</p>
+          </div>
+        </div>
+        <details className="space-y-3">
+        <summary className="cursor-pointer rounded-xl border border-zinc-200 bg-white px-4 py-3 font-semibold shadow-sm dark:border-zinc-800 dark:bg-zinc-900">⚙️ {s.advanced}</summary>
+        <div className="mt-3 space-y-3">
         {templates.length > 0 && (
           <select className={`${box} w-full`} value="" aria-label={s.template} onChange={(e) => applyTemplate(e.target.value)}>
             <option value="">📋 {s.loadTemplate}</option>
@@ -131,6 +188,12 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
           <Label text={s.minutes} wide>
             <Chips value={p.minutes} options={[30, 45, 60, 75, 90].map((n) => ({ value: n, label: `${n}′` }))} onChange={(v) => set("minutes", v)} />
           </Label>
+          <Label text={s.weeks}>
+            <input className={box} inputMode="numeric" placeholder={s.weeksAuto} value={p.weeks ?? ""} onChange={(e) => set("weeks", numOrNull(e.target.value))} />
+          </Label>
+          <Label text={s.progressPct}>
+            <input className={box} inputMode="numeric" value={p.progress_pct ?? ""} onChange={(e) => set("progress_pct", numOrNull(e.target.value))} />
+          </Label>
         </Section>
 
         <Section title={s.place}>
@@ -155,6 +218,18 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
         </Section>
 
         <Section title={s.health}>
+          <div className="sm:col-span-2">
+            <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{s.rehabWarmup}</p>
+            <div className="flex flex-wrap gap-2">
+              {L.regions.map((r) => {
+                const on = (p.rehab_warmup ?? []).includes(r.value as Region);
+                return (
+                  <button key={r.value} type="button" onClick={() => set("rehab_warmup", toggle(p.rehab_warmup ?? [], r.value as Region).slice(0, 3))}
+                    className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{r.label}</button>
+                );
+              })}
+            </div>
+          </div>
           <label className="flex items-start gap-2 text-sm sm:col-span-2">
             <input type="checkbox" className="mt-0.5 size-4" checked={!!p.parq_yes} onChange={(e) => set("parq_yes", e.target.checked)} />
             {s.parq}
@@ -250,6 +325,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
           <ExerciseList text={s.favorites} values={p.favorites ?? []} onChange={(v) => set("favorites", v)} exercises={exercises} label={label} s={s} />
           <ExerciseList text={s.never} values={p.never ?? []} onChange={(v) => set("never", v)} exercises={exercises} label={label} s={s} />
         </Section>
+        </div>
+        </details>
       </div>
 
       <a href="#preview" className="fixed right-4 bottom-4 z-10 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg lg:hidden">

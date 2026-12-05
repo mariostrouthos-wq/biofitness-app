@@ -10,8 +10,9 @@ import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
-  citedSources, learnPrefs, loadFromTest, nextLoad, sourceLabel, type Source,
+  citedSources, learnPrefs, loadFromTest, nextLoad, sourceLabel, type Profile, type Source,
 } from "@/lib/engine";
+import { aiProfile, type ChatTurn } from "@/lib/ai-coach";
 import LIBRARY from "@/lib/engine/library.json";
 import { youtubeSearchUrl } from "@/lib/library";
 import { prescriptionParts } from "../../../programs/[id]/prescription";
@@ -261,4 +262,29 @@ export async function saveTemplate(name: string, raw: unknown): Promise<{ error:
   const { error } = await supabase.from("profile_templates").insert({ name: clean, profile: general });
   if (error) return { error: error.code === "42P01" || error.code === "PGRST205" ? t("Τρέξτε το νέο SQL στο Supabase για να ενεργοποιηθούν.") : t(dbMessage(error)) };
   return { error: null };
+}
+
+/** The AI assistant: the coach's text becomes the profile (the engine still builds and checks the program). */
+export async function aiPlan(current: unknown, turns: ChatTurn[]): Promise<{ profile: Profile; reply: string; question: string | null } | { error: string }> {
+  await requireStaff();
+  const { t, lang } = await getI18n();
+  const clean = (Array.isArray(turns) ? turns : []).filter((x) => x && typeof x.text === "string" && x.text.trim()).map((x) => ({ role: x.role === "ai" ? "ai" as const : "coach" as const, text: x.text }));
+  if (!clean.some((x) => x.role === "coach")) return { error: t("Γράψτε τι πρόγραμμα θέλετε.") };
+  const r = await aiProfile(sanitizeProfile(current), clean, lang);
+  if ("error" in r) return { error: t(r.error) };
+  const reply = r.unknown.length ? `${r.reply} ${t("Δεν βρέθηκαν στη βιβλιοθήκη: {names}.", { names: r.unknown.join(", ") })}` : r.reply;
+  return { profile: r.profile, reply, question: r.question };
+}
+
+/**
+ * The next block: the profile of the member's last generated program, one block on, with its difficulty step
+ * (default +10%). The engine also reads the member's logs (swaps, pain, stalls) when it builds it.
+ */
+export async function nextBlock(memberId: string, pct: number): Promise<{ profile: Profile } | { error: string }> {
+  const { supabase } = await requireStaff();
+  const { t } = await getI18n();
+  const { data } = await supabase.from("program_generations").select("profile").eq("member_id", memberId).order("created_at", { ascending: false }).limit(1).maybeSingle();
+  if (!data) return { error: t("Δεν υπάρχει προηγούμενο πρόγραμμα από τη μηχανή για αυτό το μέλος.") };
+  const last = sanitizeProfile(data.profile);
+  return { profile: { ...last, prefs: undefined, block: (last.block ?? 1) + 1, progress_pct: last.progress_pct || Math.min(Math.max(pct, 1), 30) } };
 }
