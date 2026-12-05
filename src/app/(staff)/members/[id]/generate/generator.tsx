@@ -41,8 +41,10 @@ function Chips<T extends string | number>({ value, options, onChange }: { value:
 }
 const numOrNull = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
 
-export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, L }: {
+export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, L, startVariant = 0 }: {
   memberId: string;
+  /** The variant to start from: after an earlier program, the next one, so the new cycle gets other exercises. */
+  startVariant?: number;
   initial: Profile;
   consentGiven: boolean;
   ageFromCard: boolean;
@@ -52,13 +54,13 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   const s = L.s;
   const [p, setP] = useState<Profile>(initial);
   const [consent, setConsent] = useState(consentGiven);
-  const [variant, setVariant] = useState(0);
+  const [variant, setVariant] = useState(startVariant);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [loading, startPreview] = useTransition();
   const [busy, startAction] = useTransition();
   const req = useRef(0);
-  const set = <K extends keyof Profile>(k: K, v: Profile[K]) => { setP((x) => ({ ...x, [k]: v })); setVariant(0); };
+  const set = <K extends keyof Profile>(k: K, v: Profile[K]) => { setP((x) => ({ ...x, [k]: v })); setVariant(startVariant); };
 
   // The preview runs once when the page opens, then only when asked (the button), so typing stays fast.
   const [shown, setShown] = useState<{ p: Profile; variant: number } | null>(null);
@@ -70,7 +72,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
       if (n === req.current) { setPreview(r); setShown(snap); }
     });
   };
-  useEffect(() => { refresh(0); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { refresh(startVariant); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const stale = !!shown && (shown.p !== p || shown.variant !== variant);
   const another = () => { const v = variant + 1; setVariant(v); refresh(v); };
 
@@ -91,7 +93,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   });
   const create = () => startAction(async () => {
     if (health && !consent) return setMsg({ ok: false, text: s.consentNeeded });
-    const r = await createFromProfile(memberId, p, stale ? 0 : variant, consent);
+    const r = await createFromProfile(memberId, p, stale ? startVariant : variant, consent);
     if (r?.error) setMsg({ ok: false, text: r.error });
   });
 
