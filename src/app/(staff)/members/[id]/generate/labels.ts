@@ -1,6 +1,6 @@
 // Text for the profile form, translated on the server and passed to the client component.
 import type { T } from "@/lib/i18n/core";
-import { CONDITIONS, CONDITION_LABEL, EQUIPMENT, GOAL_LABEL, LEVEL_LABEL, REGIONS, REGION_LABEL, type Goal, type Level } from "@/lib/engine";
+import { CONDITIONS, CONDITION_LABEL, EQUIPMENT, FOCUS, GOAL_LABEL, LEVEL_LABEL, MOVES, MOVE_LABEL, REGIONS, REGION_LABEL, SPORTS, type Goal, type Level } from "@/lib/engine";
 
 const EQUIPMENT_LABEL: Record<keyof typeof EQUIPMENT, string> = {
   barbell: "Μπάρα & rack", dumbbells: "Αλτήρες", bench: "Πάγκος", kettlebell: "Kettlebell", bands: "Λάστιχα αντίστασης", pullup: "Μονόζυγο", dip: "Δίζυγο",
@@ -15,6 +15,9 @@ export function generatorLabels(t: T) {
     equipment: (Object.keys(EQUIPMENT) as (keyof typeof EQUIPMENT)[]).map((k) => ({ value: k, label: t(EQUIPMENT_LABEL[k]) })),
     regions: REGIONS.map((k) => ({ value: k, label: t(REGION_LABEL[k]) })),
     conditions: CONDITIONS.map((k) => ({ value: k, label: t(CONDITION_LABEL[k]) })),
+    moves: MOVES.map((k) => ({ value: k, label: t(MOVE_LABEL[k]) })),
+    focus: FOCUS.map((k) => ({ value: k, label: t(k) })),
+    sports: Object.values(SPORTS).map((x) => t(x.label)),
     s: {
       basics: t("Βασικά"), age: t("Ηλικία"), sex: t("Φύλο"), male: t("Άνδρας"), female: t("Γυναίκα"), height: t("Ύψος (cm)"), weight: t("Βάρος (kg)"),
       goalSection: t("Στόχος και εμπειρία"), goal: t("Κύριος στόχος"), level: t("Επίπεδο"), levelAuto: t("Από την προπονητική ηλικία"), years: t("Προπονητική ηλικία (χρόνια)"),
@@ -34,6 +37,10 @@ export function generatorLabels(t: T) {
       warnings: t("Προσοχή"), why: t("Γιατί έτσι"), progression: t("Πρόοδος ανά εβδομάδα"), weeklySets: t("Εβδομαδιαία σετ ανά μυϊκή ομάδα"),
       rehab: t("Πρωτόκολλα αποκατάστασης"), muscles: t("Μύες"), clearance: t("Μόνο με ιατρική έγκριση"), unknown: t("—"),
       consentNeeded: t("Για τα στοιχεία υγείας χρειάζεται η συγκατάθεση του μέλους."), video: t("Βίντεο στο YouTube"),
+      season: t("Περίοδος"), seasonOff: t("Εκτός αγώνων"), seasonPre: t("Προετοιμασία"), seasonIn: t("Αγωνιστική περίοδος"),
+      focus: t("Έμφαση σε (αδύναμα σημεία ή στόχοι σώματος)"), injuryWeeks: t("Εβδομάδες"), moves: t("Πονάει σε:"),
+      checks: t("Έλεγχος εβδομάδας"), sources: t("Πηγές"),
+      grades: t("A = θέση επιστημονικού φορέα, οδηγία ή μετα-ανάλυση · B = τυχαιοποιημένες μελέτες · C = συναίνεση ειδικών ή κλινική κρίση"),
     },
   };
 }

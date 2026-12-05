@@ -44,7 +44,9 @@ const baseTitle = (t: string) => t.replace(/ (Α|Β|Γ|Δ|Ε|ΣΤ)$/, "");
 
 const DELOAD_NOTE = "Εβδομάδα αποφόρτισης: λιγότερα σετ, ίδια τεχνική, χωρίς κούραση.";
 
-function weekDays(r: Result, model: Model, phase: Phase): Day[] {
+function weekDays(r: Result, model: Model, phase: Phase, week = 1): Day[] {
+  // Accessory exercises change every 4 weeks (in programs of 8+ weeks); the main lifts stay, so progress shows.
+  const block = r.weeks >= 8 ? Math.floor((week - 1) / 4) : 0;
   const seen = new Map<string, number>();
   return r.days.map((d) => {
     const key = baseTitle(d.title);
@@ -53,6 +55,7 @@ function weekDays(r: Result, model: Model, phase: Phase): Day[] {
     let noted = false;
     const items = d.items.map((x): Item => {
       const y = { ...x };
+      if (block > 0 && x.alt?.length) { y.ex = x.alt[(block - 1) % x.alt.length]; y.why = null; }
       const trained = TRAINED.includes(x.role);
       if (phase === "deload" && trained && y.sets) {
         // Gentle and linear: 1 set less. DUP and block: about −40% volume.
@@ -80,7 +83,7 @@ export function expandWeeks(r: Result): Week[] {
   const model = r.model ?? "linear";
   return Array.from({ length: r.weeks }, (_, i) => {
     const phase = phaseOf(model, i + 1, r.weeks);
-    return { week: i + 1, phase, days: weekDays(r, model, phase) };
+    return { week: i + 1, phase, days: weekDays(r, model, phase, i + 1) };
   });
 }
 

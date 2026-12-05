@@ -35,6 +35,8 @@ for (const f of readdirSync(variantsDir).filter((f) => f.endsWith(".sql"))) {
 }
 
 const errors = [];
+const checkStats = {};
+const unsourced = new Set();
 for (const n of ENGINE_EXERCISES) if (!known.has(n.toLowerCase())) errors.push(`Unknown exercise: ${n}`);
 const curated = new Set(Object.values(POOLS).flatMap((l) => l.map((x) => x.name)));
 const libByName = new Map();
@@ -68,7 +70,10 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
     goal: pick(["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"]), level: pick(["b", "i", "a", "e", null]),
     days: 1 + Math.floor(rand() * 6), minutes: pick([20, 30, 45, 60, 75, 90, 120]), place: pick(["gym", "home", "outdoor"]),
     equipment: some(["barbell", "dumbbells", "bench", "kettlebell", "bands", "pullup", "dip", "machines", "cables", "cardio", "box", "medball", "ball", "trx", "rope", "wheel"], 0.3),
-    injuries: some(regions, 0.15).map((region) => ({ region, status: pick(["active", "chronic", "healed"]), pain: Math.floor(rand() * 11), surgery: rand() < 0.2 })),
+    injuries: some(regions, 0.15).map((region) => ({ region, status: pick(["active", "chronic", "healed"]), pain: Math.floor(rand() * 11), surgery: rand() < 0.2,
+      weeks: pick([null, 2, 20]), moves: rand() < 0.3 ? some(["overhead", "press", "pull", "grip", "squat", "hinge", "impact", "flexion", "rotation"], 0.3) : [] })),
+    focus: rand() < 0.3 ? some(["Γλουτοί", "Στήθος", "Πλάτη", "Ώμοι", "Δικέφαλα", "Κοιλιακοί"], 0.3) : [],
+    sport: pick([null, null, "ποδόσφαιρο", "Τρέξιμο", "tennis", "κολύμβηση", "μπάσκετ"]),
     conditions: some(conditions, 0.1), age: pick([null, 12, 15, 25, 40, 65, 80]), sleep_hours: pick([null, 5, 8]), stress: pick([null, 2, 5]),
     job: pick([null, "sedentary"]), style: pick(["normal", "supersets", "circuit"]), parq_yes: rand() < 0.1,
   };
@@ -80,11 +85,20 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
   if (weeks.length !== r.weeks || !weeks.some((w) => w.phase === "deload") && r.weeks >= 6) errors.push(`Weeks: ${weeks.map((w) => w.phase)} for ${r.weeks} (${r.model}): ${tag}`);
   for (const w of weeks) for (const [di, d] of w.days.entries()) for (const [xi, x] of d.items.entries()) {
     const base = r.days[di].items[xi];
-    if (x.ex !== base.ex) errors.push(`Week ${w.week} changed the exercise ${base.ex}: ${tag}`);
+    if (x.ex !== base.ex && !(base.alt ?? []).includes(x.ex)) errors.push(`Week ${w.week} changed the exercise ${base.ex} to ${x.ex}: ${tag}`);
+    if (x.ex !== base.ex && w.week <= 4) errors.push(`Week ${w.week} changed ${base.ex} before the 2nd block: ${tag}`);
+    if (x.ex !== base.ex && ["main", "sec", "power", "plyo"].includes(x.role)) errors.push(`Main exercise ${base.ex} changed in week ${w.week}: ${tag}`);
+    for (const inj of p.injuries) if (inj.status === "active" && x.ex !== base.ex && stressOf(x.ex, inj.region) >= (inj.moves?.length && inj.pain != null && inj.pain <= 3 ? 3 : 2)) errors.push(`Alternative ${x.ex} with an active ${inj.region} injury: ${tag}`);
     if (base.sets != null && (x.sets < 1 || x.sets > base.sets)) errors.push(`Week ${w.week} (${w.phase}): ${x.sets} sets of ${x.ex} (base ${base.sets}): ${tag}`);
     if (w.phase === "deload" && base.sets > 1 && ["main", "sec", "acc", "iso"].includes(x.role) && x.sets >= base.sets) errors.push(`Deload week ${w.week} kept ${x.sets} sets of ${x.ex}: ${tag}`);
     if (base.reps && !x.reps) errors.push(`Week ${w.week} lost the reps of ${x.ex}: ${tag}`);
   }
+  for (const w of weeks) for (const d of w.days) {
+    const ns = d.items.filter((x) => !["warm", "cond", "cool"].includes(x.role)).map((x) => x.ex);
+    if (new Set(ns).size !== ns.length) errors.push(`Week ${w.week}: repeated exercise on "${d.title}": ${tag}`);
+  }
+  for (const c of r.checks ?? []) { const ck = c.status + " " + c.msg.k.slice(0, 30); checkStats[ck] = (checkStats[ck] ?? 0) + 1; if (/ασφάλειας/.test(c.msg.k) && c.status === "warn") errors.push(`Safety check failed: ${tag}`); }
+  for (const msg of [...r.reasons, ...r.progression]) if (!msg.src?.length && !/^\{|^ηλικία/.test(msg.k)) unsourced.add(msg.k.slice(0, 60));
   if (r.days.length !== p.days) errors.push(`${r.days.length} days instead of ${p.days}: ${tag}`);
   for (const d of r.days) {
     const work = d.items.filter((x) => !["warm", "cond", "cool"].includes(x.role));
@@ -93,7 +107,8 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
     if (new Set(ns).size !== ns.length) errors.push(`Repeated exercise on "${d.title}": ${tag}`);
     // Every item, warm-up and cardio too, must spare an area with an active injury.
     for (const x of d.items) for (const inj of p.injuries) {
-      if (inj.status === "active" && stressOf(x.ex, inj.region) >= 2) errors.push(`${x.ex} with an active ${inj.region} injury: ${tag}`);
+      const mild = inj.moves?.length && inj.pain != null && inj.pain <= 3 && inj.pain < 7;
+      if (inj.status === "active" && stressOf(x.ex, inj.region) >= (mild ? 3 : 2)) errors.push(`${x.ex} with an active ${inj.region} injury: ${tag}`);
     }
     for (const x of work) {
       if (!curated.has(x.ex) && libByName.has(x.ex)) fromLibrary++;
@@ -133,5 +148,7 @@ if (errors.length) {
   console.log(errors.slice(0, 20).join("\n"));
   process.exit(1);
 }
+if (unsourced.size) { console.log("Rules without a source:\n" + [...unsourced].join("\n")); process.exit(1); }
+console.log("Week checks:", JSON.stringify(checkStats));
 if (!fromLibrary) { console.log("The library was never used."); process.exit(1); }
 console.log(`OK: ${ENGINE_EXERCISES.length} hand-picked and ${LIBRARY.length} library exercises exist, ${RUNS} random profiles passed (${fromLibrary} library exercises chosen).`);

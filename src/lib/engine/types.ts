@@ -3,7 +3,10 @@ import type { Condition, EquipmentKey, Region } from "./pools";
 export type Goal = "hyp" | "str" | "fat" | "fit" | "end" | "pow" | "ath" | "mob" | "health";
 export type Level = "b" | "i" | "a" | "e";
 export type InjuryStatus = "active" | "chronic" | "healed";
-export type Injury = { region: Region; status: InjuryStatus; surgery?: boolean; pain?: number | null };
+/** Movements that hurt (only these are left out when the pain is mild). */
+export type Move = "overhead" | "press" | "pull" | "grip" | "squat" | "hinge" | "impact" | "flexion" | "rotation";
+/** weeks = how long ago it started; moves = the movements that hurt (leave empty when everything hurts or nobody knows). */
+export type Injury = { region: Region; status: InjuryStatus; surgery?: boolean; pain?: number | null; weeks?: number | null; moves?: Move[] };
 
 /** Everything the engine reads about a person. Only goal, days and minutes are required. */
 export type Profile = {
@@ -32,6 +35,10 @@ export type Profile = {
   never?: string[];
   favorites?: string[];
   style?: "normal" | "supersets" | "circuit";
+  /** Muscle groups to bring up (weak points or body goals), as named in POOL_MUSCLES, e.g. "Γλουτοί". */
+  focus?: string[];
+  /** Learned preferences, -3…+3 by exercise name (name_en): + liked or doing well, − changed, painful or stalled. */
+  prefs?: Record<string, number>;
 };
 
 /**
@@ -43,7 +50,7 @@ export type Profile = {
 export type LibraryEntry = { n: string; p: string[]; l: number; r: string; w: number; m?: string; f?: string };
 
 /** A sentence in Greek with {placeholders}. ex = values that are exercise keys (name_en), tv = values that are Greek words to translate. */
-export type Msg = { k: string; v?: Record<string, string | number>; tv?: Record<string, string>; ex?: Record<string, string> };
+export type Msg = { k: string; v?: Record<string, string | number>; tv?: Record<string, string>; ex?: Record<string, string>; src?: string[] };
 
 export type Role = "warm" | "power" | "plyo" | "main" | "sec" | "acc" | "iso" | "core" | "bal" | "mob" | "cond" | "cool";
 
@@ -60,6 +67,8 @@ export type Item = {
   superset: string | null;
   note: string | null;
   why: Msg | null;
+  /** Accessory exercises: what replaces this one in the 2nd, 3rd… block of 4 weeks (same movement, also safe). */
+  alt?: string[];
 };
 
 export type Day = { title: string; items: Item[]; muscles: string[] };
@@ -84,4 +93,10 @@ export type Result = {
   needsClearance: boolean;
   weeklySets: Record<string, number>;
   rehab: Region[];
+  /** Checks of the whole week against the rules (engine 2.0+): ok, fixed by the engine, or a warning for the coach. */
+  checks?: Check[];
+  /** Weekly minutes of aerobic exercise in the program, and the recommendation outside the gym. */
+  aerobic?: { inProgram: number; target: number; extra: number; steps: number | null };
 };
+
+export type Check = { msg: Msg; status: "ok" | "fixed" | "warn" };

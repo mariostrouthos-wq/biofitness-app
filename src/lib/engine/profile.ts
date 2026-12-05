@@ -1,7 +1,7 @@
 // Checking and storing a profile: whatever arrives from a form is clamped to valid values.
 // Health data (injuries, conditions, PAR-Q+) is kept apart so it is stored only with consent.
-import { CONDITIONS, EQUIPMENT, REGIONS, type Condition, type EquipmentKey } from "./pools";
-import type { Goal, Injury, Level, Profile } from "./types";
+import { CONDITIONS, EQUIPMENT, FOCUS, MOVES, REGIONS, type Condition, type EquipmentKey } from "./pools";
+import type { Goal, Injury, Level, Move, Profile } from "./types";
 
 export const GOALS: Goal[] = ["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"];
 export const LEVELS: Level[] = ["b", "i", "a", "e"];
@@ -26,7 +26,10 @@ export function sanitizeProfile(raw: unknown): Profile {
     const i = obj(x);
     const region = oneOf(i.region, REGIONS);
     const status = oneOf(i.status, ["active", "chronic", "healed"] as const);
-    if (region && status && !injuries.some((j) => j.region === region)) injuries.push({ region, status, surgery: i.surgery === true, pain: numOr(i.pain, 0, 10) });
+    if (region && status && !injuries.some((j) => j.region === region)) injuries.push({
+      region, status, surgery: i.surgery === true, pain: numOr(i.pain, 0, 10), weeks: numOr(i.weeks, 0, 520),
+      moves: (Array.isArray(i.moves) ? i.moves : []).filter((v): v is Move => (MOVES as string[]).includes(v as string)),
+    });
   }
   return {
     sex: oneOf(r.sex, ["m", "f"] as const),
@@ -54,6 +57,8 @@ export function sanitizeProfile(raw: unknown): Profile {
     never: names(r.never),
     favorites: names(r.favorites),
     style: oneOf(r.style, ["normal", "supersets", "circuit"] as const) ?? "normal",
+    focus: (Array.isArray(r.focus) ? r.focus : []).filter((f): f is string => FOCUS.includes(f as string)).slice(0, 4),
+    prefs: Object.fromEntries(Object.entries(obj(r.prefs)).map(([k, v]) => [String(k).slice(0, 80), numOr(v, -3, 3) ?? 0] as const).filter(([, v]) => v !== 0).slice(0, 200)),
   };
 }
 

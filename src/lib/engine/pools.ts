@@ -266,3 +266,61 @@ export const CONDITION_AVOID: Partial<Record<Condition, string[]>> = {
   heart: [...HIGH_IMPACT, ...OLYMPIC],
   hypertension: ["Hollow Hold", "Wall Sit"],
 };
+
+// ---------------------------------------------------------------- painful movements, weak points, sports
+/** Exercise groups of each movement that can hurt (see Injury.moves). Flags of library names add to these (J impact, O overhead, F flexion). */
+export const MOVE_POOLS: Record<string, string[]> = {
+  overhead: ["vpush", "lat"],
+  press: ["hpush", "hpushB", "inclinePush", "vpush", "chestIso", "triceps", "mbThrow"],
+  pull: ["hpull", "vpull", "latIso", "rear", "biceps", "traps"],
+  grip: ["carry", "biceps", "traps", "olympic", "hpull", "vpull"],
+  squat: ["squat", "squat2", "squatB", "lunge", "quadIso", "jumpV", "jumpH"],
+  hinge: ["hinge", "hingeB", "olympic", "glute"],
+  impact: ["jumpV", "jumpH", "olympic"],
+  flexion: ["coreFlex"],
+  rotation: ["rotation", "coreAntiRot"],
+};
+export const MOVES = Object.keys(MOVE_POOLS) as (keyof typeof MOVE_POOLS)[];
+export const MOVE_LABEL: Record<string, string> = {
+  overhead: "Πάνω από το κεφάλι", press: "Ώθηση / πιέσεις", pull: "Έλξη / κωπηλατικές", grip: "Κράτημα βάρους στο χέρι", squat: "Κάθισμα / λάκτισμα",
+  hinge: "Κάμψη ισχίου (άρσεις)", impact: "Άλματα / κρούση", flexion: "Κάμψη κορμού (κοιλιακοί)", rotation: "Στροφή κορμού",
+};
+
+/** Muscle groups the coach can ask to bring up, and the groups that work them (in order). */
+export const FOCUS_POOLS: Record<string, { pools: Pool[]; zone: "upper" | "lower" | "core" }> = {
+  "Γλουτοί": { pools: ["glute", "abd"], zone: "lower" },
+  "Οπίσθιοι μηριαίοι": { pools: ["hamCurl", "hinge"], zone: "lower" },
+  "Τετρακέφαλοι": { pools: ["quadIso", "lunge"], zone: "lower" },
+  "Γάμπες": { pools: ["calf"], zone: "lower" },
+  "Στήθος": { pools: ["chestIso", "inclinePush"], zone: "upper" },
+  "Πλάτη": { pools: ["latIso", "vpull", "hpull"], zone: "upper" },
+  "Ώμοι": { pools: ["lat", "rear"], zone: "upper" },
+  "Δικέφαλα": { pools: ["biceps"], zone: "upper" },
+  "Τρικέφαλα": { pools: ["triceps"], zone: "upper" },
+  "Κοιλιακοί": { pools: ["coreFlex", "coreAntiExt"], zone: "core" },
+};
+export const FOCUS = Object.keys(FOCUS_POOLS);
+
+export type SportKey = "football" | "basketball" | "volleyball" | "running" | "swimming" | "racket" | "combat" | "cycling";
+/** Sports the engine knows: words that recognise them, extra groups, a reason and its sources. */
+export const SPORTS: Record<SportKey, { label: string; words: RegExp; slots: [Pool, "power" | "plyo" | "acc" | "iso" | "core"][]; why: string; src: string[] }> = {
+  football: { label: "Ποδόσφαιρο", words: /ποδοσφ|football|soccer|futsal/i, slots: [["hamCurl", "iso"], ["coreAntiRot", "core"], ["jumpH", "plyo"]],
+    why: "Ποδόσφαιρο: Nordic για τους οπίσθιους μηριαίους, προσαγωγοί (Copenhagen) και πλάγια άλματα, που μειώνουν τους τραυματισμούς.", src: ["vanderhorst2015", "haroy2019", "soligard2008"] },
+  basketball: { label: "Μπάσκετ", words: /μπασκετ|καλαθοσφ|basket/i, slots: [["jumpV", "plyo"], ["calf", "iso"], ["lunge", "acc"]],
+    why: "Μπάσκετ: κατακόρυφα άλματα, γάμπες και μονοποδικές ασκήσεις για προσγειώσεις και αλλαγές κατεύθυνσης.", src: ["lauersen2014", "nsca2016"] },
+  volleyball: { label: "Βόλεϊ", words: /βολε|πετοσφ|volley/i, slots: [["jumpV", "plyo"], ["rear", "iso"], ["calf", "iso"]],
+    why: "Βόλεϊ: άλματα, οπίσθιοι δελτοειδείς και περιστροφικοί του ώμου για το κάρφωμα, γάμπες για τις προσγειώσεις.", src: ["lauersen2014", "nsca2016"] },
+  running: { label: "Τρέξιμο", words: /τρεξ|δρομ|μαραθ|run|jog|triath/i, slots: [["calf", "iso"], ["abd", "acc"], ["lunge", "acc"]],
+    why: "Τρέξιμο: γάμπες, απαγωγοί ισχίου και μονοποδικές ασκήσεις δύναμης, για οικονομία τρεξίματος και λιγότερους τραυματισμούς.", src: ["lauersen2014", "nsca2016"] },
+  swimming: { label: "Κολύμβηση", words: /κολυμβ|swim/i, slots: [["rear", "iso"], ["vpull", "acc"], ["coreAntiExt", "core"]],
+    why: "Κολύμβηση: έλξεις, οπίσθιος ώμος και σταθερότητα κορμού, για ισορροπία με τους έσω στροφείς του ώμου.", src: ["nsca2016"] },
+  racket: { label: "Τένις / ρακέτα", words: /τενις|tenn|padel|παντελ|squash|badminton|ρακετ/i, slots: [["rotation", "core"], ["rear", "iso"], ["jumpH", "plyo"]],
+    why: "Τένις/ρακέτα: στροφή κορμού, οπίσθιος ώμος και πλάγιες κινήσεις.", src: ["nsca2016"] },
+  combat: { label: "Πολεμικές τέχνες", words: /πυγμ|μποξ|box|mma|καρατε|karate|judo|τζουντο|ταεκβο|taekwon|παλη|wrestl|kick/i, slots: [["rotation", "core"], ["carry", "core"], ["mbThrow", "power"]],
+    why: "Πολεμικές τέχνες: ισχύς από τον κορμό, ρίψεις και κράτημα.", src: ["nsca2016"] },
+  cycling: { label: "Ποδηλασία", words: /ποδηλ|cycl|bike|spinning/i, slots: [["hinge", "acc"], ["coreAntiExt", "core"], ["glute", "acc"]],
+    why: "Ποδηλασία: γλουτοί, οπίσθιοι και κορμός, για ισορροπία με τους τετρακέφαλους και τη στάση στο ποδήλατο.", src: ["nsca2016"] },
+};
+/** The sport a free-text answer names, or null. */
+const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const sportOf = (s?: string | null): SportKey | null => (s ? (Object.keys(SPORTS) as SportKey[]).find((k) => SPORTS[k].words.test(plain(s))) ?? null : null);
