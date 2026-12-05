@@ -936,4 +936,5 @@ export const en: Record<string, string> = {
   "Δύσκολη μέρα: ένα σετ λιγότερο σε κάθε άσκηση και περίπου 10% λιγότερο βάρος. Η προπόνηση μετράει κι έτσι.": "Hard day: one set less per exercise and about 10% less weight. It still counts.",
   "Νιώθετε καλά: κάντε το πρόγραμμα όπως είναι· αν το τελευταίο σετ βγαίνει άνετα, +1 επανάληψη.": "You feel good: do the plan as written; if the last set feels easy, add 1 rep.",
   "Κανονική μέρα: το πρόγραμμα όπως είναι.": "Normal day: the plan as written.",
+  "Δύναμη (εκτιμώμενο μέγιστο)": "Strength (estimated max)",
 };
