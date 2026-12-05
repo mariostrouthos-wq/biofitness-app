@@ -8,7 +8,7 @@ import {
 } from "./pools";
 import type { Check, Day, Goal, Item, LibraryEntry, Level, Model, Move, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "2.1.0";
+export const ENGINE_VERSION = "2.2.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -637,8 +637,32 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   // Frequency: each major group at least twice a week when there are 2+ days.
   if (days >= 2 && volumeGoal) {
     const { freq } = tally();
-    const once = MAJOR.filter((g) => !blocked(g) && (freq[g]?.size ?? 0) < 2 && g !== "Ώμοι");
-    checks.push({
+    const before = MAJOR.filter((g) => !blocked(g) && (freq[g]?.size ?? 0) < 2 && g !== "Ώμοι");
+    // Fix: one exercise for the group on another day that trains its zone (the shortest such day),
+    // with one set moved from its other exercise so the weekly volume stays the same.
+    let moved = 0;
+    for (const g of before) {
+      const fp = FOCUS_POOLS[g]?.pools ?? [], zone = FOCUS_POOLS[g]?.zone;
+      const has = freq[g] ?? new Set<number>();
+      const dayFor = out.map((d, i) => ({ d, i })).filter(({ i }) => !has.has(i) && (zone === "core" || T[keys[i]].focus === "full" || T[keys[i]].focus === zone))
+        .filter(({ d }) => d.items.filter((y) => strengthRoles.includes(y.role)).length < nEx + 2)
+        .sort((a, b) => a.d.items.length - b.d.items.length)[0];
+      if (!dayFor) continue;
+      const today = new Set(dayFor.d.items.map((y) => y.ex));
+      const c = fp.map((pool) => choose(pool, today, 2, "iso")).find((x) => x && (POOL_MUSCLES[x.pool] ?? [])[0] === g);
+      if (!c) continue;
+      const it = item(c.name, "iso", dose(c.name, "iso"), m("2 φορές την εβδομάδα για: {group}", undefined, { tv: { group: g } }));
+      if (it.sets && it.sets > 2) it.sets = 2;
+      poolOf.set(it, c.pool);
+      const at = dayFor.d.items.findIndex((y) => ROLE_ORDER[y.role] > ROLE_ORDER.iso);
+      dayFor.d.items.splice(at < 0 ? dayFor.d.items.length : at, 0, it);
+      const donor = out.flatMap((d) => d.items).filter((y) => y !== it && (POOL_MUSCLES[poolOf.get(y)!] ?? [])[0] === g && y.role !== "main" && (y.sets ?? 0) > 2).sort((a, b) => b.sets! - a.sets!)[0];
+      if (donor) donor.sets! -= 1;
+      moved++;
+    }
+    const once = moved ? MAJOR.filter((g) => !blocked(g) && (tally().freq[g]?.size ?? 0) < 2 && g !== "Ώμοι") : before;
+    if (moved && !once.length) checks.push({ status: "fixed", msg: m("Συχνότητα: κάθε μεγάλη μυϊκή ομάδα δουλεύει τουλάχιστον 2 φορές την εβδομάδα (διορθώθηκε).", undefined, { src: ["schoenfeld2016"] }) });
+    else checks.push({
       status: once.length ? "warn" : "ok",
       msg: once.length
         ? m("Συχνότητα: {n} μεγάλες μυϊκές ομάδες δουλεύουν μόνο 1 φορά την εβδομάδα· 2 φορές δίνει περισσότερη υπερτροφία με τον ίδιο όγκο.", { n: once.length }, { src: ["schoenfeld2016"] })
