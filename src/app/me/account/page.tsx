@@ -5,6 +5,7 @@ import { signOut } from "@/app/login/actions";
 import Link from "next/link";
 import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
+import { ChatLinks } from "./chat-links";
 
 const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
 
@@ -52,6 +53,8 @@ export default async function AccountPage() {
           {owed > 0 && <p className="mt-2 text-sm font-medium text-red-600">{t("Υπόλοιπο προς πληρωμή: {amount}", { amount: euro(owed) })}</p>}
         </section>
       )}
+
+      {member && <ChatLinks supabase={supabase} />}
 
       {measurements?.data && measurements.data.length > 0 && (
         <section className={card}>
