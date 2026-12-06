@@ -59,12 +59,12 @@ export default async function PrintProgram({ params, searchParams }: PageProps<"
             {weeks.length > 1 && <span className="text-zinc-500">{t("Εβδ. {n}", { n: d.week })} · </span>}
             {d.title ? t(d.title) : t("Ημέρα {n}", { n: d.day })}
           </h2>
-          <table className="w-full border-collapse">
+          <table className="w-full table-fixed border-collapse">
             <thead>
               <tr className="border-b border-zinc-400 text-left text-xs text-zinc-600">
                 <th className="w-6 py-1 font-normal">#</th>
-                <th className="py-1 font-normal">{t("Άσκηση")}</th>
-                <th className="py-1 font-normal">{t("Τι κάνω")}</th>
+                <th className="w-[38%] py-1 font-normal">{t("Άσκηση")}</th>
+                <th className="w-[30%] py-1 font-normal">{t("Τι κάνω")}</th>
                 <th className="py-1 font-normal">{t("kg / επαν. ανά σετ")}</th>
               </tr>
             </thead>
@@ -75,8 +75,8 @@ export default async function PrintProgram({ params, searchParams }: PageProps<"
                   <td className="py-1 pr-2 font-medium">{exerciseName(r.exercises, lang)}{r.note && <span className="block text-xs font-normal text-zinc-500">{t(r.note)}</span>}</td>
                   <td className="py-1 pr-2">{prescriptionParts(r, t).join(" · ")}</td>
                   <td className="py-1">
-                    <span className="flex gap-1">
-                      {Array.from({ length: boxes(r) }, (_, s) => <span key={s} className="inline-block h-5 w-10 rounded-sm border border-zinc-400" />)}
+                    <span className="flex flex-wrap gap-1">
+                      {(r.reps || r.duration) && Array.from({ length: boxes(r) }, (_, s) => <span key={s} className="inline-block h-5 w-10 rounded-sm border border-zinc-400" />)}
                     </span>
                   </td>
                 </tr>

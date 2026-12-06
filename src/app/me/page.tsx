@@ -40,9 +40,10 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
       {done && (
         <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
           🎉 {t("Μπράβο! Η προπόνηση αποθηκεύτηκε.")}
-          {records.map((r) => (
+          {records.slice(0, 3).map((r) => (
             <span key={r.name} className="mt-1 block font-medium">🏆 {r.name}: {render(r.msg, t)}</span>
           ))}
+          {records.length > 3 && <span className="mt-1 block">{t("και {n} ακόμα ρεκόρ στο Ιστορικό", { n: records.length - 3 })}</span>}
         </p>
       )}
 
@@ -98,7 +99,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <p className="text-xs text-zinc-500">{t("Τελευταία")}</p>
           <p className="text-base font-semibold">{last ? date(last.performed_on) : "—"}</p>
-          <p className="truncate text-xs text-zinc-500">{last?.title ?? ""}</p>
+          <p className="truncate text-xs text-zinc-500">{last?.title ? t(last.title) : ""}</p>
         </div>
       </div>
 

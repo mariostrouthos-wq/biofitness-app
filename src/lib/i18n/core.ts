@@ -24,7 +24,27 @@ function lookup(text: string, lang: Lang) {
   // Doses like "8-12 ανά πόδι" / "30″ ανά πλευρά"
   const per = /^([\d\-–″′ ]+) ανά (πόδι|πλευρά|χέρι)$/.exec(text);
   if (per) return `${per[1]} per ${{ "πόδι": "leg", "πλευρά": "side", "χέρι": "arm" }[per[2]]}`;
-  return text;
+  return composed(text) ?? text;
+}
+
+const LETTER: Record<string, string> = { "Α": "A", "Β": "B", "Γ": "C", "Δ": "D", "Ε": "E", "ΣΤ": "F" }; // i18n-ignore
+/**
+ * English for text the program engine composes, e.g. program names "Μυϊκή μάζα · Μέσος · 4 ημέρες"
+ * and day titles "Πάνω σώμα Β". Null when a part has no translation.
+ */
+function composed(text: string): string | null {
+  const one = (part: string): string | null => {
+    if (en[part] !== undefined) return en[part];
+    const letter = /^(.+) (Α|Β|Γ|Δ|Ε|ΣΤ)$/.exec(part);
+    if (letter && en[letter[1]] !== undefined) return `${en[letter[1]]} ${LETTER[letter[2]]}`;
+    const count = /^(\d+) (.+)$/.exec(part);
+    if (count && en[`{n} ${count[2]}`] !== undefined) return en[`{n} ${count[2]}`].replaceAll("{n}", count[1]);
+    return null;
+  };
+  const parts = text.split(" · ");
+  if (parts.length === 1) return one(text);
+  const out = parts.map(one);
+  return out.every((x) => x != null) ? out.join(" · ") : null;
 }
 
 export function makeT(lang: Lang): T {

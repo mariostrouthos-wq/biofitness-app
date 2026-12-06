@@ -9,7 +9,7 @@ import { deleteTemplate, removeGymPref, setGymPref } from "./actions";
 const SCORE = [3, 2, 1, -1, -2, -3];
 
 /** The coach's settings for the program engine: the gym's exercise preferences and ready-made profiles. */
-export default async function EnginePage({ searchParams }: PageProps<"/engine">) {
+export default async function EnginePage({ searchParams }: PageProps<"/programs/settings">) {
   const { error } = await searchParams;
   const { t, lang } = await getI18n();
   const { supabase } = await requireStaff();
@@ -26,7 +26,8 @@ export default async function EnginePage({ searchParams }: PageProps<"/engine">)
 
   return (
     <>
-      <PageTitle>{t("Ρυθμίσεις μηχανής προγραμμάτων")}</PageTitle>
+      <PageTitle>{t("Ρυθμίσεις προγραμμάτων")}</PageTitle>
+      <p className="-mt-2 mb-2 text-sm"><Link className="underline" href="/programs">← {t("Προγράμματα")}</Link></p>
       <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
         {t("Εδώ προσαρμόζετε τη μηχανή στο γυμναστήριό σας. Οι κανόνες ασφαλείας (τραυματισμοί, παθήσεις) δεν αλλάζουν ποτέ.")}{" "}
         <Link className="underline" href="/rules">{t("Όλοι οι κανόνες και οι πηγές")}</Link>

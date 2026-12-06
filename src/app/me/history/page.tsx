@@ -6,6 +6,7 @@ import { today } from "@/lib/format";
 import { NotLinked } from "../not-linked";
 import { deleteWorkout } from "../actions";
 import { ProgressCharts } from "@/components/progress-charts";
+import { Spark } from "@/components/spark";
 
 type Log = { exercise_id: string; set_number: number; reps: number | null; weight_kg: number | null; duration_seconds: number | null; exercises: { name: string; name_en: string | null } };
 type Session = { id: string; title: string | null; performed_on: string; note: string | null; workout_logs: Log[] };
@@ -116,7 +117,7 @@ export default async function HistoryPage() {
         return (
           <details key={s.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
             <summary className="cursor-pointer">
-              <span className="font-semibold">{s.title ?? t("Προπόνηση")}</span>
+              <span className="font-semibold">{s.title ? t(s.title) : t("Προπόνηση")}</span>
               <span className="ml-2 text-sm text-zinc-500">{date(s.performed_on)}</span>
             </summary>
             <ul className="mt-3 space-y-1 text-sm">
@@ -140,13 +141,3 @@ export default async function HistoryPage() {
   );
 }
 
-/** A tiny line of the values, oldest to newest. */
-function Spark({ values }: { values: number[] }) {
-  const lo = Math.min(...values), hi = Math.max(...values), w = 64, h = 20;
-  const pts = values.map((v, i) => `${((i / (values.length - 1)) * w).toFixed(1)},${(hi === lo ? h / 2 : h - ((v - lo) / (hi - lo)) * h).toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} className="h-6 w-16 shrink-0" aria-hidden>
-      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="text-emerald-600" />
-    </svg>
-  );
-}

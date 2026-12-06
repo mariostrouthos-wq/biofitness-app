@@ -5,7 +5,7 @@ import { requireStaff } from "@/lib/auth";
 import { fail } from "@/lib/actions";
 import { str } from "@/lib/format";
 
-const back = "/engine";
+const back = "/programs/settings";
 const missingTable = (e: { code?: string } | null) => e?.code === "42P01" || e?.code === "PGRST205";
 
 async function prefs(supabase: Awaited<ReturnType<typeof requireStaff>>["supabase"]) {

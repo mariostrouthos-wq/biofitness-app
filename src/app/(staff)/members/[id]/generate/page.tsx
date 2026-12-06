@@ -41,6 +41,10 @@ export default async function GeneratePage({ params }: PageProps<"/members/[id]/
     ? await supabase.from("workout_sessions").select("id", { count: "exact", head: true }).eq("member_id", id).in("program_day_id", prevDays)
     : { count: 0 };
   const prevPct = prevDays.length ? Math.round(((prevDone ?? 0) / prevDays.length) * 100) : 0;
+  // Against the workouts due so far (a program still running is not judged on its later weeks).
+  const weeksIn = prev ? Math.max(Math.ceil((Date.parse(today()) - Date.parse(prev.created_at.slice(0, 10))) / (7 * 86400000)), 1) : 0;
+  const due = prev?.programs?.duration_weeks ? Math.min(prevDays.length, Math.round((prevDays.length / prev.programs.duration_weeks) * weeksIn)) : prevDays.length;
+  const duePct = due ? Math.round(((prevDone ?? 0) / due) * 100) : 0;
 
   // The member's answers win over the stored profile: the coach reviews them here before creating the program.
   const stored = asked ? joinProfile(asked.profile, asked.health) : saved.data ? joinProfile(saved.data.profile, saved.data.health) : null;
@@ -77,7 +81,7 @@ export default async function GeneratePage({ params }: PageProps<"/members/[id]/
           </p>
           <p className="mt-1">{t("Επόμενος κύκλος: το νέο πρόγραμμα κρατά τα ίδια στοιχεία αλλά παίρνει άλλες ασκήσεις, για νέο ερέθισμα.")}</p>
           {higher && <p className="mt-1 font-medium">{t("Ολοκλήρωσε το μεγαλύτερο μέρος: ίσως είναι ώρα για επίπεδο «{level}».", { level: t(LEVEL_LABEL[higher]) })}</p>}
-          {prevDays.length > 0 && prevPct < 50 && <p className="mt-1 font-medium">{t("Έκανε λιγότερες από τις μισές προπονήσεις: σκεφτείτε λιγότερες ημέρες ή πιο σύντομες προπονήσεις.")}</p>}
+          {due > 0 && duePct < 50 && <p className="mt-1 font-medium">{t("Έκανε λιγότερες από τις μισές προπονήσεις: σκεφτείτε λιγότερες ημέρες ή πιο σύντομες προπονήσεις.")}</p>}
         </div>
       )}
       <Generator

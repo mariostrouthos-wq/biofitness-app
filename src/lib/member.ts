@@ -72,7 +72,7 @@ export function nextDay(plan: Plan, lastDayId: string | null) {
 }
 
 export const dayLabel = (d: { week: number; day: number; title: string | null }, t: (s: string, v?: Record<string, string | number>) => string) =>
-  d.title ?? t("Ημέρα {n}", { n: d.day });
+  (d.title ? t(d.title) : t("Ημέρα {n}", { n: d.day }));
 
 /** Days between two dates or timestamps (yyyy-mm-dd or ISO). */
 export const daysBetween = (from: string, to: string) => Math.floor((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 86400000);
