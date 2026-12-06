@@ -104,7 +104,15 @@ export async function addProgramExercise(programId: string, dayId: string, fd: F
   const back = `/programs/${programId}`;
   // Αν γράφτηκε όνομα χωρίς να επιλεγεί από τη λίστα, παίρνουμε την καλύτερη αντιστοιχία.
   const typed = str(fd, "exercise_query");
-  const exerciseId = str(fd, "exercise_id") ?? (typed ? (await searchExercises(typed))[0]?.id : null);
+  let exerciseId = str(fd, "exercise_id");
+  if (!exerciseId && typed && str(fd, "create_new")) {
+    // Ο γυμναστής έγραψε δική του άσκηση που δεν υπάρχει στο ασκησιολόγιο: τη δημιουργούμε.
+    const { data: made, error: makeError } = await supabase.from("exercises").insert({ name: typed }).select("id").single();
+    if (makeError) fail(back, dbMessage(makeError));
+    exerciseId = made.id;
+    revalidatePath("/exercises");
+  }
+  if (!exerciseId && typed) exerciseId = (await searchExercises(typed))[0]?.id ?? null;
   if (!exerciseId) fail(back, typed ? "Δεν βρέθηκε τέτοια άσκηση. Δοκιμάστε άλλη λέξη (π.χ. squat, πιέσεις, κωπηλατική)." : "Γράψτε το όνομα μιας άσκησης.");
   const { data: lastRow } = await supabase
     .from("program_exercises")
@@ -398,4 +406,51 @@ export async function showWeek(programId: string, week: number | null) {
   await requireStaff();
   (await cookies()).set("pweek", `${programId}:${week ?? "all"}`, { path: "/programs", maxAge: 86400, sameSite: "lax" });
   revalidatePath(`/programs/${programId}`);
+}
+
+/** The library's «add to day» mode: which day it adds to, for the banner and the ✓ marks. */
+export async function libraryTarget(dayId: string) {
+  const { supabase } = await requireStaff();
+  const { data } = await supabase
+    .from("program_days")
+    .select("id, week, day, title, programs(id, name), program_exercises(exercise_id)")
+    .eq("id", dayId)
+    .maybeSingle();
+  if (!data) return null;
+  const program = data.programs as unknown as { id: string; name: string };
+  return {
+    dayId: data.id,
+    week: data.week,
+    day: data.day,
+    title: data.title,
+    programId: program.id,
+    programName: program.name,
+    exerciseIds: new Set(((data.program_exercises ?? []) as { exercise_id: string }[]).map((r) => r.exercise_id)),
+  };
+}
+
+/** One tap from the exercise library: adds the exercise to the day with the usual 3 × 10, rest 60″ (changed later in the program). */
+export async function addFromLibrary(dayId: string, exerciseId: string, back: string) {
+  const { supabase } = await requireStaff();
+  const safeBack = back.startsWith("/exercises") ? back : "/exercises";
+  const { data: day } = await supabase.from("program_days").select("program_id").eq("id", dayId).maybeSingle();
+  if (!day) fail(safeBack, "Η ημέρα του προγράμματος δεν βρέθηκε.");
+  const { data: lastRow } = await supabase
+    .from("program_exercises")
+    .select("position")
+    .eq("program_day_id", dayId)
+    .order("position", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const { error } = await supabase.from("program_exercises").insert({
+    program_day_id: dayId,
+    exercise_id: exerciseId,
+    position: (lastRow?.position ?? -1) + 1,
+    sets: 3,
+    reps: "10",
+    rest_seconds: 60,
+  });
+  if (error) fail(safeBack, dbMessage(error));
+  revalidatePath(`/programs/${day.program_id}`);
+  revalidatePath(safeBack.split("?")[0]);
 }

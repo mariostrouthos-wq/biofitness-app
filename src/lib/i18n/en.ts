@@ -5,6 +5,19 @@ import { enRehab } from "./en-rehab";
 import { enCatalog } from "./en-catalog";
 
 export const en: Record<string, string> = {
+  // ---- Training section: programs + exercise library together
+  "Ρυθμίσεις": "Settings",
+  "Προσθέτεις ασκήσεις στο": "Adding exercises to",
+  "Πάτα «+ Προσθήκη» σε όσες θέλεις. Μπαίνουν με 3 × 10 και τα αλλάζεις μετά στο πρόγραμμα.": "Tap «+ Add» on as many as you like. They go in as 3 × 10 and you change that later in the program.",
+  "Τέλος, πίσω στο πρόγραμμα": "Done, back to the program",
+  "+ Προσθήκη": "+ Add",
+  "✓ Μπήκε · + ξανά": "✓ Added · + again",
+  "← Πίσω στο ασκησιολόγιο": "← Back to the exercise library",
+  "Διάλεξε ασκήσεις από το ασκησιολόγιο (με φωτογραφίες και φίλτρα)": "Pick exercises from the library (with photos and filters)",
+  "ή γράψε το όνομα εδώ:": "or type the name here:",
+  "+ Νέα άσκηση «{name}»": "+ New exercise «{name}»",
+  "Θα δημιουργηθεί νέα άσκηση με αυτό το όνομα. Συμπληρώνεις βίντεο και οδηγίες αργότερα από το ασκησιολόγιο.": "A new exercise with this name will be created. Add a video and instructions later in the exercise library.",
+  "Η ημέρα του προγράμματος δεν βρέθηκε.": "The program day was not found.",
   // ---- Health card (κάρτα υγείας)
   "Κάρτα υγείας": "Health card",
   "Δεν έχει υπογράψει ακόμα κάρτα υγείας.": "Has not signed a health card yet.",

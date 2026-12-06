@@ -8,12 +8,15 @@ import { youtubeId } from "@/lib/youtube";
 import { deleteExercise, updateExercise } from "../actions";
 import { ExerciseForm } from "../exercise-form";
 import { getI18n } from "@/lib/i18n/server";
+import { TrainingTabs } from "@/components/training-tabs";
+import { addFromLibrary, libraryTarget } from "../../programs/actions";
 import { exerciseName } from "@/lib/i18n/core";
 
 export default async function ExercisePage({ params, searchParams }: PageProps<"/exercises/[id]">) {
   const { t, lang } = await getI18n();
   const { id } = await params;
-  const { error } = await searchParams;
+  const { error, to } = await searchParams;
+  const target = typeof to === "string" && to ? await libraryTarget(to) : null;
   const { supabase } = await requireStaff();
   const { data: exercise } = await supabase.from("exercises").select("*").eq("id", id).maybeSingle();
   if (!exercise) notFound();
@@ -31,6 +34,17 @@ export default async function ExercisePage({ params, searchParams }: PageProps<"
 
   return (
     <>
+      <TrainingTabs active="exercises" />
+      {target && (
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm dark:border-emerald-800 dark:bg-emerald-950">
+          <span>{t("Προσθέτεις ασκήσεις στο")} <b>{t(target.programName)}</b> · {t("Εβδομάδα {n}", { n: target.week })} · {target.title ? t(target.title) : t("Ημέρα {n}", { n: target.day })}</span>
+          <form action={addFromLibrary.bind(null, target.dayId, id, `/exercises/${id}?to=${target.dayId}`)}>
+            <button className="rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700">{target.exerciseIds.has(id) ? t("✓ Μπήκε · + ξανά") : t("+ Προσθήκη")}</button>
+          </form>
+          <Link href={`/exercises?to=${target.dayId}`} className="underline">{t("← Πίσω στο ασκησιολόγιο")}</Link>
+          <Link href={`/programs/${target.programId}`} className="ml-auto underline">{t("Τέλος, πίσω στο πρόγραμμα")}</Link>
+        </div>
+      )}
       <PageTitle action={<form action={deleteExercise.bind(null, id)}><Button variant="ghost" type="submit">{t("Διαγραφή")}</Button></form>}>
         {exerciseName(exercise, lang)}
       </PageTitle>

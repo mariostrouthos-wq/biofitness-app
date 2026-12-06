@@ -9,6 +9,7 @@ import { ConfirmButton } from "@/components/confirm-button";
 import { ExercisePicker } from "./exercise-picker";
 import { PrescriptionFields, prescriptionParts, type Prescription } from "./prescription";
 import { getI18n } from "@/lib/i18n/server";
+import { TrainingTabs } from "@/components/training-tabs";
 import { cookies } from "next/headers";
 import { exerciseName } from "@/lib/i18n/core";
 
@@ -50,6 +51,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
   return (
     <>
+      <TrainingTabs active="programs" />
       <PageTitle
         action={
           <div className="flex gap-2">
@@ -205,8 +207,15 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
               })}
               {!d.program_exercises.length && <li className="py-2 text-zinc-500">{t("Καμία άσκηση ακόμα.")}</li>}
             </ol>
+            <Link
+              href={`/exercises?to=${d.id}`}
+              className="mb-3 flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-emerald-300 px-3 py-2.5 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950"
+            >
+              📚 {t("Διάλεξε ασκήσεις από το ασκησιολόγιο (με φωτογραφίες και φίλτρα)")}
+            </Link>
+            <p className="mb-2 text-xs text-zinc-500">{t("ή γράψε το όνομα εδώ:")}</p>
             <form action={addProgramExercise.bind(null, id, d.id)} className="grid gap-2 sm:grid-cols-4 sm:items-end">
-              <div className="sm:col-span-4"><ExercisePicker label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} empty={t("Δεν βρέθηκαν ασκήσεις.")} /></div>
+              <div className="sm:col-span-4"><ExercisePicker label={t("Άσκηση")} placeholder={t("Γράψε π.χ. πιεσεις, squat, πλατη…")} empty={t("Δεν βρέθηκαν ασκήσεις.")} createLabel={t("+ Νέα άσκηση «{name}»")} creatingNote={t("Θα δημιουργηθεί νέα άσκηση με αυτό το όνομα. Συμπληρώνεις βίντεο και οδηγίες αργότερα από το ασκησιολόγιο.")} /></div>
               <PrescriptionFields />
               <Button type="submit">{t("Προσθήκη άσκησης")}</Button>
             </form>
