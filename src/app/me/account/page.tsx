@@ -54,6 +54,11 @@ export default async function AccountPage() {
         </section>
       )}
 
+      {member && (
+        <Link href="/me/body" className={`${card} block text-sm font-medium text-sky-700 dark:text-sky-400`}>
+          ⚖️ {t("Σύσταση σώματος και MyTANITA")} →
+        </Link>
+      )}
       {member && <ChatLinks supabase={supabase} />}
 
       {measurements?.data && measurements.data.length > 0 && (

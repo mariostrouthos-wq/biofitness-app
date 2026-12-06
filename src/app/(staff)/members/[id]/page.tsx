@@ -9,6 +9,12 @@ import { WhatsAppComposer } from "../whatsapp-composer";
 import { ProgressPanel } from "./progress-panel";
 import { ClientPanel } from "./client-panel";
 import { ProgressCharts } from "@/components/progress-charts";
+import { BodyComposition } from "@/components/body-composition";
+import { TanitaImport } from "@/components/tanita-import";
+import { bodyFieldLabels, tanitaImportLabels } from "@/components/tanita-labels";
+import { deleteMeasurement } from "@/lib/body-actions";
+import { ConfirmButton } from "@/components/confirm-button";
+import { BODY_FIELDS } from "@/lib/tanita";
 import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
@@ -28,7 +34,7 @@ import {
 const methodLabel = { cash: "Μετρητά", card: "Κάρτα", bank: "Τράπεζα" } as const;
 
 export default async function MemberPage({ params, searchParams }: PageProps<"/members/[id]">) {
-  const { t, date, dateTime, euro } = await getI18n();
+  const { t, lang, date, dateTime, euro } = await getI18n();
   const { id } = await params;
   const { error, checkedin, saved, invited } = await searchParams;
   const { supabase, profile } = await requireStaff();
@@ -44,7 +50,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("payments").select("id, amount, method, paid_on, note").eq("member_id", id).order("paid_on", { ascending: false }),
     supabase.from("member_balances").select("balance").eq("member_id", id).maybeSingle(),
     supabase.from("attendance").select("id, checked_in_at").eq("member_id", id).order("checked_in_at", { ascending: false }).limit(10),
-    supabase.from("measurements").select("*").eq("member_id", id).order("measured_on", { ascending: false }),
+    supabase.from("measurements").select("*").eq("member_id", id).order("measured_on", { ascending: false }).order("created_at", { ascending: false }),
     supabase.from("programs").select("id, name, created_at").eq("member_id", id).order("created_at", { ascending: false }),
     supabase.from("programs").select("id, name, goal").eq("is_template", true).order("name").range(0, 4999),
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
@@ -53,6 +59,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("whatsapp_inbound").select("id, body, received_at").eq("member_id", id).order("received_at", { ascending: false }).limit(5),
   ]);
   const healthRow = health.data?.[0];
+  const fieldNames = Object.fromEntries(Object.entries(bodyFieldLabels(t)).map(([k, v]) => [k, v.name])) as Record<(typeof BODY_FIELDS)[number], string>;
 
   const owed = Number(balance.data?.balance ?? 0);
   const current = memberships.data?.find((m) => !m.ends_on || m.ends_on >= today());
@@ -240,27 +247,46 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
 
         <ClientPanel supabase={supabase} memberId={id} />
 
-        <ProgressCharts supabase={supabase} memberId={id} card="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900" />
+        <ProgressCharts supabase={supabase} memberId={id} noWeight card="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900" />
+
+        <BodyComposition supabase={supabase} memberId={id} card="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900" />
 
         <Card title={t("Μετρήσεις")}>
+          <details className="mb-4 rounded-lg border border-sky-200 bg-sky-50/50 p-3 dark:border-sky-900 dark:bg-sky-950/30">
+            <summary className="cursor-pointer text-sm font-medium">📲 {t("Εισαγωγή από Tanita (MyTANITA / ζυγαριά)")}</summary>
+            <div className="mt-3">
+              <TanitaImport mode={{ kind: "member", memberId: id }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} lang={lang} />
+            </div>
+          </details>
           <form action={addMeasurement.bind(null, id)} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:items-end">
             <Field label={t("Ημερομηνία")} name="measured_on" type="date" defaultValue={today()} />
             <Field label={t("Βάρος (kg)")} name="weight_kg" inputMode="decimal" />
             <Field label={t("Λίπος (%)")} name="body_fat_pct" inputMode="decimal" />
+            <Field label={t("Μυϊκή μάζα (kg)")} name="muscle_mass_kg" inputMode="decimal" />
+            <Field label={t("Σπλαχνικό λίπος")} name="visceral_fat" inputMode="decimal" />
+            <Field label={t("Μεταβολική ηλικία")} name="metabolic_age" inputMode="numeric" />
+            <Field label={t("Νερό σώματος (%)")} name="body_water_pct" inputMode="decimal" />
             <Field label={t("Μέση (cm)")} name="waist_cm" inputMode="decimal" />
             <Field label={t("Στήθος (cm)")} name="chest_cm" inputMode="decimal" />
             <Field label={t("Γοφοί (cm)")} name="hips_cm" inputMode="decimal" />
             <Button type="submit">{t("Προσθήκη")}</Button>
           </form>
-          <Table head={[t("Ημερομηνία"), t("Βάρος"), t("Λίπος"), t("Μέση"), t("Στήθος"), t("Γοφοί")]} empty={!measurements.data?.length}>
+          <Table head={[t("Ημερομηνία"), t("Βάρος"), t("Λίπος"), t("Μυϊκή μάζα"), t("Σπλαχνικό"), t("Μέση"), t("Στήθος"), t("Γοφοί"), ""]} empty={!measurements.data?.length}>
             {measurements.data?.map((m) => (
               <tr key={m.id}>
-                <Td>{date(m.measured_on)}</Td>
+                <Td>{date(m.measured_on)}{m.source === "tanita" && <span className="ml-1 rounded bg-sky-100 px-1 text-[10px] text-sky-800 dark:bg-sky-900 dark:text-sky-200">Tanita</span>}</Td>
                 <Td>{m.weight_kg ?? "—"}</Td>
                 <Td>{m.body_fat_pct ?? "—"}</Td>
+                <Td>{m.muscle_mass_kg ?? "—"}</Td>
+                <Td>{m.visceral_fat ?? "—"}</Td>
                 <Td>{m.waist_cm ?? "—"}</Td>
                 <Td>{m.chest_cm ?? "—"}</Td>
                 <Td>{m.hips_cm ?? "—"}</Td>
+                <Td>
+                  <form action={deleteMeasurement.bind(null, m.id, `/members/${id}`)}>
+                    <ConfirmButton message={t("Διαγραφή αυτής της μέτρησης;")} className="text-xs text-zinc-400 hover:text-red-600" aria-label={t("Διαγραφή")} title={t("Διαγραφή")}>✕</ConfirmButton>
+                  </form>
+                </Td>
               </tr>
             ))}
           </Table>

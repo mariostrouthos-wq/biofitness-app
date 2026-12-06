@@ -169,3 +169,72 @@ export function SplitBar({ parts, lang = "el" }: { parts: { label: string; value
     </div>
   );
 }
+
+/**
+ * One series over time as a 2px line with point markers and a crosshair tooltip. The y-axis fits the data
+ * (not from zero), for values like weight or body fat that move a little around a large number.
+ */
+export function LineChart({ labels, series, unit = "", height = 160, lang = "el" }: { labels: string[]; series: Series; unit?: string; height?: number; lang?: Lang }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 640;
+  const H = height;
+  const pad = { l: 44, r: 12, t: 12, b: 24 };
+  const iw = W - pad.l - pad.r;
+  const ih = H - pad.t - pad.b;
+  const vals = series.values;
+  const rawMin = Math.min(...vals), rawMax = Math.max(...vals);
+  const span = rawMax - rawMin || Math.max(1, Math.abs(rawMax) * 0.05);
+  const lo = Math.floor((rawMin - span * 0.15) * 10) / 10;
+  const hi = Math.ceil((rawMax + span * 0.15) * 10) / 10;
+  const n = labels.length;
+  const x = (i: number) => pad.l + (n === 1 ? iw / 2 : (i / (n - 1)) * iw);
+  const y = (v: number) => pad.t + ih - ((v - lo) / (hi - lo)) * ih;
+  const f = (v: number) => `${new Intl.NumberFormat(loc(lang), { maximumFractionDigits: 1 }).format(v)}${unit ? ` ${unit}` : ""}`;
+  const ticks = [0, 1 / 3, 2 / 3, 1].map((t) => lo + t * (hi - lo));
+  const near = (clientX: number, rect: DOMRect) => {
+    const px = ((clientX - rect.left) / rect.width) * W;
+    let best = 0;
+    for (let i = 1; i < n; i++) if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i;
+    return best;
+  };
+
+  return (
+    <div className="relative">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="h-auto w-full touch-pan-y"
+        role="img"
+        aria-label={series.name}
+        onMouseMove={(e) => setHover(near(e.clientX, e.currentTarget.getBoundingClientRect()))}
+        onTouchStart={(e) => setHover(near(e.touches[0].clientX, e.currentTarget.getBoundingClientRect()))}
+        onMouseLeave={() => setHover(null)}
+      >
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="var(--viz-grid)" strokeWidth={1} />
+            <text x={pad.l - 6} y={y(t)} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--viz-text-2)">{new Intl.NumberFormat(loc(lang), { maximumFractionDigits: 1 }).format(t)}</text>
+          </g>
+        ))}
+        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={pad.t + ih} stroke="var(--viz-text-2)" strokeWidth={1} strokeDasharray="2 3" />}
+        <polyline fill="none" stroke={series.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" points={vals.map((v, i) => `${x(i)},${y(v)}`).join(" ")} />
+        {vals.map((v, i) => (
+          <circle key={i} cx={x(i)} cy={y(v)} r={hover === i ? 5 : 4} fill={series.color} strokeWidth={2} className="stroke-white dark:stroke-zinc-900" />
+        ))}
+        {labels.map((l, i) =>
+          n <= 8 || i % Math.ceil(n / 8) === 0 || i === n - 1 ? (
+            <text key={i} x={x(i)} y={H - 6} textAnchor={i === 0 && n > 1 ? "start" : i === n - 1 && n > 1 ? "end" : "middle"} fontSize={10} fill="var(--viz-text-2)">{l}</text>
+          ) : null,
+        )}
+      </svg>
+      {hover !== null && (
+        <div
+          className="pointer-events-none absolute top-0 z-10 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs shadow-md dark:border-zinc-700 dark:bg-zinc-900"
+          style={{ left: `${Math.min(70, Math.max(0, (x(hover) / W) * 100 - 10))}%` }}
+        >
+          <p className="mb-1 font-semibold">{labels[hover]}</p>
+          <p className="flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full" style={{ background: series.color }} />{series.name}: <b>{f(vals[hover])}</b></p>
+        </div>
+      )}
+    </div>
+  );
+}
