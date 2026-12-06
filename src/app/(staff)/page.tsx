@@ -6,7 +6,6 @@ import { getI18n } from "@/lib/i18n/server";
 import { WhatsAppLink } from "@/components/whatsapp";
 import { firstName, waDate, waMessage } from "@/lib/whatsapp";
 import { CoachAlerts } from "./coach-alerts";
-import { ProgramAlerts } from "./program-alerts";
 
 export default async function Dashboard() {
   const { t, date, euro, time } = await getI18n();
@@ -100,7 +99,6 @@ export default async function Dashboard() {
             ))}
           </Table>
         </Card>
-        <ProgramAlerts supabase={supabase} />
       </div>
     </>
   );

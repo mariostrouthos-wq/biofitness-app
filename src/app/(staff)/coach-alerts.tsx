@@ -43,7 +43,7 @@ export async function CoachAlerts({ staff }: { staff: Staff }) {
     supabase.from("exercise_swaps").select("id, member_id, reason, created_at, from:exercises!exercise_swaps_from_exercise_id_fkey(name, name_en), to:exercises!exercise_swaps_to_exercise_id_fkey(name, name_en)").gte("created_at", d14).order("created_at", { ascending: false }).limit(50),
     supabase.from("workout_sessions").select("id, member_id, note, performed_on").not("note", "is", null).gte("performed_on", addDays(day, -7)).order("performed_on", { ascending: false }).limit(50),
     supabase.from("programs").select("id, member_id, created_at, duration_weeks, days_per_week").eq("is_template", false).not("member_id", "is", null).order("created_at", { ascending: false }).range(0, 4999),
-    supabase.from("workout_sessions").select("member_id, performed_on").gte("performed_on", d21).range(0, 9999),
+    supabase.from("workout_sessions").select("member_id, performed_on").gte("performed_on", addDays(day, -60)).order("performed_on", { ascending: false }).range(0, 9999),
     supabase.from("alert_dismissals").select("key").gte("dismissed_at", addDays(day, -120)).range(0, 9999),
   ]);
 
@@ -86,7 +86,11 @@ export async function CoachAlerts({ staff }: { staff: Staff }) {
   const latest = new Map<string, NonNullable<typeof programs.data>[number]>();
   for (const p of programs.data ?? []) if (p.member_id && !latest.has(p.member_id)) latest.set(p.member_id, p);
   const dates = new Map<string, string[]>();
-  for (const s of sessions.data ?? []) dates.set(s.member_id, [...(dates.get(s.member_id) ?? []), s.performed_on]);
+  const lastSession = new Map<string, string>();
+  for (const s of sessions.data ?? []) {
+    if (!lastSession.has(s.member_id)) lastSession.set(s.member_id, s.performed_on);
+    if (s.performed_on >= d21) dates.set(s.member_id, [...(dates.get(s.member_id) ?? []), s.performed_on]);
+  }
   const monday = addDays(day, -((new Date(day + "T00:00:00Z").getUTCDay() + 6) % 7));
   for (const [memberId, p] of latest) {
     const age = daysBetween(p.created_at, day);
@@ -97,6 +101,17 @@ export async function CoachAlerts({ staff }: { staff: Staff }) {
       if (msg) push({ key: `att:${memberId}:${monday}`, icon: "📉", memberId, text: render(msg, t), href: `/members/${memberId}/generate`, date: day, tone: "amber" });
     }
     const ended = p.duration_weeks && age >= p.duration_weeks * 7;
+    const start = p.created_at.slice(0, 10);
+    const last = lastSession.get(memberId);
+    // Ends within 10 days: time to prepare the next one.
+    if (p.duration_weeks && !ended && age >= p.duration_weeks * 7 - 10) {
+      const end = addDays(start, p.duration_weeks * 7);
+      push({ key: `end:${p.id}`, icon: "⏳", memberId, text: t("Το πρόγραμμα τελειώνει στις {date}: ετοιμάστε το επόμενο.", { date: date(end) }), href: `/members/${memberId}/generate`, date: day, tone: "sky" });
+    }
+    // Trained with this program before, but nothing for 14+ days.
+    if (last && last >= start && last < d14) {
+      push({ key: `idle:${memberId}:${last}`, icon: "💤", memberId, text: t("Καμία προπόνηση από τις {date}.", { date: date(last) }), href: `/members/${memberId}`, date: last, tone: "amber" });
+    }
     if (!pending.has(memberId) && (age >= REASSESS_DAYS || ended)) {
       push({
         key: `re:${p.id}`, icon: "📅", memberId,
