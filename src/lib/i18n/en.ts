@@ -93,6 +93,7 @@ export const en: Record<string, string> = {
   "Εξαγωγή Excel": "Export to Excel",
   "Εισαγωγή": "Import",
   "Αναζήτηση με όνομα, τηλέφωνο ή email": "Search by name, phone or email",
+  "Κανένα μέλος δεν ταιριάζει": "No member matches",
   "Και ανενεργά": "Include inactive",
   "Τηλέφωνο": "Phone",
   "Λήξη συνδρομής": "Membership expiry",
