@@ -5,6 +5,7 @@ import { e1rm } from "@/lib/engine";
 import { today } from "@/lib/format";
 import { NotLinked } from "../not-linked";
 import { deleteWorkout } from "../actions";
+import { ProgressCharts } from "@/components/progress-charts";
 import { Spark } from "@/components/spark";
 
 type Log = { exercise_id: string; set_number: number; reps: number | null; weight_kg: number | null; duration_seconds: number | null; exercises: { name: string; name_en: string | null } };
@@ -96,6 +97,7 @@ export default async function HistoryPage() {
           </ul>
         </section>
       )}
+      <ProgressCharts compact supabase={supabase} memberId={member.id} card="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900" />
       {best.size > 0 && (
         <section className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <h2 className="mb-2 font-semibold">🏆 {t("Τα ρεκόρ μου")}</h2>

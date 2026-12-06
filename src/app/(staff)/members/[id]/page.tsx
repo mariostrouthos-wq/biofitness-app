@@ -7,6 +7,8 @@ import { MemberForm } from "../member-form";
 import { NewProgramForm } from "../../programs/new-program-form";
 import { WhatsAppComposer } from "../whatsapp-composer";
 import { ProgressPanel } from "./progress-panel";
+import { ClientPanel } from "./client-panel";
+import { ProgressCharts } from "@/components/progress-charts";
 import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
@@ -218,6 +220,10 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
         </Card>
 
         <ProgressPanel supabase={supabase} memberId={id} />
+
+        <ClientPanel supabase={supabase} memberId={id} />
+
+        <ProgressCharts supabase={supabase} memberId={id} card="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900" />
 
         <Card title={t("Μετρήσεις")}>
           <form action={addMeasurement.bind(null, id)} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:items-end">

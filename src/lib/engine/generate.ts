@@ -403,7 +403,11 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   const poorSleep = p.sleep_hours != null && p.sleep_hours < 6;
   const highStress = p.stress != null && p.stress >= 4;
   const inSeason = p.season === "in" && (!!p.sport || p.goal === "ath");
-  const volume = (poorSleep || highStress ? 0.8 : 1) * (inSeason ? 0.7 : 1);
+  const blockN = Math.max(1, p.block ?? 1);
+  const pct = p.progress_pct ?? 0;
+  const harder = blockN > 1 && pct > 0 ? (1 + pct / 100) ** (blockN - 1) : 1;
+  const volume = (poorSleep || highStress ? 0.8 : 1) * (inSeason ? 0.7 : 1) * Math.min(harder, 1.5);
+  if (harder > 1) reasons.push(m("Μπλοκ {n}: περίπου +{pct}% δυσκολία σε σχέση με το προηγούμενο (περισσότερα σετ και βάρος), με τα ίδια όρια ασφαλείας.", { n: blockN, pct: Math.round((harder - 1) * 100) }, { src: ["acsm2009"] }));
   if (inSeason) reasons.push(m("Αγωνιστική περίοδος: περίπου 30% λιγότερα σετ με την ίδια ένταση, για να διατηρηθεί η δύναμη χωρίς κούραση πριν από τους αγώνες.", undefined, { src: ["nsca2016"] }));
   if (p.season === "pre" && (!!p.sport || p.goal === "ath")) reasons.push(m("Προαγωνιστική περίοδος: έμφαση σε ισχύ και ταχύτητα, με τη δύναμη να διατηρείται.", undefined, { src: ["nsca2016"] }));
   if (volume < 1) reasons.push(m(poorSleep && highStress ? "Λίγος ύπνος και πολύ στρες: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη." : poorSleep ? "Λιγότερες από 6 ώρες ύπνου: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη." : "Πολύ στρες: 20% λιγότερα σετ μέχρι να βελτιωθεί η ανάκαμψη."));
@@ -414,6 +418,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     const r = adapt(ex, baseRx(p.goal, role, li), li, ruleName(ex));
     let sets = r.sets;
     if (volume < 1 && sets > 1) sets = Math.max(role === "main" ? 2 : 1, Math.round(sets * volume));
+    else if (volume > 1 && ["main", "sec", "acc", "iso"].includes(role)) sets = Math.min(sets + 2, Math.max(sets + (harder >= 1.1 && (role === "main" || role === "sec") ? 1 : 0), Math.round(sets * volume + 0.25)));
     let reps = r.reps ?? null;
     let load = r.load ?? null;
     if (role !== "mob" && role !== "bal" && role !== "power" && role !== "plyo") {
@@ -426,7 +431,8 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       if (senior && role === "main" && p.goal !== "str") load = load ?? "RPE 6-7";
     }
     if (role === "power" && (senior || youth)) load = "ελαφρύ φορτίο, μέγιστη ταχύτητα";
-    return { sets, reps, rest: r.rest, load, tempo: null, duration: r.duration ?? null, distance: r.distance ?? null, note: null };
+    const note = harder > 1 && ["main", "sec", "acc", "iso"].includes(role) && !lowIntensity ? "λίγο περισσότερο βάρος από το προηγούμενο μπλοκ, αν η τεχνική μένει καλή" : null;
+    return { sets, reps, rest: r.rest, load, tempo: null, duration: r.duration ?? null, distance: r.distance ?? null, note };
   }
 
   // ---- 8. warm-up, cardio, cool-down
@@ -544,7 +550,20 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
         pairable[i].rest = 0;
       }
     }
-    const items = [...warmItems, ...chosen];
+    // The coach's rule: gentle rehab exercises for these regions in every warm-up (2 per region, rotating by day).
+    const rehabWarm: Item[] = [];
+    for (const r of (p.rehab_warmup ?? []).slice(0, 3)) {
+      const list = REHAB_SAFE[r].filter((x) => exists(x) && !avoid.has(x) && !today.has(x) && !rehabWarm.some((y) => y.ex === x));
+      for (let k = 0; k < Math.min(2, list.length); k++) {
+        const x = list[(di + k) % list.length];
+        if (rehabWarm.some((y) => y.ex === x)) continue;
+        const iso = /Isometrics|Quad Set/.test(x);
+        rehabWarm.push(item(x, "warm", { sets: iso ? 3 : 2, reps: iso ? null : "10-15", rest: 20, load: null, tempo: null, duration: iso ? "10″" : null, distance: null, note: "αποκατάσταση στην προθέρμανση, χωρίς πόνο (έως 3/10)" },
+          m("αποκατάσταση στην προθέρμανση: {region}", undefined, { tv: { region: REGION_LABEL[r] } })));
+        today.add(x);
+      }
+    }
+    const items = [...warmItems, ...rehabWarm, ...chosen];
     // Acute injury: one gentle exercise a day for each such area (3 at most), in place of the ones left out.
     for (const r of acute.slice(0, 3)) {
       const list = REHAB_SAFE[r].filter((n) => exists(n) && !avoid.has(n) && !items.some((x) => x.ex === n));
@@ -759,6 +778,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     const diff = Math.round((Date.parse(p.target_date) - Date.parse(today)) / (7 * 86400000));
     if (diff > 0) weeks = Math.min(Math.max(diff, 4), 16);
   }
+  if (p.weeks) weeks = p.weeks;
   const progression: Msg[] = [];
   const block = li >= 2 || (!!p.target_date && weeks >= 6);
   const model: Model = lowIntensity || gentle ? "gentle" : block ? "block" : li === 1 ? "dup" : "linear";
@@ -778,6 +798,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     progression.push(m("Γραμμική πρόοδος: κάθε εβδομάδα +1-2 επαναλήψεις· όταν φτάσεις το πάνω όριο σε όλα τα σετ, +2,5-5% βάρος."), m("Εβδ. 1-2: εκμάθηση τεχνικής με RIR 3-4."), m("Αποφόρτιση κάθε 6η εβδομάδα (1 σετ λιγότερο ανά άσκηση)."));
   }
   if (cardioUse) progression.push(m(p.goal === "end" ? "Καρδιο: +5′ κάθε 2 εβδομάδες, 80% χαμηλή και 20% υψηλή ένταση (πολωμένη προπόνηση)." : "Καρδιο: +2′ ή +1 γύρος διαλειμμάτων κάθε εβδομάδα."));
+  if (p.progress_pct) progression.push(m("Στο τέλος των {w} εβδομάδων: επανεκτίμηση και νέο μπλοκ με +{pct}% δυσκολία.", { w: weeks, pct: p.progress_pct }, { src: ["acsm2009", "nsca2016"] }));
   if (p.goal === "fat") progression.push(m("Διατροφή: μικρό έλλειμμα θερμίδων και πρωτεΐνη 1,6-2 g/kg. Στόχος −0,5 έως −1% σωματικού βάρους την εβδομάδα."));
 
   if (weeks >= 8 && out.some((d) => d.items.some((x) => x.alt?.length))) progression.push(m("Ποικιλία: οι βασικές ασκήσεις μένουν ίδιες όλο το πρόγραμμα για να φαίνεται η πρόοδος· οι βοηθητικές αλλάζουν κάθε 4 εβδομάδες.", undefined, { src: ["nsca2016"] }));

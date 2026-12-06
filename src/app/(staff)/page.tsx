@@ -5,11 +5,12 @@ import { Card, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 import { WhatsAppLink } from "@/components/whatsapp";
 import { firstName, waDate, waMessage } from "@/lib/whatsapp";
-import { ProgramAlerts } from "./program-alerts";
+import { CoachAlerts } from "./coach-alerts";
 
 export default async function Dashboard() {
   const { t, date, euro, time } = await getI18n();
-  const { supabase } = await requireStaff();
+  const staff = await requireStaff();
+  const { supabase } = staff;
   const day = today();
   const in7 = addDays(day, 7);
 
@@ -40,6 +41,9 @@ export default async function Dashboard() {
   return (
     <>
       <PageTitle>{t("Σήμερα, {date}", { date: date(day) })}</PageTitle>
+      <div className="mb-4">
+        <CoachAlerts staff={staff} />
+      </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Card title={t("Μαθήματα σήμερα · {n} check-in", { n: checkins.count ?? 0 })}>
           <Table head={[t("Ώρα"), t("Μάθημα"), t("Κρατήσεις")]} empty={!classes.data?.length}>
@@ -95,7 +99,6 @@ export default async function Dashboard() {
             ))}
           </Table>
         </Card>
-        <ProgramAlerts supabase={supabase} />
       </div>
     </>
   );

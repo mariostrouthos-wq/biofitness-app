@@ -1,50 +1,16 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import type { Condition, EquipmentKey, Injury, InjuryStatus, Move, Profile, Region } from "@/lib/engine";
 import type { GeneratorLabels } from "./labels";
-import { createFromProfile, previewProgram, saveProfile, type Preview } from "./actions";
+import { box, Chips, Label, numOrNull, Section } from "@/components/form-bits";
+import { aiPlan, createFromProfile, nextBlock, previewProgram, saveProfile, saveTemplate, type Preview } from "./actions";
 
-const box = "rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950";
-
-function Section({ title, children, open = true }: { title: string; children: ReactNode; open?: boolean }) {
-  return (
-    <details open={open} className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-      <summary className="cursor-pointer font-semibold">{title}</summary>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">{children}</div>
-    </details>
-  );
-}
-function Label({ text, children, wide }: { text: string; children: ReactNode; wide?: boolean }) {
-  return (
-    <label className={`flex flex-col gap-1 text-sm ${wide ? "sm:col-span-2" : ""}`}>
-      <span className="text-zinc-600 dark:text-zinc-400">{text}</span>
-      {children}
-    </label>
-  );
-}
-function Chips<T extends string | number>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((o) => (
-        <button
-          key={String(o.value)}
-          type="button"
-          onClick={() => onChange(o.value)}
-          className={`min-w-11 rounded-lg border px-3 py-2 text-sm ${value === o.value ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-const numOrNull = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
-
-export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, L, startVariant = 0 }: {
+export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L, startVariant = 0 }: {
   memberId: string;
   /** The variant to start from: after an earlier program, the next one, so the new cycle gets other exercises. */
   startVariant?: number;
+  templates: { id: string; name: string; profile: Partial<Profile> }[];
   initial: Profile;
   consentGiven: boolean;
   ageFromCard: boolean;
@@ -64,11 +30,11 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
 
   // The preview runs once when the page opens, then only when asked (the button), so typing stays fast.
   const [shown, setShown] = useState<{ p: Profile; variant: number } | null>(null);
-  const refresh = (v = variant) => {
+  const refresh = (v = variant, prof = p) => {
     const n = ++req.current;
-    const snap = { p, variant: v };
+    const snap = { p: prof, variant: v };
     startPreview(async () => {
-      const r = await previewProgram(snap.p, snap.variant);
+      const r = await previewProgram(memberId, snap.p, snap.variant);
       if (n === req.current) { setPreview(r); setShown(snap); }
     });
   };
@@ -76,7 +42,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   const stale = !!shown && (shown.p !== p || shown.variant !== variant);
   const another = () => { const v = variant + 1; setVariant(v); refresh(v); };
 
-  const health = p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes;
+  const health = p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes || !!p.rehab_warmup?.length;
   const injury = (r: Region) => p.injuries.find((i) => i.region === r);
   const setInjury = (r: Region, patch: Partial<Injury> | null) => {
     const rest = p.injuries.filter((i) => i.region !== r);
@@ -86,6 +52,48 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   };
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const label = (key: string) => exercises.find((e) => e.key === key)?.label ?? key;
+
+  // AI assistant: the coach's text becomes the profile; the conversation lets them correct it. The preview follows.
+  const [chat, setChat] = useState<{ role: "coach" | "ai"; text: string }[]>([]);
+  const [draft, setDraft] = useState("");
+  const [thinking, startAi] = useTransition();
+  const ask = () => {
+    const text = draft.trim();
+    if (!text) return;
+    const turns = [...chat, { role: "coach" as const, text }];
+    setChat(turns);
+    setDraft("");
+    startAi(async () => {
+      const r = await aiPlan(p, turns);
+      if ("error" in r) { setChat([...turns, { role: "ai", text: "⚠️ " + r.error }]); return; }
+      setP(r.profile);
+      setVariant(startVariant);
+      refresh(startVariant, r.profile);
+      setChat([...turns, { role: "ai", text: [r.reply, r.question].filter(Boolean).join("\n") }]);
+    });
+  };
+  const pct = p.progress_pct || 10;
+  const goNext = () => startAction(async () => {
+    const r = await nextBlock(memberId, pct);
+    if ("error" in r) return setMsg({ ok: false, text: r.error });
+    const next = { ...r.profile, age: p.age, weight_kg: p.weight_kg };
+    setP(next);
+    setVariant(0);
+    refresh(0, next);
+    setMsg({ ok: true, text: `${s.block} ${r.profile.block}` });
+  });
+
+  const [tplName, setTplName] = useState("");
+  const applyTemplate = (id: string) => {
+    const tpl = templates.find((x) => x.id === id);
+    // A template holds no health data: the member's injuries, conditions, age and weight stay.
+    if (tpl) { setP((x) => ({ ...x, ...tpl.profile, injuries: x.injuries, conditions: x.conditions, parq_yes: x.parq_yes, cleared: x.cleared, age: x.age, weight_kg: x.weight_kg, sex: x.sex, height_cm: x.height_cm })); setVariant(0); }
+  };
+  const keepTemplate = () => startAction(async () => {
+    const r = await saveTemplate(tplName, p);
+    setMsg(r.error ? { ok: false, text: r.error } : { ok: true, text: s.templateSaved });
+    if (!r.error) setTplName("");
+  });
 
   const save = () => startAction(async () => {
     const r = await saveProfile(memberId, p, consent);
@@ -100,6 +108,42 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
       <div className="space-y-3">
+        <div className="rounded-xl border border-emerald-300 bg-white p-4 shadow-sm dark:border-emerald-800 dark:bg-zinc-900">
+          <p className="font-semibold">{s.aiTitle}</p>
+          <p className="mt-1 text-xs text-zinc-500">{s.aiHint}</p>
+          {chat.length > 0 && (
+            <div className="mt-3 max-h-80 space-y-2 overflow-y-auto text-sm">
+              {chat.map((c, i) => (
+                <p key={i} className={`whitespace-pre-line rounded-lg px-3 py-2 ${c.role === "coach" ? "ml-8 bg-emerald-50 dark:bg-emerald-950" : "mr-8 bg-zinc-100 dark:bg-zinc-800"}`}>
+                  {c.role === "coach" ? <b>{s.aiYou}: </b> : "🤖 "}{c.text}
+                </p>
+              ))}
+              {thinking && <p className="mr-8 rounded-lg bg-zinc-100 px-3 py-2 text-zinc-500 dark:bg-zinc-800">🤖 {s.aiThinking}</p>}
+            </div>
+          )}
+          <textarea className={`${box} mt-3 min-h-24 w-full`} value={draft} disabled={thinking} aria-label={s.aiTitle}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); }} />
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button type="button" disabled={thinking || !draft.trim()} onClick={ask} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60">{thinking ? s.aiThinking : s.aiSend}</button>
+            {chat.length > 0 && <button type="button" disabled={thinking} onClick={() => setChat([])} className="text-sm text-zinc-500 underline">{s.aiClear}</button>}
+          </div>
+          <p className="mt-2 text-xs text-zinc-500">{s.aiNote}</p>
+          <div className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+            <button type="button" disabled={busy} onClick={goNext} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.nextBlock.replace("{pct}", String(pct))}</button>
+            {(p.block ?? 1) > 1 && <span className="ml-2 text-sm font-medium">{s.block} {p.block}</span>}
+            <p className="mt-1 text-xs text-zinc-500">{s.nextBlockHint}</p>
+          </div>
+        </div>
+        <details>
+        <summary className="cursor-pointer rounded-xl border border-zinc-200 bg-white px-4 py-3 font-semibold shadow-sm dark:border-zinc-800 dark:bg-zinc-900">⚙️ {s.advanced}</summary>
+        <div className="mt-3 space-y-3">
+        {templates.length > 0 && (
+          <select className={`${box} w-full`} value="" aria-label={s.template} onChange={(e) => applyTemplate(e.target.value)}>
+            <option value="">📋 {s.loadTemplate}</option>
+            {templates.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        )}
         <Section title={s.main}>
           <Label text={s.goal} wide>
             <select className={box} value={p.goal} onChange={(e) => set("goal", e.target.value as Profile["goal"])}>
@@ -117,6 +161,12 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
           </Label>
           <Label text={s.minutes} wide>
             <Chips value={p.minutes} options={[30, 45, 60, 75, 90].map((n) => ({ value: n, label: `${n}′` }))} onChange={(v) => set("minutes", v)} />
+          </Label>
+          <Label text={s.weeks}>
+            <input className={box} inputMode="numeric" placeholder={s.weeksAuto} value={p.weeks ?? ""} onChange={(e) => set("weeks", numOrNull(e.target.value))} />
+          </Label>
+          <Label text={s.progressPct}>
+            <input className={box} inputMode="numeric" value={p.progress_pct ?? ""} onChange={(e) => set("progress_pct", numOrNull(e.target.value))} />
           </Label>
           <div className="sm:col-span-2">
             <Chips value={p.place} options={[{ value: "gym", label: s.gym }, { value: "home", label: s.home }, { value: "outdoor", label: s.outdoor }] as const as { value: Profile["place"]; label: string }[]} onChange={(v) => set("place", v)} />
@@ -183,6 +233,18 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                       </div>
                     </details>
                   </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="sm:col-span-2">
+            <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{s.rehabWarmup}</p>
+            <div className="flex flex-wrap gap-2">
+              {L.regions.map((r) => {
+                const on = (p.rehab_warmup ?? []).includes(r.value as Region);
+                return (
+                  <button key={r.value} type="button" onClick={() => set("rehab_warmup", toggle(p.rehab_warmup ?? [], r.value as Region).slice(0, 3))}
+                    className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{r.label}</button>
                 );
               })}
             </div>
@@ -286,6 +348,8 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
             </Section>
           </div>
         </details>
+        </div>
+        </details>
       </div>
 
       <a href="#preview" className="fixed right-4 bottom-4 z-10 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg lg:hidden">
@@ -313,6 +377,12 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                 <div className="rounded-lg bg-amber-50 p-3 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
                   <p className="mb-1 font-medium">{s.warnings}</p>
                   <ul className="list-disc space-y-1 pl-5">{preview.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+                </div>
+              )}
+              {preview.learned.length > 0 && (
+                <div className="rounded-lg bg-violet-50 p-3 text-violet-900 dark:bg-violet-950 dark:text-violet-200">
+                  <p className="mb-1 font-medium">🧠 {s.learned}</p>
+                  <ul className="list-disc space-y-1 pl-5">{preview.learned.map((w) => <li key={w}>{w}</li>)}</ul>
                 </div>
               )}
               {preview.rehab.map((r) => r.programs.length > 0 && (
@@ -373,7 +443,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
                       </li>
                     ))}
                   </ol>
-                  <p className="mt-2 text-xs text-zinc-500">{s.grades}</p>
+                  <p className="mt-2 text-xs text-zinc-500">{s.grades} · <a className="underline" href="/rules" target="_blank" rel="noreferrer">{s.rulesLink}</a></p>
                 </details>
               )}
             </div>
@@ -388,6 +458,10 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
             <button type="button" disabled={busy || !preview} onClick={create} className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60 sm:w-auto">{busy ? s.creating : s.create}</button>
           </div>
           <p className="mt-2 text-xs text-zinc-500">{s.createHint}</p>
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+            <input className={`${box} flex-1`} placeholder={s.templateName} aria-label={s.templateName} value={tplName} onChange={(e) => setTplName(e.target.value)} />
+            <button type="button" disabled={busy || !tplName.trim()} onClick={keepTemplate} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.saveTemplate}</button>
+          </div>
         </div>
       </div>
     </div>

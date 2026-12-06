@@ -1,6 +1,6 @@
 // Checking and storing a profile: whatever arrives from a form is clamped to valid values.
 // Health data (injuries, conditions, PAR-Q+) is kept apart so it is stored only with consent.
-import { CONDITIONS, EQUIPMENT, FOCUS, MOVES, REGIONS, type Condition, type EquipmentKey } from "./pools";
+import { CONDITIONS, EQUIPMENT, FOCUS, MOVES, REGIONS, type Condition, type EquipmentKey, type Region } from "./pools";
 import type { Goal, Injury, Level, Move, Profile } from "./types";
 
 export const GOALS: Goal[] = ["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"];
@@ -58,12 +58,16 @@ export function sanitizeProfile(raw: unknown): Profile {
     favorites: names(r.favorites),
     style: oneOf(r.style, ["normal", "supersets", "circuit"] as const) ?? "normal",
     focus: (Array.isArray(r.focus) ? r.focus : []).filter((f): f is string => FOCUS.includes(f as string)).slice(0, 4),
+    weeks: r.weeks == null ? null : Math.round(numOr(r.weeks, 2, 16) ?? 0) || null,
+    rehab_warmup: (Array.isArray(r.rehab_warmup) ? r.rehab_warmup : []).filter((x, i, a): x is Region => (REGIONS as readonly string[]).includes(x as string) && a.indexOf(x) === i).slice(0, 3),
+    block: r.block == null ? null : Math.round(numOr(r.block, 1, 20) ?? 1),
+    progress_pct: numOr(r.progress_pct, 0, 30),
     prefs: Object.fromEntries(Object.entries(obj(r.prefs)).map(([k, v]) => [String(k).slice(0, 80), numOr(v, -3, 3) ?? 0] as const).filter(([, v]) => v !== 0).slice(0, 200)),
   };
 }
 
-const HEALTH_KEYS = ["injuries", "conditions", "parq_yes", "cleared"] as const;
-export const hasHealthData = (p: Profile) => p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes;
+const HEALTH_KEYS = ["injuries", "conditions", "parq_yes", "cleared", "rehab_warmup"] as const;
+export const hasHealthData = (p: Profile) => p.injuries.length > 0 || p.conditions.length > 0 || !!p.parq_yes || !!p.rehab_warmup?.length;
 
 /** Splits a profile into the general part and the health part (stored separately). */
 export function splitProfile(p: Profile) {

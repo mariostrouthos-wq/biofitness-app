@@ -42,7 +42,7 @@ export type PlanExercise = {
   };
 };
 export type PlanDay = { id: string; week: number; day: number; title: string | null; program_exercises: PlanExercise[] };
-export type Plan = { id: string; name: string; description: string | null; notes: string | null; days_per_week: number | null; duration_weeks: number | null; days: PlanDay[] };
+export type Plan = { id: string; created_at: string; name: string; description: string | null; notes: string | null; days_per_week: number | null; duration_weeks: number | null; days: PlanDay[] };
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -51,7 +51,7 @@ export async function currentPlan(supabase: Supabase, memberId: string): Promise
   const { data } = await supabase
     .from("programs")
     .select(
-      "id, name, description, notes, days_per_week, duration_weeks, program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(id, name, name_en, youtube_url, image_urls, instructions, instructions_en, muscle_group, equipment)))",
+      "id, created_at, name, description, notes, days_per_week, duration_weeks, program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(id, name, name_en, youtube_url, image_urls, instructions, instructions_en, muscle_group, equipment)))",
     )
     .eq("member_id", memberId)
     .eq("is_template", false)
@@ -61,7 +61,7 @@ export async function currentPlan(supabase: Supabase, memberId: string): Promise
   if (!data) return null;
   const days = (data.program_days as unknown as PlanDay[]).sort((a, b) => a.week - b.week || a.day - b.day);
   for (const d of days) d.program_exercises.sort((a, b) => a.position - b.position);
-  return { id: data.id, name: data.name, description: data.description, notes: data.notes, days_per_week: data.days_per_week, duration_weeks: data.duration_weeks, days };
+  return { id: data.id, created_at: data.created_at, name: data.name, description: data.description, notes: data.notes, days_per_week: data.days_per_week, duration_weeks: data.duration_weeks, days };
 }
 
 /** The day after the last one the member completed (wraps around); the first day if none. */
@@ -73,6 +73,29 @@ export function nextDay(plan: Plan, lastDayId: string | null) {
 
 export const dayLabel = (d: { week: number; day: number; title: string | null }, t: (s: string, v?: Record<string, string | number>) => string) =>
   (d.title ? t(d.title) : t("Ημέρα {n}", { n: d.day }));
+
+/** Days between two dates or timestamps (yyyy-mm-dd or ISO). */
+export const daysBetween = (from: string, to: string) => Math.floor((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 86400000);
+
+/** Every 5 weeks (within the usual 4-6) the member answers the questionnaire again, and when the program ends. */
+export const REASSESS_DAYS = 35;
+
+/**
+ * Where the member stands with the questionnaire: "pending" (the coach has not reviewed it yet),
+ * "first" (no program and no questionnaire yet), "due" (time for a reassessment) or null.
+ */
+export function reassessment(
+  plan: { created_at: string; duration_weeks: number | null } | null,
+  last: { status: string; created_at: string } | null,
+  today: string,
+): "pending" | "first" | "due" | null {
+  if (last?.status === "pending") return "pending";
+  if (!plan) return last ? null : "first";
+  const since = last && last.created_at > plan.created_at ? last.created_at : plan.created_at;
+  if (daysBetween(since, today) >= REASSESS_DAYS) return "due";
+  if (plan.duration_weeks && daysBetween(plan.created_at, today) >= plan.duration_weeks * 7 && daysBetween(since, today) >= 7) return "due";
+  return null;
+}
 
 /** Deload weeks of a generated program: the engine notes the deload on their first exercise (see DELOAD_NOTE in weeks.ts). */
 export const isDeload = (d: PlanDay) => d.program_exercises.some((r) => r.note?.startsWith("Εβδομάδα αποφόρτισης")); // i18n-ignore

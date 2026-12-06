@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
-import { currentPlan, dayLabel, planProgress, requireMember, type MemberRow } from "@/lib/member";
+import { currentPlan, dayLabel, planProgress, reassessment, requireMember, type MemberRow } from "@/lib/member";
 import { today } from "@/lib/format";
 import { exerciseName } from "@/lib/i18n/core";
 import { newRecords, recordMsg, render } from "@/lib/engine";
@@ -13,12 +13,15 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
 
-  const [plan, { data: last }, { data: membership }, { count: weekCount }] = await Promise.all([
+  const [plan, { data: last }, { data: membership }, { count: weekCount }, { data: request }] = await Promise.all([
     currentPlan(supabase, member.id),
     supabase.from("workout_sessions").select("program_day_id, title, performed_on").eq("member_id", member.id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("memberships").select("ends_on, sessions_left, packages(name)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("workout_sessions").select("id", { count: "exact", head: true }).eq("member_id", member.id).gte("performed_on", weekStart()),
+    // Before the new SQL is run this table does not exist: then there is simply no questionnaire card.
+    supabase.from("profile_requests").select("status, created_at").eq("member_id", member.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  const check = reassessment(plan, request, today());
   const { data: planSessions } = plan
     ? await supabase.from("workout_sessions").select("program_day_id, performed_on").eq("member_id", member.id).in("program_day_id", plan.days.map((d) => d.id))
         .order("performed_on", { ascending: false }).order("created_at", { ascending: false })
@@ -70,6 +73,21 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
         <section className="rounded-2xl border border-zinc-200 bg-white p-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
           {t("Ο προπονητής σας δεν σας έχει δώσει πρόγραμμα ακόμα.")}
         </section>
+      )}
+
+      {check && (
+        <Link href="/me/check" className={`block rounded-2xl border p-4 text-sm ${check === "pending" ? "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-200" : "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"}`}>
+          <span className="font-semibold">
+            {check === "pending" ? "⏳ " + t("Ο προπονητής ελέγχει το ερωτηματολόγιό σου") : check === "first" ? "📝 " + t("Συμπλήρωσε το ερωτηματολόγιο") : "📝 " + t("Ώρα για επανεκτίμηση")}
+          </span>
+          <span className="mt-1 block">
+            {check === "pending"
+              ? t("Θα σε ενημερώσει μόλις είναι έτοιμο το πρόγραμμα.")
+              : check === "first"
+                ? t("Λίγες ερωτήσεις για τον στόχο, τον χρόνο και την υγεία σου, για να σου φτιάξει ο προπονητής το σωστό πρόγραμμα.")
+                : t("Πέρασαν μερικές εβδομάδες. Απάντησε ξανά τις ερωτήσεις και κάνε τα τεστ δύναμης, για να προσαρμοστεί το πρόγραμμα.")}
+          </span>
+        </Link>
       )}
 
       <div className="grid grid-cols-2 gap-3">

@@ -27,7 +27,10 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold">{t(plan.name)}</h1>
+        <div className="flex items-start justify-between gap-2">
+          <h1 className="text-2xl font-semibold">{t(plan.name)}</h1>
+          <Link href={`/print/program/${plan.id}`} className="shrink-0 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-700">🖨️ PDF</Link>
+        </div>
         {plan.days_per_week && plan.duration_weeks && (
           <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("{d} ημέρες/εβδομάδα · {w} εβδομάδες", { d: plan.days_per_week, w: plan.duration_weeks })}</p>
         )}
