@@ -16,6 +16,7 @@ function memberFields(fd: FormData) {
     notes: str(fd, "notes"),
     telegram_chat_id: str(fd, "telegram_chat_id"),
     viber_user_id: str(fd, "viber_user_id"),
+    preferred_channel: str(fd, "preferred_channel"),
     messages_opt_out: fd.get("messages_opt_out") === "on",
     address: str(fd, "address"),
     city: str(fd, "city"),

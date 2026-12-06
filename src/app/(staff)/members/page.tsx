@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { Card, LinkButton, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
-import { WhatsAppLink } from "@/components/whatsapp";
+import { ViberLink, WhatsAppLink } from "@/components/whatsapp";
 
 export default async function MembersPage({ searchParams }: PageProps<"/members">) {
   const { t, date, euro } = await getI18n();
@@ -67,6 +67,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
                   <span className="inline-flex items-center gap-1">
                     {m.phone ?? "—"}
                     <WhatsAppLink phone={m.phone} title={t("Μήνυμα στο WhatsApp")} />
+                    <ViberLink phone={m.phone} title={t("Μήνυμα στο Viber")} />
                   </span>
                 </Td>
                 <Td>{date(ends)}</Td>

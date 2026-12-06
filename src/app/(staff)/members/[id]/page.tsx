@@ -213,6 +213,9 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           >
             {t("⚡ Δημιουργία από το προφίλ")}
           </Link>
+          <Link href={`/members/${id}/nutrition`} className="mb-4 block text-center text-sm font-medium text-emerald-700 underline dark:text-emerald-400">
+            🥗 {t("Διατροφή")}
+          </Link>
           <form action={assignProgram.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
             <div className="flex-1">
               <Select label={t("Ανάθεση από πρότυπο")} name="program_id" required>

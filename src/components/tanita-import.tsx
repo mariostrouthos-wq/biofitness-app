@@ -12,7 +12,7 @@ type Mode = { kind: "member"; memberId: string } | { kind: "bulk"; members: Pick
 const SHOWN: BodyField[] = ["weight_kg", "body_fat_pct", "muscle_mass_kg", "visceral_fat", "metabolic_age"];
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-/** Greek letters to Latin, so "Marios Strouthos" in the file matches "Μάριος Στρούθος" in the app. */
+// Greek letters to Latin, so a name written in Latin letters in the file matches the Greek name in the app.
 const GR: Record<string, string> = { α: "a", β: "v", γ: "g", δ: "d", ε: "e", ζ: "z", η: "i", θ: "th", ι: "i", κ: "k", λ: "l", μ: "m", ν: "n", ξ: "x", ο: "o", π: "p", ρ: "r", σ: "s", ς: "s", τ: "t", υ: "y", φ: "f", χ: "ch", ψ: "ps", ω: "o" };
 const latin = (s: string) => [...fold(s)].map((c) => GR[c] ?? c).join("").replace(/o[uy]/g, "u").replace(/y/g, "i").replace(/ch/g, "h").replace(/[^a-z ]/g, "");
 const personKey = (r: TanitaReading) => r.person.email || r.person.id || r.person.name || "";
