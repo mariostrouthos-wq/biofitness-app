@@ -53,6 +53,12 @@ export default async function AccountPage() {
         </section>
       )}
 
+      {member && (
+        <Link href="/me/body" className={`${card} block text-sm font-medium text-sky-700 dark:text-sky-400`}>
+          ⚖️ {t("Σύσταση σώματος και MyTANITA")} →
+        </Link>
+      )}
+
       {measurements?.data && measurements.data.length > 0 && (
         <section className={card}>
           <h2 className="mb-2 font-semibold">{t("Μετρήσεις")}</h2>

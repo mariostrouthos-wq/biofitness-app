@@ -131,6 +131,12 @@ export async function addMeasurement(memberId: string, fd: FormData) {
     waist_cm: num(fd, "waist_cm"),
     chest_cm: num(fd, "chest_cm"),
     hips_cm: num(fd, "hips_cm"),
+    // Body composition values (sent only when filled in, so the form also works before their SQL is run)
+    ...Object.fromEntries(
+      (["muscle_mass_kg", "visceral_fat", "metabolic_age", "body_water_pct"] as const)
+        .map((k) => [k, k === "metabolic_age" && num(fd, k) != null ? Math.round(num(fd, k)!) : num(fd, k)])
+        .filter(([, v]) => v != null),
+    ),
     note: str(fd, "note"),
   });
   if (error) fail(back, dbMessage(error));
