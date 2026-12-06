@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { Button, Card, ErrorNote, PageTitle } from "@/components/ui";
+import { TrainingTabs } from "@/components/training-tabs";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
 import { ENGINE_EXERCISES, GOAL_LABEL, type Goal } from "@/lib/engine";
@@ -26,8 +27,8 @@ export default async function EnginePage({ searchParams }: PageProps<"/programs/
 
   return (
     <>
+      <TrainingTabs active="settings" />
       <PageTitle>{t("Ρυθμίσεις προγραμμάτων")}</PageTitle>
-      <p className="-mt-2 mb-2 text-sm"><Link className="underline" href="/programs">← {t("Προγράμματα")}</Link></p>
       <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
         {t("Εδώ προσαρμόζετε τη μηχανή στο γυμναστήριό σας. Οι κανόνες ασφαλείας (τραυματισμοί, παθήσεις) δεν αλλάζουν ποτέ.")}{" "}
         <Link className="underline" href="/rules">{t("Όλοι οι κανόνες και οι πηγές")}</Link>
