@@ -3,6 +3,8 @@ import { requireStaff } from "@/lib/auth";
 import { Badge, fold, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
 import { ErrorNote } from "@/components/ui";
 import { TrainingTabs } from "@/components/training-tabs";
+import { SubmitButton } from "@/components/submit-button";
+import { createTemplateFromFilters } from "../members/[id]/generate/actions";
 import { NewProgramForm } from "./new-program-form";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -71,6 +73,7 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
     const u = new URLSearchParams(Object.entries({ ...params, ...over }).filter(([, v]) => v));
     return `/programs${u.size ? `?${u}` : ""}`;
   };
+  const anyFilter = !!(q || level || goal || sport || days);
   const select = "rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950";
 
   return (
@@ -109,6 +112,21 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
         {(q || level || goal || kind || sport || days) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>}
       </form>
 
+      <form action={createTemplateFromFilters} className={`mb-5 rounded-xl border p-4 ${anyFilter && !filtered.length ? "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}>
+        {Object.entries({ goal, level, days: days ? String(days) : "", sport, q }).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
+        <p className="font-semibold">
+          {anyFilter && !filtered.length ? t("Δεν υπάρχει έτοιμο πρόγραμμα με αυτά τα κριτήρια: η εφαρμογή το φτιάχνει.") : t("✍️ Γράψε τι πρόγραμμα θέλεις και η εφαρμογή το φτιάχνει")}
+        </p>
+        <p className="mt-1 text-xs text-zinc-500">
+          {t("Π.χ. «γυναίκα 45, πόνος στη μέση, 3 μέρες, απώλεια βάρους, 45 λεπτά» ή «ποδοσφαιριστής 19, προετοιμασία, δύναμη και ταχύτητα, χειρουργείο χιαστού πριν 2 χρόνια». Λαμβάνονται υπόψη φύλο, ηλικία, στόχος, επίπεδο, ημέρες, λεπτά, εβδομάδες, τραυματισμοί, παθήσεις, άθλημα, εξοπλισμός και μύες για έμφαση.")}
+          {anyFilter ? " " + t("Τα φίλτρα που διάλεξες ισχύουν κι αυτά: {list}.", { list: [goal ? t(goal) : null, levelLabel(level) ? t(levelLabel(level)!) : null, days ? t("{n} φορές/εβδ.", { n: Math.min(days, 6) }) : null, sport ? t(sport) : null].filter(Boolean).join(" · ") || "—" }) : ""}
+        </p>
+        <textarea name="wish" rows={2} defaultValue={q && !sport ? q : ""} className="mt-2 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" placeholder={t("Γράψε εδώ…")} />
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <SubmitButton pending={t("Δημιουργία…")}>{t("✨ Δημιούργησε το πρόγραμμα")}</SubmitButton>
+          <span className="text-xs text-zinc-500">{t("Μπαίνει στα έτοιμα προγράμματα και το αλλάζεις ή το αναθέτεις όπως κάθε άλλο.")}</span>
+        </div>
+      </form>
       <p className="mb-4 text-sm text-zinc-500">
         {t("Ανάθεση σε μέλος γίνεται από τη σελίδα του προγράμματος ή από την καρτέλα του μέλους: κάθε μέλος παίρνει δικό του αντίγραφο που προσαρμόζεις ελεύθερα.")}
       </p>
