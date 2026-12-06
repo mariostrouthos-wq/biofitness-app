@@ -5,8 +5,17 @@ import { addDays, today } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
 import { makeNT } from "@/lib/i18n/nutrition";
 import { Card, PageTitle } from "@/components/ui";
-import { FOOD, buildWeek, checkProgress, planTargets, type PlanRow } from "@/lib/nutrition";
-import { resetAdjustment, reviewNutrition } from "./actions";
+import { DEFAULT_SETTINGS, FOOD, buildWeek, checkProgress, planTargets, sanitizeSettings, type PlanRow, type Settings } from "@/lib/nutrition";
+import { Setup } from "@/app/me/nutrition/setup";
+import { coachSaveSettings, resetAdjustment, reviewNutrition } from "./actions";
+
+const ageOn = (birth: string, on: string) => {
+  const [y, m, d] = birth.split("-").map(Number);
+  const [ty, tm, td] = on.split("-").map(Number);
+  return ty - y - (tm < m || (tm === m && td < d) ? 1 : 0);
+};
+/** Training goal of the program engine → nutrition goal. */
+const GOAL_FROM_PROGRAM: Record<string, Settings["goal"]> = { fat: "lose", hyp: "gain", str: "maintain", fit: "maintain", end: "maintain", pow: "maintain", ath: "maintain", mob: "maintain", health: "maintain" };
 
 const LABELS: Record<string, string> = { lose: "Lose fat", maintain: "Maintain", gain: "Build muscle", recomp: "Lose fat & build muscle" };
 
@@ -16,7 +25,7 @@ export default async function MemberNutritionPage({ params, searchParams }: Page
   const { lang, date } = await getI18n();
   const nt = makeNT(lang);
   const { supabase } = await requireStaff();
-  const { data: member } = await supabase.from("members").select("id, full_name").eq("id", id).maybeSingle();
+  const { data: member } = await supabase.from("members").select("id, full_name, birth_date").eq("id", id).maybeSingle();
   if (!member) notFound();
   const since = addDays(today(), -13);
   const [{ data: row, error }, { data: logs }, { data: weights }] = await Promise.all([
@@ -27,7 +36,42 @@ export default async function MemberNutritionPage({ params, searchParams }: Page
   const plan = row as PlanRow | null;
   const title = <PageTitle action={<Link href={`/members/${id}`} className="text-sm underline">← {member.full_name}</Link>}>🥗 {nt("Nutrition")} – {member.full_name}</PageTitle>;
   if (error) return <div>{title}<p className="text-sm text-amber-700">{nt("Run the new SQL (20261206000200_nutrition.sql) in Supabase first.")}</p></div>;
-  if (!plan) return <div>{title}<p className="text-sm text-zinc-500">{nt("This client has not filled in the nutrition form yet. They do it in the app: Nutrition → Setup.")}</p></div>;
+  // The coach builds or changes the plan himself (same form as the client's, prefilled from the profile and measurements).
+  if (!plan || sp.edit) {
+    let initial: Settings;
+    if (plan) initial = sanitizeSettings(plan.settings);
+    else {
+      const { data: prof } = await supabase.from("member_profiles").select("profile").eq("member_id", id).maybeSingle();
+      const p = (prof?.profile ?? {}) as Record<string, unknown>;
+      const bf = (weights ?? []).length ? (await supabase.from("measurements").select("body_fat_pct").eq("member_id", id).not("body_fat_pct", "is", null).order("measured_on", { ascending: false }).limit(1).maybeSingle()).data?.body_fat_pct : null;
+      initial = sanitizeSettings({
+        ...DEFAULT_SETTINGS,
+        sex: p.sex ?? null,
+        age: member.birth_date ? ageOn(member.birth_date, today()) : p.age ?? null,
+        height_cm: p.height_cm ?? null,
+        weight_kg: weights?.[0]?.weight_kg ?? p.weight_kg ?? null,
+        body_fat: bf ?? null,
+        sessions: p.days ?? DEFAULT_SETTINGS.sessions,
+        minutes: p.minutes ?? DEFAULT_SETTINGS.minutes,
+        activity: p.job === "active" ? 3 : 1,
+        goal: GOAL_FROM_PROGRAM[String(p.goal)] ?? DEFAULT_SETTINGS.goal,
+        seed: [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 999983, 7) || 1,
+      });
+    }
+    return (
+      <div className="space-y-4">
+        {title}
+        {sp.error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{nt("Could not save. Try again.")}</p>}
+        <p className="text-sm text-zinc-500">
+          {plan ? nt("Change the client's answers. Saving approves the plan and the client gets a message.") : nt("This client has not filled in the nutrition form yet. Fill it in for them (details come from their profile and measurements), or they do it in the app: Nutrition → Setup.")}
+          {plan && <> <Link href={`/members/${id}/nutrition`} className="underline">{nt("Cancel")}</Link></>}
+        </p>
+        <div className="max-w-xl">
+          <Setup lang={lang} initial={initial} hasPlan={!!plan} coach={{ save: coachSaveSettings.bind(null, id), label: nt("Save & approve") }} />
+        </div>
+      </div>
+    );
+  }
 
   const { settings: s, targets: t } = planTargets(plan);
   const byDay = new Map<string, { kcal: number; p: number }>();
@@ -64,7 +108,7 @@ export default async function MemberNutritionPage({ params, searchParams }: Page
             </div>
           </form>
         </Card>
-        <Card title={nt("Client answers")}>
+        <Card title={<span className="flex items-center justify-between gap-2">{nt("Client answers")}<Link href={`/members/${id}/nutrition?edit=1`} className="text-sm font-normal underline">✏️ {nt("Edit")}</Link></span>}>
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
             <dt className="text-zinc-500">{nt("Body")}</dt><dd>{s.sex === "f" ? nt("Female") : nt("Male")}, {s.age}, {s.height_cm} cm, {s.weight_kg} kg{s.body_fat ? `, ${s.body_fat}%` : ""}</dd>
             <dt className="text-zinc-500">{nt("Goal")}</dt><dd>{nt(LABELS[s.goal])} ({nt(s.pace)})</dd>

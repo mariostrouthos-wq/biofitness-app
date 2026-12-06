@@ -18,7 +18,20 @@ export const SOURCES = [
   { id: "who-salt", text: "WHO. Guideline: sodium intake for adults and children, 2012 (under 5 g salt a day)." },
   { id: "hall", text: "Hall KD et al. Quantification of the effect of energy imbalance on bodyweight. Lancet 2011;378:826–37." },
   { id: "usda", text: "Food values: USDA FoodData Central (fdc.nal.usda.gov). Barcodes: Open Food Facts (openfoodfacts.org)." },
-];
+  { id: "acsm", text: "Thomas DT, Erdman KA, Burke LM. American College of Sports Medicine Joint Position Statement: Nutrition and Athletic Performance. Med Sci Sports Exerc 2016;48(3):543–68." },
+  { id: "ada", text: "American Diabetes Association. Standards of Care in Diabetes—2025, Section 5: Facilitating Positive Health Behaviors. Diabetes Care 2025;48(Suppl 1):S86–S127." },
+  { id: "kdigo", text: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117–S314." },
+  // English pages cite the US and UK national references (Mario, 2026-12-06); Greek pages the Greek national guide.
+  { id: "cofid", lang: "en", text: "Public Health England / Food Standards Agency. McCance and Widdowson's Composition of Foods Integrated Dataset (CoFID), 2021 (UK food composition reference)." },
+  { id: "dga", lang: "en", text: "U.S. Department of Agriculture and U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020–2025. 9th ed. dietaryguidelines.gov" },
+  { id: "eatwell", lang: "en", text: "Public Health England. The Eatwell Guide, 2016 (updated 2018); Scientific Advisory Committee on Nutrition (SACN). Carbohydrates and Health, 2015." },
+  { id: "nhs-preg", lang: "en", text: "Institute of Medicine (US). Weight Gain During Pregnancy: Reexamining the Guidelines, 2009; NHS. Have a healthy diet in pregnancy, 2023." },
+  { id: "greek-guide", lang: "el", text: "Ινστιτούτο Προληπτικής, Περιβαλλοντικής και Εργασιακής Ιατρικής – Prolepsis. Εθνικός Διατροφικός Οδηγός για Ενήλικες. Υπουργείο Υγείας, Αθήνα 2014 (diatrofikoiodigoi.gr)." }, // i18n-ignore (Greek reference, shown only in Greek)
+  { id: "efsa-drv", lang: "el", text: "EFSA Panel. Scientific Opinion on Dietary Reference Values for carbohydrates and dietary fibre. EFSA Journal 2010;8(3):1462." },
+] as { id: string; text: string; lang?: "el" | "en" }[];
+
+/** The references for a page in this language: the research papers always, national guidelines by language. */
+export const sourcesFor = (lang: "el" | "en") => SOURCES.filter((s) => !s.lang || s.lang === lang);
 
 export function timingTips(s: Settings, t: Targets) {
   const w = s.weight_kg ?? 70;

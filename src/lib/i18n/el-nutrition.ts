@@ -346,4 +346,8 @@ export const elNutrition: Record<string, string> = {
   "Kidney disease": "Νεφρική νόσος",
   "I have had an eating disorder (anorexia, bulimia, binge eating)": "Είχα διατροφική διαταραχή (ανορεξία, βουλιμία, υπερφαγία)",
   "I often feel I lose control over eating, or I skip meals / make myself sick to control my weight": "Συχνά νιώθω ότι χάνω τον έλεγχο στο φαγητό, ή παραλείπω γεύματα / κάνω εμετό για να ελέγξω το βάρος μου",
+  "Could not save. Try again.": "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.",
+  "Change the client's answers. Saving approves the plan and the client gets a message.": "Αλλάξτε τις απαντήσεις του πελάτη. Με την αποθήκευση το πλάνο εγκρίνεται και ο πελάτης παίρνει μήνυμα.",
+  "This client has not filled in the nutrition form yet. Fill it in for them (details come from their profile and measurements), or they do it in the app: Nutrition → Setup.": "Ο πελάτης δεν έχει συμπληρώσει ακόμα τη φόρμα διατροφής. Συμπληρώστε την εσείς (τα στοιχεία έρχονται από το προφίλ και τις μετρήσεις του), ή την κάνει ο ίδιος στην εφαρμογή: Διατροφή → Ρυθμίσεις.",
+  "Save & approve": "💾 Αποθήκευση και έγκριση",
 };
