@@ -85,6 +85,7 @@ export default async function GeneratePage({ params }: PageProps<"/members/[id]/
         </div>
       )}
       <Generator
+        ai={!!process.env.ANTHROPIC_API_KEY}
         startVariant={prev ? prev.variant + 1 : 0}
         memberId={id}
         initial={initial}
