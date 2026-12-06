@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const icons: Record<string, string> = { "/me": "🏋️", "/me/program": "📋", "/me/history": "📈", "/me/messages": "💬", "/me/account": "👤" };
+const icons: Record<string, string> = { "/me": "🏋️", "/me/program": "📋", "/me/nutrition": "🥗", "/me/history": "📈", "/me/messages": "💬", "/me/account": "👤" };
 
 /** Bottom tab bar of the client app (labels come translated from the server). */
 export function MeNav({ items }: { items: { href: string; label: string }[] }) {
@@ -18,7 +18,7 @@ export function MeNav({ items }: { items: { href: string; label: string }[] }) {
               <Link
                 href={i.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${active ? "font-semibold text-emerald-600" : "text-zinc-500"}`}
+                className={`flex flex-col items-center gap-0.5 py-2 text-[10px] ${active ? "font-semibold text-emerald-600" : "text-zinc-500"}`}
               >
                 <span className="text-lg leading-none" aria-hidden>{icons[i.href]}</span>
                 {i.label}

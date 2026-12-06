@@ -25,6 +25,7 @@ async function Nav() {
       items={[
         { href: "/me", label: t("Σήμερα") },
         { href: "/me/program", label: t("Πρόγραμμα") },
+        { href: "/me/nutrition", label: t("Διατροφή") },
         { href: "/me/history", label: t("Ιστορικό") },
         { href: "/me/messages", label: t("Μηνύματα") },
         { href: "/me/account", label: t("Λογαριασμός") },
