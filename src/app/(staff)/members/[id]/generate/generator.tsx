@@ -6,8 +6,10 @@ import type { GeneratorLabels } from "./labels";
 import { box, Chips, Label, numOrNull, Section } from "@/components/form-bits";
 import { aiPlan, createFromProfile, nextBlock, previewProgram, saveProfile, saveTemplate, type Preview } from "./actions";
 
-export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L, startVariant = 0 }: {
+export function Generator({ memberId, initial, consentGiven, ageFromCard, exercises, templates, L, startVariant = 0, ai = false }: {
   memberId: string;
+  /** The AI assistant is shown only when the server has an ANTHROPIC_API_KEY; otherwise the form is open. */
+  ai?: boolean;
   /** The variant to start from: after an earlier program, the next one, so the new cycle gets other exercises. */
   startVariant?: number;
   templates: { id: string; name: string; profile: Partial<Profile> }[];
@@ -109,6 +111,7 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
       <div className="space-y-3">
         <div className="rounded-xl border border-emerald-300 bg-white p-4 shadow-sm dark:border-emerald-800 dark:bg-zinc-900">
+          {ai && <>
           <p className="font-semibold">{s.aiTitle}</p>
           <p className="mt-1 text-xs text-zinc-500">{s.aiHint}</p>
           {chat.length > 0 && (
@@ -129,14 +132,15 @@ export function Generator({ memberId, initial, consentGiven, ageFromCard, exerci
             {chat.length > 0 && <button type="button" disabled={thinking} onClick={() => setChat([])} className="text-sm text-zinc-500 underline">{s.aiClear}</button>}
           </div>
           <p className="mt-2 text-xs text-zinc-500">{s.aiNote}</p>
-          <div className="mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+          </>}
+          <div className={ai ? "mt-3 border-t border-zinc-200 pt-3 dark:border-zinc-800" : ""}>
             <button type="button" disabled={busy} onClick={goNext} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800">{s.nextBlock.replace("{pct}", String(pct))}</button>
             {(p.block ?? 1) > 1 && <span className="ml-2 text-sm font-medium">{s.block} {p.block}</span>}
             <p className="mt-1 text-xs text-zinc-500">{s.nextBlockHint}</p>
           </div>
         </div>
-        <details>
-        <summary className="cursor-pointer rounded-xl border border-zinc-200 bg-white px-4 py-3 font-semibold shadow-sm dark:border-zinc-800 dark:bg-zinc-900">⚙️ {s.advanced}</summary>
+        <details open={!ai}>
+        {ai && <summary className="cursor-pointer rounded-xl border border-zinc-200 bg-white px-4 py-3 font-semibold shadow-sm dark:border-zinc-800 dark:bg-zinc-900">⚙️ {s.advanced}</summary>}
         <div className="mt-3 space-y-3">
         {templates.length > 0 && (
           <select className={`${box} w-full`} value="" aria-label={s.template} onChange={(e) => applyTemplate(e.target.value)}>

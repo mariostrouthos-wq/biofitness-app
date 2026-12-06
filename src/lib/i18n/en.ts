@@ -1101,4 +1101,5 @@ export const en: Record<string, string> = {
   "Πιασμένο μηχάνημα; Εναλλακτικές": "Machine taken? Alternatives",
   "Ρυθμίσεις προγραμμάτων (προτιμήσεις ασκήσεων, πρότυπα)": "Program settings (exercise preferences, templates)",
   "Ρυθμίσεις προγραμμάτων": "Program settings",
+  "Βίντεο": "Video",
 };

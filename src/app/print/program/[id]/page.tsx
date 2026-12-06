@@ -5,12 +5,13 @@ import { getProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
+import { youtubeSearchUrl } from "@/lib/library";
 import { PrintButton } from "@/components/print-button";
 import { prescriptionParts } from "@/app/(staff)/programs/[id]/prescription";
 
 type Row = {
   id: string; position: number; sets: number | null; reps: string | null; duration: string | null; distance: string | null; load: string | null;
-  tempo: string | null; rest_seconds: number | null; superset: string | null; note: string | null; exercises: { name: string; name_en: string | null } | null;
+  tempo: string | null; rest_seconds: number | null; superset: string | null; note: string | null; exercises: { name: string; name_en: string | null; youtube_url: string | null } | null;
 };
 type Day = { id: string; week: number; day: number; title: string | null; program_exercises: Row[] };
 
@@ -34,7 +35,7 @@ async function PrintProgram({ params }: { params: PageProps<"/print/program/[id]
   const supabase = await createClient();
   const { data: program } = await supabase
     .from("programs")
-    .select("id, name, description, notes, created_at, days_per_week, duration_weeks, members(full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(name, name_en)))")
+    .select("id, name, description, notes, created_at, days_per_week, duration_weeks, members(full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, duration, distance, load, tempo, rest_seconds, superset, note, exercises(name, name_en, youtube_url)))")
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
@@ -72,7 +73,7 @@ async function PrintProgram({ params }: { params: PageProps<"/print/program/[id]
                     {d.program_exercises.map((r, i) => (
                       <tr key={r.id} className="border-t border-zinc-200 align-top">
                         <td className="w-5 py-0.5 text-zinc-500">{r.superset ?? i + 1}</td>
-                        <td className="py-0.5 pr-2 font-medium">{r.exercises ? exerciseName(r.exercises, lang) : "—"}</td>
+                        <td className="py-0.5 pr-2 font-medium">{r.exercises ? <a href={r.exercises.youtube_url || youtubeSearchUrl(r.exercises.name, r.exercises.name_en)} className="text-inherit no-underline">{exerciseName(r.exercises, lang)} <span className="text-xs text-red-600">▶</span></a> : "—"}</td>
                         <td className="py-0.5 text-zinc-700">{prescriptionParts(r, t).join(" · ")}</td>
                         <td className="w-14 py-0.5 text-right text-zinc-400">____</td>
                       </tr>
