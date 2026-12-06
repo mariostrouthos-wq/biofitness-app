@@ -2,9 +2,10 @@ import { Card } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
-import { currentPlan, nextDay } from "@/lib/member";
+import { currentPlan, nextDay, planProgress } from "@/lib/member";
 import { today } from "@/lib/format";
-import { attendance, easierVariants, nextLoad, render, type LibraryEntry, type Suggestion } from "@/lib/engine";
+import { attendance, easierVariants, nextLoad, render, sessionE1rm, type LibraryEntry, type Suggestion } from "@/lib/engine";
+import { Spark } from "@/components/spark";
 import LIBRARY from "@/lib/engine/library.json";
 import { historyByExercise, type LogRow } from "@/lib/progress";
 
@@ -54,14 +55,50 @@ export async function ProgressPanel({ supabase, memberId }: { supabase: Supabase
 
   const days = plan.days_per_week ?? new Set(plan.days.map((d) => d.day)).size;
   const absent = attendance(days, (sessions ?? []).map((s) => s.performed_on), today());
-  if (!rows.length && !absent) return null;
+  const progress = planProgress(plan, sessions ?? []);
+
+  // Strength over time (estimated 1RM per session) for the program's exercises logged 3+ times with kg.
+  const names = new Map(plan.days.flatMap((d) => d.program_exercises.map((r) => [r.exercises.id, exerciseName(r.exercises, lang)] as const)));
+  const trends = [...history].flatMap(([id, list]) => {
+    const v = [...list].reverse().map((x) => sessionE1rm(x.sets)).filter((n): n is number => n != null);
+    return names.has(id) && v.length >= 3 ? [{ id, name: names.get(id)!, v }] : [];
+  }).sort((a, b) => b.v.length - a.v.length).slice(0, 6);
+  if (!rows.length && !absent && !progress.done.size && !trends.length) return null;
   const order: Suggestion["action"][] = ["pain", "down", "up", "reps", "hold"];
   rows.sort((a, b) => order.indexOf(a.tip.action) - order.indexOf(b.tip.action));
 
   return (
     <Card title={t("Πρόοδος και προτάσεις")}>
       <p className="mb-3 text-xs text-zinc-500">{t("Από όσα καταγράφει το μέλος στο {plan}. Το μέλος βλέπει την ίδια πρόταση στην προπόνησή του.", { plan: t(plan.name) })}</p>
+      {progress.total > 0 && (
+        <div className="mb-3">
+          <p className="text-sm">
+            {t("{done} από {total} προπονήσεις", { done: progress.done.size, total: progress.total })}
+            {progress.next && progress.weeks.length > 1 && <span className="text-zinc-500"> · {t("Εβδομάδα {w} από {n}", { w: progress.next.week, n: progress.weeks.length })}</span>}
+          </p>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+            <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.round((progress.done.size / progress.total) * 100)}%` }} />
+          </div>
+        </div>
+      )}
       {absent && <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">{render(absent, t)}</p>}
+      {trends.length > 0 && (
+        <div className="mb-3">
+          <p className="mb-1 text-xs font-medium text-zinc-500">{t("Δύναμη (εκτιμώμενο μέγιστο)")}</p>
+          <ul className="space-y-1 text-sm">
+            {trends.map((x) => {
+              const a = x.v[0], b = x.v[x.v.length - 1], change = Math.round(((b - a) / a) * 100);
+              return (
+                <li key={x.id} className="flex items-center gap-3">
+                  <span className="min-w-0 flex-1 truncate">{x.name}</span>
+                  <Spark values={x.v} />
+                  <span className="shrink-0 whitespace-nowrap text-right">{a} → <b>{b} kg</b> <span className={change > 0 ? "text-emerald-600" : change < 0 ? "text-amber-600" : "text-zinc-500"}>{change > 0 ? "+" : ""}{change}%</span></span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       <ul className="space-y-2 text-sm">
         {rows.map((x) => (
           <li key={x.id}>

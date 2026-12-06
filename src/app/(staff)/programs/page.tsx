@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { Badge, fold, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
-import { ErrorNote, PageTitle } from "@/components/ui";
+import { ErrorNote } from "@/components/ui";
+import { TrainingTabs } from "@/components/training-tabs";
 import { NewProgramForm } from "./new-program-form";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -74,7 +75,7 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
 
   return (
     <>
-      <PageTitle>{t("Προγράμματα")}</PageTitle>
+      <TrainingTabs active="programs" />
       <ErrorNote message={one(sp.error) || null} />
 
       <details className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-900 dark:bg-emerald-950/30" open={!!one(sp.new)}>

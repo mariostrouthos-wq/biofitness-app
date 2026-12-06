@@ -1,6 +1,7 @@
+import { MemberPicker } from "@/components/member-picker";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
-import { Button, Card, ErrorNote, PageTitle, Select, Table, Td } from "@/components/ui";
+import { Button, Card, ErrorNote, PageTitle, Table, Td } from "@/components/ui";
 import { bookMember, deleteClass, setBookingStatus } from "../actions";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -18,7 +19,7 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
     .eq("id", id)
     .maybeSingle();
   if (!c) notFound();
-  const { data: members } = await supabase.from("members").select("id, full_name").eq("status", "active").order("full_name");
+  const { data: members } = await supabase.from("members").select("id, full_name, phone, email").eq("status", "active").order("full_name").range(0, 4999);
 
   const bookings = c.bookings as unknown as { id: string; status: keyof typeof statusLabel; members: { id: string; full_name: string } }[];
   const active = bookings.filter((b) => b.status !== "cancelled").length;
@@ -38,9 +39,7 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
       <Card title={t("Κρατήσεις {n}/{max}", { n: active, max: c.capacity })}>
         <form action={bookMember.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
           <div className="flex-1">
-            <Select label={t("Προσθήκη μέλους")} name="member_id" required>
-              {members?.map((m) => <option key={m.id} value={m.id}>{m.full_name}</option>)}
-            </Select>
+            <MemberPicker members={members ?? []} label={t("Προσθήκη μέλους")} searchPlaceholder={t("Αναζήτηση με όνομα, τηλέφωνο ή email")} noMatch={t("Κανένα μέλος δεν ταιριάζει")} />
           </div>
           <Button type="submit">{t("Κράτηση")}</Button>
         </form>

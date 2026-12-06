@@ -31,6 +31,7 @@ export async function ExerciseInfo({ row, index }: { row: PlanExercise; index: n
           </p>
           <p className="text-sm text-emerald-700 dark:text-emerald-400">{prescriptionParts(row, t).join(" · ")}</p>
           {row.note && <p className="text-sm text-zinc-500">{t(row.note)}</p>}
+          <a href={e.youtube_url || youtubeSearchUrl(e.name, e.name_en)} target="_blank" rel="noreferrer" className="text-sm text-red-600 underline">▶ {t("Βίντεο")}</a>
         </div>
       </div>
       <details className="mt-2 text-sm">

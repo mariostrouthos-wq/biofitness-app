@@ -10,12 +10,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const out = mkdtempSync(join(tmpdir(), "engine-"));
-execFileSync("npx", ["tsc", "src/lib/engine/generate.ts", "src/lib/engine/weeks.ts", "src/lib/engine/adjust.ts", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--strict", "--skipLibCheck", "--moduleResolution", "node"], { stdio: "inherit" });
+execFileSync("npx", ["tsc", "src/lib/engine/generate.ts", "src/lib/engine/weeks.ts", "src/lib/engine/adjust.ts", "src/lib/engine/records.ts", "--outDir", out, "--module", "commonjs", "--target", "es2022", "--strict", "--skipLibCheck", "--moduleResolution", "node"], { stdio: "inherit" });
 const require = createRequire(import.meta.url);
 const { generate, libraryStress, ENGINE_EXERCISES } = require(join(out, "generate.js"));
 const { stress, groupStress, CONDITION_AVOID, POOLS } = require(join(out, "pools.js"));
 const { expandWeeks } = require(join(out, "weeks.js"));
-const { nextLoad, attendance, easierVariants } = require(join(out, "adjust.js"));
+const { nextLoad, attendance, easierVariants, readiness } = require(join(out, "adjust.js"));
+const { e1rm, newRecords, warmupSets } = require(join(out, "records.js"));
 const LIBRARY = JSON.parse(readFileSync(new URL("../src/lib/engine/library.json", import.meta.url), "utf8"));
 rmSync(out, { recursive: true, force: true });
 
@@ -81,6 +82,10 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
   const withLib = i % 2 === 0;
   const r = generate({ profile: p, ...(withLib ? { library: LIBRARY } : { catalog: known }), variant: i % 3, today: "2026-12-04" });
   const tag = JSON.stringify(p);
+  for (const x of r.days.flatMap((d) => d.items)) {
+    if (r.level === "b" && /\((?:[^)]*, )?(?:3-Second Eccentric|Paused|1½ Reps|Partial Range|Isometric Hold)\)\s*$/.test(x.ex)) errors.push(`Beginner got an intensity technique: ${x.ex}: ${tag}`);
+    if (r.level === "b" && ["main", "sec", "acc", "iso"].includes(x.role) && x.sets > (x.role === "main" ? 4 : 3) + 1) errors.push(`Beginner got ${x.sets} sets of ${x.ex}: ${tag}`);
+  }
   const weeks = expandWeeks(r);
   if (weeks.length !== r.weeks || !weeks.some((w) => w.phase === "deload") && r.weeks >= 6) errors.push(`Weeks: ${weeks.map((w) => w.phase)} for ${r.weeks} (${r.model}): ${tag}`);
   for (const w of weeks) for (const [di, d] of w.days.entries()) for (const [xi, x] of d.items.entries()) {
@@ -143,6 +148,18 @@ for (const n of ["Back Squat", "Barbell Bench Press", "Deadlift"]) {
 }
 const libOnly = LIBRARY.find((e) => e.m && !curated.has(e.n));
 if (!easierVariants(libOnly.n, 3, LIBRARY).length) errors.push(`easierVariants of a library exercise (${libOnly.n})`);
+
+// Records and warm-ups (records.ts)
+if (e1rm(100, 1) !== 100 || e1rm(100, 10) !== 133.5 || e1rm(100, 15) !== null || e1rm(null, 5) !== null) errors.push("e1rm");
+const rec = (h) => newRecords(h).map((r) => `${r.kind}:${r.value}`).join(",");
+if (rec([S([8, 8, 8], 62.5), S([10, 10, 10], 60)]) !== "kg:62.5") errors.push(`newRecords kg: ${rec([S([8, 8, 8], 62.5), S([10, 10, 10], 60)])}`);
+if (rec([S([12, 10], 60), S([8, 8], 60)]) !== "e1rm:84") errors.push(`newRecords e1rm: ${rec([S([12, 10], 60), S([8, 8], 60)])}`);
+if (rec([S([15, 12], null), S([12, 10], null)]) !== "reps:15") errors.push("newRecords reps");
+if (rec([S([8, 8], 60)]) !== "" || rec([S([6, 6], 55), S([8, 8], 60)]) !== "") errors.push("newRecords none");
+if (JSON.stringify(warmupSets(100)) !== '[{"kg":40,"reps":8},{"kg":60,"reps":5},{"kg":80,"reps":3}]') errors.push(`warmupSets 100: ${JSON.stringify(warmupSets(100))}`);
+if (warmupSets(15).length || warmupSets(null).length || warmupSets(40).some((w) => w.kg >= 40)) errors.push("warmupSets light");
+
+if (readiness({ sleep: 1, soreness: 1, energy: 3 }).level !== "low" || readiness({ sleep: 2, soreness: 1, energy: 1 }).level !== "low" || readiness({ sleep: 2, soreness: 2, energy: 2 }).level !== "normal" || readiness({ sleep: 3, soreness: 3, energy: 3 }).level !== "high") errors.push("readiness");
 
 if (errors.length) {
   console.log(errors.slice(0, 20).join("\n"));

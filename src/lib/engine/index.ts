@@ -8,6 +8,7 @@ export * from "./pools";
 export * from "./weeks";
 export * from "./adjust";
 export * from "./evidence";
+export * from "./records";
 export type * from "./types";
 
 /** Text of a message. exName gives the display name of an exercise key (name_en). */
@@ -15,6 +16,7 @@ export function render(msg: Msg, t: T, exName: (nameEn: string) => string = (n) 
   const vars: Record<string, string | number> = { ...(msg.v ?? {}) };
   for (const [k, v] of Object.entries(msg.tv ?? {})) vars[k] = t(v);
   for (const [k, v] of Object.entries(msg.ex ?? {})) vars[k] = exName(v);
+  for (const [k, v] of Object.entries(msg.exList ?? {})) vars[k] = v.map(exName).join(", ");
   // Two passes: a translated value may itself hold a placeholder (e.g. "{region}").
   return t(t(msg.k, vars), vars);
 }

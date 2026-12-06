@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/auth";
@@ -101,8 +102,18 @@ function prescription(fd: FormData) {
 export async function addProgramExercise(programId: string, dayId: string, fd: FormData) {
   const { supabase } = await requireStaff();
   const back = `/programs/${programId}`;
-  const exerciseId = str(fd, "exercise_id");
-  if (!exerciseId) fail(back, "Επιλέξτε άσκηση από τη λίστα.");
+  // Αν γράφτηκε όνομα χωρίς να επιλεγεί από τη λίστα, παίρνουμε την καλύτερη αντιστοιχία.
+  const typed = str(fd, "exercise_query");
+  let exerciseId = str(fd, "exercise_id");
+  if (!exerciseId && typed && str(fd, "create_new")) {
+    // Ο γυμναστής έγραψε δική του άσκηση που δεν υπάρχει στο ασκησιολόγιο: τη δημιουργούμε.
+    const { data: made, error: makeError } = await supabase.from("exercises").insert({ name: typed }).select("id").single();
+    if (makeError) fail(back, dbMessage(makeError));
+    exerciseId = made.id;
+    revalidatePath("/exercises");
+  }
+  if (!exerciseId && typed) exerciseId = (await searchExercises(typed))[0]?.id ?? null;
+  if (!exerciseId) fail(back, typed ? "Δεν βρέθηκε τέτοια άσκηση. Δοκιμάστε άλλη λέξη (π.χ. squat, πιέσεις, κωπηλατική)." : "Γράψτε το όνομα μιας άσκησης.");
   const { data: lastRow } = await supabase
     .from("program_exercises")
     .select("position")
@@ -339,20 +350,107 @@ export async function assignTemplate(templateId: string, fd: FormData) {
 
 export type ExerciseOption = { id: string; name: string; name_en: string | null; muscle_group: string | null; equipment: string | null };
 
-/** Exercise search for the program editor's picker: the 30 best matches, in the visitor's language. */
+/** A word cut back to its stem, so «πίεση» finds «πιέσεις», «κάθισμα» finds «καθίσματα» and «squats» finds «squat». */
+function stem(term: string) {
+  if (/[α-ω]/.test(term)) return term.length >= 5 ? term.slice(0, Math.max(4, term.length - 3)) : term;
+  return term.length >= 5 ? term.replace(/(es|s)$/, "") : term;
+}
+
+type ExerciseRow = { id: string; name: string; name_en: string | null; muscle_group: string | null; equipment: string | null };
+
+/**
+ * Exercise search for the program editor's picker: the 30 best matches, in the visitor's language.
+ * The library has thousands of variants, so the plain exercises (exact name, name that starts or ends with
+ * the words typed, fewest words) are fetched separately and put first, instead of being lost among variants.
+ */
 export async function searchExercises(q: string): Promise<ExerciseOption[]> {
   const terms = searchTerms(String(q ?? ""));
   if (!terms.length) return [];
   const { supabase } = await requireStaff();
   const { t, lang } = await getI18n();
-  let query = supabase.from("exercises").select("id, name, name_en, muscle_group, equipment").order("name").limit(300);
-  for (const term of terms) query = query.like("search", `%${term}%`);
-  const { data } = await query;
-  const first = terms[0];
-  // Βασικές ασκήσεις πριν από τις παραλλαγές τους: πρώτα όσες ξεκινούν με τον όρο, μετά οι πιο σύντομες.
-  return (data ?? [])
-    .map((e) => ({ e, name: exerciseName(e, lang) }))
-    .sort((a, b) => Number(!fold(a.name).startsWith(first)) - Number(!fold(b.name).startsWith(first)) || a.name.length - b.name.length)
+  const phrase = terms.join(" ");
+  const stems = terms.map(stem);
+  const stemmed = stems.join(" ");
+  const cols = "id, name, name_en, muscle_group, equipment";
+  const base = () => supabase.from("exercises").select(cols);
+  let all = base().limit(400);
+  for (const s of stems) all = all.like("search", `%${s}%`);
+  const results = await Promise.all([
+    base().ilike("name_en", phrase).limit(5),
+    base().ilike("name_en", `${stemmed}%`).limit(60),
+    base().ilike("name_en", `% ${stemmed}%`).limit(60),
+    base().like("search", `${stemmed}%`).limit(60),
+    all,
+  ]);
+  const rows = new Map<string, ExerciseRow>();
+  for (const r of results) for (const e of (r.data ?? []) as ExerciseRow[]) rows.set(e.id, e);
+
+  const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+  const rank = (e: ExerciseRow) => {
+    const gr = fold(e.name);
+    const en = (e.name_en ?? "").toLowerCase();
+    if (gr === phrase || en === phrase) return 0;
+    if (gr.startsWith(stems[0]) || en.startsWith(stemmed) || en.includes(` ${stemmed}`)) return 1;
+    if (stems.every((s) => gr.includes(s) || en.includes(s))) return 2;
+    return 3;
+  };
+  return [...rows.values()]
+    .map((e) => ({ e, name: exerciseName(e, lang), r: rank(e), w: Math.min(words(e.name), words(e.name_en ?? e.name)) }))
+    .sort((a, b) => a.r - b.r || a.w - b.w || a.name.length - b.name.length)
     .slice(0, 30)
     .map(({ e, name }) => ({ id: e.id, name, name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }));
+}
+
+/** Which week of a long program the builder shows (kept for a day, so it stays after every save). */
+export async function showWeek(programId: string, week: number | null) {
+  await requireStaff();
+  (await cookies()).set("pweek", `${programId}:${week ?? "all"}`, { path: "/programs", maxAge: 86400, sameSite: "lax" });
+  revalidatePath(`/programs/${programId}`);
+}
+
+/** The library's «add to day» mode: which day it adds to, for the banner and the ✓ marks. */
+export async function libraryTarget(dayId: string) {
+  const { supabase } = await requireStaff();
+  const { data } = await supabase
+    .from("program_days")
+    .select("id, week, day, title, programs(id, name), program_exercises(exercise_id)")
+    .eq("id", dayId)
+    .maybeSingle();
+  if (!data) return null;
+  const program = data.programs as unknown as { id: string; name: string };
+  return {
+    dayId: data.id,
+    week: data.week,
+    day: data.day,
+    title: data.title,
+    programId: program.id,
+    programName: program.name,
+    exerciseIds: new Set(((data.program_exercises ?? []) as { exercise_id: string }[]).map((r) => r.exercise_id)),
+  };
+}
+
+/** One tap from the exercise library: adds the exercise to the day with the usual 3 × 10, rest 60″ (changed later in the program). */
+export async function addFromLibrary(dayId: string, exerciseId: string, back: string) {
+  const { supabase } = await requireStaff();
+  const safeBack = back.startsWith("/exercises") ? back : "/exercises";
+  const { data: day } = await supabase.from("program_days").select("program_id").eq("id", dayId).maybeSingle();
+  if (!day) fail(safeBack, "Η ημέρα του προγράμματος δεν βρέθηκε.");
+  const { data: lastRow } = await supabase
+    .from("program_exercises")
+    .select("position")
+    .eq("program_day_id", dayId)
+    .order("position", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const { error } = await supabase.from("program_exercises").insert({
+    program_day_id: dayId,
+    exercise_id: exerciseId,
+    position: (lastRow?.position ?? -1) + 1,
+    sets: 3,
+    reps: "10",
+    rest_seconds: 60,
+  });
+  if (error) fail(safeBack, dbMessage(error));
+  revalidatePath(`/programs/${day.program_id}`);
+  revalidatePath(safeBack.split("?")[0]);
 }
