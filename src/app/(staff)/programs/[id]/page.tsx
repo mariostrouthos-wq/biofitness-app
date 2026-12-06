@@ -1,3 +1,4 @@
+import { MemberPicker } from "@/components/member-picker";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
@@ -32,7 +33,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   if (!program) notFound();
   const [{ count: exerciseCount }, { data: activeMembers }] = await Promise.all([
     supabase.from("exercises").select("id", { count: "exact", head: true }),
-    program.is_template ? supabase.from("members").select("id, full_name").eq("status", "active").order("full_name").range(0, 4999) : Promise.resolve({ data: [] }),
+    program.is_template ? supabase.from("members").select("id, full_name, phone, email").eq("status", "active").order("full_name").range(0, 4999) : Promise.resolve({ data: [] }),
   ]);
 
   const member = program.members as unknown as { id: string; full_name: string } | null;
@@ -84,10 +85,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       {program.is_template && !!activeMembers?.length && (
         <form action={assignTemplate.bind(null, id)} className="mb-4 flex max-w-xl flex-wrap items-end gap-2">
           <div className="min-w-56 flex-1">
-            <Select label={t("Ανάθεση σε μέλος")} name="member_id" required defaultValue="">
-              <option value="" disabled>—</option>
-              {activeMembers.map((m) => <option key={m.id} value={m.id}>{m.full_name}</option>)}
-            </Select>
+            <MemberPicker members={activeMembers} label={t("Ανάθεση σε μέλος")} searchPlaceholder={t("Αναζήτηση με όνομα, τηλέφωνο ή email")} noMatch={t("Κανένα μέλος δεν ταιριάζει")} />
           </div>
           <Button type="submit">{t("Ανάθεση")}</Button>
         </form>
