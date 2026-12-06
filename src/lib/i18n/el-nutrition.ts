@@ -1,7 +1,7 @@
 // Greek for the nutrition planner. Key = English text used in the code (see nutrition.ts).
 export const elNutrition: Record<string, string> = {
   "Nutrition": "Διατροφή",
-  "Run the new SQL (20261206000100_nutrition.sql) in Supabase first.": "Τρέξτε πρώτα το νέο SQL (20261206000100_nutrition.sql) στο Supabase.",
+  "Run the new SQL (20261206000200_nutrition.sql) in Supabase first.": "Τρέξτε πρώτα το νέο SQL (20261206000200_nutrition.sql) στο Supabase.",
   "This client has not filled in the nutrition form yet. They do it in the app: Nutrition → Setup.": "Ο πελάτης δεν έχει συμπληρώσει ακόμα τη φόρμα διατροφής. Το κάνει στην εφαρμογή: Διατροφή → Ρυθμίσεις.",
   "Saved. The client got a message.": "Αποθηκεύτηκε. Ο πελάτης πήρε μήνυμα.",
   "Status": "Κατάσταση",
