@@ -10,7 +10,7 @@ import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
-  citedSources, learnPrefs, loadFromTest, nextLoad, sourceLabel, type Profile, type Source,
+  citedSources, learnPrefs, loadFromTest, nextLoad, sourceLabel, sportOf, type Profile, type Source,
 } from "@/lib/engine";
 import { aiProfile, type ChatTurn } from "@/lib/ai-coach";
 import LIBRARY from "@/lib/engine/library.json";
@@ -196,13 +196,34 @@ export async function createFromProfile(memberId: string, raw: unknown, variant:
   redirect(`/programs/${program.id}${profileError ? `?error=${encodeURIComponent(profileError)}` : ""}`);
 }
 
-async function insertProgram(supabase: Supabase, memberId: string, result: Result, exercises: Map<string, Ex>): Promise<{ id: string } | { error: string }> {
+/**
+ * A new ready-made program from the programs search: when no program fits the chosen goal, level, days and sport,
+ * the engine builds one with those criteria and it is saved in the library (not tied to a member).
+ */
+export async function createTemplateFromFilters(fd: FormData) {
+  const { supabase } = await requireStaff();
+  const field = (k: string) => (typeof fd.get(k) === "string" ? String(fd.get(k)).trim() : "");
+  const goal = (Object.keys(GOAL_LABEL) as (keyof typeof GOAL_LABEL)[]).find((g) => GOAL_LABEL[g] === field("goal")) ?? null;
+  const level = (Object.keys(LEVEL_DB) as (keyof typeof LEVEL_DB)[]).find((l) => LEVEL_DB[l] === field("level")) ?? null;
+  const days = Number(field("days")) || null;
+  const sport = field("sport") || (sportOf(field("q")) ? field("q") : "");
+  const raw = { goal: goal ?? (sport ? "ath" : "fit"), level, days: days ? Math.min(days, 6) : 3, sport: sport || null, place: "gym" };
+  const { result, exercises } = await run(supabase, raw, 0);
+  const program = await insertProgram(supabase, null, result, exercises);
+  if ("error" in program) redirect(`/programs?error=${encodeURIComponent(program.error)}`);
+  // Kept with the program, so the same search finds it next time.
+  if (sport) await supabase.from("programs").update({ sport }).eq("id", program.id);
+  revalidatePath("/programs");
+  redirect(`/programs/${program.id}`);
+}
+
+async function insertProgram(supabase: Supabase, memberId: string | null, result: Result, exercises: Map<string, Ex>): Promise<{ id: string } | { error: string }> {
   // Stored in Greek like every other program; the app translates on display.
   const el = makeT("el");
   const nameOf = (n: string) => exercises.get(n.toLowerCase())?.name ?? n;
   const r = (msg: Parameters<typeof render>[0]) => (msg.src?.length ? `${render(msg, el, nameOf)} [${sourceLabel(msg.src)}]` : render(msg, el, nameOf));
   const description = [
-    el("Εξατομικευμένο πρόγραμμα από το προφίλ του μέλους."),
+    memberId ? el("Εξατομικευμένο πρόγραμμα από το προφίλ του μέλους.") : el("Πρόγραμμα που δημιουργήθηκε αυτόματα από τα κριτήρια αναζήτησης (στόχος, επίπεδο, ημέρες, άθλημα)."),
     ...(result.warnings.length ? ["", el("Προσοχή:"), ...result.warnings.map((w) => "• " + r(w))] : []),
     "", el("Γιατί έτσι:"), ...result.reasons.map((w) => "• " + r(w)),
     "", el("Πρόοδος ανά εβδομάδα:"), ...result.progression.map((w) => "• " + r(w)),
@@ -212,7 +233,7 @@ async function insertProgram(supabase: Supabase, memberId: string, result: Resul
   const { data: program, error } = await supabase.from("programs").insert({
     name: r(result.name),
     description,
-    is_template: false,
+    is_template: !memberId,
     member_id: memberId,
     level: LEVEL_DB[result.level],
     goal: GOAL_LABEL[result.goal],
@@ -229,7 +250,7 @@ async function insertProgram(supabase: Supabase, memberId: string, result: Resul
   if (dayError || !days) return { error: dayError ? dbMessage(dayError) : el("Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.") };
   const dayId = new Map(days.map((d) => [`${d.week}:${d.day}`, d.id]));
   // Strength tests set the load: "≈ 60 kg · RIR 2" (latest test per exercise; none before the new SQL).
-  const { data: testRows } = await supabase.from("fitness_tests").select("exercise_id, weight_kg, reps").eq("member_id", memberId).order("tested_on", { ascending: false }).order("created_at", { ascending: false });
+  const { data: testRows } = !memberId ? { data: [] as { exercise_id: string; weight_kg: number | null; reps: number | null }[] } : await supabase.from("fitness_tests").select("exercise_id, weight_kg, reps").eq("member_id", memberId).order("tested_on", { ascending: false }).order("created_at", { ascending: false });
   const test = new Map<string, { kg: number; reps: number }>();
   for (const x of testRows ?? []) if (!test.has(x.exercise_id) && x.weight_kg != null && x.reps != null) test.set(x.exercise_id, { kg: Number(x.weight_kg), reps: x.reps });
   const withTest = (exerciseId: string, x: Item) => {

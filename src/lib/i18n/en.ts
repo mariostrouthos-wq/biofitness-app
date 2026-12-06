@@ -6,6 +6,12 @@ import { enCatalog } from "./en-catalog";
 
 export const en: Record<string, string> = {
   // ---- Training section: programs + exercise library together
+  "Κανένα δεν ταιριάζει ακριβώς;": "None fits exactly?",
+  "Δεν υπάρχει έτοιμο πρόγραμμα με αυτά τα κριτήρια.": "There is no ready-made program with these criteria.",
+  "Η εφαρμογή φτιάχνει νέο πρόγραμμα με": "The app builds a new program with",
+  "Μπαίνει στα έτοιμα προγράμματα και το αλλάζεις ή το αναθέτεις όπως κάθε άλλο.": "It goes into the ready-made programs and you change or assign it like any other.",
+  "✨ Δημιούργησε πρόγραμμα με αυτά τα κριτήρια": "✨ Create a program with these criteria",
+  "Πρόγραμμα που δημιουργήθηκε αυτόματα από τα κριτήρια αναζήτησης (στόχος, επίπεδο, ημέρες, άθλημα).": "Program created automatically from the search criteria (goal, level, days, sport).",
   "Ρυθμίσεις": "Settings",
   "Προσθέτεις ασκήσεις στο": "Adding exercises to",
   "Πάτα «+ Προσθήκη» σε όσες θέλεις. Μπαίνουν με 3 × 10 και τα αλλάζεις μετά στο πρόγραμμα.": "Tap «+ Add» on as many as you like. They go in as 3 × 10 and you change that later in the program.",

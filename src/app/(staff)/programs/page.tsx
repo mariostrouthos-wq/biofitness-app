@@ -3,6 +3,8 @@ import { requireStaff } from "@/lib/auth";
 import { Badge, fold, goals, isRehabProtocol, levelLabel, programLevels } from "@/lib/library";
 import { ErrorNote } from "@/components/ui";
 import { TrainingTabs } from "@/components/training-tabs";
+import { SubmitButton } from "@/components/submit-button";
+import { createTemplateFromFilters } from "../members/[id]/generate/actions";
 import { NewProgramForm } from "./new-program-form";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -159,6 +161,20 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
         );
       })}
       {!filtered.length && <p className="text-sm text-zinc-500">{t("Δεν βρέθηκαν προγράμματα.")}</p>}
+      {(level || goal || sport || days || q) && (
+        <form action={createTemplateFromFilters} className={`mt-2 flex flex-wrap items-center gap-3 rounded-xl border p-4 ${filtered.length ? "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900" : "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950"}`}>
+          {Object.entries({ goal, level, days: days ? String(days) : "", sport, q }).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
+          <div className="min-w-60 flex-1 text-sm">
+            <p className="font-medium">{filtered.length ? t("Κανένα δεν ταιριάζει ακριβώς;") : t("Δεν υπάρχει έτοιμο πρόγραμμα με αυτά τα κριτήρια.")}</p>
+            <p className="text-zinc-600 dark:text-zinc-400">
+              {t("Η εφαρμογή φτιάχνει νέο πρόγραμμα με")}{" "}
+              {[goal ? t(goal) : t("Γενική φυσική κατάσταση"), levelLabel(level) ? t(levelLabel(level)!) : null, t("{n} φορές/εβδ.", { n: Math.min(days || 3, 6) }), sport ? t(sport) : null].filter(Boolean).join(" · ")}
+              {". "}{t("Μπαίνει στα έτοιμα προγράμματα και το αλλάζεις ή το αναθέτεις όπως κάθε άλλο.")}
+            </p>
+          </div>
+          <SubmitButton pending={t("Δημιουργία…")}>{t("✨ Δημιούργησε πρόγραμμα με αυτά τα κριτήρια")}</SubmitButton>
+        </form>
+      )}
 
     </>
   );
