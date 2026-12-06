@@ -102,8 +102,10 @@ function prescription(fd: FormData) {
 export async function addProgramExercise(programId: string, dayId: string, fd: FormData) {
   const { supabase } = await requireStaff();
   const back = `/programs/${programId}`;
-  const exerciseId = str(fd, "exercise_id");
-  if (!exerciseId) fail(back, "Επιλέξτε άσκηση από τη λίστα.");
+  // Αν γράφτηκε όνομα χωρίς να επιλεγεί από τη λίστα, παίρνουμε την καλύτερη αντιστοιχία.
+  const typed = str(fd, "exercise_query");
+  const exerciseId = str(fd, "exercise_id") ?? (typed ? (await searchExercises(typed))[0]?.id : null);
+  if (!exerciseId) fail(back, typed ? "Δεν βρέθηκε τέτοια άσκηση. Δοκιμάστε άλλη λέξη (π.χ. squat, πιέσεις, κωπηλατική)." : "Γράψτε το όνομα μιας άσκησης.");
   const { data: lastRow } = await supabase
     .from("program_exercises")
     .select("position")
@@ -340,20 +342,53 @@ export async function assignTemplate(templateId: string, fd: FormData) {
 
 export type ExerciseOption = { id: string; name: string; name_en: string | null; muscle_group: string | null; equipment: string | null };
 
-/** Exercise search for the program editor's picker: the 30 best matches, in the visitor's language. */
+/** A word cut back to its stem, so «πίεση» finds «πιέσεις», «κάθισμα» finds «καθίσματα» and «squats» finds «squat». */
+function stem(term: string) {
+  if (/[α-ω]/.test(term)) return term.length >= 5 ? term.slice(0, Math.max(4, term.length - 3)) : term;
+  return term.length >= 5 ? term.replace(/(es|s)$/, "") : term;
+}
+
+type ExerciseRow = { id: string; name: string; name_en: string | null; muscle_group: string | null; equipment: string | null };
+
+/**
+ * Exercise search for the program editor's picker: the 30 best matches, in the visitor's language.
+ * The library has thousands of variants, so the plain exercises (exact name, name that starts or ends with
+ * the words typed, fewest words) are fetched separately and put first, instead of being lost among variants.
+ */
 export async function searchExercises(q: string): Promise<ExerciseOption[]> {
   const terms = searchTerms(String(q ?? ""));
   if (!terms.length) return [];
   const { supabase } = await requireStaff();
   const { t, lang } = await getI18n();
-  let query = supabase.from("exercises").select("id, name, name_en, muscle_group, equipment").order("name").limit(300);
-  for (const term of terms) query = query.like("search", `%${term}%`);
-  const { data } = await query;
-  const first = terms[0];
-  // Βασικές ασκήσεις πριν από τις παραλλαγές τους: πρώτα όσες ξεκινούν με τον όρο, μετά οι πιο σύντομες.
-  return (data ?? [])
-    .map((e) => ({ e, name: exerciseName(e, lang) }))
-    .sort((a, b) => Number(!fold(a.name).startsWith(first)) - Number(!fold(b.name).startsWith(first)) || a.name.length - b.name.length)
+  const phrase = terms.join(" ");
+  const stems = terms.map(stem);
+  const stemmed = stems.join(" ");
+  const cols = "id, name, name_en, muscle_group, equipment";
+  const base = () => supabase.from("exercises").select(cols);
+  let all = base().limit(400);
+  for (const s of stems) all = all.like("search", `%${s}%`);
+  const results = await Promise.all([
+    base().ilike("name_en", phrase).limit(5),
+    base().ilike("name_en", `${stemmed}%`).limit(60),
+    base().ilike("name_en", `% ${stemmed}%`).limit(60),
+    base().like("search", `${stemmed}%`).limit(60),
+    all,
+  ]);
+  const rows = new Map<string, ExerciseRow>();
+  for (const r of results) for (const e of (r.data ?? []) as ExerciseRow[]) rows.set(e.id, e);
+
+  const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+  const rank = (e: ExerciseRow) => {
+    const gr = fold(e.name);
+    const en = (e.name_en ?? "").toLowerCase();
+    if (gr === phrase || en === phrase) return 0;
+    if (gr.startsWith(stems[0]) || en.startsWith(stemmed) || en.includes(` ${stemmed}`)) return 1;
+    if (stems.every((s) => gr.includes(s) || en.includes(s))) return 2;
+    return 3;
+  };
+  return [...rows.values()]
+    .map((e) => ({ e, name: exerciseName(e, lang), r: rank(e), w: Math.min(words(e.name), words(e.name_en ?? e.name)) }))
+    .sort((a, b) => a.r - b.r || a.w - b.w || a.name.length - b.name.length)
     .slice(0, 30)
     .map(({ e, name }) => ({ id: e.id, name, name_en: lang === "en" ? e.name : e.name_en, muscle_group: e.muscle_group && t(e.muscle_group), equipment: e.equipment && t(e.equipment) }));
 }
