@@ -10,7 +10,7 @@ import { exerciseName, makeT } from "@/lib/i18n/core";
 import {
   ENGINE_EXERCISES, ENGINE_VERSION, GOAL_LABEL, LEVEL_DB, LEVEL_LABEL, REGION_LABEL,
   expandWeeks, generate, hasHealthData, phaseSummary, render, sanitizeProfile, splitProfile, type Item, type LibraryEntry, type Result,
-  citedSources, learnPrefs, loadFromTest, nextLoad, sourceLabel, sportOf, type Profile, type Source,
+  citedSources, learnPrefs, loadFromTest, nextLoad, profileFromText, sourceLabel, sportOf, type Profile, type Source,
 } from "@/lib/engine";
 import { aiProfile, type ChatTurn } from "@/lib/ai-coach";
 import LIBRARY from "@/lib/engine/library.json";
@@ -207,23 +207,29 @@ export async function createTemplateFromFilters(fd: FormData) {
   const level = (Object.keys(LEVEL_DB) as (keyof typeof LEVEL_DB)[]).find((l) => LEVEL_DB[l] === field("level")) ?? null;
   const days = Number(field("days")) || null;
   const sport = field("sport") || (sportOf(field("q")) ? field("q") : "");
-  const raw = { goal: goal ?? (sport ? "ath" : "fit"), level, days: days ? Math.min(days, 6) : 3, sport: sport || null, place: "gym" };
-  const { result, exercises } = await run(supabase, raw, 0);
-  const program = await insertProgram(supabase, null, result, exercises);
+  const raw = sanitizeProfile({ goal: goal ?? (sport ? "ath" : "fit"), level, days: days ? Math.min(days, 6) : 3, sport: sport || null, place: "gym" });
+  // What the coach wrote («γυναίκα 45, πόνος στη μέση, απώλεια βάρους…») goes on top of the chosen filters.
+  const wish = field("wish").slice(0, 1500);
+  const read = wish ? profileFromText(wish, raw) : null;
+  const { result, exercises } = await run(supabase, read?.profile ?? raw, 0);
+  const request = read ? { text: wish, understood: read.understood } : undefined;
+  const program = await insertProgram(supabase, null, result, exercises, request);
   if ("error" in program) redirect(`/programs?error=${encodeURIComponent(program.error)}`);
   // Kept with the program, so the same search finds it next time.
-  if (sport) await supabase.from("programs").update({ sport }).eq("id", program.id);
+  const finalSport = read?.profile.sport ?? sport;
+  if (finalSport) await supabase.from("programs").update({ sport: finalSport }).eq("id", program.id);
   revalidatePath("/programs");
   redirect(`/programs/${program.id}`);
 }
 
-async function insertProgram(supabase: Supabase, memberId: string | null, result: Result, exercises: Map<string, Ex>): Promise<{ id: string } | { error: string }> {
+async function insertProgram(supabase: Supabase, memberId: string | null, result: Result, exercises: Map<string, Ex>, request?: { text: string; understood: string[] }): Promise<{ id: string } | { error: string }> {
   // Stored in Greek like every other program; the app translates on display.
   const el = makeT("el");
   const nameOf = (n: string) => exercises.get(n.toLowerCase())?.name ?? n;
   const r = (msg: Parameters<typeof render>[0]) => (msg.src?.length ? `${render(msg, el, nameOf)} [${sourceLabel(msg.src)}]` : render(msg, el, nameOf));
   const description = [
     memberId ? el("Εξατομικευμένο πρόγραμμα από το προφίλ του μέλους.") : el("Πρόγραμμα που δημιουργήθηκε αυτόματα από τα κριτήρια αναζήτησης (στόχος, επίπεδο, ημέρες, άθλημα)."),
+    ...(request ? ["", `${el("Ζητήθηκε:")} «${request.text}»`, ...(request.understood.length ? [el("Τι λήφθηκε υπόψη:"), ...request.understood.map((u) => "• " + u)] : [])] : []),
     ...(result.warnings.length ? ["", el("Προσοχή:"), ...result.warnings.map((w) => "• " + r(w))] : []),
     "", el("Γιατί έτσι:"), ...result.reasons.map((w) => "• " + r(w)),
     "", el("Πρόοδος ανά εβδομάδα:"), ...result.progression.map((w) => "• " + r(w)),
@@ -291,6 +297,13 @@ export async function aiPlan(current: unknown, turns: ChatTurn[]): Promise<{ pro
   const { t, lang } = await getI18n();
   const clean = (Array.isArray(turns) ? turns : []).filter((x) => x && typeof x.text === "string" && x.text.trim()).map((x) => ({ role: x.role === "ai" ? "ai" as const : "coach" as const, text: x.text }));
   if (!clean.some((x) => x.role === "coach")) return { error: t("Γράψτε τι πρόγραμμα θέλετε.") };
+  // Without an AI key the app's own word rules read the latest message (corrections build on the current profile).
+  if (!process.env.ANTHROPIC_API_KEY) {
+    const last = [...clean].reverse().find((x) => x.role === "coach")!;
+    const { profile, understood } = profileFromText(last.text, sanitizeProfile(current));
+    if (!understood.length) return { error: t("Δεν κατάλαβα κάτι από αυτό. Γράψτε π.χ. «γυναίκα 45, πόνος στη μέση, 3 μέρες, απώλεια βάρους, 45 λεπτά».") };
+    return { profile: sanitizeProfile(profile), reply: `${t("Κατάλαβα:")}\n• ${understood.join("\n• ")}`, question: null };
+  }
   const r = await aiProfile(sanitizeProfile(current), clean, lang);
   if ("error" in r) return { error: t(r.error) };
   const reply = r.unknown.length ? `${r.reply} ${t("Δεν βρέθηκαν στη βιβλιοθήκη: {names}.", { names: r.unknown.join(", ") })}` : r.reply;
