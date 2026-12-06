@@ -1,0 +1,128 @@
+{
+  "key": "rehab-nwm-patellar-tendon-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Patellar Tendon Repair",
+  "revised": "10/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-patellar-tendon-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή επιγονατιδικού τένοντα (Northwestern Medicine)",
+    "Rehab after patellar tendon repair (Northwestern Medicine)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 28,
+  "summary": [
+    "Πιο συντηρητικό χρονικό πρόγραμμα μετά από συρραφή του επιγονατιδικού τένοντα: οι πρώτες 6 εβδομάδες είναι μόνο προστασία, με τον νάρθηκα κλειδωμένο σε έκταση και φόρτιση όσο αντέχεται μέσα σε αυτόν. Η κάμψη ανοίγει σταδιακά από την 6η εβδομάδα, η ενδυνάμωση του τετρακεφάλου ξεκινά στις 12, το τρέξιμο στις 20 και η ειδική προπόνηση αθλήματος στις 24 εβδομάδες.",
+    "A more conservative time-based program after patellar tendon repair: the first 6 weeks are protection only, with the brace locked straight and weight bearing as tolerated in it. Flexion opens gradually from week 6, quad strengthening starts at 12, running at 20 and sport-specific training at 24 weeks."
+  ],
+  "phases": [
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-8: κάμψη ως 45° στον νάρθηκα", "Phase 2 · wk 6-8: flexion to 45° in the brace"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): προστασία χωρίς οργανωμένη αποκατάσταση, κηδεμόνας ή νάρθηκας σε πλήρη έκταση, φόρτιση όσο αντέχεται με τον νάρθηκα κλειδωμένο, αφαίρεση ραμμάτων στις 7-14 ημέρες. Φάση 2 (εβδ. 6-8): παθητική πλήρης έκταση και ενεργητική κάμψη μόνο ως 45° μέσα στον νάρθηκα. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 1 (wk 0-6): protection with no formal rehab, brace or splint in full extension, weight bearing as tolerated with the brace locked, stitches removed at 7-14 days. Phase 2 (wk 6-8): passive full extension and active flexion only to 45° in the brace. Next phase: at 8 wk."
+      ],
+      "items": [
+        ["Heel Prop", 3, "3-5′", 0, ["παθητική πλήρης έκταση", "passive full extension"]],
+        ["Heel Slide", 3, "10", 30, ["ενεργητική κάμψη μόνο ως 45°", "active flexion to 45° only"]],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Calf Stretch", 3, "30″", 0, ["γάμπα και αχίλλειος", "calf and Achilles"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-10: κάμψη ως 90° στον νάρθηκα", "Phase 3 · wk 8-10: flexion to 90° in the brace"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-10): συνεχίζονται οι προηγούμενες ασκήσεις και η ενεργητική κάμψη προχωρά από τις 45° ως τις 90° μέσα στον νάρθηκα. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 8-10): previous exercises continue and active flexion advances from 45° to 90° in the brace. Next phase: at 10 wk."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["ενεργητική κάμψη ως 90°", "active flexion to 90°"]],
+        ["Heel Prop", 3, "3-5′", 0, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Calf Stretch", 3, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 4 · εβδ. 10-12: χωρίς νάρθηκα, ενεργοποίηση τετρακεφάλου", "Phase 4 · wk 10-12: off the brace, quad activation"],
+      "criteria": [
+        "Φάση 4 (εβδ. 10-12): ο νάρθηκας σταματά. Ανυψώσεις τεντωμένου ποδιού χωρίς καμία αντίσταση και κινητοποίηση επιγονατίδας. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 4 (wk 10-12): the brace stops. Straight leg raises with no resistance and patellar mobilization. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Straight Leg Raise", 3, "10", 30, ["χωρίς καθόλου αντίσταση", "with no resistance at all"]],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Heel Slide", 3, "10", 30, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Calf Stretch", 3, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 5 · εβδ. 12-16: σταδιακή ενδυνάμωση τετρακεφάλου", "Phase 5 · wk 12-16: gradual quad strengthening"],
+      "criteria": [
+        "Φάση 5 (εβδ. 12-16): ξεκινά σταδιακή ενδυνάμωση του τετρακεφάλου, με μικρά φορτία στην αρχή. Επόμενη φάση: στις 16 εβδ.",
+        "Phase 5 (wk 12-16): gradual quad strengthening begins, with light loads at first. Next phase: at 16 wk."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Short Arc Quad", 3, "12", 30, ["σταδιακή ενδυνάμωση τετρακεφάλου", "gradual quad strengthening"]],
+        ["Terminal Knee Extension", 3, "15", 30, ["ελαφρύ λάστιχο", "light band"]],
+        ["Leg Extension", 3, "12", 45, ["πολύ ελαφρύ βάρος στην αρχή", "very light weight at first"]],
+        ["Patellar Mobilization", 1, "2′", 0, null]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 6 · εβδ. 16-20: ενδυνάμωση σε ένα πόδι", "Phase 6 · wk 16-20: single-leg strength"],
+      "criteria": [
+        "Φάση 6 (εβδ. 16-20): καθίσματα στο ένα πόδι και κάμψεις γονάτου χωρίς υπερέκταση. Ακόμη όχι τρέξιμο. Επόμενη φάση: στις 20 εβδ.",
+        "Phase 6 (wk 16-20): single-leg knee bends and leg curls without hyperextension. No running yet. Next phase: at 20 wk."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Lying Leg Curl", 3, "12", 45, ["χωρίς υπερέκταση του γονάτου", "no knee hyperextension"]],
+        ["Leg Extension", 3, "12", 45, null],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 7 · εβδ. 20-24: επιστροφή στο τρέξιμο", "Phase 7 · wk 20-24: return to running"],
+      "criteria": [
+        "Φάση 7 (εβδ. 20-24): πρόγραμμα επιστροφής στο τρέξιμο με σειρά ελλειπτικό, διάδρομος, τρέξιμο έξω, μαζί με τη συνέχιση της ενδυνάμωσης. Επόμενη φάση: στις 24 εβδ.",
+        "Phase 7 (wk 20-24): return-to-run program in the order elliptical, treadmill, outdoor running, while strengthening continues. Next phase: at 24 wk."
+      ],
+      "items": [
+        ["Elliptical", 1, "15-20′", 0, ["πρώτο βήμα της επιστροφής στο τρέξιμο", "first step of the return to running"]],
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["στον διάδρομο, πριν το τρέξιμο έξω", "on the treadmill, before outdoor running"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Lying Leg Curl", 3, "12", 45, null],
+        ["Leg Extension", 3, "12", 45, null]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 8 · εβδ. 24+: ειδική προπόνηση αθλήματος", "Phase 8 · wk 24+: sport-specific training"],
+      "criteria": [
+        "Φάση 8 (από την 24η εβδ.): προπόνηση ειδική για το άθλημα με σταδιακή επιστροφή σε ασκήσεις ευκινησίας. Επιστροφή στο άθλημα με την έγκριση του χειρουργού.",
+        "Phase 8 (from wk 24): sport-specific training with a gradual return to agility drills. Return to sport with the surgeon's clearance."
+      ],
+      "items": [
+        ["Agility Ladder Drills", 3, "30″", 60, ["σταδιακή επιστροφή στην ευκινησία", "gradual return to agility"]],
+        ["Cone Shuttle Run", 3, "4", 60, null],
+        ["Treadmill Run", 1, "15-20′", 0, null],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Lying Leg Curl", 3, "12", 45, null],
+        ["Leg Extension", 3, "12", 45, null]
+      ]
+    }
+  ]
+}

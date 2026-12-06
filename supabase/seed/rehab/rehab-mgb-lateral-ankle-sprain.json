@@ -1,0 +1,73 @@
+{
+  "key": "rehab-mgb-lateral-ankle-sprain",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Physical Therapy Guidelines for Lateral Ankle Sprain",
+  "revised": null,
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/pt-guidelines-for-ankle-sprain.pdf",
+  "surgical": false,
+  "name": ["Αποκατάσταση μετά από διάστρεμμα έξω πλευράς ποδοκνημικής (χωρίς χειρουργείο)", "Rehab after a lateral ankle sprain (non-surgical)"],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 8,
+  "summary": [
+    "Πρόγραμμα για το συνηθισμένο «στραμπούληγμα» με το πόδι να γυρίζει προς τα μέσα, που τραυματίζει τους έξω συνδέσμους της ποδοκνημικής. Ο χρόνος αποθεραπείας εξαρτάται από τον βαθμό: περίπου 1-2 εβδομάδες στο ελαφρύ, 2-3 στο μέτριο και 3-12 ή περισσότερες στο σοβαρό. Η φυσικοθεραπεία μειώνει τον κίνδυνο χρόνιας αστάθειας και νέου διαστρέμματος.",
+    "Program for the common \"rolled\" ankle, where the foot turns inward and injures the outer ankle ligaments. Recovery time depends on the grade: about 1-2 weeks for mild, 2-3 for moderate and 3-12 or more for severe. Physical therapy lowers the risk of chronic instability and another sprain."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1-2 · ημέρες 1-14: οξεία φάση και εύρος κίνησης", "Phase 1-2 · days 1-14: acute phase and range of motion"],
+      "criteria": [
+        "Φάσεις 1-2 (ημέρες 1-14): τις πρώτες 1-3 ημέρες προστασία, ξεκούραση το πρώτο 24ωρο, πάγος 10-15′ περίπου 3 φορές την ημέρα, ελαστικός επίδεσμος και ανύψωση. Στα σοβαρά διαστρέμματα ταινία, νάρθηκας, μπότα ή κηδεμόνας. Φόρτιση όσο αντέχεται, με πατερίτσες αν βοηθούν. Κινήσεις μόνο χωρίς πόνο: πρώτα πάνω-κάτω, έσω/έξω στροφή όταν μειωθεί η ευαισθησία των συνδέσμων. Επόμενη φάση όταν: πόνος και πρήξιμο έχουν υποχωρήσει, το εύρος βελτιώνεται, η φόρτιση και το βάδισμα πάνε καλύτερα.",
+        "Phases 1-2 (days 1-14): for the first 1-3 days protection, rest for the first 24 hours, ice 10-15′ about 3 times a day, an elastic wrap and elevation. Severe sprains may use tape, a splint, a boot or a brace. Weight bearing as tolerated, with crutches if they help. Pain-free motion only: up-down first, inversion/eversion once ligament tenderness eases. Next phase when: pain and swelling have settled, range is improving, weight bearing and walking are better."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "20", 0, ["χωρίς πόνο", "pain-free"]],
+        ["Ankle Alphabet", 2, "1", 30, ["έσω/έξω στροφή όταν μειωθεί η ευαισθησία", "inversion/eversion once tenderness eases"]],
+        ["Calf Stretch", 3, "30″", 0, ["πρώτα καθιστός με πετσέτα, μετά όρθιος", "seated with a towel first, then standing"]],
+        ["Hip Flexor Stretch", 2, "30″", 0, null],
+        ["Quad Stretch", 2, "30″", 0, null],
+        ["Hamstring Stretch", 2, "30″", 0, null],
+        ["Weight Shift", 3, "10", 30, ["όσο αντέχεται, για σταδιακή φόρτιση", "as tolerated, to build up weight bearing"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 3 · εβδ. 2-6: ενδυνάμωση και ιδιοδεκτικότητα", "Phase 3 · wk 2-6: strength and proprioception"],
+      "criteria": [
+        "Φάση 3 (εβδ. 2-6): στόχος πλήρες εύρος, περισσότερη δύναμη και αντοχή, καλύτερη ισορροπία, βάδισμα χωρίς βοήθημα. Ισορροπία: από καθιστός σε όρθιος, από δύο πόδια σε ένα, από ανοιχτά σε κλειστά μάτια, και μετά σε ασταθείς επιφάνειες. Επόμενη φάση όταν (συνήθως γύρω στις 6 εβδ.): πλήρες εύρος, καλή δύναμη και έλεγχος, φυσιολογικό βάδισμα.",
+        "Phase 3 (wk 2-6): aim for full range, more strength and endurance, better balance, walking without an aid. Balance: from sitting to standing, from two legs to one, from eyes open to closed, then on unstable surfaces. Next phase when (usually around 6 wk): full range, good strength and control, normal gait."
+      ],
+      "items": [
+        ["Ankle 4-way (band)", 3, "15", 30, ["και με βαράκια, ομόκεντρα και εκκεντρικά", "also with weights, concentric and eccentric"]],
+        ["Standing Calf Raise", 3, "15", 30, null],
+        ["Eccentric Calf Raise", 3, "10", 30, null],
+        ["Single-leg Stand", 3, "30″", 15, ["μετά με κλειστά μάτια και με απλώματα του χεριού", "then eyes closed and with reaches"]],
+        ["Wobble Board Balance", 3, "30″", 15, ["ή αφρώδες, BOSU", "or foam, BOSU"]],
+        ["Star Excursion Balance", 3, "5", 30, null],
+        ["Stationary Bike", 1, "15-20′", 0, ["ή κολύμπι, περπάτημα", "or swimming, walking"]],
+        ["Calf Stretch", 3, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 4 · 6+ εβδ.: λειτουργική φάση και επιστροφή στο άθλημα", "Phase 4 · 6+ wk: functional phase and return to sport"],
+      "criteria": [
+        "Φάση 4 (6+ εβδ.): επιστροφή στην προπόνηση δύναμης με προσαρμογές, ισχύς, ταχύτητα, ευκινησία και σταθερότητα ισχίου και κορμού. Η επιλογή ασκήσεων εξαρτάται από την πρόοδο και τις απαιτήσεις δουλειάς ή αθλήματος. Για πρόληψη: συνεχίζουμε ενδυνάμωση ραχιαίων καμπτήρων και περονιαίων, ιδιοδεκτικότητα, καρδιο, σωστά παπούτσια και κηδεμόνα/ταινία ειδικά σε χρόνια αστάθεια. Επιστροφή όταν: επιτυχία σε τεστ αλμάτων (πλάγια άλματα, χιαστί, τετράγωνο, οκτάρι).",
+        "Phase 4 (6+ wk): back to strength training with changes, plus power, speed, agility and hip and trunk stability. Exercise choice depends on progress and work or sport demands. For prevention: keep strengthening the dorsiflexors and evertors, proprioception, cardio, proper footwear and a brace/tape, especially with chronic instability. Return when: hop tests are passed (side hop, crossover, square, figure-of-8)."
+      ],
+      "items": [
+        ["Stair Climber", 1, "10-15′", 0, ["ή διάδρομος", "or treadmill"]],
+        ["Pogo Hops", 3, "10", 45, ["με τα δύο, μετά μόνο με το τραυματισμένο, μετά στις μύτες", "two legs, then injured leg only, then on the toes"]],
+        ["Single-leg Hop", 3, "8", 45, null],
+        ["Agility Ladder Drills", 3, "30″", 60, null],
+        ["Box Jump", 3, "6", 60, null],
+        ["Depth Jump", 3, "5", 60, ["πάνω από εμπόδιο", "over an obstacle"]],
+        ["Lateral Bound", 3, "6", 60, ["αναπηδήσεις στο ένα πόδι", "single-leg bounding"]],
+        ["Cone Shuttle Run", 3, "20″", 60, ["πλάγια, ανάποδα, οκτάρια, ζιγκ-ζαγκ, αλλαγές κατεύθυνσης", "shuffles, backward runs, figure-8s, zig-zags, cutting"]],
+        ["Ankle 4-way (band)", 3, "15", 30, ["έμφαση σε ραχιαία κάμψη και έξω στροφή", "focus on dorsiflexion and eversion"]],
+        ["Star Excursion Balance", 3, "5", 30, null]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "key": "rehab-nwm-achilles-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Achilles Tendon Repair",
+  "revised": "10/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-achilles-tendon-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή αχίλλειου τένοντα (Northwestern Medicine)",
+    "Rehab after Achilles tendon repair (Northwestern Medicine)"
+  ],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Χρονικό πρόγραμμα μετά από συρραφή του αχίλλειου τένοντα, σε δύο μέρη: παθητική προστασία χωρίς φόρτιση ως την 6η εβδομάδα και μετά ενεργητική αποκατάσταση. Η μπότα με ανύψωση φτέρνας μειώνεται σταδιακά (2, 1,5 και 1 εκ.), η απογαλάκτιση από τη μπότα αρχίζει στις 10 εβδομάδες και το τρέξιμο στις 18. Ενδεικτικά, γκολφ στους 4-5 μήνες, τένις και αθλήματα επαφής στους 6 μήνες.",
+    "Time-based program after Achilles tendon repair, in two parts: passive protection without weight bearing until week 6, then active rehab. The heel lift in the boot is reduced in steps (2, 1.5 and 1 cm), weaning from the boot starts at 10 weeks and running at 18. As a guide, golf at 4-5 months, tennis and contact sports at 6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: παθητική προστασία, χωρίς φόρτιση", "Phase 1 · wk 0-6: passive protection, no weight bearing"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): καμία φόρτιση. Πρώτα μετεγχειρητικός νάρθηκας (εβδ. 0-2) και, μετά την αφαίρεσή του και τον έλεγχο του τραύματος στο ιατρείο, μπότα Aircast με ανύψωση φτέρνας 2 εκ. (το έγγραφο γράφει «εβδ. 6-10» για αυτό το διάστημα, αλλά η ανύψωση μειώνεται στα 1,5 εκ. ήδη στην 6η εβδ.). Ενεργητική ραχιαία κάμψη μόνο ως την ουδέτερη θέση και πελματιαία κάμψη με τη βαρύτητα, καθιστός με το γόνατο στις 90°. Μέτρα για το πρήξιμο. Επόμενη φάση: στις 6 εβδ., μετά τον έλεγχο στο ιατρείο.",
+        "Phase 1 (wk 0-6): no weight bearing. First a post-op splint (wk 0-2) and, after it is removed and the wound checked in clinic, an Aircast boot with a 2 cm heel lift (the document labels this period \"wk 6-10\", but the lift is already reduced to 1.5 cm at week 6). Active dorsiflexion only to neutral and gravity-assisted plantarflexion, seated with the knee at 90°. Swelling measures. Next phase: at 6 wk, after the clinic check."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "15", 30, ["ενεργητική ραχιαία κάμψη μόνο ως την ουδέτερη θέση, πελματιαία με τη βαρύτητα, καθιστός με γόνατο στις 90°· μετά την αφαίρεση του νάρθηκα", "active dorsiflexion to neutral only, gravity-assisted plantarflexion, seated with the knee at 90°; after the splint comes off"]],
+        ["Upper Body Ergometer", 1, "10-15′", 0, ["αερόβια χωρίς φόρτιση του ποδιού", "cardio without loading the leg"]],
+        ["Seated Cable Row", 3, "12", 60, ["άνω άκρα, καθιστός", "upper body, seated"]],
+        ["Chest Press Machine", 3, "12", 60, ["άνω άκρα, καθιστός", "upper body, seated"]],
+        ["Lat Pulldown", 3, "12", 60, ["άνω άκρα, καθιστός", "upper body, seated"]],
+        ["Seated Dumbbell Shoulder Press", 3, "12", 60, ["άνω άκρα, καθιστός", "upper body, seated"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-8: μερική φόρτιση και ενεργητικό εύρος", "Phase 2 · wk 6-8: partial weight bearing and active range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-8): προστατευμένη μερική φόρτιση με πατερίτσες, στη μπότα με ανύψωση 1,5 εκ. Ενεργητική ραχιαία κάμψη που περνά σταδιακά την ουδέτερη θέση και ενεργητική πελματιαία κάμψη. Ιδιοδεκτικότητα, εκπαίδευση βαδίσματος και ασκήσεις στο νερό. Στην 8η εβδ. η ανύψωση μειώνεται στο 1 εκ. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 2 (wk 6-8): protected partial weight bearing with crutches, in the boot with a 1.5 cm lift. Active dorsiflexion gradually past neutral and active plantarflexion. Proprioception, gait training and water exercise. At week 8 the lift drops to 1 cm. Next phase: at 8 wk."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "15", 30, ["ενεργητικά, η ραχιαία κάμψη περνά σταδιακά την ουδέτερη θέση", "active, dorsiflexion gradually past neutral"]],
+        ["Weight Shift", 3, "10", 30, ["με τη μπότα, μέσα στα όρια μερικής φόρτισης", "in the boot, within partial weight-bearing limits"]],
+        ["Gait Drills", 2, "2′", 30, ["με τη μπότα και πατερίτσες", "in the boot with crutches"]],
+        ["Deep Water Running", 1, "15′", 0, ["ή άλλη άσκηση στο νερό, αφού κλείσει το τραύμα", "or other pool exercise, once the wound has healed"]],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-10: αντίσταση και γάμπα", "Phase 3 · wk 8-10: resistance and calf"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-10): μπότα με ανύψωση 1 εκ. Προστίθενται πελματιαία και ραχιαία κάμψη με αντίσταση και ενδυνάμωση της γάμπας, ενώ συνεχίζονται το εύρος και η ιδιοδεκτικότητα. Επόμενη φάση: στις 10 εβδ.",
+        "Phase 3 (wk 8-10): boot with a 1 cm lift. Resisted plantarflexion and dorsiflexion and calf strengthening are added, while range and proprioception continue. Next phase: at 10 wk."
+      ],
+      "items": [
+        ["Ankle 4-way (band)", 3, "15", 30, ["πελματιαία και ραχιαία κάμψη με λάστιχο", "plantarflexion and dorsiflexion with a band"]],
+        ["Seated Calf Raise", 3, "15", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Ankle Pumps", 3, "15", 30, null],
+        ["Weight Shift", 3, "10", 30, null],
+        ["Single-leg Stand", 3, "30″", 15, ["με προσοχή, με στήριξη κοντά", "carefully, with support nearby"]],
+        ["Gait Drills", 2, "2′", 30, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 4 · εβδ. 10-12: απογαλάκτιση από τη μπότα", "Phase 4 · wk 10-12: weaning from the boot"],
+      "criteria": [
+        "Φάση 4 (εβδ. 10-12): αρχίζει η απογαλάκτιση από τη μπότα, με πατερίτσες ή μπαστούνι όσο χρειάζεται, και ανύψωση φτέρνας 1 εκ. μέσα σε σταθερό παπούτσι. Προστίθενται ανυψώσεις στις μύτες και στατικό ποδήλατο. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 4 (wk 10-12): weaning from the boot begins, with crutches or a cane as needed, and a 1 cm heel lift in a supportive shoe. Toe raises and a stationary bike are added. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Standing Calf Raise", 3, "15", 45, ["ανυψώσεις στις μύτες με τα δύο πόδια", "toe raises on both legs"]],
+        ["Stationary Bike", 1, "10-15′", 0, null],
+        ["Ankle 4-way (band)", 3, "15", 30, null],
+        ["Seated Calf Raise", 3, "15", 45, null],
+        ["Single-leg Stand", 3, "30″", 15, null],
+        ["Gait Drills", 2, "2′", 30, ["με παπούτσι και ανύψωση φτέρνας", "in a shoe with a heel lift"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 5 · εβδ. 12-18: χωρίς ανύψωση, ελλειπτικό", "Phase 5 · wk 12-18: no heel lift, elliptical"],
+      "criteria": [
+        "Φάση 5 (εβδ. 12-18): σταματά η ανύψωση φτέρνας στο παπούτσι. Ξεκινά το ελλειπτικό και συνεχίζονται εύρος, δύναμη και ιδιοδεκτικότητα. Επόμενη φάση: στις 18 εβδ.",
+        "Phase 5 (wk 12-18): the heel lift in the shoe stops. Elliptical training starts and range, strength and proprioception continue. Next phase: at 18 wk."
+      ],
+      "items": [
+        ["Elliptical", 1, "15-20′", 0, null],
+        ["Standing Calf Raise", 3, "15", 45, null],
+        ["Seated Calf Raise", 3, "15", 45, null],
+        ["Ankle 4-way (band)", 3, "15", 30, null],
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Ankle Dorsiflexion Mobilization", 2, "10", 30, ["για το εύρος του αστραγάλου", "for ankle range"]]
+      ]
+    },
+    {
+      "week": 19,
+      "title": ["Φάση 6 · εβδ. 18-20: επιστροφή στο τρέξιμο", "Phase 6 · wk 18-20: return to running"],
+      "criteria": [
+        "Φάση 6 (από την 18η εβδ.): ξεκινά πρόγραμμα επιστροφής στο τρέξιμο, ενώ συνεχίζονται δύναμη και ιδιοδεκτικότητα. Επόμενη φάση: στις 20 εβδ.",
+        "Phase 6 (from wk 18): a return-to-run program starts, while strength and proprioception continue. Next phase: at 20 wk."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["σταδιακή επιστροφή στο τρέξιμο", "gradual return to running"]],
+        ["Elliptical", 1, "15′", 0, null],
+        ["Standing Calf Raise", 3, "15", 45, null],
+        ["Seated Calf Raise", 3, "15", 45, null],
+        ["Wobble Board Balance", 3, "30″", 15, null]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 7 · εβδ. 20+: βάρη και επιστροφή στη δραστηριότητα", "Phase 7 · wk 20+: weights and return to activity"],
+      "criteria": [
+        "Φάση 7 (από την 20ή εβδ.): αργή πρόοδος στην προπόνηση με βάρη και επιστροφή στις δραστηριότητες. Ενδεικτικά: γκολφ στους 4-5 μήνες, τένις και αθλήματα επαφής στους 6 μήνες, πάντα με την έγκριση του χειρουργού.",
+        "Phase 7 (from wk 20): slow progression of weight training and return to activities. As a guide: golf at 4-5 months, tennis and contact sports at 6 months, always with the surgeon's clearance."
+      ],
+      "items": [
+        ["Leg Press", 3, "10", 60, ["το βάρος αυξάνεται αργά", "increase the weight slowly"]],
+        ["Standing Calf Raise", 3, "12", 60, ["σταδιακά με βάρος", "gradually with weight"]],
+        ["Seated Calf Raise", 3, "12", 60, null],
+        ["Treadmill Run", 1, "15-20′", 0, null],
+        ["Wobble Board Balance", 3, "30″", 15, null]
+      ]
+    }
+  ]
+}

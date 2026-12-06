@@ -1,0 +1,101 @@
+{
+  "key": "rehab-unm-slap-bankart-biceps",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "SLAP Repair, Bankart Repair or Biceps Tenodesis",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή SLAP, επέμβαση Bankart ή τενόδεση δικεφάλου (UNM)", "Rehab after SLAP repair, Bankart repair or biceps tenodesis (UNM)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 26,
+  "summary": [
+    "Κοινό πρωτόκολλο 4 φάσεων για συρραφή SLAP, πρόσθια σταθεροποίηση Bankart ή τενόδεση δικεφάλου. Ανάρτηση για 6 εβδομάδες (και στον ύπνο για 3), όχι ενεργητική έξω στροφή τις πρώτες εβδομάδες και καθόλου φόρτιση του δικεφάλου νωρίς. Πλήρες εύρος γύρω στις 8-10 εβδομάδες, ρίψεις ή αθλήματα πάνω από το κεφάλι όχι πριν από την 20ή εβδομάδα.",
+    "Shared 4-phase protocol for SLAP repair, anterior Bankart stabilization or biceps tenodesis. Sling for 6 weeks (and for sleep for 3), no active external rotation in the early weeks and no early biceps loading. Full range around weeks 8-10, no throwing or overhead sport before week 20."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: προστασία", "Phase 1 · wk 0-2: protection"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): ανάρτηση 6 εβδ., και στον ύπνο για 3 εβδ. Όχι κάμψη αγκώνα ή υπτιασμός με αντίσταση για 6 εβδ. Όχι ενεργητική έξω στροφή, έκταση ή απαγωγή. Παθητικό και ήπιο υποβοηθούμενο εύρος: κάμψη και scaption ως 90°, έξω στροφή ως 30° για 4 εβδ., έσω στροφή ως 45°. Κρυοθεραπεία όσο χρειάζεται.",
+        "Phase 1 (wk 0-2): sling for 6 wk, and for sleep for 3 wk. No resisted elbow flexion or supination for 6 wk. No active external rotation, extension or abduction. Passive and gentle assisted range: flexion and scaption to 90°, external rotation to 30° for 4 wk, internal rotation to 45°. Ice as needed."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "10", 30, ["Codman", "Codman"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["χωρίς αντίσταση", "no resistance"]],
+        ["Hand Grip Squeeze", 3, "15", 30, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["παθητικά/υποβοηθούμενα ως 90°", "passive/assisted to 90°"]],
+        ["Scapular Retraction", 3, "10", 30, ["ενεργητικές κινήσεις ωμοπλάτης σε όλα τα επίπεδα", "active scapular motion in all planes"]],
+        ["Shoulder Isometrics (IR/ER)", 3, "10 × 5″", 30, ["υπομέγιστες", "submaximal"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 1 · εβδ. 3-6: σταδιακό εύρος", "Phase 1 · wk 3-6: gradual range"],
+      "criteria": [
+        "Εβδ. 3-4: η έσω στροφή προχωρά ως 60°· ακόμα όχι ενεργητική έξω στροφή, έκταση ή ανύψωση. Εβδ. 6: κάμψη και scaption ως 145°, έξω στροφή 50°, έσω στροφή 60°· ενεργητικό/υποβοηθούμενο ως 90° κάμψη ή απαγωγή, υπτιασμός πήχη χωρίς αντίσταση. Καθόλου φόρτιση δικεφάλου ως τη 12η εβδ. Επόμενη φάση όταν: κάμψη 125°, απαγωγή 70°, έξω και έσω στροφή 40°.",
+        "Wk 3-4: internal rotation advances to 60°; still no active external rotation, extension or elevation. Wk 6: flexion and scaption to 145°, external rotation 50°, internal rotation 60°; active/assisted to 90° flexion or abduction, forearm supination without resistance. No biceps loading until week 12. Next phase when: flexion 125°, abduction 70°, external and internal rotation 40°."
+      ],
+      "items": [
+        ["Rhythmic Stabilization", 3, "30″", 30, ["ιδιοδεκτική εκπαίδευση", "proprioceptive training"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 3, "10 × 5″", 30, ["ήπιες, υπομέγιστες", "gentle, submaximal"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["ισομετρικές ωμοπλάτης", "scapular isometrics"]],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["από 6η εβδ. ως 145°", "from wk 6 to 145°"]],
+        ["Cane External Rotation", 3, "10", 30, ["παθητικά, ως 30° και από 6η εβδ. ως 50°", "passive, to 30° and from wk 6 to 50°"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["από 6η εβδ., χωρίς αντίσταση, αγκώνας λυγισμένος", "from wk 6, no resistance, elbow bent"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 7-12: μέτρια προστασία", "Phase 2 · wk 7-12: moderate protection"],
+      "criteria": [
+        "Φάση 2 (εβδ. 7-12): ενεργητικό και παθητικό εύρος, πλήρες ως τη 10η εβδ.· αν όχι, ξεκινούν διατάσεις. Ισοτονικά στροφικού με λάστιχο ή βάρη, από υπομέγιστα σε μέγιστα, από αργά σε γρήγορα, από ανοιχτή σε κλειστή αλυσίδα. Ως τις 12 εβδ. στόχος κάμψη 180° και έξω στροφή 90° στις 90° απαγωγής. Ο δικέφαλος ξεκινά με υπομέγιστες ισομετρικές στις εβδ. 10-12. Επόμενη φάση όταν: κάμψη 160°, απαγωγή 150°, έσω και έξω στροφή στις 90° τουλάχιστον 45°, σχεδόν συμμετρική κινητικότητα πίσω θυλάκου, δύναμη 4/5 σε ωμοπλάτη και στροφικό, ανώδυνη κίνηση.",
+        "Phase 2 (wk 7-12): active and passive range, full by week 10; if not, start stretching. Rotator cuff isotonics with band or weights, submaximal to maximal, slow to fast, open to closed chain. By 12 wk aim for 180° flexion and 90° external rotation at 90° abduction. Biceps starts with submaximal isometrics at wk 10-12. Next phase when: flexion 160°, abduction 150°, IR and ER at 90° at least 45°, near-symmetric posterior capsule mobility, 4/5 scapular and rotator cuff strength, pain-free motion."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "12", 30, ["από 10η εβδ. στη θέση 90/90", "from wk 10 in the 90/90 position"]],
+        ["Internal Rotation (band)", 3, "12", 30, null],
+        ["Full Can Raise", 3, "12", 30, ["ανύψωση στο επίπεδο της ωμοπλάτης", "scapular-plane elevation"]],
+        ["Side-lying External Rotation", 3, "12", 30, null],
+        ["Y-T-W Raise", 3, "10", 30, ["μπρούμυτα οριζόντια απαγωγή και έκταση", "prone horizontal abduction and extension"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["χειροκίνητη αντίσταση", "manual resistance"]],
+        ["Elbow Isometrics (flexion/extension)", 3, "10 × 5″", 30, ["από 10η εβδ., υπομέγιστες για τον δικέφαλο", "from wk 10, submaximal for the biceps"]],
+        ["Sleeper Stretch", 3, "30″", 15, ["από 10η εβδ. αν το εύρος δεν είναι πλήρες", "from wk 10 if range is not full"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · εβδ. 13-20: ελάχιστη προστασία", "Phase 3 · wk 13-20: minimum protection"],
+      "criteria": [
+        "Φάση 3 (εβδ. 13-20): όχι ρίψεις ή αθλήματα πάνω από το κεφάλι ως την 20ή εβδ. Διατήρηση πλήρους εύρους (στους ρίπτες έξω στροφή στις 90° απαγωγής ως 120°). Ισοτονικά για δικέφαλο και υπτιασμό με αυξανόμενη ένταση, ελαφριά πλειομετρικά από δύο χέρια σε ένα. Επόμενη φάση όταν: ενεργητικό εύρος έως 10° από την άλλη πλευρά σε όλα τα επίπεδα, συμμετρική κινητικότητα πίσω θυλάκου, δύναμη 5/5 σε ώμο, ωμοπλάτη και στροφικό.",
+        "Phase 3 (wk 13-20): no throwing or overhead sport until week 20. Keep full range (throwers: external rotation at 90° abduction up to 120°). Biceps and supination isotonics with rising intensity, light plyometrics from two-handed to one-handed. Next phase when: active range within 10° of the other side in all planes, symmetric posterior capsule mobility, 5/5 shoulder, scapular and rotator cuff strength."
+      ],
+      "items": [
+        ["Dumbbell Curl", 3, "10", 45, ["περισσότερη ένταση, λιγότερες επαναλήψεις", "more intensity, fewer reps"]],
+        ["Forearm Pronation/Supination", 3, "12", 30, ["με αντίσταση", "with resistance"]],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, ["ελαφριά πλειομετρικά με δύο χέρια", "light two-handed plyometrics"]],
+        ["Plyo Ball Wall Dribble", 3, "30″", 45, ["μετά με ένα χέρι", "then one-handed"]],
+        ["External Rotation (band)", 3, "15", 30, ["90/90", "90/90"]],
+        ["Y-T-W Raise", 3, "12", 30, null],
+        ["Sleeper Stretch", 2, "30″", 15, null]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 4 · εβδ. 21-26: προχωρημένη ενδυνάμωση", "Phase 4 · wk 21-26: advanced strengthening"],
+      "criteria": [
+        "Φάση 4 (εβδ. 21-26): ίδιοι στόχοι, με πρόοδο λειτουργικών δραστηριοτήτων και σταδιακά προγράμματα αθλήματος. Ρίψεις από το ανάχωμα (mound) στις εβδ. 24-28. Το πρωτόκολλο δεν δίνει τυπικά κριτήρια επιστροφής.",
+        "Phase 4 (wk 21-26): same goals, progressing functional activity and interval sport programs. Throwing from the mound at wk 24-28. The protocol gives no formal return criteria."
+      ],
+      "items": [
+        ["Interval Throwing Program", 1, ["κατά το πρόγραμμα", "per program"], 0, ["ρίψεις από το mound στις εβδ. 24-28", "mound throwing at wk 24-28"]],
+        ["Plyo Ball Rebounder Throw", 3, "10", 45, null],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["PNF Diagonal (band)", 3, "12", 30, null],
+        ["Dumbbell Curl", 3, "10", 45, null],
+        ["Push-up Plus", 3, "12", 30, null]
+      ]
+    }
+  ]
+}

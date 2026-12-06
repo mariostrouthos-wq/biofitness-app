@@ -4,10 +4,15 @@ import { requireStaff } from "@/lib/auth";
 import { today } from "@/lib/format";
 import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea } from "@/components/ui";
 import { MemberForm } from "../member-form";
+import { NewProgramForm } from "../../programs/new-program-form";
 import { WhatsAppComposer } from "../whatsapp-composer";
+import { ProgressPanel } from "./progress-panel";
+import { ClientPanel } from "./client-panel";
+import { ProgressCharts } from "@/components/progress-charts";
 import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
+import { HEALTH_FORM_VERSION } from "@/lib/health-form";
 import {
   addMeasurement,
   addMembership,
@@ -31,7 +36,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
   const { data: member } = await supabase.from("members").select("*").eq("id", id).maybeSingle();
   if (!member) notFound();
 
-  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat, waReplies] = await Promise.all([
+  const [health, trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat, waReplies] = await Promise.all([
+    supabase.from("health_declarations").select("form_version, has_risk, signed_at").eq("member_id", id).order("signed_at", { ascending: false }).limit(1),
     supabase.from("profiles").select("id, full_name, email").in("role", ["admin", "trainer"]),
     supabase.from("packages").select("id, name, price").eq("active", true).order("name"),
     supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, price, packages(name)").eq("member_id", id).order("starts_on", { ascending: false }),
@@ -40,12 +46,13 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("attendance").select("id, checked_in_at").eq("member_id", id).order("checked_in_at", { ascending: false }).limit(10),
     supabase.from("measurements").select("*").eq("member_id", id).order("measured_on", { ascending: false }),
     supabase.from("programs").select("id, name, created_at").eq("member_id", id).order("created_at", { ascending: false }),
-    supabase.from("programs").select("id, name").eq("is_template", true).order("name"),
+    supabase.from("programs").select("id, name, goal").eq("is_template", true).order("name").range(0, 4999),
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
     supabase.from("workout_sessions").select("id, title, performed_on, note, workout_logs(id)").eq("member_id", id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(8),
     supabase.from("messages").select("id, sender_id, body, created_at").eq("member_id", id).order("created_at", { ascending: false }).limit(30),
     supabase.from("whatsapp_inbound").select("id, body, received_at").eq("member_id", id).order("received_at", { ascending: false }).limit(5),
   ]);
+  const healthRow = health.data?.[0];
 
   const owed = Number(balance.data?.balance ?? 0);
   const current = memberships.data?.find((m) => !m.ends_on || m.ends_on >= today());
@@ -104,6 +111,17 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           <span className="text-zinc-500">{t("Προσθέστε email για να του στείλετε πρόσκληση.")}</span>
         )}
       </div>
+
+      {!health.error && (
+        <div className={`mb-4 flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2 text-sm ${healthRow?.form_version === HEALTH_FORM_VERSION ? (healthRow.has_risk ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900") : "border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"}`}>
+          <span>
+            📋 {healthRow?.form_version === HEALTH_FORM_VERSION
+              ? (healthRow.has_risk ? "⚠️ " : "") + t("Κάρτα υγείας υπογεγραμμένη στις {date}", { date: dateTime(healthRow.signed_at) })
+              : healthRow ? t("Η κάρτα υγείας χρειάζεται νέα υπογραφή (άλλαξε η φόρμα).") : t("Δεν έχει υπογράψει ακόμα κάρτα υγείας.")}
+          </span>
+          {healthRow && <Link href={`/members/${id}/health`} className="font-medium underline">{t("Προβολή")}</Link>}
+        </div>
+      )}
 
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
         <Card title={t("Συνδρομή")}>
@@ -182,14 +200,34 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
         </Card>
 
         <Card title={t("Προγράμματα προπόνησης")}>
+          <Link
+            href={`/members/${id}/generate`}
+            className="mb-4 flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700"
+          >
+            {t("⚡ Δημιουργία από το προφίλ")}
+          </Link>
+          <Link href={`/members/${id}/nutrition`} className="mb-4 block text-center text-sm font-medium text-emerald-700 underline dark:text-emerald-400">
+            🥗 {t("Διατροφή")}
+          </Link>
           <form action={assignProgram.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
             <div className="flex-1">
               <Select label={t("Ανάθεση από πρότυπο")} name="program_id" required>
-                {templates.data?.map((p) => <option key={p.id} value={p.id}>{t(p.name)}</option>)}
+                {/* 1,000+ ready-made programs: grouped by goal so the list stays usable. */}
+                {Object.entries(Object.groupBy(templates.data ?? [], (p) => p.goal ?? ""))
+                  .sort(([a], [b]) => (a ? t(a) : "~").localeCompare(b ? t(b) : "~"))
+                  .map(([g, list]) => (
+                    <optgroup key={g} label={g ? t(g) : t("Άλλα")}>
+                      {list?.map((p) => <option key={p.id} value={p.id}>{t(p.name)}</option>)}
+                    </optgroup>
+                  ))}
               </Select>
             </div>
             <Button type="submit">{t("Ανάθεση")}</Button>
           </form>
+          <details className="mb-4 rounded-lg border border-emerald-200 p-3 dark:border-emerald-900">
+            <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("+ Νέο πρόγραμμα από την αρχή για αυτό το μέλος")}</summary>
+            <div className="mt-3"><NewProgramForm memberId={id} /></div>
+          </details>
           <ul className="space-y-1 text-sm">
             {programs.data?.map((p) => (
               <li key={p.id}><Link className="underline" href={`/programs/${p.id}`}>{t(p.name)}</Link> <span className="text-zinc-500">· {date(p.created_at)}</span></li>
@@ -197,6 +235,12 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             {!programs.data?.length && <li className="text-zinc-500">{t("Δεν έχει ανατεθεί πρόγραμμα.")}</li>}
           </ul>
         </Card>
+
+        <ProgressPanel supabase={supabase} memberId={id} />
+
+        <ClientPanel supabase={supabase} memberId={id} />
+
+        <ProgressCharts supabase={supabase} memberId={id} card="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900" />
 
         <Card title={t("Μετρήσεις")}>
           <form action={addMeasurement.bind(null, id)} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:items-end">

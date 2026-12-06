@@ -1,0 +1,112 @@
+{
+  "key": "rehab-uwh-pars-achilles-repair",
+  "org": "UW Health Sports Medicine",
+  "source_title": "PARS Achilles Tendon Repair",
+  "revised": null,
+  "url": "https://bynder.uwhealth.org/m/314ea22bcadd236b/original/Rehabilitation-Guideline-PARS-Achilles-Tendon-Repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από διαδερμική συρραφή αχιλλείου (PARS) (UW Health)", "Rehab after PARS (percutaneous) Achilles tendon repair (UW Health)"],
+  "condition": "Αστράγαλος",
+  "days_per_week": 3,
+  "duration_weeks": 36,
+  "summary": [
+    "Πρόγραμμα 5 φάσεων μετά από ελάχιστα επεμβατική (PARS) συρραφή ρήξης αχιλλείου. Χωρίς φόρτιση τις πρώτες 4 εβδομάδες σε μπότα με γωνία που μειώνεται σταδιακά, ραχιαία κάμψη όχι πέρα από το ουδέτερο ως τους 3 μήνες, και καθόλου τρέξιμο ή άλματα πριν από την τελική φάση. Η επιστροφή στο άθλημα απαιτεί έγκριση και διαφορά κάτω από 15% μεταξύ των ποδιών στα τεστ δύναμης και αλμάτων.",
+    "5-phase program after minimally invasive (PARS) Achilles rupture repair. No weight bearing for the first 4 weeks in a boot whose angle is reduced step by step, no dorsiflexion past neutral until 3 months, and no running or jumping before the final phase. Return to sport needs clearance and less than 15% side-to-side difference on strength and hop tests."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-6: προστασία στη μπότα", "Phase 1 · wk 0-6: protection in the boot"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): χωρίς φόρτιση. Μπότα Bledsoe σε 20° πελματιαία κάμψη στις 2 εβδ. και 10° στις 3 εβδ. Στις 4 εβδ. μπότα στο ουδέτερο με δύο υποπτέρνια 6 στρώσεων και αρχή μερικής φόρτισης, αφαιρώντας μία στρώση την εβδομάδα, πλήρης φόρτιση ως τις 6 εβδ. Ενεργητική ραχιαία κάμψη μόνο ως το ουδέτερο (0°) για τουλάχιστον 3 μήνες. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 0-6): non-weight bearing. Bledsoe boot at 20° plantarflexion at 2 wk and 10° at 3 wk. At 4 wk boot to neutral with two 6-layer heel lifts and start partial weight bearing, removing one layer per week, full weight bearing by 6 wk. Active dorsiflexion only to neutral (0°) for at least 3 months. Next phase: at 6 wk."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, ["σε 4 κατευθύνσεις (εμπρός, πλάι, πίσω, μέσα)", "4-way (front, side, back, inside)"]],
+        ["Side-lying Hip Abduction", 3, "10", 30, null],
+        ["Side-lying Adduction", 3, "10", 30, null],
+        ["Prone Hip Extension", 3, "10", 30, null],
+        ["Dead Bug", 3, "10", 30, ["ασκήσεις κορμού", "core work"]],
+        ["Ankle Pumps", 3, "15", 0, ["ενεργητική ραχιαία κάμψη μόνο ως 0° και παθητική πελματιαία κάμψη", "active dorsiflexion only to 0° and passive plantarflexion"]],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-12: φόρτιση στη μπότα και ελεγχόμενη κίνηση", "Phase 2 · wk 6-12: weight bearing in the boot, controlled motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12): όχι ραχιαία κάμψη πέρα από το ουδέτερο. Αντίσταση στην πελματιαία κάμψη μόνο υπομέγιστη και σταδιακή. Φόρτιση με τη μπότα ως τις 9-10 εβδ. (μετά την επίσκεψη στον γιατρό) και μετά σταδιακή μετάβαση σε παπούτσι σε 1-2 εβδ. με τουλάχιστον ένα υποπτέρνιο 3 στρώσεων. Επόμενη φάση: στις 12 εβδ.",
+        "Phase 2 (wk 6-12): no dorsiflexion past neutral. Resisted plantarflexion only submaximal and gradual. Weight bearing in the boot until 9-10 wk (after the doctor's visit), then move into a shoe over 1-2 wk with at least one 3-layer heel lift. Next phase: at 12 wk."
+      ],
+      "items": [
+        ["Ankle Pumps", 3, "15", 0, ["υποβοηθούμενη ραχιαία κάμψη ως το ουδέτερο", "assisted dorsiflexion to neutral"]],
+        ["Ankle Alphabet", 2, "1", 30, ["κυρίως ενεργητική έσω/έξω στροφή, χωρίς ραχιαία κάμψη πέρα από 0°", "mainly active inversion/eversion, no dorsiflexion past 0°"]],
+        ["Straight Leg Raise", 3, "12", 30, ["σε 4 κατευθύνσεις", "4-way"]],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Dead Bug", 3, "10", 30, null],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null],
+        ["Stationary Bike", 1, "10-15′", 0, ["από την 8η εβδ., με τη μπότα, χαμηλή αντίσταση", "from week 8, in the boot, low resistance"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 3 · από εβδ. 12: βάδισμα χωρίς μπότα και δύναμη", "Phase 3 · from wk 12: gait without the boot and strength"],
+      "criteria": [
+        "Φάση 3 (από 12 εβδ.): απογαλακτισμός από τη μπότα σε 2-3 εβδ. ανάλογα με την αντοχή και το βάδισμα, ένα ή δύο υποπτέρνια όπου χρειάζεται. Όχι μεγάλες κινήσεις στο οβελιαίο επίπεδο, όχι δυνατή πελματιαία κάμψη με τον αστράγαλο σε ραχιαία κάμψη, όχι έντονες παθητικές διατάσεις, όχι κρούση. Επόμενη φάση όταν: φυσιολογικό βάδισμα χωρίς μπότα, κάθισμα ως 30° κάμψη γονάτου χωρίς μετατόπιση βάρους, στήριξη στο ένα πόδι 10″ με καλό έλεγχο, ενεργητικό εύρος από 0° ραχιαία ως 40° πελματιαία κάμψη.",
+        "Phase 3 (from 12 wk): wean out of the boot over 2-3 wk based on tolerance and gait, one or two heel lifts as needed. No large sagittal-plane movements, no forceful plantarflexion with the ankle dorsiflexed, no aggressive passive stretching, no impact. Next phase when: normal gait without the boot, squat to 30° knee flexion without shifting weight, 10″ single-leg stand with good control, active range from 0° dorsiflexion to 40° plantarflexion."
+      ],
+      "items": [
+        ["Carioca", 3, "30″", 30, ["και πλάγια βήματα, αργά", "plus side steps, slowly"]],
+        ["Single-leg Stand", 3, "10-30″", 15, ["πρώτα στα δύο πόδια, μετά στενή βάση ή δίσκος, μετά ένα πόδι", "first two feet, then narrow base or board, then one leg"]],
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Ankle 4-way (band)", 3, "15", 30, ["εντός των περιορισμών", "within the precautions"]],
+        ["Mini Squat", 3, "10", 30, ["ως 30°, με υποπτέρνιο ώστε ο αστράγαλος να μένει στο ουδέτερο", "to 30°, with a heel lift to keep the ankle at neutral"]],
+        ["Reverse Lunge", 3, "8", 45, ["ανά πόδι, αργά και σε μικρό εύρος", "per leg, slow and in a short range"]],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Stationary Bike", 1, "15′", 0, null],
+        ["Elliptical", 1, "10-15′", 0, null],
+        ["Treadmill Walk", 1, "10-15′", 0, ["χωρίς κλίση, χωρίς τρέξιμο", "no incline, no running"]]
+      ]
+    },
+    {
+      "week": 19,
+      "title": ["Φάση 4 · ~εβδ. 18+: πλήρες βάδισμα και λειτουργικός έλεγχος", "Phase 4 · ~wk 18+: full gait and functional control"],
+      "criteria": [
+        "Φάση 4 (συνήθως από ~18 εβδ.): όχι δυνατή κρούση, όχι τρέξιμο ή άλματα, όχι ασκήσεις που προκαλούν αντισταθμίσεις. Επόμενη φάση όταν: φυσιολογικό βάδισμα χωρίς μπότα σε κάθε έδαφος, κάθισμα και προβολή ως 70° κάμψη γονάτου χωρίς μετατόπιση βάρους, στήριξη στο ένα πόδι 10″ με καλό έλεγχο, ενεργητικό εύρος από 15° ραχιαία ως 50° πελματιαία κάμψη.",
+        "Phase 4 (usually from ~18 wk): no forceful impact, no running or jumping, no exercises that cause compensation. Next phase when: normal gait without the boot on all surfaces, squat and lunge to 70° knee flexion without shifting weight, 10″ single-leg stand with good control, active range from 15° dorsiflexion to 50° plantarflexion."
+      ],
+      "items": [
+        ["Agility Ladder Drills", 3, "30″", 45, ["πρώτα πλάγια και στροφικά, από αργά σε γρήγορα, μετά εμπρός-πίσω", "frontal and rotational first, slow to fast, then forward-back"]],
+        ["Calf Stretch", 3, "30″", 0, ["γαστροκνήμιος και υποκνημίδιος", "gastrocnemius and soleus"]],
+        ["Single-leg Romanian Deadlift", 3, "8", 30, ["ανά πόδι, άγγιγμα στόχου με τη μύτη στο ένα πόδι", "per leg, one-foot standing nose touches"]],
+        ["Star Excursion Balance", 3, "3", 30, ["ιδιοδεκτικότητα σε πολλά επίπεδα", "multi-plane proprioception"]],
+        ["Standing Calf Raise", 3, "15", 45, null],
+        ["Eccentric Calf Raise", 3, "12", 45, null],
+        ["Bodyweight Squat", 3, "12", 45, ["ως 70° κάμψη γονάτου", "to 70° knee flexion"]],
+        ["Forward Lunge", 3, "10", 45, ["ανά πόδι", "per leg"]],
+        ["Glute Bridge", 3, "15", 30, null],
+        ["Brisk Walking", 1, "20-30′", 0, ["ή ποδήλατο / κολύμπι", "or bike / swimming"]]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 5 · επιστροφή στο άθλημα ή στη δουλειά", "Phase 5 · return to sport or work"],
+      "criteria": [
+        "Φάση 5 (μετά τους στόχους της φάσης 4): ο πόνος μετά την άσκηση πρέπει να υποχωρεί σε 24 ώρες, χωρίς πρήξιμο και χωρίς τρέξιμο με χωλότητα. Επιστροφή στο άθλημα με έγκριση χειρουργού και φυσικοθεραπευτή, όταν η διαφορά μεταξύ των ποδιών είναι κάτω από 15% σε δύναμη (Biodex), άλμα σε πλατφόρμα δύναμης, κάθετο και οριζόντιο άλμα στο ένα πόδι.",
+        "Phase 5 (after phase 4 goals): soreness after exercise should settle within 24 hours, with no swelling and no running with a limp. Return to sport with surgeon and physiotherapist clearance, when the side-to-side difference is under 15% on strength (Biodex), force-plate jump, vertical hop and horizontal hop tests."
+      ],
+      "items": [
+        ["Pogo Hops", 3, "10", 45, ["δύο πόδια σε δύο πόδια", "two feet to two feet"]],
+        ["Lateral Bound", 3, "8", 45, ["ανά πλευρά, από το ένα πόδι στο άλλο", "per side, one foot to the other"]],
+        ["Single-leg Hop", 3, "8", 45, ["ανά πόδι, τελευταίο στάδιο κρούσης", "per leg, last impact stage"]],
+        ["Cone Shuttle Run", 4, "20″", 60, ["από αργά σε ένα επίπεδο σε γρήγορα σε πολλά", "slow single-plane to fast multi-plane"]],
+        ["Star Excursion Balance", 3, "3", 30, ["ανά πόδι", "per leg"]],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ανά πόδι", "per leg"]],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Calf Stretch", 3, "30″", 0, null]
+      ]
+    }
+  ]
+}

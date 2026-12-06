@@ -1,0 +1,77 @@
+{
+  "key": "rehab-mgb-patellofemoral-pain-syndrome",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Patellofemoral Pain Syndrome",
+  "revised": "6/2021",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-patellofemoral-pain-syndrome.pdf",
+  "surgical": false,
+  "name": ["Αποκατάσταση για επιγονατιδομηριαίο σύνδρομο πόνου (χωρίς χειρουργείο)", "Rehab for patellofemoral pain syndrome (non-surgical)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 6,
+  "summary": [
+    "Συντηρητικό πρόγραμμα 3 φάσεων για πόνο μπροστά στο γόνατο, γύρω από την επιγονατίδα. Ξεκινά με ισομετρικές ασκήσεις τετρακέφαλου, ενδυνάμωση ισχίου και κορμού, προχωρά σε όρθιες ασκήσεις χωρίς φόρτιση του γονάτου σε κάμψη και καταλήγει σε καθίσματα, προβολές και σκαλί με έλεγχο στο κατέβασμα.",
+    "3-phase non-surgical program for pain at the front of the knee, around the kneecap. It starts with quad isometrics and hip and core strengthening, moves to standing work without loading the bent knee, and ends with squats, lunges and steps with control on the way down."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: ηρεμία πόνου, τετρακέφαλος και ισχίο", "Phase 1 · wk 0-2: settle pain, quads and hip"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): λιγότερο ό,τι προκαλεί πόνο (κατέβασμα σκάλας, πολύ κάθισμα, τρέξιμο, άλματα), αυτοδιαχείριση συμπτωμάτων και ανεξάρτητο πρόγραμμα στο σπίτι. Επόμενη φάση όταν: πλήρης κίνηση γονάτου όπως το υγιές, ο τετρακέφαλος τραβά την επιγονατίδα προς τα πάνω με πλήρη ενεργητική έκταση, ανύψωση τεντωμένου ποδιού χωρίς υστέρηση ή πόνο, πλήρης φόρτιση με το γόνατο σχετικά τεντωμένο.",
+        "Phase 1 (wk 0-2): cut back on what triggers pain (going down stairs, long sitting, running, jumping), self-manage symptoms and do the home program on your own. Next phase when: full knee motion like the other side, the quad pulls the kneecap up with full active extension, straight leg raise without lag or pain, full weight bearing with the knee fairly straight."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10′", 0, ["ελάχιστη αντίσταση", "minimal resistance"]],
+        ["Multi-angle Quad Isometrics", 3, "10 × 5″", 30, ["στις 0°, 45° και 90°", "at 0°, 45° and 90°"]],
+        ["Straight Leg Raise", 3, "10", 30, ["χωρίς πόνο", "pain-free"]],
+        ["Glute Bridge", 3, "12", 30, ["και στο ένα πόδι", "also single-leg"]],
+        ["Clamshell", 3, "15", 30, null],
+        ["Side-lying Hip Abduction", 3, "12", 30, null],
+        ["Abdominal Bracing", 3, "10 × 5″", 30, null],
+        ["Bird Dog", 3, "10", 30, null],
+        ["Plank", 3, "20-30″", 30, null],
+        ["Side Plank", 3, "20″", 30, null],
+        ["Quad Stretch", 2, "30″", 0, null],
+        ["Foam Roll IT Band", 1, "1-2′", 0, ["και τετρακέφαλοι, οπίσθιοι, γάμπα", "also quads, hamstrings, calf"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 2-4: όρθιες ασκήσεις χωρίς κάμψη γονάτου", "Phase 2 · wk 2-4: standing work without knee bend"],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-4): ασκήσεις όρθιοι χωρίς φόρτιση του γονάτου σε κάμψη, διόρθωση κακών κινήσεων στις καθημερινές δραστηριότητες. Επόμενη φάση όταν: ανοχή στις δραστηριότητες με φόρτιση, διατηρείται πλήρες εύρος, φυσιολογικό μήκος μυών (ή οι στόχοι διάτασης επιτεύχθηκαν).",
+        "Phase 2 (wk 2-4): standing work without loading the knee in flexion, correct faulty movement in daily tasks. Next phase when: tolerates weight-bearing activity, full range kept, normal muscle length (or stretch goals met)."
+      ],
+      "items": [
+        ["Banded Lateral Walk", 3, "15", 30, ["με φαρδιά στάση (sumo)", "wide (sumo) stance"]],
+        ["Monster Walk", 3, "15", 30, null],
+        ["Standing Hip Abduction", 3, "12", 30, ["με λάστιχο, προς τις 4 κατευθύνσεις", "with a band, in 4 directions"]],
+        ["Standing Hip Extension", 3, "12", 30, ["με λάστιχο", "with a band"]],
+        ["Single-leg Stand", 3, "30″", 15, ["και με πάσες μπάλας", "also with ball tosses"]],
+        ["Star Excursion Balance", 3, "5", 30, ["αγγίγματα «ρολογιού» με το άλλο πόδι", "clock taps with the other foot"]],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Hamstring Stretch", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3 · εβδ. 4-6: φόρτιση σε κάμψη, σκάλες", "Phase 3 · wk 4-6: loading in flexion, stairs"],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-6): καθίσματα, προβολές και σκαλί με καλό έλεγχο στο κατέβασμα, χωρίς πόνο ή πρήξιμο μετά την άσκηση, διόρθωση κακών κινήσεων στις αθλητικές κινήσεις, σταδιακή επιστροφή στο τρέξιμο. Ολοκλήρωση όταν: ο ασκούμενος διαχειρίζεται μόνος του τα συμπτώματα και ξέρει πώς να προλαμβάνει υποτροπή.",
+        "Phase 3 (wk 4-6): squats, lunges and steps with good control on the way down, no pain or swelling after exercise, correct faulty movement in sport tasks, gradual return to running. Complete when: the person manages symptoms on their own and knows how to prevent a relapse."
+      ],
+      "items": [
+        ["Mini Squat", 3, "12", 45, null],
+        ["Box Squat", 3, "10", 45, ["κάθισμα σε καρέκλα", "squat to a chair"]],
+        ["Ball Wall Squat", 3, "10", 45, null],
+        ["Goblet Squat", 3, "10", 60, ["όταν τα προηγούμενα γίνονται χωρίς πόνο", "once the above are pain-free"]],
+        ["Forward Lunge", 3, "8", 45, null],
+        ["Reverse Lunge", 3, "8", 45, null],
+        ["Step-up", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, ["αργό κατέβασμα", "slow lowering"]],
+        ["Walk/Jog Intervals", 1, "20′", 0, null]
+      ]
+    }
+  ]
+}

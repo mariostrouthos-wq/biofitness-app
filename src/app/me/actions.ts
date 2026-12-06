@@ -4,13 +4,20 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { fail } from "@/lib/actions";
 import { str } from "@/lib/format";
-import { requireMember } from "@/lib/member";
+import { currentPlan, requireMember } from "@/lib/member";
+import { hasHealthData, sanitizeProfile, splitProfile } from "@/lib/engine";
+import { swapChoices } from "@/lib/swap";
+import { getI18n } from "@/lib/i18n/server";
 
 const number = (v: FormDataEntryValue | null) => {
   if (typeof v !== "string" || !v.trim()) return null;
   const n = Number(v.replace(",", "."));
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
+
+/** The coach sees a hard day (from the check before the workout) in the session's note. */
+const withReadiness = (note: string | null, ready: FormDataEntryValue | null) =>
+  ready === "low" ? ["🌙 Δύσκολη μέρα (ύπνος/πιάσιμο/ενέργεια): πιο ελαφριά προπόνηση.", note].filter(Boolean).join(" ") : note;
 
 /** Saves a finished workout: one session plus one log row per set the member filled in. */
 export async function finishWorkout(dayId: string, fd: FormData) {
@@ -26,18 +33,19 @@ export async function finishWorkout(dayId: string, fd: FormData) {
 
   const { data: session, error } = await supabase
     .from("workout_sessions")
-    .insert({ member_id: member.id, program_day_id: dayId, title: day.title ?? `Ημέρα ${day.day}`, note: str(fd, "note") })
+    .insert({ member_id: member.id, program_day_id: dayId, title: day.title ?? `Ημέρα ${day.day}`, note: withReadiness(str(fd, "note"), fd.get("ready")) })
     .select("id")
     .single();
   if (error || !session) fail(back, "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
 
   const rows = [];
   for (const pe of day.program_exercises as { id: string; exercise_id: string }[]) {
+    const pain = fd.get(`pain:${pe.id}`) === "on";
     for (let s = 1; s <= 10; s++) {
       const weight = number(fd.get(`kg:${pe.id}:${s}`));
       const reps = number(fd.get(`reps:${pe.id}:${s}`));
       const secs = number(fd.get(`sec:${pe.id}:${s}`));
-      if (weight == null && reps == null && secs == null) continue;
+      if (weight == null && reps == null && secs == null && !(s === 1 && pain)) continue;
       rows.push({
         member_id: member.id,
         session_id: session.id,
@@ -47,18 +55,23 @@ export async function finishWorkout(dayId: string, fd: FormData) {
         weight_kg: weight != null ? Math.min(weight, 9999) : null,
         reps: reps != null ? Math.round(reps) : null,
         duration_seconds: secs != null ? Math.round(secs) : null,
+        ...(pain ? { pain: true } : {}),
       });
     }
   }
   if (rows.length) {
-    const { error: logError } = await supabase.from("workout_logs").insert(rows);
+    let { error: logError } = await supabase.from("workout_logs").insert(rows);
+    // Before migration 20261205000100 there is no pain column: save the sets without it.
+    if (logError && (logError.code === "PGRST204" || logError.code === "42703")) {
+      ({ error: logError } = await supabase.from("workout_logs").insert(rows.map((x) => { const y = { ...x }; delete y.pain; return y; })));
+    }
     if (logError) {
       await supabase.from("workout_sessions").delete().eq("id", session.id);
       fail(back, "Δεν αποθηκεύτηκε. Ελέγξτε τους αριθμούς και δοκιμάστε ξανά.");
     }
   }
   revalidatePath("/me");
-  redirect("/me?done=1");
+  redirect(`/me?done=${session.id}`);
 }
 
 export async function deleteWorkout(sessionId: string) {
@@ -78,3 +91,53 @@ export async function sendMessage(fd: FormData) {
   revalidatePath("/me/messages");
   redirect("/me/messages");
 }
+
+export type TestInput = { exercise_id: string; kg: number | null; reps: number | null };
+
+/**
+ * The member's questionnaire (first time or reassessment): saved as a request the coach reviews before
+ * it becomes the profile. Health data only with the member's own consent. Strength tests are saved too.
+ */
+export async function submitQuestionnaire(raw: unknown, consent: boolean, tests: TestInput[], note: string): Promise<{ error: string | null }> {
+  const { supabase, member } = await requireMember();
+  const { t } = await getI18n();
+  if (!member) return { error: t("Ο λογαριασμός σας δεν έχει συνδεθεί ακόμα με μέλος.") };
+  const profile = sanitizeProfile(raw);
+  if (hasHealthData(profile) && !consent) return { error: t("Για τα στοιχεία υγείας χρειάζεται η συγκατάθεσή σας.") };
+  const { general, health } = splitProfile(profile);
+  const { error } = await supabase.from("profile_requests").insert({
+    member_id: member.id,
+    profile: general,
+    health,
+    health_consent_at: Object.keys(health).length ? new Date().toISOString() : null,
+    note: note.trim().slice(0, 2000) || null,
+  });
+  if (error) return { error: error.code === "42P01" || error.code === "PGRST205" ? t("Το ερωτηματολόγιο δεν είναι διαθέσιμο ακόμα. Ενημερώστε τον προπονητή σας.") : t("Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.") };
+  const rows = (Array.isArray(tests) ? tests : []).slice(0, 8)
+    .filter((x) => typeof x?.exercise_id === "string" && Number(x.kg) > 0 && Number(x.reps) >= 1 && Number(x.reps) <= 30)
+    .map((x) => ({ member_id: member.id, exercise_id: x.exercise_id, weight_kg: Math.min(Number(x.kg), 1000), reps: Math.round(Number(x.reps)) }));
+  if (rows.length) await supabase.from("fitness_tests").insert(rows);
+  revalidatePath("/me");
+  return { error: null };
+}
+
+/** The member swaps an exercise of their program for one of the offered options (this day and later weeks). */
+export async function swapExercise(dayId: string, programExerciseId: string, toExerciseId: string, fd: FormData) {
+  const { supabase, member } = await requireMember();
+  const back = `/me/workout/${dayId}`;
+  if (!member) redirect("/me");
+  const plan = await currentPlan(supabase, member.id);
+  const row = plan?.days.find((d) => d.id === dayId)?.program_exercises.find((r) => r.id === programExerciseId);
+  if (!row) fail(back, "Η άσκηση δεν βρέθηκε.");
+  const reason = String(fd.get(`why:${programExerciseId}`) ?? "other");
+  // Only an offered option: the same movement, same level or easier.
+  const options = swapChoices(row.exercises.name_en ?? row.exercises.name);
+  const { data: target } = await supabase.from("exercises").select("id, name_en").eq("id", toExerciseId).maybeSingle();
+  if (!target?.name_en || !options.some((o) => o.toLowerCase() === target.name_en!.toLowerCase())) fail(back, "Διαλέξτε μία από τις προτεινόμενες ασκήσεις.");
+  const { error } = await supabase.rpc("swap_my_exercise", { p_program_exercise: programExerciseId, p_exercise: toExerciseId, p_reason: reason });
+  if (error) fail(back, "Η αλλαγή δεν έγινε. Δοκιμάστε ξανά.");
+  revalidatePath(back);
+  revalidatePath("/me/program");
+  redirect(`${back}?swapped=1`);
+}
+

@@ -1,0 +1,92 @@
+{
+  "key": "rehab-mgb-non-operative-massive-rotator-cuff-tear",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Non-Operative Massive Rotator Cuff Tear(s)",
+  "revised": "8/2023",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-non-operative-massive-rotator-cuff-tear.pdf",
+  "surgical": false,
+  "name": ["Συντηρητική αποκατάσταση μαζικής ρήξης στροφικού πετάλου (χωρίς χειρουργείο)", "Non-operative rehab for a massive rotator cuff tear"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρόγραμμα 4 φάσεων για μαζική ρήξη στροφικού πετάλου σε άτομα που δεν κάνουν χειρουργείο. Στόχος είναι λιγότερος πόνος και καλύτερη λειτουργία, με έμφαση στον πρόσθιο δελτοειδή, στους μυς της ωμοπλάτης και στον έλεγχο της κίνησης, ώστε να αναπληρωθεί ο τένοντας που λείπει. Το αποτέλεσμα μπορεί να είναι λιγότερο πλήρες απ' ό,τι με χειρουργείο.",
+    "4-phase program for a massive rotator cuff tear in people who are not having surgery. The aim is less pain and better function, with emphasis on the front deltoid, shoulder blade muscles and movement control to make up for the torn tendon. Results may be less complete than with surgery."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-4: προστασία και έλεγχος πόνου", "Phase 1 · wk 0-4: protection and pain control"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-4): νάρθηκας μόνο αν το συστήσει ο γιατρός. Όχι βαριά ανύψωση, όχι κινήσεις πάνω από το κεφάλι ή όσες πονούν· κινήσεις μόνο σε εύρος χωρίς πόνο. Πάγος, φάρμακα ή ένεση μόνο με οδηγία γιατρού. Επόμενη φάση όταν: πόνος και φλεγμονή ελέγχονται, βελτίωση παθητικού και υποβοηθούμενου εύρους, βασικές κινήσεις ώμου χωρίς πόνο.",
+        "Phase 1 (wk 0-4): sling only if the doctor recommends it. No heavy lifting, overhead or painful activities; move only within a pain-free range. Ice, medication or an injection only as directed by a doctor. Next phase when: pain and inflammation under control, passive and assisted range improving, basic shoulder movements pain-free."
+      ],
+      "items": [
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["μπροστά και οριζόντια, χωρίς πίεση", "forward and sideways, no forcing"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["χωρίς πόνο", "pain-free"]],
+        ["Cane External Rotation", 2, "10", 30, ["χωρίς πόνο", "pain-free"]],
+        ["Side-lying Shoulder Abduction", 2, "10", 30, ["υποβοηθούμενη ανύψωση ξαπλωμένος στο πλάι, ως 90°", "assisted elevation lying on the side, up to 90°"]],
+        ["Pendulum Swing", 2, "30″", 0, ["χαλαρός ώμος", "relaxed shoulder"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 4-8: εύρος κίνησης και ωμοπλάτη", "Phase 2 · wk 4-8: range of motion and shoulder blade"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-8): κινήσεις πάντα σε εύρος χωρίς πόνο. Ο πρόσθιος δελτοειδής ξεκινά με ισομετρικές και περνά σε λάστιχο ή ελαφρά αλτηράκια. Επόμενη φάση όταν: ελάχιστος πόνος στην ενεργητική κίνηση, σταδιακή αύξηση εύρους, καμία δυσκολία στις καθημερινές δραστηριότητες.",
+        "Phase 2 (wk 4-8): always move within a pain-free range. The front deltoid starts with isometrics and moves on to a band or light dumbbells. Next phase when: minimal pain with active motion, range steadily improving, no limits in daily activities."
+      ],
+      "items": [
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["και «χαιρετισμός», γροθιά προς το ταβάνι", "plus 'salutes' and punches toward the ceiling"]],
+        ["Wall Climb", 2, "10", 30, ["και κύλιση μπάλας στον τοίχο", "plus rolling a ball up the wall"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["κάμψη για τον πρόσθιο δελτοειδή", "flexion, for the front deltoid"]],
+        ["Front Raise", 2, "10", 45, ["με λάστιχο ή πολύ ελαφρύ αλτήρα, όταν οι ισομετρικές γίνονται άνετα", "with a band or very light dumbbell, once isometrics are easy"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["και μπρούμυτα· και «σταθεροποίηση» της ωμοπλάτης όρθιος", "also lying face down; plus standing shoulder blade setting"]],
+        ["Low Row (band)", 3, "12", 30, null],
+        ["Rhythmic Stabilization", 2, "30″", 30, ["στο επίπεδο της ωμοπλάτης και στις 90-125° κάμψη, με τον θεραπευτή", "in the shoulder blade plane and at 90-125° flexion, with the therapist"]],
+        ["Quadruped Weight Shift", 2, "30″", 30, null],
+        ["Towel Internal Rotation Stretch", 2, "30″", 0, null],
+        ["Sleeper Stretch", 2, "30″", 0, null],
+        ["Chest Doorway Stretch", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-12: προοδευτική ενδυνάμωση", "Phase 3 · wk 8-12: progressive strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-12): αντίσταση με λάστιχα ή ελαφρά αλτηράκια για δελτοειδή, ό,τι έχει μείνει από τον στροφικό και την ωμοπλάτη, μαζί με κορμό και πόδια. Σταδιακή εξάσκηση σε άπλωμα, σήκωμα και μεταφορά με σωστή τεχνική. Επόμενη φάση όταν: σταθερά ενεργητικό εύρος χωρίς πόνο, περισσότερη δύναμη και αντοχή, ελεγχόμενη δυναμική κίνηση.",
+        "Phase 3 (wk 8-12): resistance with bands or light dumbbells for the deltoid, the remaining rotator cuff and the shoulder blade, plus core and legs. Gradual practice of reaching, lifting and carrying with good technique. Next phase when: consistently pain-free active range, more strength and endurance, controlled dynamic movement."
+      ],
+      "items": [
+        ["Front Raise", 3, "12", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, null],
+        ["Side-lying External Rotation", 3, "12", 30, ["πολύ ελαφρύ", "very light"]],
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Internal Rotation (band)", 3, "12", 30, null],
+        ["Band Shoulder Extension", 3, "12", 30, ["και πάνω σε μπάλα", "also over a gym ball"]],
+        ["Seated Cable Row", 3, "12", 30, ["με λάστιχο· και «μηχανή του γκαζόν» με αλτήρα", "with a band; plus 'lawnmower' pulls with a dumbbell"]],
+        ["Push-up Plus", 3, "10", 45, ["στα γόνατα", "on the knees"]],
+        ["Bird Dog", 2, "8", 30, ["«τρίποδο» και «δείκτης»: σήκωμα ενός χεριού ή ποδιού στα τετραπόδια", "'tripod' and 'pointer': lift one arm or leg on all fours"]],
+        ["Dead Bug", 2, "8", 30, ["για τον κορμό", "for the core"]]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · από εβδ. 12: επιστροφή στη λειτουργία", "Phase 4 · wk 12+: return to function"],
+      "criteria": [
+        "Φάση 4 (από εβδ. 12): συνέχιση όλων των προηγούμενων και ασκήσεις για τη συγκεκριμένη δραστηριότητα του ατόμου. Στόχος: μέγιστο εύρος και δύναμη χωρίς πόνο, καλός έλεγχος στις λειτουργικές κινήσεις, ανοχή σε μεγαλύτερο φορτίο.",
+        "Phase 4 (wk 12+): continue everything so far, plus exercises for the person's own activities. Goal: maximal pain-free range and strength, good control in functional tasks, tolerance of more load."
+      ],
+      "items": [
+        ["Y-T-W Raise", 3, "8", 45, ["«Τ», «Υ» και «W»", "'T', 'Y' and 'W'"]],
+        ["Push-up Plus", 3, "10", 45, ["με τεντωμένα γόνατα", "with knees straight"]],
+        ["Wall Push-up", 3, "12", 30, null],
+        ["Dynamic Hug (band)", 3, "12", 30, ["πρώτα χωρίς λάστιχο", "first without a band"]],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["PNF Diagonal (band)", 3, "10", 30, ["διαγώνιοι D1 και D2", "D1 and D2 diagonals"]],
+        ["Scapular Wall Slide", 2, "10", 30, ["με λάστιχο", "with a band"]]
+      ]
+    }
+  ]
+}

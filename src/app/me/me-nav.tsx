@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const icons: Record<string, string> = { "/me": "🏋️", "/me/program": "📋", "/me/history": "📈", "/me/messages": "💬", "/me/account": "👤" };
+const icons: Record<string, string> = { "/me": "🏋️", "/me/program": "📋", "/me/nutrition": "🥗", "/me/history": "📈", "/me/messages": "💬", "/me/account": "👤" };
 
 /** Bottom tab bar of the client app (labels come translated from the server). */
 export function MeNav({ items }: { items: { href: string; label: string }[] }) {
   const path = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+    <nav className="print:hidden fixed inset-x-0 bottom-0 z-30 border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
       <ul className="mx-auto flex max-w-xl">
         {items.map((i) => {
           const active = i.href === "/me" ? path === "/me" || path.startsWith("/me/workout") : path.startsWith(i.href);

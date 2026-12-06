@@ -1,0 +1,77 @@
+{
+  "key": "rehab-vumc-patellar-tendinopathy",
+  "org": "Vanderbilt University Medical Center Sports Medicine",
+  "source_title": "Patellar Tendinopathy Rehabilitation Guidelines",
+  "revised": null,
+  "url": "https://www.vumc.org/sports-medicine/sites/vumc.org.sports-medicine/files/public_files/documents/Patellar_Tendinopathy2010.pdf",
+  "surgical": false,
+  "name": ["Συντηρητική αποκατάσταση τενοντοπάθειας επιγονατιδικού τένοντα με έκκεντρες ασκήσεις (Vanderbilt)", "Non-surgical rehab for patellar tendinopathy with eccentric exercise (Vanderbilt)"],
+  "condition": "Γόνατο",
+  "days_per_week": 5,
+  "duration_weeks": 12,
+  "summary": [
+    "Πρόγραμμα 3 φάσεων για τενοντοπάθεια του επιγονατιδικού τένοντα με κεντρικό άξονα τα έκκεντρα καθίσματα σε κεκλιμένη σανίδα (30 επαναλήψεις την ημέρα). Ξεκινά με έλεγχο του πόνου και εύρος κίνησης, συνεχίζει με έκκεντρη ενδυνάμωση και καταλήγει σε καθίσματα με αλτήρες ως ελαφριά ενόχληση. Το έγγραφο δεν ορίζει διάρκεια για την πρώτη φάση· οι εβδομάδες εδώ είναι ενδεικτικές.",
+    "3-phase program for patellar tendinopathy built around eccentric squats on a decline board (30 reps a day). It starts with pain control and range of motion, moves to eccentric strengthening and ends with squats holding dumbbells up to mild discomfort. The document gives no length for the first phase; the weeks here are indicative."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1: έλεγχος πόνου και εύρος κίνησης", "Phase 1: pain control and range of motion"],
+      "criteria": [
+        "Φάση 1: στόχοι πλήρες εύρος κίνησης, έλεγχος του πόνου και εκμάθηση του προγράμματος στο σπίτι. Εγκάρσια μάλαξη (cross-friction) στον τένοντα 2′, 1-3 φορές την ημέρα, και διατάσεις για τετρακέφαλο, οπίσθιους, γλουτούς, απαγωγούς, προσαγωγούς, λαγονοκνημιαία ταινία και απιοειδή. Επόμενη φάση όταν: πλήρες εύρος και ο πόνος είναι υπό έλεγχο.",
+        "Phase 1: goals are full range of motion, pain control and learning the home program. Cross-friction massage over the tendon 2′, 1-3 times a day, and stretches for the quads, hamstrings, glutes, abductors, adductors, IT band and piriformis. Next phase when: range is full and pain is under control."
+      ],
+      "items": [
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Heel Slide", 3, "10", 30, null],
+        ["Standing Hip Abduction", 3, "12", 30, ["και κάμψη, έκταση, προσαγωγή ισχίου", "plus hip flexion, extension and adduction"]],
+        ["Standing Hip Extension", 3, "12", 30, null],
+        ["Quad Stretch", 3, "30″", 15, null],
+        ["Hamstring Stretch", 3, "30″", 15, null],
+        ["Supine Piriformis Stretch", 3, "30″", 15, ["και διάταση γλουτών", "also stretches the glutes"]],
+        ["Butterfly Stretch", 3, "30″", 15, ["προσαγωγοί", "adductors"]],
+        ["Foam Roll IT Band", 2, "1′", 15, ["λαγονοκνημιαία ταινία", "IT band"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2: έκκεντρη ενδυνάμωση (2 εβδομάδες)", "Phase 2: eccentric strengthening (2 weeks)"],
+      "criteria": [
+        "Φάση 2: στόχοι περισσότερη δύναμη, ιδιοδεκτικότητα και ευλυγισία, λιγότερος πόνος, διατήρηση του εύρους. Καθίσματα με γρήγορη πτώση και αργή επαναφορά, και καθίσματα σε κεκλιμένη σανίδα με τα δύο ή το ένα πόδι, 30 επαναλήψεις την ημέρα για 2 εβδομάδες. Έκκεντρες ασκήσεις: το προσβεβλημένο πόδι κάνει το αργό κατέβασμα. Συνέχεια διατάσεων και καρδιοαναπνευστικής άσκησης. Επόμενη φάση: μετά από 2 εβδομάδες.",
+        "Phase 2: goals are more strength, proprioception and flexibility, less pain, and keeping range. Drop squats with a fast-slow tempo and decline-board squats on one or both legs, 30 reps a day for 2 weeks. Eccentric work: the affected leg does the slow lowering. Keep up stretching and cardio. Next phase: after 2 weeks."
+      ],
+      "items": [
+        ["Bodyweight Squat", 3, "10", 30, ["«drop squat»: γρήγορο κατέβασμα, αργό ανέβασμα· σύνολο 30 την ημέρα", "drop squat: fast down, slow up; 30 a day in total"]],
+        ["Decline Squat", 3, "10", 30, ["με τα δύο ή το ένα πόδι, σύνολο 30 την ημέρα", "on two legs or one, 30 a day in total"]],
+        ["Leg Press", 3, "10", 60, ["πάνω με τα δύο, κάτω με το προσβεβλημένο", "up on two, down on the affected leg"]],
+        ["Terminal Knee Extension", 3, "15", 30, null],
+        ["Step-down", 3, "10", 30, ["ανέβασμα με το προσβεβλημένο, αργό κατέβασμα", "step up with the affected leg, slow lowering"]],
+        ["Wall Sit", 3, "10", 30, ["κατέβασμα με το προσβεβλημένο, κράτημα, επιστροφή με τα δύο", "lower with the affected leg, hold, return on both"]],
+        ["Leg Extension", 3, "10", 60, ["ελαφρύ βάρος· αργό κατέβασμα με το προσβεβλημένο", "light weight; slow lowering with the affected leg"]],
+        ["Seated Leg Curl", 3, "12", 45, null],
+        ["Hip Abduction Machine", 3, "12", 45, ["και μηχάνημα προσαγωγών", "plus the adductor machine"]],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, ["ιδιοδεκτικότητα", "proprioception"]],
+        ["Stationary Bike", 1, "15-20′", 0, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3: προοδευτική φόρτιση και επιστροφή", "Phase 3: progressive load and return"],
+      "criteria": [
+        "Φάση 3: στόχοι επιστροφή σε καθημερινές και αθλητικές δραστηριότητες χωρίς πόνο ή περιορισμό, διατήρηση ευλυγισίας και ανεξάρτητο πρόγραμμα στο σπίτι. Καθίσματα με πτώση και σε κεκλιμένη σανίδα 30 την ημέρα για 4 εβδομάδες· όταν φύγει ο πόνος, αλτήρες στα χέρια και αύξηση βάρους ως ελαφριά ενόχληση. Μετά από 6 εβδομάδες, 3 φορές την εβδομάδα. Συνέχεια δύναμης, ευλυγισίας, ειδικών ασκήσεων αθλήματος και καρδιοαναπνευστικής προόδου.",
+        "Phase 3: goals are a return to daily and sports activities without pain or limits, keeping flexibility and an independent home program. Drop squats and decline squats 30 a day for 4 weeks; once pain is gone, hold dumbbells and add weight up to mild discomfort. After 6 weeks, 3 times a week. Keep up strength, flexibility, sport-specific drills and cardio progression."
+      ],
+      "items": [
+        ["Decline Squat", 3, "10", 30, ["30 την ημέρα· με αλτήρες όταν φύγει ο πόνος, ως ελαφριά ενόχληση", "30 a day; with dumbbells once pain is gone, up to mild discomfort"]],
+        ["Bodyweight Squat", 3, "10", 30, ["«drop squat» σε κεκλιμένη σανίδα, 30 την ημέρα· μετά με αλτήρες", "drop squat on a decline board, 30 a day; then with dumbbells"]],
+        ["Leg Press", 3, "10", 60, ["πάνω με τα δύο, κάτω με το προσβεβλημένο", "up on two, down on the affected leg"]],
+        ["Seated Leg Curl", 3, "12", 45, null],
+        ["Quad Stretch", 3, "30″", 15, null],
+        ["Hamstring Stretch", 3, "30″", 15, null],
+        ["Treadmill Run", 1, "15-20′", 0, ["πρόοδος καρδιοαναπνευστικής, αν χρειάζεται", "cardio progression where needed"]],
+        ["Agility Ladder Drills", 2, "3 × 20″", 45, ["ειδικές ασκήσεις αθλήματος, αν χρειάζεται", "sport-specific drills where needed"]]
+      ]
+    }
+  ]
+}

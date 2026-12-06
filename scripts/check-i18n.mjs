@@ -7,7 +7,7 @@ const GREEK = /[Ͱ-Ͽἀ-῿]/;
 const STRING = /"((?:[^"\\\n]|\\.)*)"/g;
 
 // Files that hold data rather than UI text.
-const SKIP_FILES = ["src/lib/i18n/", "src/lib/import.ts", "src/lib/library.tsx"];
+const SKIP_FILES = ["src/lib/i18n/", "src/lib/import.ts", "src/lib/library.tsx", "src/lib/health-form.ts"];
 // Greek text that is intentionally not translated (or translated inline).
 const IGNORE = new Set(["ΕΛ", "Ελληνικά", "χιλ.", "Δεν υπάρχουν δεδομένα.", "CRM και προγράμματα προπόνησης BioFitness",
   "άέήίόύώϊϋΐΰς", "αεηιουωιυιυσ", // accent-folding alphabet in library.tsx
@@ -15,7 +15,7 @@ const IGNORE = new Set(["ΕΛ", "Ελληνικά", "χιλ.", "Δεν υπάρ�
 
 const keys = new Set();
 const missing = new Map();
-for (const f of ["src/lib/i18n/en.ts", "src/lib/i18n/en-library.ts"]) {
+for (const f of ["src/lib/i18n/en.ts", "src/lib/i18n/en-library.ts", "src/lib/i18n/en-rehab.ts", "src/lib/i18n/en-catalog.ts"]) {
   for (const m of readFileSync(f, "utf8").matchAll(/"((?:[^"\\]|\\.)*)"\s*:/g)) keys.add(JSON.parse(`"${m[1]}"`));
 }
 // The library lists are data, but their values are shown through t().

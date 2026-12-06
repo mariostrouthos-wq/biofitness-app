@@ -1,0 +1,103 @@
+{
+  "key": "rehab-unm-multiligament-pcl-plc",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Post-operative Rehabilitation Protocol: Knee Multiple Ligament Injury Reconstruction / Repair (ACL, PCL, +/- MCL, LCL, or PLC) or PCL and Posterolateral Corner Reconstruction",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανακατασκευή πολλαπλών συνδέσμων γονάτου ή οπίσθιου χιαστού (PCL) με οπισθοπλάγια γωνία (UNM)", "Rehab after multiligament knee or PCL and posterolateral corner reconstruction (UNM)"],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Αυστηρό πρωτόκολλο κατά εβδομάδες μετά από ανακατασκευή πολλαπλών συνδέσμων του γονάτου ή του οπίσθιου χιαστού με την οπισθοπλάγια γωνία. Για 6 εβδομάδες μόνο ακούμπημα δαχτύλων με πατερίτσες, ασκήσεις εύρους μπρούμυτα ή στο πλάι και ειδικός νάρθηκας PCL για 6 μήνες· καθόλου ισομετρικές οπίσθιων μηριαίων για 7 εβδομάδες. Πλειομετρικά από τις 16 εβδομάδες και επιστροφή μετά τους 6 μήνες με τεστ δύναμης.",
+    "Strict week-by-week protocol after multiligament knee reconstruction or PCL with posterolateral corner reconstruction. For 6 weeks touch-down weight bearing with crutches, range work only prone or side-lying, and a dedicated PCL brace for 6 months; no hamstring isometrics for 7 weeks. Plyometrics from 16 weeks and return after 6 months with strength testing."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Εβδ. 0-6: προστασία", "Wk 0-6: protection"],
+      "criteria": [
+        "Εβδ. 0-6: νάρθηκας κλειδωμένος στις 0° για 2 εβδ. (ξεκλειδώνει μόνο για ασκήσεις εύρους μπρούμυτα με θεραπευτή), μετά ελεύθερος όσο ανέχεται· νάρθηκας PCL για 6 μήνες. Μόνο ακούμπημα δαχτύλων με πατερίτσες για 6 εβδ. Όλο το εύρος μπρούμυτα ή στο πλάι. Όχι ισομετρικές οπίσθιων μηριαίων για 7 εβδ. Αποφεύγουμε την οπίσθια βύθιση της κνήμης στις ασκήσεις τετρακεφάλου και τα βάρη στον αστράγαλο (η αντίσταση μπαίνει ψηλά στο πόδι). Από 2η εβδ. ποδήλατο, από 3η πρέσα με τα δύο πόδια και έκταση γονάτου με συσκευή κατά της διάτμησης.",
+        "Wk 0-6: brace locked at 0° for 2 wk (unlocked only for prone range work with a therapist), then open as tolerated; PCL brace for 6 months. Touch-down weight bearing with crutches for 6 wk. All range work prone or side-lying. No hamstring isometrics for 7 wk. Prevent posterior tibial sag during quad work and avoid ankle weights (resistance stays high on the leg). From wk 2 bike, from wk 3 two-leg press and knee extension with an anti-shear device."
+      ],
+      "items": [
+        ["Patellar Mobilization", 3, "1′", 15, ["και φροντίδα ουλής", "plus scar care"]],
+        ["Prone Knee Flexion", 3, "10", 30, ["εύρος μόνο μπρούμυτα ή στο πλάι", "range only prone or side-lying"]],
+        ["Quad Set", 3, "10 × 5″", 30, ["με τον νάρθηκα στις 0°, χωρίς οπίσθια βύθιση· και ηλεκτροδιέγερση σε πλήρη έκταση", "in the brace at 0°, no posterior sag; plus NMES in full extension"]],
+        ["Straight Leg Raise", 3, "10", 30, ["με τον νάρθηκα στις 0°", "in the brace at 0°"]],
+        ["Seated Calf Raise", 3, "15", 30, null],
+        ["Stationary Bike", 1, "10′", 0, ["από 2η εβδ., ψηλό κάθισμα", "from wk 2, high seat"]],
+        ["Leg Press", 3, "12", 45, ["από 3η εβδ., με τα δύο πόδια, μέσα στο επιτρεπτό φορτίο", "from wk 3, both legs, within allowed loading"]],
+        ["Leg Extension", 3, "12", 45, ["από 3η εβδ., με συσκευή κατά της διάτμησης ή βάρη ψηλά στην κνήμη", "from wk 3, anti-shear device or cuff weights high on the shin"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Εβδ. 6-10: φόρτιση και κλειστή αλυσίδα", "Wk 6-10: weight bearing and closed chain"],
+      "criteria": [
+        "Εβδ. 6-8: πλήρης φόρτιση όσο ανέχεται, σταδιακά χωρίς πατερίτσες. Στόχος κάμψη ≥120° μπρούμυτα και πρόοδος σε πλήρη. Ο νάρθηκας PCL συνεχίζει. Αν στις 10 εβδ. το εύρος δεν προχωρά, επικοινωνία με τον χειρουργό.",
+        "Wk 6-8: full weight bearing as tolerated, weaning off crutches. Goal ≥120° flexion prone, then toward full. The PCL brace continues. If range is not progressing at 10 wk, contact the surgeon."
+      ],
+      "items": [
+        ["Pool Walking", 1, "15′", 0, ["φυσιολογικό βάδισμα, βάδισμα επί τόπου μπροστά-πίσω", "normal gait, marching forward/backward"]],
+        ["Treadmill Walk", 1, "10′", 0, ["μπροστά και προς τα πίσω", "forward and backward"]],
+        ["Terminal Knee Extension", 3, "15", 30, ["ασκήσεις με λάστιχο ανοιχτής και κλειστής αλυσίδας", "open and closed chain band work"]],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, ["σε μαξιλάρι Airex ή τραμπολίνο", "on an Airex pad or trampoline"]],
+        ["Wall Sit", 3, "30″", 45, ["ή κάθισμα σε καρέκλα", "or chair squats"]],
+        ["Step-up", 3, "10", 30, ["ένα πόδι, αρχικά 5 εκ.", "single leg, starting at 2 in"]]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Εβδ. 10-16: δύναμη και οπίσθιοι μηριαίοι", "Wk 10-16: strength and hamstrings"],
+      "criteria": [
+        "Από 10η εβδ.: ασκήσεις μόνο με το χειρουργημένο πόδι. Κάμψη γονάτου όρθια με βάρη ή καθιστή ως 2,3 κιλά (5 lb) το πολύ. Από 12η εβδ. ο νάρθηκας μπορεί να βγαίνει στον ύπνο, οι οπίσθιοι προχωρούν σε μπρούμυτη θέση, δοκιμή τρεξίματος στον διάδρομο, πλάγιες κινήσεις μόνο με επίβλεψη και ισοκινητικά (180-60°/δευτ.).",
+        "From wk 10: exercises on the operated leg only. Standing or seated hamstring curls up to 5 lb max. From wk 12 the brace may come off for sleep, hamstring work progresses to prone, a trial of treadmill jogging, lateral movement only under supervision and isokinetics (180-60°/sec)."
+      ],
+      "items": [
+        ["Stair Climber", 1, "10′", 0, null],
+        ["Slide Board Lunge", 3, "8", 45, null],
+        ["Elliptical", 1, "15′", 0, ["ή Nordic Track, Versa climber", "or Nordic Track, Versa climber"]],
+        ["Standing Hamstring Curl", 3, "12", 30, ["ως 2,3 κιλά (5 lb)", "up to 5 lb"]],
+        ["Monster Walk", 3, "10", 30, ["με τροχαλία: βάδισμα προς τα πίσω και πλάγια", "on a cable column: backward and side stepping"]],
+        ["Leg Extension", 3, "12", 45, ["προοδευτικά για τον τετρακέφαλο", "progressive quad work"]],
+        ["Lying Leg Curl", 3, "10", 45, ["από 12η εβδ., μπρούμυτα", "from wk 12, prone"]],
+        ["Carioca", 3, "10 m", 45, ["από 12η εβδ., με επίβλεψη· και πλάγια βήματα, shuffle", "from wk 12, supervised; plus side steps, shuffles"]],
+        ["Walk/Jog Intervals", 1, "10′", 0, ["από 12η εβδ., δοκιμή στον διάδρομο", "from wk 12, treadmill trial"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Εβδ. 16-24: πλειομετρικά", "Wk 16-24: plyometrics"],
+      "criteria": [
+        "Εβδ. 16-24: πλειομετρικά χαμηλής έντασης, κάθετα και πλάγια άλματα με δύο πόδια και γρήγορα με ένα, 2-3 φορές την εβδομάδα (40-60 επαφές ποδιών για αρχάριους, 60-80 μέτριους, 80-100+ προχωρημένους). Ασκήσεις αθλήματος με επίβλεψη.",
+        "Wk 16-24: low-intensity plyometrics, vertical and lateral hops on two feet then soon on one, 2-3 times a week (40-60 foot contacts for beginners, 60-80 intermediate, 80-100+ advanced). Sport drills under supervision."
+      ],
+      "items": [
+        ["Pogo Hops", 3, "15", 45, ["κάθετα, δύο πόδια και μετά ένα", "vertical, two feet then one"]],
+        ["Lateral Bound", 3, "8", 60, ["πλάγια άλματα", "lateral hops"]],
+        ["Single-leg Hop", 3, ["6 ανά πόδι", "6 per leg"], 60, null],
+        ["Agility Ladder Drills", 3, "30″", 45, ["με επίβλεψη", "supervised"]],
+        ["Leg Press", 3, "10", 60, null],
+        ["Lying Leg Curl", 3, "10", 45, null]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Από 24η εβδ.: δύναμη, ισχύς και επιστροφή", "From wk 24: strength, power and return"],
+      "criteria": [
+        "Από 24η εβδ. (6 μήνες): ο νάρθηκας σταματά. Έμφαση σε δύναμη και ισχύ, τρέξιμο και ασκήσεις αθλήματος με επίβλεψη. Επιστροφή σε άθλημα όταν: διαφορά τετρακεφάλου ≤15% στο ισοκινητικό και λόγος οπίσθιων/τετρακεφάλου ≥65%, μετά λειτουργικά τεστ. Τεστ κάθε μήνα μέχρι να περάσει.",
+        "From wk 24 (6 months): brace stops. Emphasis on strength and power, running and sport drills under supervision. Return to sport when: quad isokinetic difference ≤15% and hamstring/quad ratio ≥65%, then functional tests. Retest monthly until passed."
+      ],
+      "items": [
+        ["Back Squat", 3, "6-8", 90, null],
+        ["Romanian Deadlift", 3, "8", 90, null],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Box Jump", 3, "5", 90, ["ισχύς", "power"]],
+        ["Treadmill Run", 1, "20′", 0, null],
+        ["Cone Shuttle Run", 4, "1", 60, null]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "key": "rehab-nwm-slap-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Arthroscopic Type 2 SLAP Repair",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/hip/northwestern-medicine-arthroscopic-type-2-slap-repair.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκοπική συρραφή βλάβης SLAP τύπου 2 (Northwestern Medicine)", "Rehab after arthroscopic type 2 SLAP repair (Northwestern Medicine)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο μετά από αρθροσκοπική συρραφή του άνω επιχείλιου χόνδρου του ώμου (SLAP τύπου 2), εκεί όπου προσφύεται ο δικέφαλος. Τον πρώτο μήνα ο ώμος μένει σε νάρθηκα ανάρτησης και δεν επιτρέπεται καμία σύσπαση του δικεφάλου, ενώ η ενδυνάμωση ξεκινά στις 6 εβδομάδες με στόχο την κίνηση ρίψης. Επαφή αθλήματα στις 16 εβδομάδες.",
+    "Protocol after arthroscopic repair of the upper shoulder labrum (type 2 SLAP), where the biceps attaches. For the first month the arm stays in a sling and no biceps contraction is allowed, while strengthening starts at 6 weeks and works towards the throwing motion. Contact sports at 16 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: νάρθηκας και ήπιο παθητικό εύρος", "Phase 1 · wk 0-2: sling and gentle passive range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-2): νάρθηκας ανάρτησης συνέχεια για 4 εβδ., εκτός από τις ασκήσεις. Καμία σύσπαση του δικεφάλου, όχι ενεργητική κάμψη αγκώνα, όχι σήκωμα βάρους πάνω από 1 κιλό. Μόνο παθητικό ή υποβοηθούμενο εύρος ανάσκελα: πρόσθια κάμψη 0-90°, έξω στροφή 0-15°, έσω στροφή 0-45°. Τα ράμματα βγαίνουν σε 7-14 ημέρες. Επόμενη φάση: στις 2 εβδ.",
+        "Phase 1 (wk 0-2): sling at all times for 4 wk except during exercises. No biceps contraction, no active elbow flexion, no lifting more than about 1 kg. Passive or assisted range only, lying on the back: forward flexion 0-90°, external rotation 0-15°, internal rotation 0-45°. Stitches come out at 7-14 days. Next phase: at 2 wk."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, ["ήπια", "gently"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["ανάσκελα, παθητικά ή με βοήθεια, 0-90°", "lying on the back, passive or assisted, 0-90°"]],
+        ["Cane External Rotation", 2, "10", 30, ["ανάσκελα, μόνο ως 15°", "lying on the back, only up to 15°"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 30, ["η κάμψη γίνεται με τη βοήθεια του άλλου χεριού, χωρίς σύσπαση του δικεφάλου", "bend the elbow with help from the other hand, no biceps contraction"]],
+        ["Wrist Mobility", 2, "10", 0, null],
+        ["Hand Grip Squeeze", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 1 · εβδ. 2-4: πλήρες παθητικό εύρος", "Phase 1 · wk 2-4: full passive range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 2-4): ο νάρθηκας μένει. Το παθητικό και το υποβοηθούμενο εύρος ανάσκελα προχωρά ως πλήρη κάμψη, έξω και έσω στροφή. Ακόμη όχι ενεργητικές κινήσεις του ώμου. Ξεκινούν ιδιοδεκτικότητα και σταθεροποίηση της ωμοπλάτης. Επόμενη φάση όταν: πλήρες παθητικό εύρος στις 4 εβδ.",
+        "Phase 1 (wk 2-4): the sling stays on. Passive and assisted range lying on the back progresses to full flexion, external and internal rotation. Still no active shoulder movement. Proprioception and scapular stabilization start. Next phase when: full passive range at 4 wk."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ανάσκελα, ως το πλήρες εύρος", "lying on the back, to full range"]],
+        ["Cane External Rotation", 3, "10", 30, ["ανάσκελα, ως το πλήρες εύρος", "lying on the back, to full range"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["από τον θεραπευτή, για ιδιοδεκτικότητα", "by the therapist, for proprioception"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Hand Grip Squeeze", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 1 · εβδ. 4-6: τέλος νάρθηκα, ενεργητικό εύρος", "Phase 1 · wk 4-6: sling off, active range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 4-6): ο νάρθηκας σταματά στις 4 εβδ. Πλήρες παθητικό και υποβοηθούμενο εύρος καθιστός. Ξεκινά ενεργητικό εύρος με ήπια διάταση στο τέλος της κίνησης, με καθοδήγηση φυσικοθεραπευτή, και λάστιχο για έξω/έσω στροφή με τον βραχίονα στις 90° απαγωγή. Χρήση υπολογιστή από τις 4 εβδ. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 4-6): the sling stops at 4 wk. Full passive and assisted range sitting. Active range begins with a gentle stretch at end range, guided by a physiotherapist, plus band external/internal rotation with the arm at 90° abduction. Computer use from 4 wk. Next phase: at 6 wk."
+      ],
+      "items": [
+        ["Overhead Pulley", 3, "10", 30, ["καθιστός, υποβοηθούμενη κάμψη", "seated, assisted flexion"]],
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, ["ήπια διάταση στο τέλος της κίνησης", "gentle stretch at end range"]],
+        ["External Rotation (band)", 2, "12", 30, ["βραχίονας στις 90° απαγωγή, για εύρος κίνησης", "arm at 90° abduction, for range of motion"]],
+        ["Internal Rotation (band)", 2, "12", 30, ["βραχίονας στις 90° απαγωγή, για εύρος κίνησης", "arm at 90° abduction, for range of motion"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-12: δύναμη και ισορροπία μυών", "Phase 2 · wk 6-12: strength and muscle balance"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12): στόχοι πλήρες ενεργητικό εύρος, φυσιολογική μηχανική της άρθρωσης και ισορροπία δύναμης. Στα βάρη: χέρια πάντα μπροστά στο οπτικό πεδίο και αγκώνες λυγισμένοι, όχι πιέσεις πάνω από το κεφάλι, έλξεις πίσω από τον αυχένα ή πάγκο με φαρδιά λαβή. Ο δικέφαλος δουλεύει πρώτα μόνο με το βάρος του χεριού και η αντίσταση μπαίνει μέσα σε 6 εβδ. Η έξω στροφή στις 90° απαγωγή προχωρά προς την κίνηση ρίψης (100-110°). Επαφή αθλήματα στις 16 εβδ.",
+        "Phase 2 (wk 6-12): goals are full active range, normal joint mechanics and balanced strength. With weights: hands always in sight and elbows bent, no overhead press, behind-the-neck pulldowns or wide-grip bench. Biceps work starts with the arm's weight only, and resistance is added over 6 wk. External rotation at 90° abduction progresses towards the throwing motion (100-110°). Contact sports at 16 wk."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση, σταδιακά στις 90° απαγωγή προς τη θέση ρίψης", "increasing resistance, progressing at 90° abduction towards the throwing position"]],
+        ["Internal Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Standing Band Punch", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Seated Cable Row", 3, "12", 45, null],
+        ["Lateral Raise", 3, "10", 45, ["έμφαση στο αργό κατέβασμα (έκκεντρη φάση)", "focus on the slow lowering (eccentric phase)"]],
+        ["Y-T-W Raise", 3, "8", 45, ["για ωμοπλάτη και πίσω ώμο, αργό κατέβασμα", "for the scapula and back of the shoulder, slow lowering"]],
+        ["Dumbbell Curl", 3, "12", 45, ["πρώτα χωρίς βάρος, αντίσταση σταδιακά μέσα σε 6 εβδ.", "no weight at first, resistance added gradually over 6 wk"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 0, ["διάταση οπίσθιου θυλάκου", "posterior capsule stretch"]],
+        ["Sleeper Stretch", 3, "30″", 0, ["διάταση οπίσθιου θυλάκου", "posterior capsule stretch"]]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "key": "rehab-slu-proximal-humerus-orif",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Proximal Humerus Fracture / Greater Tuberosity ORIF Rehab Protocol",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/proximal-humerus-and-greater-tuberosity-orif.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από οστεοσύνθεση κατάγματος άνω άκρου βραχιονίου ή μείζονος βραχιονίου ογκώματος (SLU)",
+    "Rehab after proximal humerus or greater tuberosity fracture fixation (ORIF) (SLU)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 36,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από ανοιχτή ανάταξη και εσωτερική οστεοσύνθεση κατάγματος στο άνω άκρο του βραχιονίου ή στο μείζον βραχιόνιο όγκωμα. Τις πρώτες 4 εβδομάδες καμία ενεργητική κίνηση του ώμου, μόνο εκκρεμείς και παθητική κίνηση· ακολουθούν υποβοηθούμενο εύρος, ισομετρικές και αργότερα στροφικό. Στόχος στους 9 μήνες: ανεξάρτητες καθημερινές δραστηριότητες και ανύψωση πάνω από 100°.",
+    "4-phase protocol after open reduction and internal fixation of a fracture of the upper humerus or greater tuberosity. No active shoulder motion for the first 4 weeks, only pendulums and passive motion; assisted range, isometrics and later rotator cuff work follow. Goal by 9 months: independent daily activities and elevation above 100°."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · 0-6 εβδ.: παθητική κίνηση",
+        "Phase 1 · 0-6 wk: passive motion"
+      ],
+      "criteria": [
+        "Φάση 1 (0-6 εβδ.): νάρθηκας στον ύπνο και όποτε θέλει ο ασθενής. Καμία ενεργητική κίνηση ώμου τις 4 πρώτες εβδ. Εκκρεμείς 3 φορές τη μέρα από την αρχή, ήπια παθητική κίνηση σε όλα τα επίπεδα. Αυχένας, αγκώνας, καρπός, χέρι 5 φορές τη μέρα. Πάγος 30′ 3-5 φορές τη μέρα. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (0-6 wk): sling for sleep and as desired. No active shoulder motion for the first 4 wk. Pendulums 3 times a day from the start, gentle passive motion in all planes. Neck, elbow, wrist, hand 5 times a day. Ice 30′ 3-5 times a day. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Pendulum Swing",
+          3,
+          "1′",
+          0,
+          [
+            "3 φορές τη μέρα",
+            "3 times a day"
+          ]
+        ],
+        [
+          "Table Slide (shoulder flexion)",
+          3,
+          "10",
+          30,
+          [
+            "ήπια παθητική κίνηση",
+            "gentle passive motion"
+          ]
+        ],
+        [
+          "Elbow Flexion/Extension AROM",
+          5,
+          "10",
+          0,
+          [
+            "5 φορές τη μέρα",
+            "5 times a day"
+          ]
+        ],
+        [
+          "Wrist Mobility",
+          5,
+          "10",
+          0,
+          null
+        ],
+        [
+          "Hand Grip Squeeze",
+          3,
+          "10",
+          15,
+          null
+        ],
+        [
+          "Chin Tuck",
+          3,
+          "10",
+          15,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 2 · 6 εβδ.-3 μήνες: υποβοηθούμενο εύρος και ωμοπλάτη",
+        "Phase 2 · 6 wk-3 months: assisted range and shoulder blade"
+      ],
+      "criteria": [
+        "Φάση 2 (6 εβδ. - 3 μήνες): παθητικό και υποβοηθούμενο εύρος σε όλα τα επίπεδα όσο αντέχεται, ενεργητικό όταν το παθητικό είναι επαρκές. Ασκήσεις ωμοπλάτης· ισομετρικές μόλις το ενεργητικό εύρος είναι επαρκές. Επόμενη φάση: στους 3 μήνες.",
+        "Phase 2 (6 wk - 3 months): passive and assisted range in all planes as tolerated, active once passive range is adequate. Shoulder blade exercises; isometrics once active range is adequate. Next phase: at 3 months."
+      ],
+      "items": [
+        [
+          "Pendulum Swing",
+          2,
+          "1′",
+          0,
+          null
+        ],
+        [
+          "Cane Shoulder Flexion",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Cane External Rotation",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Overhead Pulley",
+          2,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Dumbbell Shrug",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Shoulder Isometrics (flexion/extension/abduction)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "μόλις το ενεργητικό εύρος είναι επαρκές",
+            "once active range is adequate"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "μόλις το ενεργητικό εύρος είναι επαρκές",
+            "once active range is adequate"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 3 · 3-6 μήνες: ωμοπλάτη και στροφικό",
+        "Phase 3 · 3-6 months: shoulder blade and rotator cuff"
+      ],
+      "criteria": [
+        "Φάση 3 (3-6 μήνες): ενδυνάμωση και εύρος για την ωμοπλάτη (πρόταξη, απαγωγή, ανύψωση). Στροφικό με λάστιχα και αλτήρες μόλις το ενεργητικό εύρος γίνει πλήρες. Επόμενη φάση: στους 6 μήνες.",
+        "Phase 3 (3-6 months): strength and range for the shoulder blade (protraction, retraction, elevation). Rotator cuff with bands and dumbbells once active range is full. Next phase: at 6 months."
+      ],
+      "items": [
+        [
+          "Supine Shoulder Flexion (active)",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Supine Serratus Punch",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Dumbbell Shrug",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "μόλις το ενεργητικό εύρος γίνει πλήρες",
+            "once active range is full"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Side-lying External Rotation",
+          3,
+          "15",
+          30,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 26,
+      "title": [
+        "Φάση 4 · 6-9 μήνες: επαναφορά της δύναμης",
+        "Phase 4 · 6-9 months: restore strength"
+      ],
+      "criteria": [
+        "Φάση 4 (6-9 μήνες): πρόγραμμα στο σπίτι 4-5 φορές/εβδ., ενδυνάμωση ώμου, στροφικού και ωμοπλάτης με πολλές επαναλήψεις και μικρό βάρος. Ολοκλήρωση όταν: μέγιστο εύρος, ανεξάρτητες καθημερινές δραστηριότητες, φυσιολογικός ρυθμός ωμοπλάτης-ώμου με ανύψωση >100°, ανεξάρτητο πρόγραμμα στο σπίτι.",
+        "Phase 4 (6-9 months): home program 4-5 times a week, shoulder girdle, rotator cuff and shoulder blade strengthening with high reps and low weight. Discharge when: range maximized, independent daily activities, normal shoulder blade-shoulder rhythm with elevation >100°, independent home program."
+      ],
+      "items": [
+        [
+          "Full Can Raise",
+          3,
+          "15",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Lateral Raise",
+          3,
+          "15",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "20",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "20",
+          30,
+          [
+            "πολλές επαναλήψεις, μικρό βάρος",
+            "high reps, low weight"
+          ]
+        ],
+        [
+          "Face Pull",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Scapular Wall Slide",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Wall Push-up",
+          3,
+          "12",
+          30,
+          null
+        ]
+      ]
+    }
+  ]
+}

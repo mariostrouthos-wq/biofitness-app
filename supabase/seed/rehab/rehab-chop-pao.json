@@ -1,0 +1,109 @@
+{
+  "key": "rehab-chop-pao",
+  "org": "Children's Hospital of Philadelphia (CHOP) Sports Medicine and Performance Center",
+  "source_title": "Rehabilitation Protocol Following Periacetabular Osteotomy (PAO)",
+  "revised": "2023",
+  "url": "https://www.chop.edu/sites/default/files/pao-protocol.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από περικοτυλιαία οστεοτομία (PAO) σε παιδιά και εφήβους (CHOP)", "Rehab after periacetabular osteotomy (PAO) in children and adolescents (CHOP)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Παιδιατρικό/εφηβικό πρωτόκολλο του CHOP μετά από περικοτυλιαία οστεοτομία για δυσπλασία ισχίου. Οι πρώτες 8 εβδομάδες είναι αυστηρά προστατευτικές: μερική φόρτιση 25% με πατερίτσες, όρια κίνησης και καμία ενεργητική κάμψη ισχίου κόντρα στη βαρύτητα, με ιδιαίτερη προσοχή στον λαγονοψοΐτη. Τρέξιμο και άλματα ξεκινούν γύρω στην 20ή εβδομάδα και μόνο μετά από αντικειμενικά κριτήρια.",
+    "CHOP pediatric/adolescent protocol after periacetabular osteotomy for hip dysplasia. The first 8 weeks are strictly protective: 25% partial weight bearing on crutches, motion limits and no active anti-gravity hip flexion, with extra care for the psoas. Running and jumping start around week 20 and only after objective criteria."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-4: προστασία στο σπίτι", "Phase 1 · wk 1-4: protection at home"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-4): κάμψη ισχίου 20-90° (όχι καθιστή θέση πάνω από 1 ώρα), απαγωγή/προσαγωγή 20°/20°, σε κάμψη 90° έξω στροφή ως 20° και έσω ως 10°. Όχι ενεργητική κάμψη ισχίου κόντρα στη βαρύτητα, περιορισμένη χρήση απαγωγών, όχι μπρούμυτα. Φόρτιση 25% με δύο πατερίτσες ή περπατούρα. Χωρίς εξωτερική φυσικοθεραπεία ως την επανεξέταση από τον χειρουργό (συνήθως 4η εβδ.).",
+        "Phase 1 (wk 1-4): hip flexion 20-90° (no sitting over 1 hour), abduction/adduction 20°/20°, at 90° flexion external rotation up to 20° and internal up to 10°. No active anti-gravity hip flexion, limited abductor use, no lying prone. 25% weight bearing with two crutches or a walker. No outpatient PT until the surgeon follow-up (usually wk 4)."
+      ],
+      "items": [
+        ["Gait Drills", 2, "5′", 30, ["με πατερίτσες ή περπατούρα, φόρτιση 25%", "with crutches or walker, 25% weight bearing"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Glute Set", 3, "10 × 5″", 30, null],
+        ["Hamstring Set", 3, "10 × 5″", 30, null],
+        ["Short Arc Quad", 3, "10", 30, null],
+        ["Ankle Pumps", 3, "20", 0, null],
+        ["Seated Calf Raise", 3, "15", 30, ["χωρίς κάμψη ισχίου πάνω από 90°", "without hip flexion above 90°"]],
+        ["Abdominal Bracing", 3, "10 × 5″", 30, ["ανάσκελα", "supine"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 4-6: κίνηση χωρίς βαρύτητα", "Phase 2 · wk 4-6: gravity-eliminated motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-6): τα όρια κίνησης συχνά αίρονται στις 4-6 εβδ. Όχι ενεργητική κάμψη ισχίου κόντρα στη βαρύτητα ούτε ανύψωση τεντωμένου ποδιού ως την 8η εβδ. Συνέχιση φόρτισης 25% με πατερίτσες, εκτός αν ο χειρουργός πει αλλιώς. Μπρούμυτα μόνο με έγκριση. Πισίνα μόνο αν έχει κλείσει η τομή, σε νερό ως το στήθος ή τη μέση (φόρτιση ως 50%). Προσοχή για τενοντίτιδα του λαγονοψοΐτη.",
+        "Phase 2 (wk 4-6): motion limits are often lifted at 4-6 wk. No active anti-gravity hip flexion or straight leg raise until wk 8. Keep 25% weight bearing on crutches unless the surgeon says otherwise. Prone lying only once cleared. Pool only once the incision has healed, in chest- or waist-deep water (up to 50% weight bearing). Watch for psoas tendinitis."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["υποβοηθούμενη", "assisted"]],
+        ["Bent-knee Fall-out", 3, "10", 30, null],
+        ["Seated Hip Rotation on Stool", 3, "10", 30, ["έσω και έξω στροφή", "internal and external rotation"]],
+        ["Hip Isometrics (abduction/adduction)", 3, "10 × 5″", 30, null],
+        ["Long Arc Quad", 3, "10", 30, null],
+        ["Seated Leg Curl", 3, "10", 30, ["καθιστή κάμψη γονάτου με λάστιχο", "seated band hamstring curl"]],
+        ["Abdominal Bracing", 3, "10 × 5″", 30, ["ανάσκελα και στα τέσσερα", "supine and quadruped"]],
+        ["Glute Bridge", 3, "10", 45, ["μόνο όταν επιτραπεί πλήρης φόρτιση· το ίδιο για καθίσματα και ανυψώσεις φτέρνας", "only once cleared for full weight bearing; same for squats and heel raises"]],
+        ["Pool Walking", 1, "10-15′", 0, ["μπροστά, πίσω και πλάγια", "forward, backward and sideways"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 6-12: φόρτιση και βάδισμα", "Phase 3 · wk 6-12: weight bearing and gait"],
+      "criteria": [
+        "Φάση 3 (εβδ. 6-12): από 25% σε φόρτιση όσο αντέχει με έγκριση χειρουργού (συνήθως 8η εβδ.)· μία πατερίτσα πρώτα στο σπίτι, μετά σε μεγαλύτερες αποστάσεις και στο σχολείο. Το βοήθημα σταματά όταν το βάδισμα είναι συμμετρικό χωρίς κλίση κορμού, πτώση λεκάνης ή Trendelenburg. Ενεργητική κάμψη ισχίου από την 8η εβδ., με σταδιακή αντίσταση. Ποδήλατο από 6-8 εβδ., ελλειπτικό από 10-12 εβδ.",
+        "Phase 3 (wk 6-12): from 25% to weight bearing as tolerated with surgeon clearance (usually wk 8); one crutch at home first, then longer distances and school. The device stops once gait is symmetric with no trunk lean, pelvic drop or Trendelenburg. Active hip flexion from wk 8, with gradual resistance. Bike from 6-8 wk, elliptical from 10-12 wk."
+      ],
+      "items": [
+        ["Stationary Bike", 1, "10-15′", 0, ["ψηλή σέλα, χωρίς αντίσταση, από 6-8 εβδ.", "seat raised, no resistance, from 6-8 wk"]],
+        ["Elliptical", 1, "10-15′", 0, ["από 10-12 εβδ.", "from 10-12 wk"]],
+        ["Standing Hip Abduction", 3, "10", 30, ["ισχίο σε 4 κατευθύνσεις με σφιγμένους κοιλιακούς", "4-way hip with abdominal bracing"]],
+        ["Clamshell", 3, "12", 30, null],
+        ["Leg Extension", 3, "10", 45, ["και κάμψεις γονάτου", "plus hamstring curls"]],
+        ["Leg Press", 3, "10", 60, ["από τα δύο πόδια στο ένα", "double then single leg"]],
+        ["Step-up", 3, "10", 45, ["και κατεβάσματα", "plus step-downs"]],
+        ["Forward Lunge", 3, "8", 45, null],
+        ["Banded Lateral Walk", 2, "10", 30, ["βήματα προς κάθε πλευρά", "steps each way"]],
+        ["Single-leg Stand", 3, "30″", 15, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-20: λειτουργική δύναμη και ισορροπία", "Phase 4 · wk 12-20: functional strength and balance"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-20): συνεχής παρακολούθηση για τενοντίτιδα του λαγονοψοΐτη. Πρόοδος σε σετ, επαναλήψεις, ταχύτητα, βάρος και επιφάνειες μόνο με καλό νευρομυϊκό έλεγχο. Επόμενη φάση (κρούσεις) όταν: έγκριση χειρουργού, συμμετρικό βάδισμα, σχεδόν πλήρες συμμετρικό εύρος ισχίου, δύναμη ισχίου ≥75% του άλλου ποδιού (δυναμόμετρο), πλάγιο κατέβασμα από σκαλί με ≤3 λάθη στα 6, Y-balance μπροστά με διαφορά ≤4 cm.",
+        "Phase 4 (wk 12-20): keep watching for psoas tendinitis. Progress sets, reps, speed, load and surfaces only with good neuromuscular control. Next phase (impact) when: surgeon clearance, symmetric gait, near-full symmetric hip range, hip strength ≥75% of the other leg (dynamometer), lateral step-down ≤3 errors out of 6, Y-balance anterior difference ≤4 cm."
+      ],
+      "items": [
+        ["Elliptical", 1, "20′", 0, ["ή ποδήλατο ή πρόγραμμα περπατήματος, με αύξηση ταχύτητας, διάρκειας και αντίστασης", "or bike or walking program, progressing speed, duration and resistance"]],
+        ["Single-leg Squat (partial)", 3, "8", 45, null],
+        ["Single-leg Glute Bridge", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, null],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ενσωμάτωση κορμού και ισχίου", "integrating hip and core"]],
+        ["Pallof Press", 3, "10", 30, null],
+        ["Wobble Board Balance", 3, "30″", 30, ["στο ένα πόδι, στατική και δυναμική, και με κλειστά μάτια", "single leg, static and dynamic, and eyes closed"]]
+      ]
+    },
+    {
+      "week": 21,
+      "title": ["Φάση 5 · εβδ. 20+: τρέξιμο, άλματα και επιστροφή στο άθλημα", "Phase 5 · wk 20+: running, jumping and return to sport"],
+      "criteria": [
+        "Φάση 5 (από την 20ή εβδ.): τρέξιμο και άλματα μόνο αφού πληρούνται τα κριτήρια της προηγούμενης φάσης. Επιστροφή στο άθλημα όταν: έγκριση χειρουργού, δύναμη ισχίου ≥85% του άλλου ποδιού, πλάγιο κατέβασμα με ≤1 λάθος στα 6, Y-balance σύνθετο ≥90% ανά πλευρά με διαφορά ≤4 cm μπροστά και ≤6 cm στις άλλες κατευθύνσεις, δοκιμασίες αλμάτων ≥85% χωρίς πόνο. Μετά ακολουθεί σταδιακό πρόγραμμα επιστροφής από χειρουργό ή φυσικοθεραπευτή.",
+        "Phase 5 (from wk 20): running and jumping only once the previous criteria are met. Return to sport when: surgeon clearance, hip strength ≥85% of the other leg, lateral step-down ≤1 error out of 6, Y-balance composite ≥90% per side with ≤4 cm anterior and ≤6 cm other differences, hop tests ≥85% without pain. A graded return-to-sport plan from the surgeon or PT follows."
+      ],
+      "items": [
+        ["Walk/Jog Intervals", 1, "15-20′", 0, ["ευθύ τρέξιμο σε επίπεδο έδαφος ή διάδρομο, ανώδυνο συμμετρικό βήμα", "straight-ahead on level ground or treadmill, pain-free symmetrical stride"]],
+        ["Jump Squat", 3, "8", 60, ["μαλακή, συμμετρική προσγείωση", "soft, symmetrical landing"]],
+        ["Box Jump", 3, "6", 60, null],
+        ["Single-leg Hop", 3, "6", 60, ["μόνο με καλό συμμετρικό έλεγχο· μετά πολυκατευθυντικά", "only with good symmetrical control; then multidirectional"]],
+        ["Cone Shuttle Run", 3, "20″", 60, ["αλλαγές κατεύθυνσης του αθλήματος", "sport-specific cutting and pivoting"]],
+        ["Sprint Intervals", 1, "10-15′", 0, null],
+        ["Bulgarian Split Squat", 3, "8", 60, null]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "key": "rehab-slu-anatomic-tsa",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Anatomic Total Shoulder Arthroplasty Rehabilitation",
+  "revised": "10/2019",
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/slu-anatomic-tsa-final.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανατομική ολική αρθροπλαστική ώμου (SLU)", "Rehab after anatomic total shoulder arthroplasty (SLU)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από ανατομική ολική αρθροπλαστική ώμου, περίπου 4 μηνών. Η έξω στροφή περιορίζεται στις 30° για να προστατευτεί η συρραφή του υποπλάτιου και οι ασκήσεις γίνονται ξαπλωμένα ή με στήριξη ως τη 12η εβδομάδα. Η πρόοδος της έντασης ακολουθεί τους «κανόνες πόνου» (soreness rules).",
+    "5-phase protocol after anatomic total shoulder replacement, lasting about 4 months. External rotation is limited to 30° to protect the subscapularis repair, and exercises are done lying down or supported until week 12. Load progression follows the soreness rules."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 0 · εβδ. 0-2: πρόγραμμα στο σπίτι", "Phase 0 · wk 0-2: home program"],
+      "criteria": [
+        "Φάση 0 (εβδ. 0-2): φάκελος συνεχώς, εκτός από τις ασκήσεις και το μπάνιο. Ενεργητικές κινήσεις αυχένα, αγκώνα, καρπού και χεριού τουλάχιστον 3 φορές την ημέρα. Επόμενη φάση: μετά την επανεξέταση από τον γιατρό.",
+        "Phase 0 (wk 0-2): sling at all times except for exercise and bathing. Active neck, elbow, wrist and hand motion at least 3 times a day. Next phase: after the follow-up visit with the doctor."
+      ],
+      "items": [
+        ["Chin Tuck", 3, "10", 15, ["ενεργητικές κινήσεις αυχένα", "active neck motion"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 15, null],
+        ["Wrist Mobility", 3, "10", 15, null],
+        ["Hand Grip Squeeze", 3, "10", 15, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 1 · εβδ. 2-6: πρώτη κινητικότητα", "Phase 1 · wk 2-6: early mobility"],
+      "criteria": [
+        "Φάση 1 (εβδ. 2-6): ο φάκελος διακόπτεται ως το τέλος της φάσης. Παθητική έξω στροφή ως 30°, οριζόντια απαγωγή και έκταση μόνο ως την ουδέτερη θέση, παθητική κάμψη και έσω στροφή μόνο στο επίπεδο της ωμοπλάτης. Επόμενη φάση όταν: παθητική έξω στροφή 30°, παθητική κάμψη 130° και ελάχιστος πόνος και φλεγμονή.",
+        "Phase 1 (wk 2-6): the sling is stopped by the end of this phase. Passive external rotation up to 30°, horizontal abduction and extension only to neutral, passive flexion and internal rotation only in the scapular plane. Next phase when: passive external rotation 30°, passive flexion 130° and minimal pain and inflammation."
+      ],
+      "items": [
+        ["Table Slide (shoulder flexion)", 3, "10", 30, ["παθητική κάμψη στο επίπεδο της ωμοπλάτης", "passive flexion in the scapular plane"]],
+        ["Cane External Rotation", 3, "10", 30, ["παθητικά, ως 30°", "passive, up to 30°"]],
+        ["Pendulum Swing", 2, "1′", 15, null],
+        ["Diaphragmatic Breathing", 2, "10", 15, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Brisk Walking", 1, "15-20′", 0, ["αερόβια άσκηση", "aerobic conditioning"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6-10: προς λειτουργικό εύρος κίνησης", "Phase 2 · wk 6-10: toward functional range of motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-10): έξω στροφή μόνο ήπια πέρα από τις 30° για να προστατευτεί ο υποπλάτιος. Ισομετρικά δελτοειδούς σε ουδέτερη θέση και έσω-έξω στροφής σε τροποποιημένη ουδέτερη (έξω στροφή κάτω από 30°). Επόμενη φάση όταν: παθητική κάμψη 150°, παθητική έξω στροφή 60°, ενεργητική κάμψη ανάσκελα 90° και ενεργητική έξω στροφή 45°, καλός έλεγχος της κεφαλής του βραχιονίου και ελάχιστος ή καθόλου πόνος σε ελαφριές καθημερινές δραστηριότητες.",
+        "Phase 2 (wk 6-10): external rotation only gently beyond 30° to protect the subscapularis. Deltoid isometrics in neutral and internal/external rotation isometrics in modified neutral (external rotation below 30°). Next phase when: passive flexion 150°, passive external rotation 60°, active supine flexion 90° and active external rotation 45°, good humeral head control and minimal or no pain with light daily activities."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["στο επίπεδο της ωμοπλάτης", "in the scapular plane"]],
+        ["Overhead Pulley", 3, "10", 30, null],
+        ["Wall Climb", 3, "10", 30, ["ολίσθηση στον τοίχο", "wall slide"]],
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, null],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["δελτοειδής σε ουδέτερη θέση", "deltoid in neutral"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, ["σε έξω στροφή κάτω από 30°", "with external rotation below 30°"]],
+        ["Scapular Retraction", 3, "10", 30, ["σταθεροποίηση ωμοπλάτης σε πλάγια θέση με αντίσταση από θεραπευτή", "side-lying scapular stabilization against the therapist's hand"]],
+        ["Upper Body Ergometer", 1, "10′", 0, null]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 3 · εβδ. 10-16: λειτουργικό εύρος και πρώτη ενδυνάμωση", "Phase 3 · wk 10-16: functional range and early strengthening"],
+      "criteria": [
+        "Φάση 3 (εβδ. 10-16): εύρος όσο αντέχεται. Οι ασκήσεις γίνονται ανάσκελα ή με στήριξη ως τη 12η εβδ. Παρακολούθηση του ελέγχου της κεφαλής του βραχιονίου και του ωμοβραχιόνιου ρυθμού όσο αυξάνεται το φορτίο. Επόμενη φάση όταν: δύναμη μυών ωμοπλάτης 4/5, καλός ωμοβραχιόνιος ρυθμός ως τις 90° ανύψωσης και ελάχιστος πόνος (με τους κανόνες πόνου).",
+        "Phase 3 (wk 10-16): range as tolerated. Exercises lying down or supported until week 12. Watch humeral head control and scapulohumeral rhythm as load increases. Next phase when: scapular muscle strength 4/5, good scapulohumeral rhythm up to 90° of elevation and minimal pain (using the soreness rules)."
+      ],
+      "items": [
+        ["Towel Internal Rotation Stretch", 3, "30″", 15, ["ευλυγισία σε έκταση και έσω στροφή", "flexibility into extension and internal rotation"]],
+        ["PNF Diagonal (band)", 3, "10", 30, null],
+        ["Low Row (band)", 3, "15", 30, ["κωπηλατική για τους μύες της ωμοπλάτης", "rows for the shoulder blade muscles"]],
+        ["Band Shoulder Extension", 3, "15", 30, null],
+        ["Side-lying External Rotation", 3, "15", 30, ["χωρίς βάρος", "no weight"]],
+        ["Supine Serratus Punch", 3, "15", 30, null],
+        ["Upper Body Ergometer", 1, "10′", 0, null]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 4 · εβδ. 16+: επιστροφή στην πλήρη λειτουργία", "Phase 4 · wk 16+: return to full function"],
+      "criteria": [
+        "Φάση 4 (εβδ. 16 ως το εξιτήριο): προοδευτική ενδυνάμωση με αλτήρες, μηχανήματα και λάστιχο, με την ένταση ρυθμισμένη από τους κανόνες πόνου. Εξιτήριο όταν: ικανοποιητικό εύρος, ανεξαρτησία στις καθημερινές δραστηριότητες και καλός ωμοβραχιόνιος ρυθμός πάνω από 120° ανύψωσης.",
+        "Phase 4 (wk 16 to discharge): progressive strengthening with dumbbells, machines and bands, with load set by the soreness rules. Discharge when: good range, independent daily activities and good scapulohumeral rhythm above 120° of elevation."
+      ],
+      "items": [
+        ["Towel Internal Rotation Stretch", 3, "30″", 15, null],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, ["διάταση οπίσθιου θυλάκου", "posterior capsule stretch"]],
+        ["External Rotation (band)", 3, "15", 30, null],
+        ["Internal Rotation (band)", 3, "15", 30, null],
+        ["Full Can Raise", 3, "12", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Seated Cable Row", 3, "12", 45, null],
+        ["Lateral Raise", 3, "12", 30, ["ελαφρύ βάρος", "light weight"]]
+      ]
+    }
+  ]
+}

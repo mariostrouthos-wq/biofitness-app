@@ -1,0 +1,302 @@
+{
+  "key": "rehab-unm-shoulder-arthroscopy",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "General Shoulder Arthroscopy (Debridement, Subacromial Decompression and/or Distal Clavicle Resection)",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση ώμου: καθαρισμός, υπακρωμιακή αποσυμπίεση ή εκτομή άπω κλείδας (UNM)",
+    "Rehab after shoulder arthroscopy: debridement, subacromial decompression or distal clavicle resection (UNM)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Γρήγορο πρωτόκολλο μετά από αρθροσκόπηση ώμου χωρίς συρραφή (καθαρισμός, υπακρωμιακή αποσυμπίεση ή εκτομή του άκρου της κλείδας). Η ανάρτηση είναι μόνο για άνεση, συνήθως 1-2 εβδομάδες, και το εύρος προχωρά σε πλήρες όσο ανέχεται. Ισοτονικά στροφικού πετάλου από την 4η εβδομάδα και βάρη με μηχανήματα από την 6η· επιστροφή με έγκριση γιατρού και ανώδυνη πλήρη κίνηση.",
+    "Fast protocol after shoulder arthroscopy without a repair (debridement, subacromial decompression or distal clavicle resection). The sling is for comfort only, usually 1-2 weeks, and range advances to full as tolerated. Rotator cuff isotonics from week 4 and machine weights from week 6; return with the doctor's approval and pain-free full motion."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Εβδ. 0-2: εύρος και ισομετρικές",
+        "Wk 0-2: range and isometrics"
+      ],
+      "criteria": [
+        "Εβδ. 0-2: ανάρτηση ως ότου νιώθει άνετα ή ως την επανεξέταση (βγαίνει για ύπνο και ασκήσεις εύρους)· οι περισσότεροι τη βγάζουν σε 1-2 εβδ. Μετά από εκτομή άπω κλείδας, όχι διάταση οριζόντιας προσαγωγής (χέρι στο απέναντι στήθος) για 6 εβδ. Εύρος με τροχαλία προς όλες τις κατευθύνσεις όσο ανέχεται (αρχικά περίπου κάμψη 90°, απαγωγή 90°, έσω στροφή 90°, έξω στροφή 45°), με στόχο το πλήρες.",
+        "Wk 0-2: sling until comfortable or until the follow-up visit (off for sleep and range exercises); most are out of it by 1-2 wk. After distal clavicle resection, no horizontal adduction stretching for 6 wk. Pulley range in all directions as tolerated (initially about flexion 90°, abduction 90°, IR 90°, ER 45°), progressing to full."
+      ],
+      "items": [
+        [
+          "Shoulder Isometrics (IR/ER)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "σε ουδέτερη θέση",
+            "in neutral"
+          ]
+        ],
+        [
+          "Shoulder Isometrics (flexion/extension/abduction)",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "και προσαγωγή",
+            "plus adduction"
+          ]
+        ],
+        [
+          "Dumbbell Shrug",
+          3,
+          "10",
+          30,
+          [
+            "ανύψωση ωμοπλάτης",
+            "scapular elevation"
+          ]
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "10",
+          30,
+          [
+            "με χειροκίνητη αντίσταση· και κατάσπαση, απαγωγή ωμοπλάτης",
+            "with manual resistance; also depression and protraction"
+          ]
+        ],
+        [
+          "Overhead Pulley",
+          3,
+          "10",
+          30,
+          [
+            "ενεργητικό, υποβοηθούμενο ή παθητικό, όλες οι κατευθύνσεις",
+            "active, assisted or passive, all directions"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Εβδ. 2-4: λάστιχο στροφικού",
+        "Wk 2-4: rotator cuff band work"
+      ],
+      "criteria": [
+        "Εβδ. 2: έσω και έξω στροφή με λάστιχο, χέρι σε 20-30° απαγωγής. Το εύρος συνεχίζει να προχωρά όσο ανέχεται.",
+        "Wk 2: internal and external rotation with a band, arm at 20-30° abduction. Range keeps advancing as tolerated."
+      ],
+      "items": [
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "χέρι σε 20-30° απαγωγής",
+            "arm at 20-30° abduction"
+          ]
+        ],
+        [
+          "Internal Rotation (band)",
+          3,
+          "15",
+          30,
+          [
+            "χέρι σε 20-30° απαγωγής",
+            "arm at 20-30° abduction"
+          ]
+        ],
+        [
+          "Overhead Pulley",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Scapular Retraction",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Dumbbell Shrug",
+          3,
+          "12",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Εβδ. 4-6: ισοτονικά στροφικού και ωμοπλάτης",
+        "Wk 4-6: rotator cuff and scapular isotonics"
+      ],
+      "criteria": [
+        "Εβδ. 4-6: ισοτονικά στροφικού πετάλου 2,5-3,5 κιλά (6-8 lb), 5-6 σετ των 15-20. Ωμοπλάτη όσο βαριά ανέχεται. Ανύψωση ώμων μόνο κάθετα, χωρίς περιστροφή. Ιδιοδεκτικότητα, διαγώνια PNF D1/D2 και ισοκινητικά στο μπλοκ 60° (180-60°/δευτ., 15 επαναλήψεις) αν υπάρχει εξοπλισμός.",
+        "Wk 4-6: rotator cuff isotonics 6-8 lb, 5-6 sets of 15-20. Scapular work as heavy as tolerated. Shrugs straight up only, no rolling. Proprioception, PNF D1/D2 diagonals and isokinetics in the 60° block (180-60°/sec, 15 reps) if available."
+      ],
+      "items": [
+        [
+          "Y-T-W Raise",
+          5,
+          "15-20",
+          30,
+          [
+            "μπρούμυτα: κάμψη στις 90°, απαγωγή στις 100° και 45° με αντίχειρα πάνω, έκταση σε μέγιστη έξω στροφή",
+            "prone: flexion at 90°, abduction at 100° and 45° thumb up, extension in max ER"
+          ]
+        ],
+        [
+          "Full Can Raise",
+          5,
+          "15-20",
+          30,
+          [
+            "ως 90° με αντίχειρα πάνω· και ως 60° με αντίχειρα κάτω",
+            "to 90° thumb up; also to 60° thumb down"
+          ]
+        ],
+        [
+          "Side-lying External Rotation",
+          5,
+          "15-20",
+          30,
+          [
+            "ή όρθια, 20-30° απαγωγή (μαξιλάρι)",
+            "or standing, 20-30° abduction (pillow)"
+          ]
+        ],
+        [
+          "Dumbbell Shrug",
+          3,
+          "12",
+          30,
+          [
+            "μόνο κάθετα",
+            "straight up only"
+          ]
+        ],
+        [
+          "Seated Press-up",
+          3,
+          "10",
+          30,
+          [
+            "κατάσπαση ωμοπλάτης",
+            "scapular depression"
+          ]
+        ],
+        [
+          "Push-up Plus",
+          3,
+          "10",
+          30,
+          [
+            "ξεκινά με μικρές γροθιές ανάσκελα (Supine Serratus Punch)",
+            "start with small supine punches (Supine Serratus Punch)"
+          ]
+        ],
+        [
+          "Chest-supported Row",
+          3,
+          "12",
+          30,
+          [
+            "μπρούμυτα κωπηλασία",
+            "prone rows"
+          ]
+        ],
+        [
+          "PNF Diagonal (band)",
+          3,
+          "10",
+          30,
+          [
+            "D1 και D2",
+            "D1 and D2"
+          ]
+        ],
+        [
+          "Rhythmic Stabilization",
+          3,
+          "30″",
+          30,
+          [
+            "και ισορροπία σε μπάλα (physioball)",
+            "plus physioball balance"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Εβδ. 6+: βάρη και επιστροφή",
+        "Wk 6+: weights and return"
+      ],
+      "criteria": [
+        "Από 6η εβδ.: κλασική προπόνηση με μηχανήματα, σιγά σιγά ελεύθερα βάρη. Ισοκινητικά σε πλήρες εύρος και μεγαλύτερες ταχύτητες (240-360°/δευτ.). Επιστροφή όταν: έγκριση γιατρού, τεστ δύναμης και πρόγραμμα ρίψεων αν ζητηθούν, καθόλου πόνος σε πλήρες εύρος (αρνητικά τεστ Neer και Hawkins).",
+        "From wk 6: standard machine training, slowly moving to free weights. Isokinetics through full range and higher speeds (240-360°/sec). Return when: doctor's approval, strength test and throwing program if requested, no pain through full range (negative Neer and Hawkins tests)."
+      ],
+      "items": [
+        [
+          "Machine Row",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Chest Press Machine",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Lat Pulldown",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "Machine Shoulder Press",
+          3,
+          "12",
+          60,
+          null
+        ],
+        [
+          "External Rotation (band)",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Interval Throwing Program",
+          1,
+          [
+            "κατά το πρόγραμμα",
+            "per program"
+          ],
+          0,
+          [
+            "μόνο για ρίπτες, αν ζητηθεί",
+            "throwers only, if requested"
+          ]
+        ]
+      ]
+    }
+  ]
+}

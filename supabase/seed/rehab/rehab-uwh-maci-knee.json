@@ -1,0 +1,121 @@
+{
+  "key": "rehab-uwh-maci-knee",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for MACI Procedure - Knee",
+  "revised": "5/2019",
+  "url": "https://bynder.uwhealth.org/m/b003ad7333413ac2/original/Rehab-Guideline-MACI-Procedure-Knee.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από μεταμόσχευση χονδροκυττάρων MACI στο γόνατο (UW Health)",
+    "Rehab after MACI cartilage cell implantation in the knee (UW Health)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 52,
+  "summary": [
+    "Πρόγραμμα 5 φάσεων μετά από MACI (εμφύτευση καλλιεργημένων χονδροκυττάρων σε μεμβράνη) για βλάβη χόνδρου στο γόνατο. Η φόρτιση, ο νάρθηκας και το εύρος διαφέρουν ανάλογα με το αν το μόσχευμα είναι στην κνημομηριαία ή στην επιγονατιδομηριαία άρθρωση. Οι μεγάλες βλάβες ή όσες βρίσκονται σε σημεία φόρτισης προχωρούν πιο αργά, και για κάποιους ασθενείς οι κρούσεις αποφεύγονται για πάντα.",
+    "5-phase program after MACI (cultured cartilage cells implanted on a membrane) for a knee cartilage defect. Weight bearing, brace and range differ depending on whether the graft is in the tibiofemoral or patellofemoral joint. Large or weight-bearing lesions progress more slowly, and for some patients impact is best avoided for life."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία μοσχεύματος, εύρος ως 90°", "Phase 1 · wk 0-3: protect the graft, range to 90°"],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 3 εβδ.): πατερίτσες. Κνημομηριαίο μόσχευμα: φόρτιση ως 30% του βάρους, νάρθηκας 0-45°, εύρος 0-90°. Επιγονατιδομηριαίο: φόρτιση ως 50%, νάρθηκας κλειδωμένος σε έκταση, εύρος 0-60°. Πισίνα μόνο αφού κλείσουν οι τομές. Επόμενη φάση όταν: χωρίς πρήξιμο και πλήρης έκταση.",
+        "Phase 1 (surgery to 3 wk): crutches. Tibiofemoral graft: up to 30% body weight, brace 0-45°, range 0-90°. Patellofemoral: up to 50%, brace locked in extension, range 0-60°. Pool only once incisions have healed. Next phase when: no swelling and full extension."
+      ],
+      "items": [
+        ["Heel Prop", 3, "3-5′", 0, ["φτέρνα πάνω σε ρολό για πλήρη έκταση", "heel on a bolster for full extension"]],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Supine Wall Slide", 3, "10", 30, ["μόνο στο επιτρεπτό εύρος, χωρίς πόνο", "only within the allowed range, pain-free"]],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Stationary Bike", 1, "5-10′", 0, ["μισές περιστροφές: το υγιές πόδι κινεί το χειρουργημένο", "partial arcs: the healthy leg moves the operated one"]],
+        ["Quad Set", 3, "10 × 5″", 30, ["με ή χωρίς ηλεκτροδιέγερση", "with or without electrical stimulation"]],
+        ["Straight Leg Raise", 3, "10", 30, null],
+        ["Side-lying Hip Abduction", 3, "10", 30, ["ανυψώσεις ποδιού προς 4 κατευθύνσεις χωρίς φόρτιση", "4-way leg lifts without weight bearing"]],
+        ["Prone Hip Extension", 3, "10", 30, null],
+        ["Upper Body Ergometer", 1, "10-15′", 0, ["ή κυκλική προπόνηση άνω άκρων", "or an upper-body circuit"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 4-6: εύρος ως 125°", "Phase 2 · wk 4-6: range to 125°"],
+      "criteria": [
+        "Φάση 2 (συνήθως 4-6 εβδ.): πατερίτσες και ξεκλείδωτος νάρθηκας. Κνημομηριαίο μόσχευμα: φόρτιση ως 60% του βάρους. Επιγονατιδομηριαίο: φόρτιση όσο αντέχει. Στόχος εύρους 0-125°. Επόμενη φάση όταν: χωρίς πρήξιμο και πλήρης έκταση.",
+        "Phase 2 (usually 4-6 wk): crutches and unlocked brace. Tibiofemoral graft: up to 60% body weight. Patellofemoral: weight bearing as tolerated. Range goal 0-125°. Next phase when: no swelling and full extension."
+      ],
+      "items": [
+        ["Heel Prop", 3, "3-5′", 0, null],
+        ["Prone Hang", 2, "3-5′", 0, null],
+        ["Supine Wall Slide", 3, "10", 30, null],
+        ["Heel Slide", 3, "10", 30, ["ή καθιστός με το πόδι να κρέμεται από το κρεβάτι, παθητικά", "or seated with the leg hanging off the table, passively"]],
+        ["Patellar Mobilization", 1, "2′", 0, null],
+        ["Stationary Bike", 1, "10′", 0, ["μισές περιστροφές, ολόκληρες όταν το επιτρέψει το εύρος", "partial arcs, full turns once range allows"]],
+        ["Quad Set", 3, "10 × 5″", 30, null],
+        ["Straight Leg Raise", 3, "12", 30, null],
+        ["Side-lying Hip Abduction", 3, "12", 30, null],
+        ["Swimming", 1, "10-15′", 0, ["ασκήσεις σε νερό ως τη μασχάλη", "exercise in water up to the armpits"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 7-12: φόρτιση και έλεγχος του ποδιού", "Phase 3 · wk 7-12: weight bearing and leg control"],
+      "criteria": [
+        "Φάση 3 (συνήθως 7-12 εβδ.): φόρτιση όσο αντέχει, πατερίτσες αν χρειάζεται. Κνημομηριαίο μόσχευμα: ξεκλείδωτος νάρθηκας. Επιγονατιδομηριαίο: χωρίς νάρθηκα. Ασκήσεις κλειστής αλυσίδας μόνο ως 50° κάμψη. Πισίνα και ασκήσεις στο έδαφος μέρα παρά μέρα. Επόμενη φάση όταν: χωρίς πρήξιμο και πλήρης έκταση.",
+        "Phase 3 (usually 7-12 wk): weight bearing as tolerated, crutches if needed. Tibiofemoral graft: unlocked brace. Patellofemoral: no brace. Closed-chain exercise only up to 50° flexion. Alternate pool and land days. Next phase when: no swelling and full extension."
+      ],
+      "items": [
+        ["Heel Slide", 3, "10", 30, ["γόνατο προς το στήθος για την κάμψη", "knee to chest for flexion"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["σχεδόν χωρίς αντίσταση", "little to no resistance"]],
+        ["Quad Stretch", 2, "30″", 0, ["ήπια", "gently"]],
+        ["Weight Shift", 3, "10", 30, ["πρώτα στα δύο πόδια, μετά στο ένα", "both feet first, then one"]],
+        ["Single-leg Stand", 3, "20-30″", 15, ["όταν είναι ασφαλές και χωρίς συμπτώματα", "when safe and symptom-free"]],
+        ["Gait Drills", 2, "2′", 30, null],
+        ["Mini Squat", 3, "12", 45, ["μόνο ως 50° κάμψη", "only to 50° flexion"]],
+        ["Glute Bridge", 3, "12", 30, null],
+        ["Clamshell", 3, "15", 30, null],
+        ["Dead Bug", 3, "10", 30, null],
+        ["Upper Body Ergometer", 1, "10-15′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · 3-6 μήνες: δύναμη σε μεγαλύτερο εύρος χωρίς κρούσεις", "Phase 4 · 3-6 months: strength through more range, no impact"],
+      "criteria": [
+        "Φάση 4 (συνήθως 3-6 μήνες, επίσκεψη στον γιατρό στις 12 εβδ.): ο πόνος μετά την άσκηση πρέπει να υποχωρεί σε 24 ώρες, χωρίς πρήξιμο και χωρίς πόνο με κρούσεις. Επιστροφή σε δραστηριότητες χωρίς κρούσεις όταν: χωρίς πρήξιμο, δύναμη τετρακεφάλου και οπίσθιων ≥85% του υγιούς, καλός έλεγχος κίνησης και ισορροπία.",
+        "Phase 4 (usually 3-6 months, doctor visit at 12 wk): soreness after exercise should settle within 24 hours, no swelling and no pain with impact. Return to non-impact activities when: no swelling, quad and hamstring strength ≥85% of the other side, good movement control and balance."
+      ],
+      "items": [
+        ["Wobble Board Balance", 3, "30″", 15, null],
+        ["Bodyweight Squat", 3, "12", 45, null],
+        ["Walking Lunge", 3, "10", 45, null],
+        ["Lateral Lunge", 3, "8", 45, ["και προβολές σε διάφορες κατευθύνσεις", "plus lunges in several directions"]],
+        ["Step-up", 3, "10", 45, null],
+        ["Step-down", 3, "10", 45, null],
+        ["Leg Press", 3, "12", 60, null],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Elliptical", 1, "15-20′", 0, ["ή ποδήλατο με αντίσταση", "or bike with resistance"]],
+        ["Rowing Machine", 1, "10′", 0, null],
+        ["Deep Water Running", 1, "15′", 0, null]
+      ]
+    },
+    {
+      "week": 39,
+      "title": ["Φάση 5 · 9-16 μήνες: κρούσεις και επιστροφή στο άθλημα", "Phase 5 · 9-16 months: impact and return to sport"],
+      "criteria": [
+        "Φάση 5 (συνήθως 9-16 μήνες, επίσκεψη στον γιατρό στις 36 εβδ.): ισχύει μόνο για όσους επιτρέπεται να επιστρέψουν σε κρούσεις. Ίδιοι κανόνες για πόνο και πρήξιμο. Επιστροφή στο άθλημα όταν: χωρίς πρήξιμο, δύναμη τετρακεφάλου και οπίσθιων ≥90% του υγιούς, συμμετρικά άλματα (διαφορά ως 20%) και καλός έλεγχος στην προσγείωση στο ένα πόδι.",
+        "Phase 5 (usually 9-16 months, doctor visit at 36 wk): only for patients allowed to return to impact. Same rules on soreness and swelling. Return to sport when: no swelling, quad and hamstring strength ≥90% of the other side, symmetric jumps (within 20%) and good single-leg landing control."
+      ],
+      "items": [
+        ["Pogo Hops", 3, "20″", 45, ["πρώτα με τα δύο πόδια", "two legs first"]],
+        ["Lateral Bound", 3, "6", 60, ["ανά πλευρά, από το ένα πόδι στο άλλο", "per side, one foot to the other"]],
+        ["Single-leg Hop", 3, "6", 60, ["ανά πόδι", "per leg"]],
+        ["Agility Ladder Drills", 3, "30″", 45, ["από αργές κινήσεις σε ένα επίπεδο σε γρήγορες σε πολλά", "from slow single-plane to fast multi-plane"]],
+        ["Star Excursion Balance", 3, "5", 30, ["ανά πόδι", "per leg"]],
+        ["Pallof Press", 3, "10", 30, null],
+        ["Single-leg Romanian Deadlift", 3, "8", 45, ["ανά πόδι", "per leg"]],
+        ["Hamstring Stretch", 2, "30″", 0, null]
+      ]
+    }
+  ]
+}

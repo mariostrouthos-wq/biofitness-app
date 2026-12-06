@@ -1,0 +1,459 @@
+{
+  "key": "rehab-slu-mcl-reconstruction",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Knee MCL Repair/Reconstruction Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/knee-mcl-reconstruction.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή/ανακατασκευή έσω πλάγιου συνδέσμου γονάτου (MCL) (SLU)",
+    "Rehab after knee MCL repair/reconstruction (SLU)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρωτόκολλο μετά από συρραφή ή ανακατασκευή του έσω πλάγιου συνδέσμου του γονάτου. Ακούμπημα δαχτύλων ως την 7η εβδομάδα, εύρος 0-40° τις 2 πρώτες εβδ. και 0-75° ως την 4η, και καθόλου ασκήσεις προσαγωγών (ιδίως στο πλάι) γιατί φορτίζουν τον σύνδεσμο. Ο νάρθηκας βγαίνει γύρω στην 9η εβδ., ελαφρύ τρέξιμο από τη 10η με κριτήρια και τεστ επιστροφής στους 5 μήνες.",
+    "Protocol after repair or reconstruction of the knee's medial collateral ligament. Toe-touch until week 7, range 0-40° for the first 2 wk and 0-75° until week 4, and no adductor work (especially side-lying) since it stresses the ligament. The brace comes off around week 9, light running from week 10 with criteria, and return-to-sport testing at 5 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Εβδ. 1-2: νάρθηκας σε έκταση, εύρος 0-40°",
+        "Wk 1-2: brace straight, range 0-40°"
+      ],
+      "criteria": [
+        "Εβδ. 1-2: νάρθηκας σε πλήρη έκταση, πατερίτσες με απλό ακούμπημα δαχτύλων. Παθητικό εύρος 0-40°. Πάγος 20-30′ κάθε ώρα. Καθόλου ενδυνάμωση προσαγωγών. Επόμενη φάση: στις 3 εβδ.",
+        "Wk 1-2: brace in full extension, crutches with toe-touch only. Passive range 0-40°. Ice 20-30′ every hour. No adductor strengthening. Next phase: at 3 wk."
+      ],
+      "items": [
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          15,
+          [
+            "κάθε ώρα",
+            "every hour"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "με τον νάρθηκα, χωρίς υστέρηση",
+            "in the brace, no lag"
+          ]
+        ],
+        [
+          "Heel Prop",
+          3,
+          "3-5′",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "title": [
+        "Εβδ. 3-4: εύρος 0-75°, ακούμπημα δαχτύλων",
+        "Wk 3-4: range 0-75°, toe-touch"
+      ],
+      "criteria": [
+        "Εβδ. 3-4: φυσικοθεραπεία 2-3 φορές την εβδομάδα. Νάρθηκας κλειδωμένος σε έκταση για βάδισμα και ύπνο, ξεκλείδωτος για κάθισμα με όριο 0-75°, πάντα φορεμένος στις ασκήσεις στο σπίτι. Καθόλου φόρτιση με λυγισμένο γόνατο, καθόλου προσαγωγοί. Επόμενη φάση: στις 5 εβδ.",
+        "Wk 3-4: therapy 2-3 times a week. Brace locked straight for walking and sleep, unlocked for sitting with a 0-75° limit, always on for home exercise. No weight bearing with a bent knee, no adductor work. Next phase: at 5 wk."
+      ],
+      "items": [
+        [
+          "Straight Leg Raise",
+          3,
+          "12",
+          30,
+          [
+            "με τον νάρθηκα",
+            "in the brace"
+          ]
+        ],
+        [
+          "Multi-angle Quad Isometrics",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          15,
+          null
+        ],
+        [
+          "Patellar Mobilization",
+          2,
+          "1′",
+          15,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "ως 75°",
+            "up to 75°"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "title": [
+        "Εβδ. 5-6: ελεύθερο εύρος, ήπια ενδυνάμωση",
+        "Wk 5-6: free range, gentle strengthening"
+      ],
+      "criteria": [
+        "Εβδ. 5-6: εύρος χωρίς όρια με τον νάρθηκα, ποδήλατο χωρίς αντίσταση με κοντό στρόφαλο/ψηλή σέλα (χωρίς νάρθηκα), έντονη μάλαξη ουλής, ανυψώσεις ποδιού με βάρος από 1 lb (+1-2 lb την εβδομάδα), προοδευτική ενδυνάμωση οπίσθιων και ισχίου. Την 6η εβδ.: υποβοηθούμενη κάμψη με το υγιές πόδι 4-5 φορές τη μέρα, πίεση σε έκταση, πρέσα 0-70°. Ακόμα ακούμπημα δαχτύλων, καθόλου φόρτιση σε κάμψη και καθόλου προσαγωγή στο πλάι. Επόμενη φάση: στις 7 εβδ.",
+        "Wk 5-6: free range in the brace, bike with no resistance, short crank/high seat (brace off), firm scar massage, leg raises with weight from 1 lb (+1-2 lb a week), progressive hamstring and hip strengthening. Week 6: assisted flexion with the healthy leg 4-5 times a day, overpressure into extension, leg press 0-70°. Still toe-touch, no loading in flexion and no side-lying adduction. Next phase: at 7 wk."
+      ],
+      "items": [
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "χωρίς αντίσταση",
+            "no resistance"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "12",
+          30,
+          [
+            "+0,5-1 kg την εβδομάδα",
+            "+0.5-1 kg a week"
+          ]
+        ],
+        [
+          "Standing Hamstring Curl",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Side-lying Hip Abduction",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Standing Hip Extension",
+          3,
+          "12",
+          30,
+          null
+        ],
+        [
+          "Long Arc Quad",
+          3,
+          "12",
+          30,
+          [
+            "90°-40°, χωρίς βάρος",
+            "90°-40°, no weight"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          45,
+          [
+            "0-70°, από την 6η εβδ.",
+            "0-70°, from wk 6"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Εβδ. 7-9: φόρτιση όσο ανεκτό, διακοπή νάρθηκα",
+        "Wk 7-9: weight bearing as tolerated, brace off"
+      ],
+      "criteria": [
+        "Εβδ. 7-9: φόρτιση όσο ανεκτό με νάρθηκα κλειδωμένο σε έκταση, τέλος οι πατερίτσες όταν υπάρχει σταθερότητα· ξεκλείδωμα στο βάδισμα την 8η εβδ. και διακοπή τη 9η εφόσον ο τετρακέφαλος ελέγχει καλά. Κανονικό ποδήλατο με κάμψη >115°. Ακόμα όχι προσαγωγή στο πλάι. Στόχος 9ης εβδ.: εύρος 0-115° και βάδισμα χωρίς χωλότητα. Επόμενη φάση: στις 10 εβδ.",
+        "Wk 7-9: weight bearing as tolerated with the brace locked straight, crutches off once stable; unlocked for walking in week 8 and off in week 9 if quad control is good. Normal bike with flexion >115°. Still no side-lying adduction. Week 9 goal: range 0-115° and walking without a limp. Next phase: at 10 wk."
+      ],
+      "items": [
+        [
+          "Standing Calf Raise",
+          3,
+          "15",
+          30,
+          [
+            "με νάρθηκα",
+            "in the brace"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          45,
+          [
+            "0-60°",
+            "0-60°"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          [
+            "10 εκ. (4″) την 8η, 20 εκ. (8″) τη 9η εβδ.",
+            "10 cm (4 in) in wk 8, 20 cm (8 in) in wk 9"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          60,
+          [
+            "0-90°",
+            "0-90°"
+          ]
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          "10 m",
+          30,
+          null
+        ],
+        [
+          "Ball Wall Squat",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Retro Treadmill Walk",
+          1,
+          "5-10′",
+          0,
+          [
+            "κλίση 3%",
+            "3% incline"
+          ]
+        ],
+        [
+          "Sport Cord Walk",
+          3,
+          "10 m",
+          30,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          [
+            "10 εκ. (4″)",
+            "10 cm (4 in)"
+          ]
+        ],
+        [
+          "Weight Shift",
+          3,
+          "10",
+          30,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 10,
+      "title": [
+        "Εβδ. 10-22: προχωρημένη ενδυνάμωση και τρέξιμο",
+        "Wk 10-22: advanced strength and running"
+      ],
+      "criteria": [
+        "Εβδ. 10-22: αντίσταση στην έκταση ανοικτής αλυσίδας, κολύμβηση μόνο κράουλ πόδια, ποδήλατο έξω σε επίπεδο. Ελαφρύ τρέξιμο όταν: τετρακέφαλος >75%, εύρος 0 ως >125°, hop test >70%, οίδημα <1 εκ., χωρίς πόνο, καλός έλεγχος στο κατέβασμα. Με πλήρες εύρος, τετρακέφαλο >80%, hop test >85% και καλή εξέταση: πρόγραμμα τρεξίματος, άλματα, αλλαγές κατεύθυνσης, ασκήσεις αθλήματος και σταδιακό τέλος της φυσικοθεραπείας.",
+        "Wk 10-22: resisted open-chain extension, swimming with flutter kick only, outdoor cycling on the flat. Light running when: quad >75%, range 0 to >125°, hop test >70%, swelling <1 cm, no pain, good step-down control. With full range, quad >80%, hop test >85% and a good exam: running program, hops, jumps, cutting, sport drills and weaning from therapy."
+      ],
+      "items": [
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          [
+            "15-20 εκ. (6-8″)",
+            "15-20 cm (6-8 in)"
+          ]
+        ],
+        [
+          "Slide Board Lunge",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "πλειομετρική πρέσα",
+            "plyometric leg press"
+          ]
+        ],
+        [
+          "Depth Jump",
+          3,
+          "6",
+          60,
+          [
+            "κατεβάσματα στα δύο πόδια από χαμηλό κουτί",
+            "two-leg jump-downs from a low box"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "με ρίψεις μπάλας",
+            "with ball throws"
+          ]
+        ],
+        [
+          "Stair Climber",
+          1,
+          "15′",
+          0,
+          null
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "μόνο με τα κριτήρια",
+            "only once criteria are met"
+          ]
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "αλλαγές κατεύθυνσης, μετά τα κριτήρια 80/85%",
+            "cutting, after the 80/85% criteria"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 17,
+      "title": [
+        "Μήνας 4-5: τεστ επιστροφής στο άθλημα",
+        "Month 4-5: return-to-sport testing"
+      ],
+      "criteria": [
+        "Μήνας 4-5: λειτουργικά τεστ στους 5 μήνες και μετά κάθε μήνα ώσπου να περάσουν. Επιστροφή όταν: πλήρες ενεργητικό εύρος, τετρακέφαλος >90% του υγιούς, hop test >90%, καλή κλινική εξέταση και ολοκληρωμένο πρόγραμμα τρεξίματος.",
+        "Month 4-5: functional testing at 5 months, then monthly until passed. Return when: full active range, quad >90% of the healthy side, hop test >90%, good clinical exam and a completed running program."
+      ],
+      "items": [
+        [
+          "Back Squat",
+          3,
+          "8",
+          90,
+          null
+        ],
+        [
+          "Bulgarian Split Squat",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          [
+            "8 ανά πόδι",
+            "8 per leg"
+          ],
+          60,
+          null
+        ],
+        [
+          "Lateral Bound",
+          3,
+          "8",
+          60,
+          null
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "20′",
+          0,
+          null
+        ],
+        [
+          "Cone Shuttle Run",
+          4,
+          "4",
+          60,
+          [
+            "ασκήσεις του αθλήματος",
+            "sport drills"
+          ]
+        ]
+      ]
+    }
+  ]
+}

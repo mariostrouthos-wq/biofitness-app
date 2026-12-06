@@ -172,3 +172,19 @@ export async function sendStaffMessage(id: string, fd: FormData) {
   revalidatePath(back);
   redirect(`${back}#chat`);
 }
+
+/** The coach records a strength test (weight × reps close to failure). It sets the loads of the next program. */
+export async function addFitnessTest(memberId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const exerciseId = str(fd, "exercise_id");
+  const kg = num(fd, "weight_kg");
+  const reps = num(fd, "reps");
+  if (!exerciseId || !kg || !reps || reps < 1 || reps > 30) fail(back, "Συμπληρώστε άσκηση, κιλά και επαναλήψεις (1-30).");
+  const { error } = await supabase.from("fitness_tests").insert({
+    member_id: memberId, exercise_id: exerciseId, weight_kg: kg, reps: Math.round(reps), tested_on: str(fd, "tested_on") ?? today(),
+  });
+  if (error) fail(back, error.code === "42P01" || error.code === "PGRST205" ? "Λείπει ο πίνακας fitness_tests (τρέξτε το νέο SQL στο Supabase)." : dbMessage(error));
+  revalidatePath(back);
+  redirect(`${back}?saved=1`);
+}

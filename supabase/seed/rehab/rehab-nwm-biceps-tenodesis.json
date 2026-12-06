@@ -1,0 +1,98 @@
+{
+  "key": "rehab-nwm-biceps-tenodesis",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Arthroscopic Biceps Tenodesis",
+  "revised": null,
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/shoulder/northwestern-medicine-arthroscopic-biceps-tenodesis.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκοπική τενόδεση δικεφάλου (Northwestern Medicine)", "Rehab after arthroscopic biceps tenodesis (Northwestern Medicine)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Σχετικά γρήγορο πρωτόκολλο μετά από αρθροσκοπική τενόδεση της μακράς κεφαλής του δικεφάλου. Ο νάρθηκας χρειάζεται μόνο για άνεση, η ενεργητική κίνηση ξεκινά μέσα σε λίγες ημέρες και η αντίσταση στις 4 εβδομάδες. Γκολφ στις 8 εβδομάδες και επαφή αθλήματα στις 12.",
+    "Fairly quick protocol after arthroscopic tenodesis of the long head of the biceps. The sling is for comfort only, active motion starts within a few days and resistance at 4 weeks. Golf at 8 weeks and contact sports at 12."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-1: παθητικό εύρος", "Phase 1 · wk 0-1: passive range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-1): νάρθηκας μόνο για άνεση, σταματά όσο αντέχεται. Πλήρες παθητικό εύρος σε αγκώνα, πήχη και ώμο. Μετά από 2-3 ημέρες περνάμε σε ενεργητικές κινήσεις αν τις ανεχόμαστε. Τα ράμματα βγαίνουν σε 7-14 ημέρες.",
+        "Phase 1 (wk 0-1): sling for comfort only, stopped as tolerated. Full passive range at the elbow, forearm and shoulder. After 2-3 days move to active motion if tolerated. Stitches come out at 7-14 days."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "30″", 0, ["ήπια", "gently"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 30, ["πρώτα παθητικά με το άλλο χέρι, ενεργητικά μετά από 2-3 ημέρες", "passive with the other hand first, active after 2-3 days"]],
+        ["Forearm Pronation/Supination", 2, "10", 30, ["πρώτα παθητικά, ενεργητικά μετά από 2-3 ημέρες", "passive first, active after 2-3 days"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["παθητικά, ως το πλήρες εύρος", "passive, to full range"]]
+      ]
+    },
+    {
+      "week": 2,
+      "title": ["Φάση 2 · εβδ. 1-4: ενεργητικό εύρος", "Phase 2 · wk 1-4: active range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 1-4): πλήρες ενεργητικό εύρος σε αγκώνα, πήχη και ώμο, χωρίς αντίσταση. Χρήση υπολογιστή στις 2-4 εβδ. Επόμενη φάση: στις 4 εβδ.",
+        "Phase 2 (wk 1-4): full active range at the elbow, forearm and shoulder, without resistance. Computer use at 2-4 wk. Next phase: at 4 wk."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["χωρίς βάρος, ως το πλήρες", "no weight, to full range"]],
+        ["Forearm Pronation/Supination", 3, "10", 30, ["χωρίς βάρος, ως το πλήρες", "no weight, to full range"]],
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, ["και οι υπόλοιπες κινήσεις του ώμου, ενεργητικά", "plus the other shoulder movements, actively"]],
+        ["Pendulum Swing", 2, "30″", 0, null]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 3 · εβδ. 4-8: ενδυνάμωση με αντίσταση", "Phase 3 · wk 4-8: resistance training"],
+      "criteria": [
+        "Φάση 3 (εβδ. 4-8): ξεκινούν κάμψεις δικεφάλου με προοδευτικά αυξανόμενο βάρος, και αντίσταση για πήχη, στροφικό και ωμοπλάτη. Γκολφ από τις 8 εβδ. Επόμενη φάση: στις 8 εβδ.",
+        "Phase 3 (wk 4-8): biceps curls start with progressively more weight, plus resistance for the forearm, rotator cuff and scapula. Golf from 8 wk. Next phase: at 8 wk."
+      ],
+      "items": [
+        ["Dumbbell Curl", 3, "12", 45, ["προοδευτική αύξηση του βάρους", "progressively increase the weight"]],
+        ["Forearm Pronation/Supination", 3, "12", 30, ["με ελαφρύ αλτήρα ή σφυρί", "with a light dumbbell or hammer"]],
+        ["External Rotation (band)", 3, "12", 45, null],
+        ["Internal Rotation (band)", 3, "12", 45, null],
+        ["Standing Band Punch", 3, "12", 45, null],
+        ["Seated Cable Row", 3, "12", 45, ["ελαφρύ βάρος", "light weight"]],
+        ["Dumbbell Shrug", 3, "12", 45, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, null],
+        ["Dynamic Hug (band)", 3, "12", 45, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 4 · εβδ. 8-12: βάρη", "Phase 4 · wk 8-12: weight training"],
+      "criteria": [
+        "Φάση 4 (εβδ. 8-12): σταδιακή αύξηση της αντίστασης. Στα βάρη: χέρια μπροστά στο οπτικό πεδίο και αγκώνες λυγισμένοι, όχι πιέσεις πάνω από το κεφάλι, έλξεις πίσω από τον αυχένα ή πάγκο με φαρδιά λαβή, και όσο λιγότερη δουλειά πάνω από το κεφάλι. Επαφή αθλήματα στις 12 εβδ.",
+        "Phase 4 (wk 8-12): resistance increases gradually. With weights: hands in sight and elbows bent, no overhead press, behind-the-neck pulldowns or wide-grip bench, and as little overhead work as possible. Contact sports at 12 wk."
+      ],
+      "items": [
+        ["Dumbbell Curl", 3, "10", 60, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Forearm Pronation/Supination", 3, "12", 30, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["External Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Internal Rotation (band)", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Standing Band Punch", 3, "12", 45, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Seated Cable Row", 3, "10", 60, ["αυξανόμενη αντίσταση", "increasing resistance"]],
+        ["Dumbbell Shrug", 3, "12", 45, null],
+        ["Dynamic Hug (band)", 3, "12", 45, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 5 · επιστροφή στις δραστηριότητες", "Phase 5 · return to activities"],
+      "criteria": [
+        "Φάση 5 (επιστροφή στις δραστηριότητες): καθίσματα στο ένα πόδι, ενδυνάμωση τετρακεφάλου, κωπηλατική, ποδήλατο έξω, και ειδική προπόνηση αθλήματος με σταδιακή επιστροφή στην ευκινησία. Το έγγραφο δεν δίνει ακριβή εβδομάδα· η τοποθέτηση μετά τις 12 εβδ. είναι ενδεικτική.",
+        "Phase 5 (return to activities): single-leg knee bends, quad strengthening, rowing machine, outdoor cycling, and sport-specific training with a gradual return to agility. The document gives no exact week; placing it after 12 wk is approximate."
+      ],
+      "items": [
+        ["Single-leg Squat (partial)", 3, "10", 45, null],
+        ["Leg Extension", 3, "12", 45, ["ενδυνάμωση τετρακεφάλου", "quad strengthening"]],
+        ["Rowing Machine", 1, "10-15′", 0, null],
+        ["Stationary Bike", 1, "20′", 0, ["ή ποδήλατο σε εξωτερικό χώρο", "or outdoor cycling"]],
+        ["Agility Ladder Drills", 3, "30″", 60, ["σταδιακή αύξηση της ταχύτητας", "build speed gradually"]]
+      ]
+    }
+  ]
+}

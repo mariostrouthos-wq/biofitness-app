@@ -1,0 +1,337 @@
+{
+  "key": "rehab-slu-knee-arthroscopy-meniscectomy",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Knee Arthroscopy / Partial Medial-Lateral Meniscectomy / Chondroplasty / Loose Body Removal Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/knee-arthroscopy-meniscectomy-chondroplasty-loose-body-removal.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από αρθροσκόπηση γονάτου: μερική μηνισκεκτομή, χονδροπλαστική ή αφαίρεση ελεύθερου σώματος (SLU)",
+    "Rehab after knee arthroscopy: partial meniscectomy, chondroplasty or loose body removal (SLU)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 12,
+  "summary": [
+    "Πρωτόκολλο 3 φάσεων, περίπου 3 μηνών, μετά από αρθροσκόπηση γονάτου για μερική μηνισκεκτομή, χονδροπλαστική ή αφαίρεση ελεύθερου σώματος. Πρώτος στόχος η πλήρης έκταση και το φυσιολογικό βάδισμα (πατερίτσες συχνά μόνο για 1 εβδομάδα)· ελαφρύ τρέξιμο σε ευθεία μπορεί να ξεκινήσει από την 3η εβδομάδα και η επιστροφή στο άθλημα γίνεται σταδιακά ως τους 3 μήνες.",
+    "3-phase protocol, about 3 months long, after knee arthroscopy for partial meniscectomy, chondroplasty or loose body removal. The first goals are full extension and normal gait (crutches often for only 1 week); easy straight-line jogging can start from week 3 and return to sport is gradual up to 3 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 1-3: έκταση, τετρακέφαλος, βάδισμα",
+        "Phase 1 · wk 1-3: extension, quads, gait"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-3): πρόγραμμα στο σπίτι 5 φορές/εβδ., πάγος 30′ 3-5 φορές τη μέρα μετά τις ασκήσεις. Οι πατερίτσες μπορούν να σταματήσουν μέσα σε 1 εβδ. αν υπάρχει πλήρης έκταση, ανύψωση τεντωμένου ποδιού χωρίς υστέρηση και βάδισμα χωρίς χωλότητα. Μόλις το εύρος γίνει πλήρες: μίνι καθίσματα, ασκήσεις μηριαίων με ελαφρύ βάρος και ανεβάσματα σκαλοπατιού. Επόμενη φάση: στις 3 εβδ., με φυσιολογικό βάδισμα χωρίς πατερίτσες.",
+        "Phase 1 (wk 1-3): home program 5 times a week, ice 30′ 3-5 times a day after exercise. Crutches can stop within 1 wk with full extension, straight leg raise without lag and walking without a limp. Once range is full: mini squats, light hamstring curls and step-ups. Next phase: at 3 wk, with normal gait off crutches."
+      ],
+      "items": [
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "για πλήρη έκταση",
+            "for full extension"
+          ]
+        ],
+        [
+          "Heel Prop",
+          3,
+          "5′",
+          0,
+          [
+            "ρολό κάτω από τη φτέρνα",
+            "roll under the heel"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "με ηλεκτροδιέγερση αν ο τετρακέφαλος δεν συσπάται καλά",
+            "with electrical stimulation if the quad is inhibited"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "2′",
+          0,
+          [
+            "κυρίως προς τα πάνω",
+            "mainly upward"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Long Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "πλήρες τόξο χωρίς βάρος· αργότερα μερικό τόξο 60-90°",
+            "full arc without weight; later partial arc 60-90°"
+          ]
+        ],
+        [
+          "Prone Knee Flexion",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          30,
+          [
+            "μόλις το εύρος γίνει πλήρες· και στον τοίχο",
+            "once range is full; also against a wall"
+          ]
+        ],
+        [
+          "Standing Calf Raise",
+          3,
+          "15",
+          30,
+          [
+            "με βάρος, μόλις το εύρος γίνει πλήρες",
+            "weighted, once range is full"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          30,
+          [
+            "από 5 εκ. ως ένα κανονικό σκαλοπάτι",
+            "from 2 inches up to a full step"
+          ]
+        ],
+        [
+          "Hamstring Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "και διάταση γάμπας",
+            "plus calf stretch"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 4,
+      "title": [
+        "Φάση 2 · εβδ. 3-6: κλειστή αλυσίδα και αντοχή",
+        "Phase 2 · wk 3-6: closed chain and endurance"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 3-6): συνεχίζονται όλες οι ασκήσεις της φάσης 1. Ενδυνάμωση σε κλειστή αλυσίδα με αργές, ελεγχόμενες κινήσεις, όχι εκρηκτικές. Αερόβια 3-4 φορές/εβδ.· κολύμβηση από τον 1ο μήνα. Ελαφρύ τρέξιμο σε ευθεία (χωρίς αλλαγές κατεύθυνσης, άλματα ή περιστροφές) μόνο με πλήρες εύρος, πλήρη έλεγχο τετρακεφάλου και έγκριση για κρούση. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 2 (wk 3-6): continue all phase 1 exercises. Closed-chain strengthening with slow, controlled moves, not explosive. Cardio 3-4 times a week; swimming from month 1. Easy straight-line jogging (no cutting, jumping or pivoting) only with full range, full quad control and clearance for impact. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Leg Press",
+          3,
+          "15",
+          45,
+          [
+            "αργά, ελαφρύ βάρος",
+            "slow, light weight"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Mini Squat",
+          3,
+          "15",
+          45,
+          null
+        ],
+        [
+          "Leg Extension",
+          3,
+          "15",
+          45,
+          [
+            "ελαφρύ βάρος",
+            "light weight"
+          ]
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "15",
+          45,
+          [
+            "ελαφρύ βάρος, πολλές επαναλήψεις",
+            "light weight, high reps"
+          ]
+        ],
+        [
+          "Jump Rope",
+          3,
+          "30″",
+          45,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή stairmaster / ελλειπτικό",
+            "or stair machine / elliptical"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          [
+            "από τον 1ο μήνα",
+            "from month 1"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "μόνο σε ευθεία, με έγκριση για κρούση",
+            "straight line only, with clearance for impact"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 3 · εβδ. 6-12: προχωρημένη ενδυνάμωση και επιστροφή",
+        "Phase 3 · wk 6-12: advanced strength and return"
+      ],
+      "criteria": [
+        "Φάση 3 (6 εβδ. - 3 μήνες): πρόγραμμα στο σπίτι 3-5 φορές/εβδ. Προχωρημένες ασκήσεις με βάρη, ισχίο και κορμός, πλειομετρικά ανάλογα με τους στόχους, λειτουργική προπόνηση αν επιτρέπεται η κρούση. Πλήρης επιστροφή με έγκριση γιατρού όταν: φυσιολογική δύναμη, τρέξιμο χωρίς χωλότητα, πλήρες εύρος, χωρίς υγρό ή ατροφία τετρακεφάλου.",
+        "Phase 3 (6 wk - 3 months): home program 3-5 times a week. Advanced weighted exercises, hip and core, plyometrics as suited to goals, functional training if impact is allowed. Full return with the doctor's approval when: normal strength, running without a limp, full range, no effusion or quad atrophy."
+      ],
+      "items": [
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Walking Lunge",
+          3,
+          [
+            "10 ανά πόδι",
+            "10 per leg"
+          ],
+          60,
+          null
+        ],
+        [
+          "Side Plank",
+          3,
+          "30″",
+          30,
+          null
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          [
+            "15 βήματα",
+            "15 steps"
+          ],
+          30,
+          null
+        ],
+        [
+          "Box Jump",
+          3,
+          "6",
+          60,
+          [
+            "χαμηλό ύψος",
+            "low box"
+          ]
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "15-20′",
+          0,
+          [
+            "γρήγορο σε ευθεία και ανάποδα",
+            "fast straight-line and backward"
+          ]
+        ],
+        [
+          "Carioca",
+          3,
+          "20 m",
+          45,
+          null
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "αλλαγές κατεύθυνσης, αν επιτρέπεται η κρούση",
+            "cutting, if impact is allowed"
+          ]
+        ]
+      ]
+    }
+  ]
+}

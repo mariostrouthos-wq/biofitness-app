@@ -1,0 +1,115 @@
+{
+  "key": "rehab-uwh-rotator-cuff-repair-type1",
+  "org": "UW Health Sports Medicine",
+  "source_title": "Rehabilitation Guidelines for Type I and Type II Rotator Cuff Repair and Isolated Subscapularis Repair",
+  "revised": "12/2017",
+  "url": "https://bynder.uwhealth.org/m/6a0614ab82d91431/original/Rehab-Guideline-Rotator-Cuff-Repair-and-Isolated-Subscapularis-Repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή στροφικού πετάλου τύπου Ι (UW Health)",
+    "Rehab after type I rotator cuff repair (UW Health)"
+  ],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρόγραμμα 5 φάσεων για την ταχύτερη κατηγορία συρραφής στροφικού πετάλου (τύπος Ι). Οι ασκήσεις επιλέγονται ανάλογα με το πόσο ενεργοποιούν τον υπερακάνθιο (ποσοστό EMG) και ανεβαίνουν σταδιακά από παθητικές σε ενεργητικές και ενδυνάμωση. Καμία ενεργητική απαγωγή για 8 εβδομάδες και καμία αντίσταση στον υπερακάνθιο για 12.",
+    "5-phase program for the faster category of rotator cuff repair (type I). Exercises are chosen by how much they activate the supraspinatus (EMG percentage) and move gradually from passive to active and then strengthening. No active abduction for 8 weeks and no resistance to the supraspinatus for 12."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-2: προστασία, παθητικό εύρος", "Phase 1 · wk 0-2: protect, passive range"],
+      "criteria": [
+        "Φάση 1 (χειρουργείο ως 2 εβδ.): νάρθηκας ανάρτησης συνέχεια για 6 εβδ. (4-8 κατά τον γιατρό), εκτός από ασκήσεις και υγιεινή. Καμία ενεργητική κίνηση ώμου, καμία ανύψωση βάρους, όχι στήριξη του σώματος στα χέρια. Περπάτημα ή στατικό ποδήλατο με τον νάρθηκα. Επόμενη φάση όταν: τουλάχιστον 14 ημέρες, παθητική ανύψωση 60-90°, παθητική έξω στροφή 20° σε απαγωγή 20°.",
+        "Phase 1 (surgery to 2 wk): sling at all times for 6 wk (4-8 per the doctor), except for exercise and hygiene. No active shoulder motion, no lifting, no weight on the hands. Walking or stationary bike with the sling on. Next phase when: at least 14 days, passive elevation 60-90°, passive external rotation 20° at 20° abduction."
+      ],
+      "items": [
+        ["Elbow Flexion/Extension AROM", 3, "10", 0, null],
+        ["Wrist Mobility", 1, "1′", 0, ["και ενεργητικές κινήσεις αυχένα", "plus active neck movement"]],
+        ["Hand Grip Squeeze", 3, "15", 0, ["σφίξιμο μπαλίτσας", "ball squeeze"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["ολίσθηση πετσέτας ή μπάλας στο τραπέζι, στο επίπεδο της ωμοπλάτης", "towel or ball slide on a table, in the plane of the shoulder blade"]],
+        ["Cane External Rotation", 2, "10", 0, ["ανάσκελα, με το χέρι σε απαγωγή περίπου 20°", "lying on the back, arm at about 20° abduction"]],
+        ["Stationary Bike", 1, "10-15′", 0, ["με τον νάρθηκα", "with the sling on"]]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 2 · εβδ. 2-8: πρόοδος παθητικού εύρους", "Phase 2 · wk 2-8: progress passive range"],
+      "criteria": [
+        "Φάση 2 (εβδ. 2-8): νάρθηκας συνήθως ως 4-8 εβδ. κατά τον γιατρό. Καμία ενεργητική απαγωγή για 8 εβδ. και καμία αντίσταση σε απαγωγή ή υπερακάνθιο για 12 εβδ. Μόνο ασκήσεις χαμηλής ενεργοποίησης του στροφικού (EMG ≤15%). Όχι διάδρομος, ελλειπτικό, σκάλες, τρέξιμο ή άλματα. Επόμενη φάση όταν: τουλάχιστον 8 εβδ., παθητική ανύψωση 90-120°, παθητική έξω στροφή 20-30° σε απαγωγή 20°.",
+        "Phase 2 (wk 2-8): sling usually to 4-8 wk per the doctor. No active abduction for 8 wk and no resistance to abduction or the supraspinatus for 12 wk. Only low rotator cuff activation exercises (EMG ≤15%). No treadmill, elliptical, stair machine, running or jumping. Next phase when: at least 8 wk, passive elevation 90-120°, passive external rotation 20-30° at 20° abduction."
+      ],
+      "items": [
+        ["Pendulum Swing", 2, "30″", 0, ["μικροί κύκλοι περίπου 20 εκ.", "small circles of about 20 cm"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, null],
+        ["Cane External Rotation", 3, "10", 0, ["σε απαγωγή 20-30°", "at 20-30° abduction"]],
+        ["Side-lying Shoulder Flexion", 2, "10", 30, ["με στήριξη του χεριού", "with the arm supported"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["μαζί με ανύψωση στέρνου για τη στάση", "together with a sternal lift for posture"]],
+        ["Elbow Flexion/Extension AROM", 2, "15", 30, ["με ελαφριά αντίσταση", "with light resistance"]],
+        ["Wrist Curl", 2, "15", 30, ["ελαφριά ενδυνάμωση καρπού και δαχτύλων", "light wrist and finger strengthening"]],
+        ["Open Book", 2, ["8 ανά πλευρά", "8 per side"], 0, ["κινητικότητα θωρακικής μοίρας", "thoracic spine mobility"]],
+        ["Stationary Bike", 1, "15-20′", 0, null]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 8-12: υποβοηθούμενο και ενεργητικό εύρος", "Phase 3 · wk 8-12: assisted and active range"],
+      "criteria": [
+        "Φάση 3 (εβδ. 8-12): σταδιακή απομάκρυνση του νάρθηκα από τις 6-8 εβδ. Καμία αντίσταση σε απαγωγή ή υπερακάνθιο ως τις 12 εβδ. Το χέρι χρησιμοποιείται για ελαφριές δουλειές από τη μέση ως τον ώμο, χωρίς απότομες κινήσεις ή βάρη. Αν η ενεργητική ανύψωση υστερεί, ενημερώνεται ο χειρουργός. Επόμενη φάση όταν: παθητική ανύψωση ≥140°, παθητική έξω στροφή ≥30° (στις 20°) και ≥75° (στις 90° απαγωγής), ενεργητική ανύψωση ≥120° χωρίς υποκατάσταση, σωστή θέση ωμοπλάτης.",
+        "Phase 3 (wk 8-12): wean off the sling gradually from 6-8 wk. No resistance to abduction or the supraspinatus until 12 wk. Use the arm for light tasks from waist to shoulder height, no sudden moves or lifting. If active elevation lags, the surgeon is told. Next phase when: passive elevation ≥140°, passive external rotation ≥30° (at 20°) and ≥75° (at 90° abduction), active elevation ≥120° without compensation, good shoulder blade position."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, null],
+        ["Wall Climb", 2, "10", 30, ["ή κύλισμα μπάλας στον τοίχο", "or rolling a ball up the wall"]],
+        ["Overhead Pulley", 2, "10", 30, ["πρώτα παθητικά, μετά υποβοηθούμενα με ενεργητικό κατέβασμα", "passive first, then assisted with active lowering"]],
+        ["Cane External Rotation", 2, "10", 30, ["σε αυξανόμενη γωνία απαγωγής", "at increasing abduction angles"]],
+        ["Towel Internal Rotation Stretch", 2, "30″", 0, ["λειτουργική έσω στροφή πίσω από την πλάτη", "functional internal rotation behind the back"]],
+        ["Cross-body Shoulder Stretch", 2, "30″", 0, ["οριζόντια προσαγωγή", "horizontal adduction"]],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["πρώτα με στήριξη, μετά χωρίς", "supported first, then unsupported"]],
+        ["Full Can Raise", 2, "10", 30, ["χωρίς βάρος, με λυγισμένο αγκώνα (βραχύς μοχλός) στην αρχή", "no weight, bent elbow (short lever) at first"]],
+        ["Stationary Bike", 1, "20′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · 3-5 μήνες: δύναμη και αντοχή", "Phase 4 · 3-5 months: strength and endurance"],
+      "criteria": [
+        "Φάση 4 (3-5 μήνες): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 12 ώρες. Όχι βάρος πάνω από 7-9 κιλά κοντά στο σώμα, μόνο ελαφριά αντίσταση με τεντωμένο χέρι, όχι απότομο σήκωμα, τράβηγμα ή σπρώξιμο. Ελαφρύ τρέξιμο μόνο με δύναμη στροφικού 5/5 και λειτουργικό εύρος. Επόμενη φάση όταν: πλήρες ενεργητικό εύρος, δύναμη 5/5 στην ουδέτερη θέση, ενδυνάμωση χωρίς πόνο, χωρίς σημεία πρόσκρουσης. Στη φάση 5 περνούν μόνο όσοι κάνουν άθλημα ή βαριά δουλειά.",
+        "Phase 4 (3-5 months): soreness after exercise should settle within 12 hours. No lifting over 15-20 lb (7-9 kg) close to the body, only light resistance with a straight arm, no sudden lifting, jerking or pushing. Light jogging only with 5/5 rotator cuff strength and functional range. Next phase when: full active range, 5/5 strength in neutral, pain-free strengthening, no impingement signs. Only people in sport or heavy work go on to phase 5."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["σε διάφορες γωνίες απαγωγής", "at various abduction angles"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε διάφορες γωνίες απαγωγής", "at various abduction angles"]],
+        ["Y-T-W Raise", 2, ["8 ανά θέση", "8 per position"], 45, ["μπρούμυτα: κωπηλασία, οριζόντια απαγωγή, έκταση", "prone: row, horizontal abduction, extension"]],
+        ["Full Can Raise", 3, "12", 30, ["ελαφρύ, όρθιος", "light, standing"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, null],
+        ["Push-up Plus", 3, "10", 45, ["κλειστή κινητική αλυσίδα, πρώτα στον τοίχο", "closed chain, against the wall first"]],
+        ["Dumbbell Curl", 2, "12", 30, null],
+        ["Triceps Pushdown", 2, "12", 30, null],
+        ["Lat Pulldown", 2, "12", 45, ["ελαφρύ", "light"]],
+        ["Goblet Squat", 3, "10", 60, ["κορμός και κάτω άκρα", "core and lower body"]],
+        ["Stair Climber", 1, "10-20′", 0, null]
+      ]
+    },
+    {
+      "week": 19,
+      "title": ["Φάση 5 · εβδ. 18-22: επιστροφή σε άθλημα και βαριά δουλειά", "Phase 5 · wk 18-22: return to sport and heavy work"],
+      "criteria": [
+        "Φάση 5 (συνήθως εβδ. 18-22): ο πόνος μετά την άσκηση πρέπει να υποχωρεί μέσα σε 12 ώρες. Όχι υποκατάσταση και όχι απότομη αύξηση φορτίου. Βάρη: ξεκινάμε ελαφριά με 15-25 επαναλήψεις και σε 6-12 εβδ. ανεβαίνει το βάρος και μειώνονται οι επαναλήψεις. Επιστροφή στο άθλημα με έγκριση χειρουργού και φυσικοθεραπευτή.",
+        "Phase 5 (usually wk 18-22): soreness after exercise should settle within 12 hours. No compensation and no sudden jumps in load. Weights: start light with 15-25 reps and over 6-12 wk raise the weight and lower the reps. Return to sport with the surgeon's and physiotherapist's clearance."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°, έκκεντρα, αντοχή και ταχύτητα", "at 90° abduction, eccentrics, endurance and speed"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["PNF Diagonal (band)", 3, "12", 30, null],
+        ["Seated Dumbbell Shoulder Press", 3, "15-25", 60, ["ελαφρύ στην αρχή", "light at first"]],
+        ["Dumbbell Bench Press", 3, "15-25", 60, ["ελαφρύ στην αρχή", "light at first"]],
+        ["Plyo Ball Rebounder Throw", 3, "10", 60, ["πλειομετρικά πριν από πρόγραμμα ρίψεων ή κολύμβησης", "plyometrics before a throwing or swimming program"]],
+        ["Cross-body Shoulder Stretch", 2, "30″", 0, null],
+        ["Plank", 3, "30″", 30, null],
+        ["Walking Lunge", 3, ["10 ανά πόδι", "10 per leg"], 60, null]
+      ]
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { Badge, categories, levelLabel, levels, muscleGroups, searchTerms } from "@/lib/library";
-import { Card, ErrorNote, PageTitle } from "@/components/ui";
+import { Card, ErrorNote } from "@/components/ui";
 import { YouTubeThumb } from "@/components/youtube";
 import { createExercise } from "./actions";
 import { ExerciseForm } from "./exercise-form";
 import { getI18n } from "@/lib/i18n/server";
+import { TrainingTabs } from "@/components/training-tabs";
+import { addFromLibrary, libraryTarget } from "../programs/actions";
 import { exerciseName } from "@/lib/i18n/core";
 
 const PER_PAGE = 48;
@@ -21,6 +23,9 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
   const level = one(sp.level);
   const category = one(sp.category);
   const page = Math.max(1, Number(one(sp.page)) || 1);
+  // «Add to day» mode, opened from a day of a program: every exercise gets a one-tap «+ Προσθήκη» button.
+  const to = one(sp.to);
+  const target = to ? await libraryTarget(to) : null;
 
   let query = supabase
     .from("exercises")
@@ -37,20 +42,21 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
 
   const [{ data: exercises, count }, { data: facets }] = await Promise.all([
     query.range((page - 1) * PER_PAGE, page * PER_PAGE - 1),
-    supabase.from("exercises").select("muscle_group, equipment").range(0, 4999),
+    supabase.rpc("exercise_facets"),
   ]);
 
   const groupCount = new Map<string, number>();
   const equipCount = new Map<string, number>();
-  for (const f of facets ?? []) {
-    if (f.muscle_group) groupCount.set(f.muscle_group, (groupCount.get(f.muscle_group) ?? 0) + 1);
-    if (f.equipment) equipCount.set(f.equipment, (equipCount.get(f.equipment) ?? 0) + 1);
+  let all = 0;
+  for (const f of (facets ?? []) as { kind: string; value: string | null; n: number }[]) {
+    if (f.kind === "all") all = Number(f.n);
+    else if (f.value) (f.kind === "group" ? groupCount : equipCount).set(f.value, Number(f.n));
   }
   const groups = [...new Set([...muscleGroups, ...groupCount.keys()])].filter((g) => groupCount.has(g));
   const equipmentList = [...equipCount.entries()].sort((a, b) => b[1] - a[1]).map(([e]) => e);
 
   const params = (over: Record<string, string>) => {
-    const p = new URLSearchParams({ q: search, group, equipment, level, category, ...over });
+    const p = new URLSearchParams({ q: search, group, equipment, level, category, page: page > 1 ? String(page) : "", to: target ? to : "", ...over });
     for (const [k, v] of [...p.entries()]) if (!v) p.delete(k);
     const s = p.toString();
     return s ? `/exercises?${s}` : "/exercises";
@@ -61,12 +67,23 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
 
   return (
     <>
-      <PageTitle>{t("Ασκησιολόγιο")}</PageTitle>
+      <TrainingTabs active="exercises" />
+      {target && (
+        <div className="sticky top-0 z-10 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm shadow-sm dark:border-emerald-800 dark:bg-emerald-950">
+          <span>
+            {t("Προσθέτεις ασκήσεις στο")} <b>{t(target.programName)}</b> · {t("Εβδομάδα {n}", { n: target.week })} · {target.title ? t(target.title) : t("Ημέρα {n}", { n: target.day })}
+            <span className="text-zinc-500"> · {t(target.exerciseIds.size === 1 ? "{n} άσκηση" : "{n} ασκήσεις", { n: target.exerciseIds.size })}</span>
+          </span>
+          <span className="text-xs text-zinc-500">{t("Πάτα «+ Προσθήκη» σε όσες θέλεις. Μπαίνουν με 3 × 10 και τα αλλάζεις μετά στο πρόγραμμα.")}</span>
+          <Link href={`/programs/${target.programId}`} className="ml-auto rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700">{t("Τέλος, πίσω στο πρόγραμμα")}</Link>
+        </div>
+      )}
       <ErrorNote message={one(sp.error) || null} />
 
       <form className="mb-3 flex flex-wrap gap-2">
         <input name="q" defaultValue={search} placeholder={t("Αναζήτηση: π.χ. καθίσματα, πλάτη, squat, λάστιχο…")} className="min-w-64 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
         {group && <input type="hidden" name="group" value={group} />}
+        {target && <input type="hidden" name="to" value={to} />}
         <select name="equipment" defaultValue={equipment} className={select}>
           <option value="">{t("Κάθε εξοπλισμός")}</option>
           {equipmentList.map((e) => <option key={e} value={e}>{t(e)}</option>)}
@@ -81,13 +98,13 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
         </select>
         <button className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">{t("Αναζήτηση")}</button>
         {(search || group || equipment || level || category) && (
-          <Link href="/exercises" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>
+          <Link href={target ? `/exercises?to=${to}` : "/exercises"} className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>
         )}
       </form>
 
       <nav className="mb-4 flex flex-wrap gap-1.5" aria-label={t("Μυϊκές ομάδες")}>
         <Link href={params({ group: "", page: "" })} className={`rounded-full px-3 py-1 text-sm ${!group ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "border border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"}`}>
-          {t("Όλες")} ({facets?.length ?? 0})
+          {t("Όλες")} ({all})
         </Link>
         {groups.map((g) => (
           <Link key={g} href={params({ group: g === group ? "" : g, page: "" })} className={`rounded-full px-3 py-1 text-sm ${g === group ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "border border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"}`}>
@@ -99,18 +116,30 @@ export default async function ExercisesPage({ searchParams }: PageProps<"/exerci
       <p className="mb-3 text-sm text-zinc-500">{t(total === 1 ? "{n} άσκηση" : "{n} ασκήσεις", { n: total })}{group ? t(" για {group}", { group: t(group) }) : ""}</p>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {exercises?.map((e) => (
-          <Link key={e.id} href={`/exercises/${e.id}`} className="flex flex-col rounded-xl border border-zinc-200 bg-white p-3 hover:shadow dark:border-zinc-800 dark:bg-zinc-900">
-            <YouTubeThumb url={e.youtube_url} title={e.name} image={(e.image_urls as string[] | null)?.[0]} />
-            <p className="mt-2 font-medium leading-snug">{exerciseName(e, lang)}</p>
-            {e.name_en && <p className="text-xs text-zinc-500">{lang === "en" ? e.name : e.name_en}</p>}
-            <div className="mt-2 flex flex-wrap gap-1">
-              {e.muscle_group && <Badge tone="emerald">{t(e.muscle_group)}</Badge>}
-              {e.equipment && <Badge>{t(e.equipment)}</Badge>}
-              {levelLabel(e.level) && <Badge tone="sky">{t(levelLabel(e.level))}</Badge>}
+        {exercises?.map((e) => {
+          const inDay = target?.exerciseIds.has(e.id);
+          return (
+            <div key={e.id} className={`flex flex-col rounded-xl border bg-white p-3 hover:shadow dark:bg-zinc-900 ${inDay ? "border-emerald-400 dark:border-emerald-700" : "border-zinc-200 dark:border-zinc-800"}`}>
+              <Link href={target ? `/exercises/${e.id}?to=${to}` : `/exercises/${e.id}`} className="flex flex-1 flex-col">
+                <YouTubeThumb url={e.youtube_url} title={e.name} image={(e.image_urls as string[] | null)?.[0]} />
+                <p className="mt-2 font-medium leading-snug">{exerciseName(e, lang)}</p>
+                {e.name_en && <p className="text-xs text-zinc-500">{lang === "en" ? e.name : e.name_en}</p>}
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {e.muscle_group && <Badge tone="emerald">{t(e.muscle_group)}</Badge>}
+                  {e.equipment && <Badge>{t(e.equipment)}</Badge>}
+                  {levelLabel(e.level) && <Badge tone="sky">{t(levelLabel(e.level))}</Badge>}
+                </div>
+              </Link>
+              {target && (
+                <form action={addFromLibrary.bind(null, target.dayId, e.id, params({}))} className="mt-3">
+                  <button className={`w-full rounded-lg px-3 py-2 text-sm font-medium ${inDay ? "border border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950" : "bg-emerald-600 text-white hover:bg-emerald-700"}`}>
+                    {inDay ? t("✓ Μπήκε · + ξανά") : t("+ Προσθήκη")}
+                  </button>
+                </form>
+              )}
             </div>
-          </Link>
-        ))}
+          );
+        })}
         {!exercises?.length && <p className="text-sm text-zinc-500">{t("Δεν βρέθηκαν ασκήσεις. Δοκίμασε άλλη λέξη ή καθάρισε τα φίλτρα.")}</p>}
       </div>
 

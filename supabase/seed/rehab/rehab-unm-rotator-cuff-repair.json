@@ -1,0 +1,108 @@
+{
+  "key": "rehab-unm-rotator-cuff-repair",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Rotator Cuff Repair (with or without Biceps Tenodesis)",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από συρραφή στροφικού πετάλου, με ή χωρίς τενόδεση δικεφάλου (UNM)", "Rehab after rotator cuff repair, with or without biceps tenodesis (UNM)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 36,
+  "summary": [
+    "Πρωτόκολλο 4 φάσεων μετά από συρραφή στροφικού πετάλου, με ανάρτηση για 6 εβδομάδες και αυστηρά όρια στο παθητικό εύρος τον πρώτο μήνα. Αν έγινε και τενόδεση δικεφάλου, όχι κάμψη αγκώνα με αντίσταση για 3 μήνες. Η ενδυνάμωση προχωρά αργά (περίπου μισό κιλό κάθε 10 μέρες) για να μην ερεθιστεί ο τένοντας, με στόχο την επιστροφή στη δουλειά ή στο άθλημα από την 24η εβδομάδα.",
+    "4-phase protocol after rotator cuff repair, with a sling for 6 weeks and strict passive range limits in the first month. If a biceps tenodesis was also done, no resisted elbow flexion for 3 months. Strengthening advances slowly (about 0.5 kg every 10 days) to avoid irritating the tendon, aiming for return to work or sport from week 24."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · μέρες 0-14: προστασία", "Phase 1 · days 0-14: protection"],
+      "criteria": [
+        "Φάση 1 (μέρες 0-14): ανάρτηση 6 εβδομάδες· βγαίνει 2-3 φορές τη μέρα για ήπιες αιωρήσεις. Η φυσικοθεραπεία ξεκινά μετά την επίσκεψη των 2 εβδομάδων (οι περισσότεροι στις 6 εβδ.). Με τενόδεση δικεφάλου: όχι κάμψη αγκώνα με αντίσταση για 3 μήνες. Κρυοθεραπεία όσο χρειάζεται.",
+        "Phase 1 (days 0-14): sling for 6 weeks; off 2-3 times a day for gentle pendulums. Therapy starts after the 2-week visit (most at 6 wk). With biceps tenodesis: no resisted elbow flexion for 3 months. Ice as needed."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "10", 30, ["2-3 φορές τη μέρα", "2-3 times a day"]],
+        ["Elbow Flexion/Extension AROM", 3, "10", 30, ["4-6 φορές τη μέρα", "4-6 times a day"]],
+        ["Hand Grip Squeeze", 3, "15", 30, ["4-6 φορές τη μέρα", "4-6 times a day"]],
+        ["Wrist Mobility", 2, "10", 30, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Φάση 1 · εβδ. 2-6: παθητικό εύρος με όρια", "Phase 1 · wk 2-6: passive range with limits"],
+      "criteria": [
+        "Εβδ. 2-4: παθητικό εύρος ως κάμψη 90°, απαγωγή 90°, έξω και έσω στροφή 30°, έκταση 30° (στροφές στο επίπεδο της ωμοπλάτης). Εβδ. 4-5: κάμψη και απαγωγή ως 120°, έξω στροφή 30°, έσω στροφή 45°. Εβδ. 6: το παθητικό εύρος προχωρά ελεύθερα όσο ανέχεται, ξεκινά ενεργητική κίνηση ως 90° και πολύ ελαφριά ισοτονικά. Επόμενη φάση όταν: παθητική κάμψη >125°, έξω και έσω στροφή >75° στο επίπεδο ωμοπλάτης, απαγωγή >90°.",
+        "Wk 2-4: passive range up to flexion 90°, abduction 90°, external and internal rotation 30°, extension 30° (rotations in the scapular plane). Wk 4-5: flexion and abduction to 120°, external rotation 30°, internal rotation 45°. Wk 6: passive range advances as tolerated, active motion to 90° and very light isotonics begin. Next phase when: passive flexion >125°, scapular-plane external and internal rotation >75°, abduction >90°."
+      ],
+      "items": [
+        ["Rhythmic Stabilization", 3, "30″", 30, ["από 2η εβδ.· από 4η εβδ. στις 45°, 90°, 100° κάμψης", "from wk 2; from wk 4 at 45°, 90°, 100° flexion"]],
+        ["Scapular Retraction", 3, "10", 30, ["ισομετρικές ωμοπλάτης από 2η εβδ.", "scapular isometrics from wk 2"]],
+        ["External Rotation (band)", 3, "12", 30, ["από 4η εβδ., 0° απαγωγής, ρολό πετσέτας κάτω από το χέρι", "from wk 4, 0° abduction, towel roll under the arm"]],
+        ["Internal Rotation (band)", 3, "12", 30, ["από 4η εβδ., ρολό πετσέτας", "from wk 4, towel roll"]],
+        ["Chest-supported Row", 3, "12", 30, ["από 4η εβδ.: μπρούμυτα κωπηλασία, χέρι στις 30° απαγωγής ως ουδέτερο", "from wk 4: prone row, arm 30° abduction to neutral"]],
+        ["Band Shoulder Extension", 3, "12", 30, ["από 4η εβδ.: στο πρωτότυπο μπρούμυτα με αγκώνα στις 90°", "from wk 4: prone with elbow at 90° in the source"]],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["από 6η εβδ., υποβοηθούμενη προς πλήρες εύρος", "from wk 6, assisted toward full range"]],
+        ["Side-lying External Rotation", 3, "12", 30, ["από 6η εβδ., ρολό πετσέτας", "from wk 6, towel roll"]],
+        ["Y-T-W Raise", 3, "10", 30, ["από 6η εβδ.: μπρούμυτα οριζόντια απαγωγή με λυγισμένο αγκώνα στις 90°", "from wk 6: prone horizontal abduction, elbow bent, at 90°"]],
+        ["Dumbbell Curl", 2, "12", 30, ["από 6η εβδ., πολύ ελαφρύ· όχι με τενόδεση δικεφάλου", "from wk 6, very light; not with biceps tenodesis"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 7-14: ενεργητικό εύρος και ελαφριά δύναμη", "Phase 2 · wk 7-14: active range and light strength"],
+      "criteria": [
+        "Φάση 2 (εβδ. 7-14): διατηρούμε πλήρες εύρος. Ισοτονικά πάνω από το ύψος του ώμου μόνο αν το χέρι σηκώνεται χωρίς ανέβασμα του ώμου ή της ωμοπλάτης. Εβδ. 8-9: ελαφριές λειτουργικές δραστηριότητες με έγκριση γιατρού (μέση, μετά ώμος, μετά πάνω από το κεφάλι). Από 10η εβδ. αντίσταση μισού κιλού σε κάμψη και απαγωγή, και +0,5 κιλό κάθε 10 μέρες αν δεν πονά. Με τενόδεση: σταδιακή ενδυνάμωση δικεφάλου από εβδ. 11-14. Επόμενη φάση όταν: πλήρες ενεργητικό και παθητικό εύρος, καμία ενόχληση στις ασκήσεις, δυναμική σταθερότητα του ώμου.",
+        "Phase 2 (wk 7-14): keep full range. Isotonics above shoulder height only if the arm rises without shoulder or scapular hiking. Wk 8-9: light functional activities with the doctor's approval (waist, then shoulder, then overhead). From wk 10, 0.5 kg resistance in flexion and abduction, plus 0.5 kg every 10 days if pain-free. With tenodesis: gradual biceps work from wk 11-14. Next phase when: full active and passive range, pain-free exercises, dynamic shoulder stability."
+      ],
+      "items": [
+        ["External Rotation (band)", 3, "12", 30, null],
+        ["Internal Rotation (band)", 3, "12", 30, null],
+        ["Lateral Raise", 3, "10", 30, ["ως 90° απαγωγής", "up to 90° abduction"]],
+        ["Full Can Raise", 3, "10", 30, ["ως 90° ανύψωσης", "up to 90° elevation"]],
+        ["Band Shoulder Extension", 3, "12", 30, ["μπρούμυτα έκταση στο πρωτότυπο", "prone extension in the source"]],
+        ["Supine Serratus Punch", 3, "12", 30, ["στο πρωτότυπο μπρούμυτα", "prone in the source"]],
+        ["Y-T-W Raise", 3, "10", 30, ["από 10η εβδ.: Τ και Υ μπρούμυτα", "from wk 10: prone T's and Y's"]],
+        ["Elbow Flexion/Extension AROM", 3, "12", 30, ["κάμψη-έκταση αγκώνα", "elbow flexion and extension"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, ["από 11η εβδ., οπίσθιος θύλακος", "from wk 11, posterior capsule"]],
+        ["Rhythmic Stabilization", 3, "30″", 30, null]
+      ]
+    },
+    {
+      "week": 15,
+      "title": ["Φάση 3 · εβδ. 15-24: βασικό πρόγραμμα ώμου", "Phase 3 · wk 15-24: fundamental shoulder program"],
+      "criteria": [
+        "Φάση 3 (εβδ. 15-24): διατάσεις για διατήρηση πλήρους εύρους. Η αντίσταση αυξάνεται σταδιακά, μόνο αν δεν υπάρχει πόνος κατά ή μετά την άσκηση και καμία υποκατάσταση. Επόμενη φάση όταν: πλήρες, ανώδυνο εύρος, λειτουργική χρήση του χεριού, πλήρης δύναμη και ισχύς.",
+        "Phase 3 (wk 15-24): stretches to keep full range. Resistance rises gradually, only with no pain during or after exercise and no substitution. Next phase when: full pain-free range, functional use of the arm, full strength and power."
+      ],
+      "items": [
+        ["Sleeper Stretch", 3, "30″", 15, null],
+        ["Towel Internal Rotation Stretch", 3, "30″", 15, ["πίσω από την πλάτη με πετσέτα", "behind the back with a towel"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, null],
+        ["Chest Doorway Stretch", 3, "30″", 15, ["διάταση έξω στροφής στην πόρτα", "doorway external rotation stretch"]],
+        ["PNF Diagonal (band)", 3, "10", 30, ["μοτίβο D2", "D2 pattern"]],
+        ["Push-up Plus", 3, "10", 30, ["στον τοίχο, μετά στο πάτωμα", "wall, then floor"]],
+        ["Dynamic Hug (band)", 3, "12", 30, null],
+        ["Standing Band Punch", 3, "12", 30, null],
+        ["External Rotation (band)", 3, "12", 30, ["στις 90° απαγωγής, με και χωρίς στήριξη· και έσω στροφή στις 90°", "at 90° abduction, supported and unsupported; also IR at 90°"]],
+        ["Dumbbell Curl", 3, "12", 30, null]
+      ]
+    },
+    {
+      "week": 25,
+      "title": ["Φάση 4 · εβδ. 24-36: επιστροφή σε δραστηριότητα", "Phase 4 · wk 24-36: return to activity"],
+      "criteria": [
+        "Φάση 4 (εβδ. 24-36): το βασικό πρόγραμμα ώμου συνεχίζεται τουλάχιστον 4 φορές την εβδομάδα, με διατάσεις αν το εύρος είναι σφιχτό, και σταδιακή επιστροφή σε δουλειά και άθλημα. Το πρωτόκολλο δεν δίνει συγκεκριμένα κριτήρια επιστροφής.",
+        "Phase 4 (wk 24-36): the fundamental shoulder program continues at least 4 times a week, with stretches if range is tight, and gradual return to work and sport. The protocol gives no specific return criteria."
+      ],
+      "items": [
+        ["PNF Diagonal (band)", 3, "12", 30, null],
+        ["Push-up Plus", 3, "12", 30, null],
+        ["Dynamic Hug (band)", 3, "12", 30, null],
+        ["Standing Band Punch", 3, "12", 30, null],
+        ["External Rotation (band)", 3, "12", 30, ["στις 90° απαγωγής", "at 90° abduction"]],
+        ["Sleeper Stretch", 2, "30″", 15, ["αν το εύρος είναι σφιχτό", "if range is tight"]]
+      ]
+    }
+  ]
+}

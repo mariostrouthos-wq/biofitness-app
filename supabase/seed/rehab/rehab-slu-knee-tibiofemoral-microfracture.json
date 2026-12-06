@@ -1,0 +1,300 @@
+{
+  "key": "rehab-slu-knee-tibiofemoral-microfracture",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Knee Tibiofemoral Microfracture Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/knee-tibiofemoral-microfracture.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από μικροκατάγματα (microfracture) χόνδρου γονάτου (SLU)",
+    "Rehab after knee tibiofemoral microfracture (SLU)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 22,
+  "summary": [
+    "Πρωτόκολλο 3 φάσεων μετά από μικροκατάγματα για βλάβη χόνδρου στο κνημιαίο πλατό. Οι πρώτες 6 εβδομάδες είναι αυστηρά χωρίς φόρτιση, με κινητικότητα καθημερινά· ακολουθεί σταδιακή φόρτιση και ενδυνάμωση, και τρέξιμο από τον 4ο μήνα. Λειτουργικά τεστ στον 5ο μήνα και μετά κάθε μήνα μέχρι να περάσουν.",
+    "3-phase protocol after microfracture for a cartilage lesion of the tibial plateau. The first 6 weeks are strictly non-weight-bearing, with daily range of motion; gradual loading and strengthening follow, with running from month 4. Functional testing at month 5 and then monthly until passed."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 1-6: χωρίς φόρτιση, εύρος κίνησης",
+        "Phase 1 · wk 1-6: non-weight-bearing, range of motion"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-6): αυστηρά χωρίς φόρτιση με πατερίτσες ή περπατούρα. Πρόγραμμα στο σπίτι με εύρος κίνησης όσο αντέχεται, καθημερινά. Επόμενη φάση: στις 6 εβδ.",
+        "Phase 1 (wk 1-6): strictly non-weight-bearing with crutches or a walker. Home program with range of motion as tolerated, daily. Next phase: at 6 wk."
+      ],
+      "items": [
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "καθημερινά, όσο αντέχεται",
+            "daily, as tolerated"
+          ]
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "2′",
+          0,
+          null
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 2 · εβδ. 6-14: φόρτιση, βάδισμα και ενδυνάμωση",
+        "Phase 2 · wk 6-14: weight bearing, gait and strength"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-14): εποπτευόμενη φυσικοθεραπεία 3 φορές/εβδ. Η φόρτιση αυξάνεται όσο αντέχεται όταν υπάρχει καλός έλεγχος τετρακεφάλου (καλή σύσπαση, ανύψωση τεντωμένου ποδιού χωρίς πόνο ή υστέρηση)· οι πατερίτσες σταματούν όταν το βάδισμα δεν είναι επώδυνο. Αποφυγή εναλλάξ κατεβάσματος σκάλας μέχρι να υπάρξει καλός έλεγχος τετρακεφάλου και ευθυγράμμιση, αποφυγή πόνου, όχι τρέξιμο ή άθλημα. Ποδήλατο με κανονικό στρόφαλο όταν η κάμψη ξεπεράσει τις 115°. Επόμενη φάση όταν: φυσιολογικό εύρος κίνησης και κατέβασμα σκαλοπατιού 20 εκ. χωρίς πόνο και με καλό έλεγχο.",
+        "Phase 2 (wk 6-14): supervised therapy 3 times a week. Weight bearing is increased as tolerated once quad control is good (good quad set, straight leg raise without pain or lag); crutches stop once gait is pain-free. Avoid step-over-step stair descent until quad control and alignment are good, avoid pain, no running or sport. Standard bike once flexion passes 115°. Next phase when: normal range of motion and pain-free descent of an 8-inch (20 cm) step with good control."
+      ],
+      "items": [
+        [
+          "Pool Walking",
+          1,
+          "10-15′",
+          0,
+          [
+            "μόνο αφού κλείσουν οι τομές και βγουν τα ράμματα",
+            "only once the incisions are closed and stitches are out"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "2′",
+          0,
+          null
+        ],
+        [
+          "Heel Slide",
+          3,
+          "10",
+          30,
+          [
+            "υποβοηθούμενη κάμψη",
+            "assisted flexion"
+          ]
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "σε όλα τα επίπεδα, με βαράκι στον αστράγαλο",
+            "in all planes, with an ankle weight"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "κοντός στρόφαλος, κανονικός μετά τις 115° κάμψης",
+            "short crank, standard after 115° flexion"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "12",
+          45,
+          [
+            "με τα δύο πόδια, μετά έκκεντρα, μετά με ένα",
+            "both legs, then eccentric, then single-leg"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "12",
+          45,
+          [
+            "0-60°, προοδευτική αντίσταση",
+            "0-60°, progressive resistance"
+          ]
+        ],
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          [
+            "μόνο σε εύρος χωρίς πόνο",
+            "pain-free arc only"
+          ]
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Step-down",
+          3,
+          "10",
+          45,
+          [
+            "μπροστινό κατέβασμα, για το τεστ των 20 εκ.",
+            "forward step-down, toward the 8-inch test"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          [
+            "από δύο σε ένα πόδι, αφρώδες, διαταραχές",
+            "two to one leg, foam, perturbations"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "10′",
+          0,
+          [
+            "και stairmaster / ανάποδο περπάτημα σε διάδρομο",
+            "also stair machine / backward treadmill walking"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 15,
+      "title": [
+        "Φάση 3 · εβδ. 14-22: δύναμη, τρέξιμο και επιστροφή",
+        "Phase 3 · wk 14-22: strength, running and return"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 14-22): αποφυγή πόνου, όχι άθλημα πριν αποκτηθεί επαρκής δύναμη. Τρέξιμο σε διάδρομο από τον 4ο μήνα, αν το κατέβασμα σκαλοπατιού 20 εκ. είναι ικανοποιητικό· πλειομετρικά μόνο με καλή βάση δύναμης. Ολοκλήρωση όταν: τρέξιμο και αθλητική ευκινησία χωρίς συμπτώματα, τεστ αλμάτων και ισοκινητικό >85% του υγιούς, χωρίς φόβο σε αθλητικές κινήσεις, ανεξάρτητο πρόγραμμα γυμναστηρίου.",
+        "Phase 3 (wk 14-22): avoid pain, no sport until strength is adequate. Treadmill running from month 4 if the 8-inch step-down is satisfactory; plyometrics only with a good strength base. Discharge when: symptom-free running and sport agility, hop and isokinetic tests >85% of the other side, no apprehension in sport movements, independent gym program."
+      ],
+      "items": [
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          [
+            "ως κάτω από 90° κάμψη",
+            "to under 90° of flexion"
+          ]
+        ],
+        [
+          "Forward Lunge",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Treadmill Run",
+          1,
+          "10-20′",
+          0,
+          [
+            "από τον 4ο μήνα, αν περάσει το τεστ σκαλοπατιού",
+            "from month 4, if the step-down test is passed"
+          ]
+        ],
+        [
+          "Leg Extension",
+          3,
+          "12",
+          45,
+          [
+            "σε εύρος χωρίς πόνο και τριγμούς",
+            "in a pain- and crepitus-free arc"
+          ]
+        ],
+        [
+          "Lying Leg Curl",
+          3,
+          "12",
+          45,
+          null
+        ],
+        [
+          "Single-leg Leg Press",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          45,
+          null
+        ],
+        [
+          "Lateral Bound",
+          3,
+          [
+            "6 ανά πλευρά",
+            "6 per side"
+          ],
+          60,
+          [
+            "μόνο με επαρκή δύναμη",
+            "only with enough strength"
+          ]
+        ],
+        [
+          "Single-leg Hop",
+          3,
+          "6",
+          60,
+          [
+            "και τεστ αλμάτων",
+            "and hop testing"
+          ]
+        ],
+        [
+          "Quad Stretch",
+          2,
+          "30″",
+          0,
+          null
+        ]
+      ]
+    }
+  ]
+}

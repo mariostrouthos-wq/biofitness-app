@@ -1,0 +1,106 @@
+{
+  "key": "rehab-mgb-reverse-shoulder-arthroplasty",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Reverse Shoulder Arthroplasty",
+  "revised": "12/2018",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-reverse-shoulder-arthroplasty.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από ανάστροφη αρθροπλαστική ώμου", "Rehab after reverse shoulder arthroplasty"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από ανάστροφη ολική αρθροπλαστική ώμου. Επειδή ο δελτοειδής αναλαμβάνει τη δουλειά του στροφικού, η ενδυνάμωση εστιάζει στον δελτοειδή και στους μυς της ωμοπλάτης· η έσω στροφή και το χέρι πίσω από την πλάτη αποφεύγονται για αρκετές εβδομάδες για να μην εξαρθρωθεί η πρόθεση.",
+    "5-phase protocol after reverse total shoulder arthroplasty. Because the deltoid takes over the rotator cuff's job, strengthening focuses on the deltoid and shoulder blade muscles; internal rotation and reaching behind the back are avoided for several weeks to protect the implant from dislocating."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία, παθητικό εύρος", "Phase 1 · wk 0-3: protect, passive range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-3): νάρθηκας σε ουδέτερη στροφή με μαξιλάρι απαγωγής 30-45°, και τη νύχτα. Καμία ενεργητική ή υποβοηθούμενη κίνηση ώμου, όχι παθητική έσω στροφή, όχι χέρι πίσω από την πλάτη, όχι ανύψωση βάρους ή στήριξη στα χέρια· ανάσκελα με μαξιλαράκι κάτω από τον αγκώνα. Παθητικά: ανύψωση ως 120°, απαγωγή ως 90°, έξω στροφή όσο επιτρέπει ο πόνος. Επόμενη φάση όταν: σταδιακή αύξηση του παθητικού εύρους, έσω στροφή 0°, πόνος κάτω από 4/10.",
+        "Phase 1 (wk 0-3): sling in neutral rotation with a 30-45° abduction pillow, also at night. No active or assisted shoulder motion, no passive internal rotation, no reaching behind the back, no lifting or weight on the hands; pillow under the elbow when lying on the back. Passive: elevation up to 120°, abduction up to 90°, external rotation as tolerated. Next phase when: passive range improving, internal rotation 0°, pain under 4/10."
+      ],
+      "items": [
+        ["Pendulum Swing", 2, "30″", 0, ["χαλαρός ώμος", "relaxed shoulder"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["μπροστά και οριζόντια, ανύψωση ως 120°", "forward and sideways, elevation up to 120°"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 0, ["και κινήσεις καρπού-χεριού", "plus wrist and hand motion"]],
+        ["Hand Grip Squeeze", 3, "15", 0, null]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 4-6: υποβοηθούμενη κίνηση, ενεργοποίηση δελτοειδή", "Phase 2 · wk 4-6: assisted motion, wake up the deltoid"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-6): νάρθηκας τη νύχτα, σταδιακή διακοπή μέσα στη μέρα σε 2 εβδομάδες. Όχι χέρι πίσω από την πλάτη, όχι βάρος πιο βαρύ από ένα φλιτζάνι καφέ, όχι στήριξη στα χέρια· στον οπίσθιο δελτοειδή αποφεύγεται η έκταση του ώμου. Επόμενη φάση όταν: βελτίωση παθητικού, υποβοηθούμενου και ενεργητικού εύρους, έσω στροφή 0°, ψηλαφητή σύσπαση των μυών της ωμοπλάτης, πόνος κάτω από 4/10.",
+        "Phase 2 (wk 4-6): sling at night, weaned during the day over 2 weeks. No reaching behind the back, nothing heavier than a coffee cup, no weight on the hands; avoid shoulder extension when working the rear deltoid. Next phase when: passive, assisted and active range improving, internal rotation 0°, palpable shoulder blade muscle contraction, pain under 4/10."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["καθιστός ή ανάσκελα", "seated or lying on the back"]],
+        ["Cane External Rotation", 2, "10", 30, null],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["πίεση με πετσέτα πάνω στο τραπέζι", "pressing a washcloth along the table"]],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["και «χαιρετισμός» με το χέρι στο μέτωπο", "plus 'salutes' with the hand to the forehead"]],
+        ["Supine Serratus Punch", 2, "10", 30, null],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["και «σταθεροποίηση» της ωμοπλάτης όρθιος", "plus standing shoulder blade setting"]],
+        ["Low Row (band)", 2, "10", 30, ["χωρίς λάστιχο αρχικά", "no band at first"]],
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["για τον δελτοειδή, στο επίπεδο της ωμοπλάτης", "for the deltoid, in the shoulder blade plane"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 7-8: ενεργητική κίνηση, δελτοειδής και ωμοπλάτη", "Phase 3 · wk 7-8: active motion, deltoid and shoulder blade"],
+      "criteria": [
+        "Φάση 3 (εβδ. 7-8): ο νάρθηκας σταματά. Πλήρες παθητικό εύρος, ήπια έσω στροφή ως 50°· το χέρι πίσω όχι πέρα από την πίσω τσέπη, όχι υπερέκταση ώμου, όχι βάρος πιο βαρύ από ένα φλιτζάνι καφέ, όχι στήριξη στα χέρια. Επόμενη φάση όταν: ανύψωση ως 140°, έξω στροφή ως 30°, έσω στροφή ως 50° ή ως την πίσω τσέπη (ανάλογα με το εύρος στο χειρουργείο), ελάχιστη υποκατάσταση, πόνος κάτω από 4/10.",
+        "Phase 3 (wk 7-8): sling stops. Full passive range, gentle internal rotation up to 50°; hand behind the back no further than the back pocket, no shoulder hyperextension, nothing heavier than a coffee cup, no weight on the hands. Next phase when: elevation up to 140°, external rotation up to 30°, internal rotation up to 50° or to the back pocket (depending on the range reached in surgery), minimal compensation, pain under 4/10."
+      ],
+      "items": [
+        ["Overhead Pulley", 2, "10", 30, null],
+        ["Wall Climb", 2, "10", 30, ["και κύλιση μπάλας στον τοίχο", "plus rolling a ball up the wall"]],
+        ["Cane Shoulder Flexion", 2, "10", 30, ["καθιστός, κατέβασμα του χεριού ενεργητικά", "seated, lower the arm actively"]],
+        ["Supine Shoulder Flexion (active)", 3, "10", 30, ["μετά καθιστός, και με λάστιχο ως 90°", "then seated, and with a band up to 90°"]],
+        ["Supine Serratus Punch", 3, "12", 30, null],
+        ["Low Row (band)", 3, "12", 30, ["και κωπηλασία πάνω σε μπάλα", "plus rows over a gym ball"]],
+        ["Rhythmic Stabilization", 2, "30″", 30, ["ανάσκελα, χέρι στις 90-125°, με τον θεραπευτή", "lying on the back, arm at 90-125°, with the therapist"]],
+        ["Cross-body Shoulder Stretch", 2, "30″", 0, ["ξαπλωμένος στο πλάι", "lying on the side"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 4 · εβδ. 9-11: ενδυνάμωση και σταθερότητα", "Phase 4 · wk 9-11: strength and stability"],
+      "criteria": [
+        "Φάση 4 (εβδ. 9-11): πλήρες εύρος, όχι βάρος πάνω από 4,5 κιλά. Σταδιακή αντίσταση στον δελτοειδή. Επόμενη φάση όταν: συμμετρική κίνηση ωμοπλάτης σε όλες τις ασκήσεις, πόνος κάτω από 2/10.",
+        "Phase 4 (wk 9-11): full range, no lifting over 10 lb (4.5 kg). Gradual resistance for the deltoid. Next phase when: symmetric shoulder blade motion in all exercises, pain under 2/10."
+      ],
+      "items": [
+        ["Band Shoulder Extension", 3, "12", 30, null],
+        ["Seated Cable Row", 3, "12", 30, ["με λάστιχο· και «μηχανή του γκαζόν» με αλτήρα", "with a band; plus 'lawnmower' pulls with a dumbbell"]],
+        ["Bird Dog", 2, "8", 30, ["«τρίποδο» και «δείκτης»: σήκωμα ενός χεριού ή ποδιού στα τετραπόδια", "'tripod' and 'pointer': lift one arm or leg on all fours"]],
+        ["Quadruped Weight Shift", 2, "30″", 30, null],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["και μπάλα πάνω στον τοίχο", "plus a ball against the wall"]],
+        ["Full Can Raise", 2, "10", 45, ["πολύ ελαφρύ", "very light"]],
+        ["PNF Diagonal (band)", 2, "10", 30, ["διαγώνιοι D1 και D2, αρχικά χωρίς λάστιχο", "D1 and D2 diagonals, no band at first"]]
+      ]
+    },
+    {
+      "week": 12,
+      "title": ["Φάση 5 · εβδ. 12-16: προχωρημένη ενδυνάμωση", "Phase 5 · wk 12-16: advanced strengthening"],
+      "criteria": [
+        "Φάση 5 (εβδ. 12-16): όχι βάρος πάνω από 7 κιλά. Ενδυνάμωση στροφικού μόνο αν έγινε και συρραφή του. Ολοκλήρωση όταν: έγκριση γιατρού, παθητικό και ενεργητικό εύρος χωρίς πόνο, συμμετρική κίνηση ωμοπλάτης.",
+        "Phase 5 (wk 12-16): no lifting over 15 lb (7 kg). Rotator cuff strengthening only if the cuff was also repaired. Done when: doctor's clearance, pain-free passive and active range, symmetric shoulder blade motion."
+      ],
+      "items": [
+        ["Push-up Plus", 3, "10", 45, ["στα γόνατα", "on the knees"]],
+        ["Y-T-W Raise", 2, "8", 45, ["«W», μπρούμυτα «Ι», μετά «Τ» και «Υ»", "'W', prone 'I', then 'T' and 'Y'"]],
+        ["Dynamic Hug (band)", 3, "12", 30, ["πρώτα χωρίς λάστιχο", "first without a band"]],
+        ["Supine Serratus Punch", 3, "12", 30, ["όρθιος, γροθιά μπροστά με λάστιχο", "standing forward punch with a band"]],
+        ["Full Can Raise", 3, "12", 45, ["ανύψωση μπροστά και στο επίπεδο της ωμοπλάτης, σταδιακή αντίσταση", "raise forward and in the shoulder blade plane, gradual resistance"]],
+        ["Band Curl", 3, "12", 30, null],
+        ["Triceps Pushdown", 3, "12", 30, ["με λάστιχο", "with a band"]],
+        ["External Rotation (band)", 3, "12", 30, ["μόνο αν έγινε συρραφή στροφικού", "only if the rotator cuff was repaired"]],
+        ["Side-lying Shoulder Abduction", 2, "10", 30, ["μετά όρθιος", "then standing"]],
+        ["PNF Diagonal (band)", 3, "10", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Scapular Wall Slide", 2, "10", 30, ["με λάστιχο", "with a band"]]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "key": "rehab-nwm-meniscal-repair",
+  "org": "Northwestern Medicine Sports Medicine",
+  "source_title": "Knee Meniscal Repair Rehabilitation Protocol",
+  "revised": "10/2019",
+  "url": "https://www.nm.org/-/media/northwestern/resources/care-areas/orthopaedics/nmh-sports-medicine-protocols/knee/northwestern-medicine-meniscal-repair.pdf",
+  "surgical": true,
+  "name": [
+    "Αποκατάσταση μετά από συρραφή μηνίσκου (Northwestern Medicine)",
+    "Rehab after meniscal repair (Northwestern Medicine)"
+  ],
+  "condition": "Γόνατο",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 4 σταδίων μετά από συρραφή μηνίσκου. Για 6 εβδομάδες το παθητικό εύρος περιορίζεται στις 0-90° και ο νάρθηκας μένει κλειδωμένος σε έκταση στο περπάτημα, με φόρτιση όσο αντέχει. Επιστροφή στο τρέξιμο από την 10η εβδομάδα και στην προπόνηση του αθλήματος από την 12η. Το πρωτόκολλο προχωρά με βάση τον χρόνο και την ανοχή, χωρίς αντικειμενικά κριτήρια δύναμης ή εύρους, και δεν δίνει σετ και επαναλήψεις, άρα αυτά είναι ενδεικτικά.",
+    "4-stage protocol after a meniscal repair. For 6 weeks passive range is limited to 0-90° and the brace stays locked straight for walking, with weight bearing as tolerated. Return to running from week 10 and to sport training from week 12. The protocol advances by time and tolerance rather than objective strength or range criteria, and gives no sets or reps, so those are typical values."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Στάδιο 1 · εβδ. 0-6: προστασία της συρραφής",
+        "Stage 1 · wk 0-6: protect the repair"
+      ],
+      "criteria": [
+        "Στάδιο 1 (εβδ. 0-6): παθητικό εύρος 0-90°, νάρθηκας κλειδωμένος σε έκταση μόνο στο περπάτημα, φόρτιση όσο αντέχει. Μέσα για το πρήξιμο όπως χρειάζεται. Τα ράμματα αφαιρούνται στις 7-14 ημέρες. Μετά τις 6 εβδομάδες το εύρος προχωρά ελεύθερα.",
+        "Stage 1 (wk 0-6): passive range 0-90°, brace locked straight for walking only, weight bearing as tolerated. Modalities for swelling as needed. Sutures are removed at 7-14 days. After 6 weeks range progresses freely."
+      ],
+      "items": [
+        [
+          "Supine Wall Slide",
+          3,
+          "10",
+          30,
+          [
+            "κάμψη έως 90°",
+            "flexion up to 90°"
+          ]
+        ],
+        [
+          "Prone Hang",
+          2,
+          "3-5′",
+          0,
+          [
+            "για πλήρη έκταση",
+            "for full extension"
+          ]
+        ],
+        [
+          "Patellar Mobilization",
+          1,
+          "2′",
+          0,
+          null
+        ],
+        [
+          "Ankle Pumps",
+          3,
+          "20",
+          0,
+          null
+        ],
+        [
+          "Quad Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Straight Leg Raise",
+          3,
+          "10",
+          30,
+          [
+            "μόνο αν το γόνατο μένει τεντωμένο",
+            "only if the knee stays straight"
+          ]
+        ],
+        [
+          "Hamstring Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και στις φτέρνες",
+            "toe raises and heel raises"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10′",
+          0,
+          [
+            "με ένα πόδι",
+            "single leg"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "ενδυνάμωση τετρακεφάλου όπως δείξει ο φυσικοθεραπευτής",
+            "quad strengthening as the physio shows"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Στάδιο 2 · εβδ. 6-10: βάδισμα, καθίσματα και κολύμπι",
+        "Stage 2 · wk 6-10: walking, squats and swimming"
+      ],
+      "criteria": [
+        "Στάδιο 2 (εβδ. 6-10): πλήρες εύρος, χωρίς νάρθηκα. Βάδισμα σε ανηφόρα, κάμψεις στο τελευταίο τρίτο του εύρους, καθίσματα με τα δύο πόδια, ποδήλατο με τα δύο πόδια και κολύμπι με βατραχοπέδιλα.",
+        "Stage 2 (wk 6-10): full range, no brace. Incline walking, knee bends in the last third of the range, double-leg knee bends, two-leg bike and swimming with fins."
+      ],
+      "items": [
+        [
+          "Incline Treadmill Walk",
+          1,
+          "10-20′",
+          0,
+          [
+            "κλίση 7%",
+            "7% incline"
+          ]
+        ],
+        [
+          "Terminal Knee Extension",
+          3,
+          "10",
+          30,
+          [
+            "μόνο στο τελευταίο τρίτο του εύρους",
+            "last third of the range only"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο πόδια",
+            "double-leg knee bends"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-15′",
+          0,
+          [
+            "με τα δύο πόδια, με σταδιακή αύξηση της αντίστασης",
+            "both legs, with gradually increasing resistance"
+          ]
+        ],
+        [
+          "Swimming",
+          1,
+          "15-20′",
+          0,
+          [
+            "με βατραχοπέδιλα",
+            "with fins"
+          ]
+        ],
+        [
+          "Short Arc Quad",
+          3,
+          "10",
+          30,
+          [
+            "ενδυνάμωση τετρακεφάλου όπως δείξει ο φυσικοθεραπευτής",
+            "quad strengthening as the physio shows"
+          ]
+        ],
+        [
+          "Heel-to-Toe Raise",
+          3,
+          "15",
+          30,
+          [
+            "άνοδος στις μύτες και στις φτέρνες",
+            "toe raises and heel raises"
+          ]
+        ],
+        [
+          "Calf Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "γάμπα και αχίλλειος",
+            "calf and Achilles"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "title": [
+        "Στάδιο 3 · εβδ. 10-12: ένα πόδι, τρέξιμο και βάρη",
+        "Stage 3 · wk 10-12: single leg, running and weights"
+      ],
+      "criteria": [
+        "Στάδιο 3 (εβδ. 10-12): καθίσματα στο ένα πόδι, κωπηλατική, ποδήλατο έξω. Τρέξιμο σταδιακά: ελλειπτικό, μετά διάδρομος, μετά έξω. Πρέσα ως 90° με βάρος και κάμψεις χωρίς υπερέκταση.",
+        "Stage 3 (wk 10-12): single-leg knee bends, rowing, outdoor cycling. Running in steps: elliptical, then treadmill, then outdoors. Leg press to 90° with weight and leg curls without hyperextension."
+      ],
+      "items": [
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "15-20′",
+          0,
+          [
+            "ή ποδήλατο σε εξωτερικό χώρο",
+            "or outdoor cycling"
+          ]
+        ],
+        [
+          "Elliptical",
+          1,
+          "10-15′",
+          0,
+          [
+            "1ο βήμα της επιστροφής στο τρέξιμο",
+            "step 1 of the return-to-run program"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτα στον διάδρομο, μετά τρέξιμο έξω",
+            "treadmill first, then outdoor running"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "ως 90° κάμψη, με βάρος",
+            "to 90° flexion, with weight"
+          ]
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "10",
+          45,
+          [
+            "χωρίς υπερέκταση του γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Mini Squat",
+          3,
+          "10",
+          45,
+          [
+            "με τα δύο πόδια",
+            "double-leg knee bends"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Στάδιο 4 · από εβδ. 12: άθλημα και ευκινησία",
+        "Stage 4 · from wk 12: sport and agility"
+      ],
+      "criteria": [
+        "Στάδιο 4 (από την 12η εβδ.): προπόνηση ειδική για το άθλημα με σταδιακή επιστροφή στην ευκινησία.",
+        "Stage 4 (from wk 12): sport-specific training with a gradual return to agility."
+      ],
+      "items": [
+        [
+          "Agility Ladder Drills",
+          3,
+          "30″",
+          60,
+          [
+            "σταδιακή επιστροφή στην ευκινησία",
+            "gradual return to agility"
+          ]
+        ],
+        [
+          "Cone Shuttle Run",
+          3,
+          "4",
+          60,
+          [
+            "ασκήσεις ειδικές για το άθλημα",
+            "sport-specific drills"
+          ]
+        ],
+        [
+          "Walk/Jog Intervals",
+          1,
+          "15-20′",
+          0,
+          [
+            "πρώτα στον διάδρομο, μετά τρέξιμο έξω",
+            "treadmill first, then outdoor running"
+          ]
+        ],
+        [
+          "Leg Press",
+          3,
+          "10",
+          60,
+          [
+            "ως 90° κάμψη, με βάρος",
+            "to 90° flexion, with weight"
+          ]
+        ],
+        [
+          "Seated Leg Curl",
+          3,
+          "10",
+          45,
+          [
+            "χωρίς υπερέκταση του γονάτου",
+            "no knee hyperextension"
+          ]
+        ],
+        [
+          "Single-leg Squat (partial)",
+          3,
+          "8",
+          45,
+          null
+        ],
+        [
+          "Rowing Machine",
+          1,
+          "10-15′",
+          0,
+          null
+        ]
+      ]
+    }
+  ]
+}

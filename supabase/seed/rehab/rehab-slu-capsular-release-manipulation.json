@@ -1,0 +1,58 @@
+{
+  "key": "rehab-slu-capsular-release-manipulation",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Shoulder Manipulation and Arthroscopic Capsular Release Rehab Protocol Prescription",
+  "revised": null,
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/shoulder-manipulation-and-shoulder-arthroscopic-capsular-release.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από κινητοποίηση υπό νάρκωση και αρθροσκοπική απελευθέρωση θυλάκου ώμου (παγωμένος ώμος) (SLU)", "Rehab after shoulder manipulation and arthroscopic capsular release (frozen shoulder) (SLU)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 2 φάσεων για συμφυτική θυλακίτιδα (παγωμένο ώμο) μετά από κινητοποίηση υπό νάρκωση και αρθροσκοπική απελευθέρωση του θυλάκου, διάρκειας περίπου 4 μηνών. Ο φάκελος βγαίνει την πρώτη μέρα και η κίνηση σε όλα τα επίπεδα ξεκινά αμέσως, με καθημερινό πρόγραμμα στο σπίτι και πυκνές συνεδρίες (4-5) την πρώτη εβδομάδα. Από την 6η εβδομάδα επιστροφή σε λειτουργικές και αθλητικές δραστηριότητες.",
+    "2-phase protocol for adhesive capsulitis (frozen shoulder) after manipulation under anesthesia and arthroscopic capsular release, lasting about 4 months. The sling comes off on day one and motion in all planes starts right away, with a daily home program and frequent sessions (4-5) in the first week. From week 6, return to functional and sports activities."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-6: διατήρηση του εύρους", "Phase 1 · wk 1-6: keep the range gained"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-6): διακοπή φακέλου την 1η μετεγχειρητική ημέρα. Κίνηση σε όλα τα επίπεδα (απαγωγή, κάμψη, προσαγωγή, έξω και έσω στροφή) όσο αντέχεται. Πρόγραμμα στο σπίτι κάθε μέρα. Διατάσεις πρόσθιου και οπίσθιου θυλάκου μόνο μετά από ζέσταμα. 4-5 συνεδρίες την 1η εβδ., μετά 3 την εβδομάδα. Επόμενη φάση: στην 6η εβδ.",
+        "Phase 1 (wk 1-6): sling stopped on day 1 after surgery. Motion in all planes (abduction, flexion, adduction, external and internal rotation) as tolerated. Daily home program. Front and back capsule stretches only after a warm-up. 4-5 sessions in week 1, then 3 a week. Next phase: at week 6."
+      ],
+      "items": [
+        ["Pendulum Swing", 3, "1′", 15, null],
+        ["Overhead Pulley", 3, "10", 30, null],
+        ["Cane Shoulder Flexion", 3, "10", 30, ["όσο αντέχεται", "as tolerated"]],
+        ["Cane External Rotation", 3, "10", 30, ["όσο αντέχεται", "as tolerated"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, ["οπίσθιος θύλακος, μετά από ζέσταμα", "back capsule, after a warm-up"]],
+        ["Chest Doorway Stretch", 3, "30″", 15, ["πρόσθιος θύλακος, μετά από ζέσταμα", "front capsule, after a warm-up"]],
+        ["Band Curl", 3, "15", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Triceps Pushdown", 3, "15", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["σταθεροποίηση ωμοπλάτης", "scapular stabilization"]],
+        ["Stationary Bike", 1, "20′", 0, ["ή τρέξιμο, όσο αντέχεται", "or running, as tolerated"]]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 2 · εβδ. 6+: ενδυνάμωση και λειτουργική επιστροφή", "Phase 2 · wk 6+: strengthening and functional return"],
+      "criteria": [
+        "Φάση 2 (εβδ. 6 και μετά, ως τους 4 μήνες περίπου): συνεχίζεται η κίνηση σε όλα τα επίπεδα όσο αντέχεται και η προοδευτική ενδυνάμωση. Ασκήσεις έσω-έξω στροφής με αντίσταση κάτω από το οριζόντιο, με έμφαση στην έκκεντρη φάση. Από την 6η εβδ. επιστροφή σε καθημερινές και αθλητικές δραστηριότητες και πλειομετρικά. Το έγγραφο δεν ορίζει αντικειμενικά κριτήρια προόδου.",
+        "Phase 2 (wk 6 onward, to about 4 months): keep moving in all planes as tolerated and keep progressive strengthening. Resisted internal/external rotation below shoulder height, emphasizing the lowering (eccentric) phase. From week 6, return to daily and sports activities and plyometrics. The document gives no objective progression criteria."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 2, "10", 30, ["όσο αντέχεται", "as tolerated"]],
+        ["External Rotation (band)", 3, "15", 30, ["κάτω από το οριζόντιο, αργή επιστροφή", "below shoulder height, slow return"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["κάτω από το οριζόντιο, αργή επιστροφή", "below shoulder height, slow return"]],
+        ["Dumbbell Curl", 3, "12", 30, null],
+        ["Low Row (band)", 3, "15", 30, null],
+        ["Y-T-W Raise", 3, "10", 30, ["ελαφρύ βάρος", "light weight"]],
+        ["Neck Side Stretch", 2, "30″", 15, ["ευλυγισία αυχένα", "neck flexibility"]],
+        ["Cross-body Shoulder Stretch", 3, "30″", 15, null],
+        ["Plyo Ball Rebounder Throw", 3, "10", 45, null],
+        ["Two-hand Medicine Ball Chest Pass", 3, "10", 45, null]
+      ]
+    }
+  ]
+}

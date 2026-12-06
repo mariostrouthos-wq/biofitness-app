@@ -1,0 +1,111 @@
+{
+  "key": "rehab-mgb-clavicle-orif",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Protocol for Clavicle ORIF",
+  "revised": "1/2023",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-for-clavicle-orif.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από οστεοσύνθεση κατάγματος κλείδας (ORIF)", "Rehab after clavicle fracture fixation (ORIF)"],
+  "condition": "Ώμος",
+  "days_per_week": 3,
+  "duration_weeks": 24,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από ανοιχτή ανάταξη και εσωτερική οστεοσύνθεση κατάγματος κλείδας. Τον πρώτο μήνα ο ώμος κινείται μόνο παθητικά ως 90°, ο νάρθηκας σταματά στις 6 εβδομάδες, η ενδυνάμωση του ώμου ξεκινά με ισομετρικές στις 9 εβδομάδες και η επιστροφή στο άθλημα γίνεται στους 4-6 μήνες.",
+    "5-phase protocol after open reduction and internal fixation of a collarbone fracture. In the first month the shoulder moves only passively up to 90°, the sling stops at 6 weeks, shoulder strengthening starts with isometrics at 9 weeks and return to sport comes at 4-6 months."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 1-4: προστασία, παθητικό εύρος", "Phase 1 · wk 1-4: protect, passive range"],
+      "criteria": [
+        "Φάση 1 (εβδ. 1-4): νάρθηκας τουλάχιστον 3 εβδομάδες και στον ύπνο, βγαίνει τουλάχιστον 4 φορές τη μέρα για ασκήσεις και καθημερινές δουλειές. Καμία ενεργητική κίνηση ώμου, όχι σήκωμα ή μεταφορά, όχι στήριξη στο χέρι, κάμψη και απαγωγή όχι πάνω από 90°. Επόμενη φάση όταν: παθητική κάμψη 90°, έξω στροφή 30°, έσω στροφή ως τη ζώνη, πόνος σε ηρεμία κάτω από 4/10, πλήρης κίνηση αγκώνα, καρπού και χεριού.",
+        "Phase 1 (wk 1-4): sling for at least 3 weeks and when sleeping, taken off at least 4 times a day for exercises and daily tasks. No active shoulder motion, no lifting or carrying, no weight on the arm, flexion and abduction no higher than 90°. Next phase when: passive flexion 90°, external rotation 30°, internal rotation to the belt line, pain at rest under 4/10, full elbow, wrist and hand motion."
+      ],
+      "items": [
+        ["Pendulum Swing", 2, "30″", 0, ["χαλαρός ώμος", "relaxed shoulder"]],
+        ["Table Slide (shoulder flexion)", 2, "10", 0, ["ως 90°", "up to 90°"]],
+        ["Cane External Rotation", 2, "10", 30, ["σε ουδέτερη θέση", "in neutral"]],
+        ["Elbow Flexion/Extension AROM", 2, "10", 0, ["και κινήσεις καρπού, χεριού και αυχένα", "plus wrist, hand and neck motion"]],
+        ["Wrist Curl", 2, "15", 30, ["από τη 2η εβδομάδα, ελαφριά αντίσταση", "from week 2, light resistance"]],
+        ["Reverse Wrist Curl", 2, "15", 30, ["από τη 2η εβδομάδα, ελαφριά αντίσταση", "from week 2, light resistance"]],
+        ["Forearm Pronation/Supination", 2, "15", 30, ["από τη 2η εβδομάδα", "from week 2"]],
+        ["Hand Grip Squeeze", 3, "15", 0, ["από τη 2η εβδομάδα, με μπαλάκι", "from week 2, with a soft ball"]],
+        ["Brisk Walking", 1, "15-20′", 0, ["με τον νάρθηκα· ή καθιστό ποδήλατο", "in the sling; or a recumbent bike"]]
+      ]
+    },
+    {
+      "week": 5,
+      "title": ["Φάση 2 · εβδ. 5-8: διακοπή νάρθηκα, ενεργητική κίνηση", "Phase 2 · wk 5-8: off the sling, active motion"],
+      "criteria": [
+        "Φάση 2 (εβδ. 5-8): νάρθηκας στον ύπνο ως τις 6 εβδομάδες, σταδιακή διακοπή μέσα στη μέρα και τέλος στις 6 εβδομάδες. Όχι σήκωμα ή μεταφορά πιο βαριά από ένα φλιτζάνι καφέ, όχι βίαιη διάταση ή θέσεις που πονούν. Επόμενη φάση όταν: πλήρες παθητικό εύρος, υποβοηθούμενη κάμψη ≥120°, ενεργητική έξω στροφή πάνω από 30°, ελάχιστη αντιστάθμιση, πόνος στην κίνηση κάτω από 4/10.",
+        "Phase 2 (wk 5-8): sling for sleep until 6 weeks, weaned during the day and stopped at 6 weeks. No lifting or carrying anything heavier than a coffee cup, no forceful stretching or painful positions. Next phase when: full passive range, assisted flexion ≥120°, active external rotation over 30°, minimal compensation, pain with motion under 4/10."
+      ],
+      "items": [
+        ["Cane Shoulder Flexion", 3, "10", 30, ["ανάσκελα και σταδιακά πιο όρθια θέση, μετά όρθιος", "lying down, gradually more upright, then standing"]],
+        ["Wall Climb", 2, "10", 30, ["και ολίσθηση σε κάγκελο", "plus sliding along a rail"]],
+        ["Overhead Pulley", 2, "10", 30, null],
+        ["Supine Shoulder Flexion (active)", 2, "10", 30, ["μετά όρθιος", "then standing"]],
+        ["Side-lying External Rotation", 2, "10", 30, ["χωρίς βάρος· και καθιστός", "no weight; also seated"]],
+        ["Scapular Retraction", 3, "10 × 5″", 30, ["και μπρούμυτα", "also lying face down"]],
+        ["Low Row (band)", 3, "12", 30, ["χαμηλή και μεσαία κωπηλασία", "low and mid rows"]],
+        ["Band Shoulder Extension", 3, "12", 30, ["με τεντωμένο χέρι", "straight arm"]],
+        ["Supine Serratus Punch", 3, "12", 30, null],
+        ["Band Curl", 2, "12", 30, null],
+        ["Triceps Pushdown", 2, "12", 30, ["με λάστιχο", "with a band"]],
+        ["Stationary Bike", 1, "15-20′", 0, ["από την 6η εβδομάδα ή με έγκριση χειρουργού", "from week 6 or with the surgeon's clearance"]]
+      ]
+    },
+    {
+      "week": 9,
+      "title": ["Φάση 3 · εβδ. 9-12: πλήρες εύρος, ισομετρικές", "Phase 3 · wk 9-12: full range, isometrics"],
+      "criteria": [
+        "Φάση 3 (εβδ. 9-12): όχι βάρος πάνω από 2,3 κιλά. Στόχος μέγιστο ενεργητικό εύρος χωρίς αντιστάθμιση και ενεργοποίηση των μυών του ώμου. Κολύμπι και τρέξιμο μόνο με έγκριση χειρουργού. Επόμενη φάση όταν: ενεργητικό εύρος ≥90% της υγιούς πλευράς, σωστή ενεργοποίηση στροφικού και μυών ωμοπλάτης στις ισομετρικές.",
+        "Phase 3 (wk 9-12): no lifting over 5 lb (2.3 kg). Aim for maximal active range without compensation and activation of the shoulder muscles. Swimming and running only with the surgeon's clearance. Next phase when: active range ≥90% of the other side, good rotator cuff and shoulder blade activation in isometrics."
+      ],
+      "items": [
+        ["Shoulder Isometrics (flexion/extension/abduction)", 2, "10 × 5″", 30, ["κάμψη και έκταση", "flexion and extension"]],
+        ["Shoulder Isometrics (IR/ER)", 2, "10 × 5″", 30, null],
+        ["External Rotation (band)", 3, "12", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Internal Rotation (band)", 3, "12", 30, ["ελαφριά αντίσταση", "light resistance"]],
+        ["Chest Doorway Stretch", 2, "30″", 0, ["και διάταση θωρακικού-δικεφάλου", "plus pec/biceps stretch"]],
+        ["Cross-body Shoulder Stretch", 2, "30″", 0, ["για τον οπίσθιο θύλακο", "for the back of the capsule"]],
+        ["Sleeper Stretch", 2, "30″", 0, null],
+        ["Stationary Bike", 1, "20′", 0, null]
+      ]
+    },
+    {
+      "week": 13,
+      "title": ["Φάση 4 · εβδ. 12-16: ενδυνάμωση με αντίσταση", "Phase 4 · wk 12-16: resisted strengthening"],
+      "criteria": [
+        "Φάση 4 (εβδ. 12-16): ξεκινά η ενδυνάμωση του ώμου με αντίσταση και η επιστροφή στις κανονικές καθημερινές δραστηριότητες. Επόμενη φάση όταν: καλή τεχνική, πλήρες εύρος, μηδενικός πόνος σε ηρεμία και ως 3/10 στις ασκήσεις με αντίσταση, δύναμη ώμου τουλάχιστον 4/5, καμία δυσκολία σε καθημερινές ή ελαφριές δουλειές.",
+        "Phase 4 (wk 12-16): resisted shoulder strengthening begins, along with a return to normal daily activities. Next phase when: good form, full range, no pain at rest and up to 3/10 with resisted exercise, shoulder strength at least 4/5, no difficulty with daily or light work tasks."
+      ],
+      "items": [
+        ["Wall Push-up", 3, "12", 30, null],
+        ["Full Can Raise", 3, "12", 45, null],
+        ["Wall Climb", 2, "10", 30, ["κύλιση αφρώδους κυλίνδρου στον τοίχο (serratus)", "rolling a foam roller up the wall (serratus)"]],
+        ["Band Pull-apart", 3, "12", 30, null],
+        ["Rhythmic Stabilization", 3, "30″", 30, ["με τον θεραπευτή", "with the therapist"]],
+        ["Plank", 3, "10", 45, ["αγγίγματα ώμων σε θέση σανίδας με χέρια σε πάγκο", "shoulder taps in a plank with hands on a bench"]],
+        ["Elliptical", 1, "20′", 0, ["ή κολύμπι, τρέξιμο, ποδήλατο", "or swimming, running, cycling"]]
+      ]
+    },
+    {
+      "week": 17,
+      "title": ["Φάση 5 · 4-6 μήνες: επιστροφή στο άθλημα", "Phase 5 · 4-6 months: return to sport"],
+      "criteria": [
+        "Φάση 5 (4-6 μήνες): προοδευτική ενδυνάμωση και σταθερότητα του ώμου, πρόγραμμα σταδιακής επιστροφής στο άθλημα. Ολοκλήρωση όταν: δύναμη ≥90% της υγιούς πλευράς, καμία αναπηρία στο ερωτηματολόγιο QuickDASH, καθόλου πόνος στην προπόνηση δύναμης.",
+        "Phase 5 (4-6 months): progressive shoulder strength and stability, a gradual return-to-sport program. Done when: strength ≥90% of the other side, no disability on the QuickDASH questionnaire, no pain with strength training."
+      ],
+      "items": [
+        ["Incline Push-up", 3, "10", 45, ["σε πάγκο κουζίνας", "on a counter"]],
+        ["Push-up", 3, "10", 60, null],
+        ["External Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Internal Rotation (band)", 3, "15", 30, ["σε απαγωγή 90°", "at 90° abduction"]],
+        ["Wall Climb", 2, "10", 30, null],
+        ["Face Pull", 3, "12", 45, null],
+        ["PNF Diagonal (band)", 3, "12", 30, ["με αντίσταση", "with resistance"]]
+      ]
+    }
+  ]
+}

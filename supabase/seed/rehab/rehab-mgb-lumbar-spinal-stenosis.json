@@ -1,0 +1,399 @@
+{
+  "key": "rehab-mgb-lumbar-spinal-stenosis",
+  "org": "Mass General Brigham Sports Medicine (Massachusetts General Hospital)",
+  "source_title": "Rehabilitation Guidelines for Conservative Management of Lumbar Spinal Stenosis",
+  "revised": "03/2025",
+  "url": "https://www.massgeneralbrigham.org/content/dam/unified-xwalk/pdf/patient-education/english/rehabilitation-protocol-conservative-management-of-lumbar-spinal-stenosis.pdf",
+  "surgical": false,
+  "name": [
+    "Συντηρητική αποκατάσταση στένωσης οσφυϊκού σωλήνα",
+    "Conservative rehab for lumbar spinal stenosis"
+  ],
+  "condition": "Οσφυϊκή μοίρα",
+  "days_per_week": 3,
+  "duration_weeks": 20,
+  "summary": [
+    "Πρόγραμμα 4 φάσεων χωρίς χειρουργείο για τη στένωση του οσφυϊκού σωλήνα, με πόνο στη μέση ή στα πόδια που συχνά χειροτερεύει στο περπάτημα και την όρθια στάση. Βασίζεται σε ασκήσεις κάμψης της μέσης, κινητικότητα ισχίων, σταθεροποίηση κορμού και καρδιο χαμηλής καταπόνησης, αποφεύγοντας την έντονη έκταση (λύγισμα προς τα πίσω). Η 4η φάση, επιστροφή σε άθλημα ή αναψυχή, είναι προαιρετική.",
+    "4-phase non-surgical program for lumbar spinal stenosis, with back or leg pain that often gets worse with walking and standing. It relies on flexion-based back exercises, hip mobility, trunk stabilization and low-impact cardio, avoiding forceful extension (bending backward). Phase 4, return to sport or recreation, is optional."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": [
+        "Φάση 1 · εβδ. 0-6: έλεγχος πόνου, κινητικότητα, βασική σταθεροποίηση",
+        "Phase 1 · wk 0-6: pain control, mobility, basic stabilization"
+      ],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-6): περιορίζουμε την παρατεταμένη καθιστή θέση, τα σκυψίματα, τις άρσεις και την έντονη έκταση της μέσης. Συχνές αλλαγές θέσης, θέση ανακούφισης 90/90 (ανάσκελα με τις γάμπες σε καρέκλα), ζώνη μέσης ή μπαστούνι/περπατούρα αν χρειάζεται, περπάτημα στο σπίτι αν δεν πονάει. Οι διατάσεις οπισθίων γίνονται μόνο αν δεν υπάρχει πόνος που κατεβαίνει στο πόδι. Επόμενη φάση όταν: καλύτερη ανοχή στην όρθια στάση και τη δραστηριότητα, καλύτερο βάδισμα.",
+        "Phase 1 (wk 0-6): limit prolonged sitting, bending, lifting and forceful back extension. Change position often, use the 90/90 rest position (on the back with calves on a chair), a lumbar support or a cane/walker if needed, and walk at home if it is pain-free. Hamstring stretches only without pain running down the leg. Next phase when: better tolerance of standing and activity, better walking."
+      ],
+      "items": [
+        [
+          "Knee-to-Chest Stretch",
+          3,
+          "30″",
+          0,
+          [
+            "ένα πόδι τη φορά",
+            "one leg at a time"
+          ]
+        ],
+        [
+          "Pelvic Tilt",
+          3,
+          "10",
+          30,
+          [
+            "και «ρολόι» λεκάνης",
+            "and pelvic clock"
+          ]
+        ],
+        [
+          "Lumbar Rotation Stretch",
+          2,
+          "10",
+          30,
+          [
+            "μόνο αν ο πόνος είναι ήπιος",
+            "only if pain is mild"
+          ]
+        ],
+        [
+          "Hip Flexor Stretch",
+          2,
+          "30″",
+          0,
+          [
+            "ανάσκελα ή όρθιος",
+            "lying on the back or standing"
+          ]
+        ],
+        [
+          "Supine Piriformis Stretch",
+          2,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Hamstring Stretch",
+          2,
+          "30″",
+          0,
+          [
+            "μόνο χωρίς πόνο στο πόδι",
+            "only without leg pain"
+          ]
+        ],
+        [
+          "Quadruped Rocking",
+          2,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Cat-Cow",
+          2,
+          "10",
+          30,
+          [
+            "τροποποιημένο, χωρίς βαθιά έκταση",
+            "modified, no deep extension"
+          ]
+        ],
+        [
+          "Abdominal Bracing",
+          3,
+          "10 × 5″",
+          30,
+          [
+            "με λυγισμένα γόνατα, μετά με βάδισμα επί τόπου, ολίσθηση φτέρνας, εναλλαγή χεριών",
+            "knees bent, then add marching, heel slides, alternating arm raises"
+          ]
+        ],
+        [
+          "Glute Set",
+          3,
+          "10 × 5″",
+          30,
+          null
+        ],
+        [
+          "Sit-to-Stand",
+          3,
+          "10",
+          45,
+          [
+            "με ουδέτερη μέση",
+            "with a neutral back"
+          ]
+        ],
+        [
+          "Stationary Bike",
+          1,
+          "10-20′",
+          0,
+          [
+            "ή καθιστό ποδήλατο, κεκλιμένος διάδρομος",
+            "or recumbent bike, incline treadmill"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "title": [
+        "Φάση 2 · εβδ. 6-12: ενδυνάμωση ισχίων και κορμού",
+        "Phase 2 · wk 6-12: hip and trunk strength"
+      ],
+      "criteria": [
+        "Φάση 2 (εβδ. 6-12): μειώνουμε ή σταματάμε τη ζώνη μέσης, ελέγχουμε αν χρειάζεται ακόμη βοήθημα βάδισης, σωστή τεχνική σε σκύψιμο, άρση και τέντωμα του χεριού. Ισορροπία ανάλογα με το πόσο ερεθίζεται η μέση στην όρθια στάση. Επόμενη φάση όταν: αυτοδιαχείριση των συμπτωμάτων, καθημερινές δραστηριότητες χωρίς πόνο, σταθερά σωστή τεχνική κινήσεων.",
+        "Phase 2 (wk 6-12): reduce or stop the lumbar support, check if a walking aid is still needed, good technique for bending, lifting and reaching. Balance work according to how irritable the back is when standing. Next phase when: self-management of symptoms, pain-free daily activities, consistently good movement technique."
+      ],
+      "items": [
+        [
+          "Dead Bug",
+          3,
+          "8",
+          30,
+          [
+            "βάδισμα με λυγισμένα γόνατα και ανύψωση χεριών",
+            "bent-knee marching with arm raises"
+          ]
+        ],
+        [
+          "Bird Dog",
+          3,
+          "8",
+          30,
+          [
+            "με τα χέρια σε τραπέζι",
+            "hands on a table"
+          ]
+        ],
+        [
+          "Clamshell",
+          3,
+          "15",
+          30,
+          null
+        ],
+        [
+          "Standing Hip Extension",
+          3,
+          "10",
+          30,
+          [
+            "γέρνοντας σε τραπέζι",
+            "leaning on a table"
+          ]
+        ],
+        [
+          "Bodyweight Squat",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Forward Lunge",
+          3,
+          "8",
+          45,
+          [
+            "με ή χωρίς στήριξη",
+            "with or without support"
+          ]
+        ],
+        [
+          "Low Row (band)",
+          3,
+          "10",
+          30,
+          [
+            "όρθιος, με οπίσθια κλίση λεκάνης",
+            "standing, with a posterior pelvic tilt"
+          ]
+        ],
+        [
+          "Lat Pulldown",
+          3,
+          "10",
+          45,
+          [
+            "με οπίσθια κλίση λεκάνης",
+            "with a posterior pelvic tilt"
+          ]
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Step-up",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Child's Pose",
+          2,
+          "30″",
+          0,
+          null
+        ],
+        [
+          "Thread the Needle",
+          2,
+          "8",
+          0,
+          null
+        ],
+        [
+          "Open Book",
+          2,
+          "8",
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "week": 13,
+      "title": [
+        "Φάση 3 · εβδ. 12-16: προχωρημένη ενδυνάμωση",
+        "Phase 3 · wk 12-16: advanced strength"
+      ],
+      "criteria": [
+        "Φάση 3 (εβδ. 12-16): όχι έκταση της μέσης στις ασκήσεις δύναμης. Έλεγχος της λεκάνης και της μέσης σε ασκήσεις κλειστής αλυσίδας, περισσότερη αντοχή. Επόμενη φάση όταν: επιστροφή σε πρόγραμμα γυμναστηρίου και αυτοδιαχείριση των συμπτωμάτων.",
+        "Phase 3 (wk 12-16): no back extension during strength exercises. Pelvic and back control in closed-chain exercises, more endurance. Next phase when: back to a gym program and self-management of symptoms."
+      ],
+      "items": [
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Banded Lateral Walk",
+          3,
+          "12",
+          30,
+          [
+            "με ή χωρίς λάστιχο",
+            "with or without a band"
+          ]
+        ],
+        [
+          "Plank",
+          3,
+          "20″",
+          30,
+          [
+            "με τα χέρια σε πάγκο ή τραπέζι",
+            "hands on a bench or table"
+          ]
+        ],
+        [
+          "Single-leg Stand",
+          3,
+          "30″",
+          15,
+          [
+            "σε σταθερή και ασταθή επιφάνεια",
+            "on stable and unstable surfaces"
+          ]
+        ],
+        [
+          "Wobble Board Balance",
+          3,
+          "30″",
+          15,
+          null
+        ],
+        [
+          "Bird Dog",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Elliptical",
+          1,
+          "20′",
+          0,
+          [
+            "ή διάδρομος, ποδήλατο",
+            "or treadmill, bike"
+          ]
+        ]
+      ]
+    },
+    {
+      "week": 17,
+      "title": [
+        "Φάση 4 · 16+ εβδ.: προαιρετική επιστροφή σε άθλημα ή αναψυχή",
+        "Phase 4 · 16+ wk: optional return to sport or recreation"
+      ],
+      "criteria": [
+        "Φάση 4 (16+ εβδ., προαιρετική): σταδιακή επιστροφή στο άθλημα ή στην αναψυχή (π.χ. κολύμπι με στυλ που δεν φέρνουν τη μέση σε έκταση) και δικό σας σταθερό πρόγραμμα. Ολοκλήρωση όταν: καμία αύξηση πόνου κατά ή μετά την προπόνηση για το άθλημα, σωστή τεχνική στις κινήσεις του αθλήματος.",
+        "Phase 4 (16+ wk, optional): gradual return to sport or recreation (e.g. swimming with strokes that avoid back extension) and your own steady routine. Finish when: no increase in pain during or after sport training, proper technique in sport movements."
+      ],
+      "items": [
+        [
+          "Swimming",
+          1,
+          "20-30′",
+          0,
+          [
+            "στυλ χωρίς έκταση της μέσης",
+            "strokes without back extension"
+          ]
+        ],
+        [
+          "Goblet Squat",
+          3,
+          "10",
+          60,
+          null
+        ],
+        [
+          "Forward Lunge",
+          3,
+          "10",
+          45,
+          null
+        ],
+        [
+          "Dead Bug",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Bird Dog",
+          3,
+          "10",
+          30,
+          null
+        ],
+        [
+          "Knee-to-Chest Stretch",
+          2,
+          "30″",
+          0,
+          null
+        ]
+      ]
+    }
+  ]
+}

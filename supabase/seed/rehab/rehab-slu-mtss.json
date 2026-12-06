@@ -1,0 +1,69 @@
+{
+  "key": "rehab-slu-mtss",
+  "org": "Saint Louis University (SLUCare) Sports Medicine",
+  "source_title": "Medial Tibial Stress Syndrome (MTSS) / Tibial Stress Fracture Rehabilitation Protocol",
+  "revised": "9/2019",
+  "url": "https://www.slu.edu/medicine/orthopaedic-surgery/sports-medicine/-pdf/mtss-guidelines.pdf",
+  "surgical": false,
+  "name": ["Συντηρητική αποκατάσταση σύνδρομου έσω κνημιαίου στρες (shin splints) και κατάγματος κόπωσης κνήμης (SLU)", "Conservative rehab for medial tibial stress syndrome (shin splints) and tibial stress fracture (SLU)"],
+  "condition": "Κνήμη",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Οδηγίες 3 σταδίων για «καλάμια» (MTSS) και κατάγματα κόπωσης της κνήμης: αποφόρτιση, σταδιακή επιστροφή στην άσκηση και επιστροφή στο άθλημα. Η διάρκεια κυμαίνεται από 2 εβδομάδες ως 4 μήνες ανάλογα με τη βαρύτητα (βαθμός MRI 1-4). Ιδιαίτερο βάρος δίνεται στους παράγοντες κινδύνου, στην αλλαγή τεχνικής τρεξίματος (+10-20% βηματισμός, πιο φαρδύ πάτημα) και σε κανόνες πόνου για την πρόοδο.",
+    "3-stage guidance for shin splints (MTSS) and tibial stress fractures: offload, graded return to exercise, and return to sport. Duration ranges from 2 weeks to 4 months depending on severity (MRI grade 1-4). It puts weight on risk factors, running retraining (+10-20% step rate, wider step) and soreness rules for progression."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Στάδιο 1 · ~εβδ. 0-2: αποφόρτιση του ποδιού", "Stage 1 · ~wk 0-2: offload the leg"],
+      "criteria": [
+        "Στάδιο 1 (περίπου 2 εβδ.): διακοπή των δραστηριοτήτων που προκαλούν πόνο· μία ή δύο πατερίτσες, μπότα, νάρθηκας αέρος ή γύψος ανάλογα με τα συμπτώματα. Κρυοθεραπεία για πόνο και φλεγμονή. Όχι υπερβολική διάταση της γάμπας και καθόλου διατάσεις πριν φύγει ο πόνος στο καθημερινό περπάτημα. Σε κάταγμα με ορατή γραμμή (βαθμός 4) γύψος για 6 εβδ. Επόμενο στάδιο όταν: το καθημερινό περπάτημα είναι χωρίς πόνο και χωρίς περιορισμό φόρτισης.",
+        "Stage 1 (about 2 wk): stop the activities that cause pain; one or two crutches, a boot, an air cast or a cast depending on symptoms. Ice for pain and inflammation. Do not over-stretch the calf, and no stretching at all until daily walking is pain-free. A fracture with a visible line (grade 4) is cast for 6 wk. Next stage when: daily walking is pain-free with no weight-bearing restriction."
+      ],
+      "items": [
+        ["Upper Body Ergometer", 1, "15-20′", 0, ["καρδιο χωρίς φόρτιση του ποδιού", "cardio without loading the leg"]],
+        ["Straight Leg Raise", 3, "12", 30, null],
+        ["Side-lying Hip Abduction", 3, "12", 30, null],
+        ["Clamshell", 3, "15", 30, null],
+        ["Dead Bug", 3, "8", 30, null],
+        ["Toe Yoga", 2, "10", 15, null]
+      ]
+    },
+    {
+      "week": 3,
+      "title": ["Στάδιο 2: σταδιακή επιστροφή στη δραστηριότητα", "Stage 2: graded return to activity"],
+      "criteria": [
+        "Στάδιο 2: διόρθωση παραγόντων κινδύνου, καρδιο χωρίς κρούσεις (τρέξιμο στο νερό, ποδήλατο χεριών, κολύμβηση, ποδήλατο), από περπάτημα σε τζόκινγκ, διατάσεις γάμπας. Τρέξιμο από το 50% της έντασης πριν τον τραυματισμό, +10-15% την εβδομάδα, με τους κανόνες πόνου (π.χ. πόνος στο ζέσταμα που δεν φεύγει μετά από 2 μέρες ξεκούραση = ένα βήμα πίσω· χωρίς πόνο = ένα βήμα μπροστά την εβδομάδα). Εναλλακτικά: μέρες «on/off» με +5′ κάθε φορά ως 45′ χωρίς πόνο. Επόμενο στάδιο όταν: η άσκηση είναι χωρίς πόνο, χωρίς υποτροπή και χωρίς πτώση αερόβιας ικανότητας.",
+        "Stage 2: address risk factors, low-impact cardio (water running, arm bike, swimming, cycling), walking progressed to jogging, calf stretching. Running starts at 50% of pre-injury intensity, +10-15% per week, following the soreness rules (e.g. warm-up soreness that persists after 2 days off = drop back a step; no soreness = advance a step per week). Alternative: on/off days adding 5′ each time up to 45′ pain-free. Next stage when: exercise is pain-free with no recurrence and no loss of aerobic fitness."
+      ],
+      "items": [
+        ["Deep Water Running", 1, "20-30′", 0, null],
+        ["Stationary Bike", 1, "20-30′", 0, null],
+        ["Swimming", 1, "20-30′", 0, null],
+        ["Walk/Jog Intervals", 1, "20-45′", 0, ["ξεκίνα στο 50% της προηγούμενης έντασης, +10-15% την εβδομάδα κατά τους κανόνες πόνου", "start at 50% of prior intensity, +10-15% per week following the soreness rules"]],
+        ["Calf Stretch", 3, "30″", 15, ["γαστροκνήμιος και υποκνημίδιος, μόνο αφού το περπάτημα είναι χωρίς πόνο", "gastrocnemius and soleus, only once walking is pain-free"]],
+        ["Hamstring Stretch", 3, "30″", 15, null],
+        ["Standing Calf Raise", 3, "15", 45, null],
+        ["Side-lying Hip Abduction", 3, "15", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Στάδιο 3: επιστροφή στο άθλημα και πλήρης λειτουργία", "Stage 3: return to sport and full function"],
+      "criteria": [
+        "Στάδιο 3: ασκήσεις του αθλήματος, πλειομετρικά και πρόοδος στο τρέξιμο. Τεχνική τρεξίματος: βηματισμός +10-20% από τον αρχικό για λιγότερο μακρύ διασκελισμό, πιο φαρδύ πάτημα χωρίς διασταύρωση, διόρθωση υπερπρηνισμού/υπτιασμού· πάντα ζέσταμα με διατάσεις γάμπας και οπίσθιων. Ενδεικτικά κατά MRI: βαθμός 1 τρέξιμο σε 2-4 εβδ., βαθμός 2 σε 4-6 εβδ., βαθμός 3 κρούσεις σε 6-9 εβδ., βαθμός 4 κρούσεις 6 εβδ. μετά τον γύψο. Ολοκλήρωση όταν: αθλητική και πλειομετρική προπόνηση χωρίς πόνο, υποτροπή ή πτώση αερόβιας ικανότητας.",
+        "Stage 3: sport-specific drills, plyometrics and running progression. Running form: step rate +10-20% above baseline to shorten the stride, a wider step with no crossover, correct over-pronation/supination; always warm up with calf and hamstring stretches. Rough MRI guide: grade 1 running in 2-4 wk, grade 2 in 4-6 wk, grade 3 impact in 6-9 wk, grade 4 impact 6 wk after the cast. Done when: sport and plyometric training are pain-free, with no recurrence or loss of aerobic fitness."
+      ],
+      "items": [
+        ["Treadmill Run", 1, "20-45′", 0, ["με +10-20% βηματισμό και πιο φαρδύ πάτημα", "with +10-20% step rate and a wider step"]],
+        ["Pogo Hops", 3, "15", 45, null],
+        ["Jump Squat", 3, "8", 60, null],
+        ["Lateral Bound", 3, "8", 60, null],
+        ["Single-leg Calf Raise", 3, "15", 45, null],
+        ["Cone Shuttle Run", 3, "4", 60, ["ασκήσεις του αθλήματος", "sport-specific drills"]],
+        ["Calf Stretch", 2, "30″", 15, ["στο ζέσταμα", "in the warm-up"]]
+      ]
+    }
+  ]
+}

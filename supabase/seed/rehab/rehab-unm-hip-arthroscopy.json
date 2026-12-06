@@ -1,0 +1,111 @@
+{
+  "key": "rehab-unm-hip-arthroscopy",
+  "org": "University of New Mexico Sports Medicine",
+  "source_title": "Hip Arthroscopy Rehabilitation Protocol",
+  "revised": null,
+  "url": "https://hsc.unm.edu/medicine/departments/ortho-rehab/orthopaedics/fellowships/sports/_id_docs/sports-medicine-protocols.pdf",
+  "surgical": true,
+  "name": ["Αποκατάσταση μετά από αρθροσκόπηση ισχίου (UNM)", "Rehab after hip arthroscopy (UNM)"],
+  "condition": "Ισχίο",
+  "days_per_week": 3,
+  "duration_weeks": 16,
+  "summary": [
+    "Πρωτόκολλο 5 φάσεων μετά από αρθροσκόπηση ισχίου, με φυσικοθεραπεία από την 1η-3η μέρα. Για περίπου 4 εβδομάδες 50% φόρτιση με δύο πατερίτσες και όρια στην κάμψη (90°) και στην έξω στροφή (ουδέτερο), αποφεύγοντας νωρίς την ενεργητική κάμψη ισχίου. Η πρόοδος εξαρτάται από τον πόνο και τη λειτουργία, με κριτήρια δύναμης σε σύγκριση με το άλλο πόδι, και επιστροφή σε άθλημα μετά τις 14 εβδομάδες.",
+    "5-phase protocol after hip arthroscopy, with therapy from day 1-3. For about 4 weeks 50% weight bearing with two crutches and limits on flexion (90°) and external rotation (neutral), avoiding early active hip flexion. Progress depends on pain and function, with strength criteria against the other leg, and return to sport after 14 weeks."
+  ],
+  "phases": [
+    {
+      "week": 1,
+      "title": ["Φάση 1 · εβδ. 0-3: προστασία", "Phase 1 · wk 0-3: protection"],
+      "criteria": [
+        "Φάση 1 (εβδ. 0-3): 50% φόρτιση, με επίπεδο πέλμα και δύο πατερίτσες. Παθητικό εύρος: όχι έξω στροφή πέρα από το ουδέτερο, όχι κάμψη ισχίου πάνω από 90°. Αποφεύγουμε την πρόωρη ενεργητική κάμψη ισχίου. Όχι οδήγηση πριν από την έγκριση του χειρουργού (συνήθως ~4 εβδ.). Επόμενη φάση όταν: ελάχιστος πόνος στις ασκήσεις, κάμψη 90° με ελάχιστο πόνο, φυσιολογικό βάδισμα με δύο πατερίτσες και μερική φόρτιση.",
+        "Phase 1 (wk 0-3): 50% weight bearing, foot flat, two crutches. Passive range: no external rotation past neutral, no hip flexion over 90°. Avoid early active hip flexion. No driving until the surgeon allows (usually ~4 wk). Next phase when: minimal pain with exercises, 90° flexion with minimal pain, normal gait with two crutches and partial weight bearing."
+      ],
+      "items": [
+        ["Glute Set", 3, "10 × 5″", 15, ["και ισομετρικές τετρακεφάλου, οπίσθιων", "plus quad and hamstring sets"]],
+        ["Hip Isometrics (abduction/adduction)", 3, "10 × 5″", 15, null],
+        ["Heel Slide", 3, "10", 30, ["υποβοηθούμενο εύρος, κάμψη ≤90°", "assisted range, flexion ≤90°"]],
+        ["Pelvic Tilt", 3, "10", 15, null],
+        ["Glute Bridge", 3, "10", 30, ["με τα δύο πόδια", "both legs"]],
+        ["Long Arc Quad", 3, "10", 30, ["έκταση γονάτου από καθιστή θέση", "seated knee extension"]],
+        ["Prone Knee Flexion", 3, "10", 30, null],
+        ["Standing Hip Abduction", 3, "10", 30, ["χωρίς αντίσταση· και προσαγωγή, κάμψη, έκταση", "no resistance; plus adduction, flexion, extension"]],
+        ["Standing Calf Raise", 3, "12", 30, ["με τα δύο πόδια", "both legs"]],
+        ["Stationary Bike", 1, "10′", 0, ["ψηλό κάθισμα, χωρίς αντίσταση", "high seat, no resistance"]]
+      ]
+    },
+    {
+      "week": 4,
+      "title": ["Φάση 2 · εβδ. 4-6: χωρίς πατερίτσες", "Phase 2 · wk 4-6: off crutches"],
+      "criteria": [
+        "Φάση 2 (εβδ. 4-6): από τις 4 εβδ. σταδιακά χωρίς πατερίτσες, ξεκινώντας με μία στην αντίθετη πλευρά. Όριο εύρους: έξω στροφή ως 20°, κάμψη ως 105°. Προσοχή στην ενεργητική κάμψη ισχίου με αντίσταση. Πισίνα αφού κλείσουν οι τομές. Επόμενη φάση όταν: ελάχιστος πόνος, κάμψη 105° και έξω στροφή 20°, ανώδυνο φυσιολογικό βάδισμα, δύναμη καμπτήρων >60% και απαγωγών/προσαγωγών/στροφέων >70% του άλλου ποδιού.",
+        "Phase 2 (wk 4-6): from 4 wk gradually off crutches, starting with one on the opposite side. Range limit: external rotation to 20°, flexion to 105°. Care with resisted active hip flexion. Pool once the portals heal. Next phase when: minimal pain, 105° flexion and 20° external rotation, pain-free normal gait, hip flexor strength >60% and abductor/adductor/rotator strength >70% of the other leg."
+      ],
+      "items": [
+        ["Clamshell", 3, "12", 30, null],
+        ["Single-leg Glute Bridge", 3, "10", 30, null],
+        ["Leg Press", 3, "12", 45, ["ελάχιστη αντίσταση", "minimal resistance"]],
+        ["Weight Shift", 3, "10", 15, null],
+        ["Mini Squat", 3, "10", 30, ["1/4 κάθισμα", "quarter squat"]],
+        ["Bird Dog", 3, "10", 30, ["superman στα τετραπόδια", "quadruped superman"]],
+        ["Standing Hip Abduction", 3, "12", 30, ["χαμηλή αντίσταση· και προσαγωγή, κάμψη, έκταση", "low resistance; plus adduction, flexion, extension"]],
+        ["Stationary Bike", 1, "15′", 0, ["περισσότερη διάρκεια και αντίσταση", "longer and more resistance"]],
+        ["Pool Walking", 1, "15′", 0, ["βάδισμα σε 4 κατευθύνσεις, νερό ως το στήθος ή τη μέση", "4-direction walking, chest- to waist-deep water"]],
+        ["Step-up", 3, "10", 30, null]
+      ]
+    },
+    {
+      "week": 7,
+      "title": ["Φάση 3 · εβδ. 7-10: δύναμη και ισορροπία", "Phase 3 · wk 7-10: strength and balance"],
+      "criteria": [
+        "Φάση 3 (εβδ. 7-10): χωρίς περιορισμούς εύρους, στόχος συμμετρία με το άλλο πόδι. Περισσότερη αντίσταση στις ενεργητικές ασκήσεις. Επόμενη φάση όταν: συμμετρικό εύρος, δύναμη καμπτήρων >70% και απαγωγών/προσαγωγών/στροφέων >80% του άλλου ποδιού, φυσική κατάσταση που επιστρέφει στα προεγχειρητικά επίπεδα.",
+        "Phase 3 (wk 7-10): no range limits, aim for symmetry with the other leg. More resistance on active exercises. Next phase when: symmetric range, hip flexor strength >70% and abductor/adductor/rotator strength >80% of the other leg, fitness returning to pre-op level."
+      ],
+      "items": [
+        ["Clamshell", 3, "15", 30, ["με λάστιχο", "with a band"]],
+        ["Side Plank", 3, "20-30″", 30, null],
+        ["Swiss Ball Leg Curl", 3, "10", 45, null],
+        ["Banded Lateral Walk", 3, "10", 30, null],
+        ["Forward Lunge", 3, "10", 45, null],
+        ["Single-leg Stand", 3, ["30″ ανά πόδι", "30″ per leg"], 15, null],
+        ["Lateral Step-over", 3, "10", 30, ["πλάγια βήματα πάνω από κύπελλα", "side steps over cups"]],
+        ["Step-down", 3, "10", 30, ["step-up με έκκεντρο κατέβασμα", "step-up with eccentric lowering"]],
+        ["BOSU Squat", 3, "10", 45, null],
+        ["Elliptical", 1, "15′", 0, ["ελάχιστη αντίσταση· και πρόγραμμα βάδισης σε διάδρομο", "minimal resistance; plus treadmill walking program"]]
+      ]
+    },
+    {
+      "week": 11,
+      "title": ["Φάση 4 · εβδ. 11-14: ιδιοδεκτικότητα και ήπια πλειομετρικά", "Phase 4 · wk 11-14: proprioception and low-impact plyometrics"],
+      "criteria": [
+        "Φάση 4 (εβδ. 11-14): συνέχεια των ασκήσεων της φάσης 3 με αυξανόμενη ένταση, κορμός, προχωρημένη ιδιοδεκτικότητα, πλειομετρικά χαμηλής επιβάρυνσης, τρέξιμο στην πισίνα, κολύμπι όσο ανέχεται και ασκήσεις ευκινησίας του αθλήματος. Το πρωτόκολλο δεν δίνει κριτήρια μετάβασης.",
+        "Phase 4 (wk 11-14): phase 3 exercises with rising intensity, core, advanced proprioception, low-impact plyometrics, pool running, swimming as tolerated and sport agility drills. The protocol gives no progression criteria."
+      ],
+      "items": [
+        ["Star Excursion Balance", 3, "5", 30, null],
+        ["Pogo Hops", 3, "15", 45, ["χαμηλή επιβάρυνση", "low impact"]],
+        ["Deep Water Running", 1, "15′", 0, null],
+        ["Swimming", 1, "20′", 0, ["όσο ανέχεται", "as tolerated"]],
+        ["Agility Ladder Drills", 3, "30″", 45, null],
+        ["Side Plank", 3, "30″", 30, null],
+        ["Forward Lunge", 3, "12", 45, null]
+      ]
+    },
+    {
+      "week": 15,
+      "title": ["Τελική φάση · από 14η εβδ.: επιστροφή στο άθλημα", "Final phase · from wk 14: return to sport"],
+      "criteria": [
+        "Από 14η εβδ.: κλασική προπόνηση με βάρη, πιο έντονα πλειομετρικά, πρόγραμμα τρεξίματος, ασκήσεις αθλήματος χωρίς πόνο. Επιστροφή όταν: πλήρες ανώδυνο εύρος συμμετρικό με την άλλη πλευρά, συμμετρική δύναμη ισχίου, σταθερή λεκάνη και ασκήσεις αθλήματος σε πλήρη ταχύτητα χωρίς πόνο.",
+        "From wk 14: standard weight training, harder plyometrics, running progression, pain-free sport drills. Return when: full pain-free range symmetric with the other side, symmetric hip strength, stable pelvis and sport drills at full speed without pain."
+      ],
+      "items": [
+        ["Goblet Squat", 3, "10", 60, null],
+        ["Romanian Deadlift", 3, "10", 60, null],
+        ["Bulgarian Split Squat", 3, "8", 60, null],
+        ["Box Jump", 3, "6", 60, null],
+        ["Walk/Jog Intervals", 1, "20′", 0, ["πρόοδος τρεξίματος", "running progression"]],
+        ["Cone Shuttle Run", 4, "1", 60, null]
+      ]
+    }
+  ]
+}
