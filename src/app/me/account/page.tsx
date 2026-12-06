@@ -10,7 +10,7 @@ const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-8
 
 export default async function AccountPage() {
   const { t, date, euro } = await getI18n();
-  const { supabase, member, profile } = await requireMember();
+  const { supabase, member, profile } = await requireMember({ health: false });
 
   const [memberships, balance, measurements] = member
     ? await Promise.all([
