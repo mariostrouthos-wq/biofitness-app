@@ -6,7 +6,50 @@
 // Το μέλος πατάει «Σύνδεση με Telegram» στην εφαρμογή → ανοίγει t.me/<bot>?start=<κωδικός> → πατάει Start.
 // Το Telegram στέλνει εδώ "/start <κωδικός>" και το μέλος συνδέεται (members.telegram_chat_id).
 // "/stop" αποσυνδέει. Ό,τι άλλο γράψει το μέλος φαίνεται στη σελίδα Μηνύματα.
-import { cors, env, functionUrl, isAdmin, sameText, serviceClient, sha256 } from "../_shared/common.ts";
+// ---- κοινά (ίδια και στις δύο functions, για να ανεβαίνει η καθεμιά ως ένα αρχείο) ----
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+
+const env = (k: string) => Deno.env.get(k) ?? "";
+
+const serviceClient = () => createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
+
+/** Η διεύθυνση αυτής της function, π.χ. https://xxx.supabase.co/functions/v1/telegram-webhook */
+const functionUrl = (name: string) => `${env("SUPABASE_URL")}/functions/v1/${name}`;
+
+/** Ο καλών είναι ο διαχειριστής της εφαρμογής (το κουμπί «Ρύθμιση» στη σελίδα Μηνύματα στέλνει το token σύνδεσής του). */
+async function isAdmin(db: SupabaseClient, req: Request) {
+  const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "");
+  if (!jwt) return false;
+  const { data } = await db.auth.getUser(jwt);
+  if (!data.user) return false;
+  const { data: p } = await db.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  return p?.role === "admin";
+}
+
+const hex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+
+async function sha256(text: string) {
+  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+}
+
+async function hmacSha256(secret: string, text: string) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
+}
+
+/** Σύγκριση χωρίς διαρροή χρόνου. */
+function sameText(a: string, b: string) {
+  if (!a || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info",
+};
+// ----
 
 const api = async (method: string, body: Record<string, unknown>) => {
   const res = await fetch(`https://api.telegram.org/bot${env("TELEGRAM_BOT_TOKEN")}/${method}`, {
