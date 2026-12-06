@@ -12,6 +12,7 @@ import { ProgressCharts } from "@/components/progress-charts";
 import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
+import { HEALTH_FORM_VERSION } from "@/lib/health-form";
 import {
   addMeasurement,
   addMembership,
@@ -35,7 +36,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
   const { data: member } = await supabase.from("members").select("*").eq("id", id).maybeSingle();
   if (!member) notFound();
 
-  const [trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat, waReplies] = await Promise.all([
+  const [health, trainers, packages, memberships, payments, balance, visits, measurements, programs, templates, locations, workouts, chat, waReplies] = await Promise.all([
+    supabase.from("health_declarations").select("form_version, has_risk, signed_at").eq("member_id", id).order("signed_at", { ascending: false }).limit(1),
     supabase.from("profiles").select("id, full_name, email").in("role", ["admin", "trainer"]),
     supabase.from("packages").select("id, name, price").eq("active", true).order("name"),
     supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, price, packages(name)").eq("member_id", id).order("starts_on", { ascending: false }),
@@ -50,6 +52,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("messages").select("id, sender_id, body, created_at").eq("member_id", id).order("created_at", { ascending: false }).limit(30),
     supabase.from("whatsapp_inbound").select("id, body, received_at").eq("member_id", id).order("received_at", { ascending: false }).limit(5),
   ]);
+  const healthRow = health.data?.[0];
 
   const owed = Number(balance.data?.balance ?? 0);
   const current = memberships.data?.find((m) => !m.ends_on || m.ends_on >= today());
@@ -108,6 +111,17 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           <span className="text-zinc-500">{t("Προσθέστε email για να του στείλετε πρόσκληση.")}</span>
         )}
       </div>
+
+      {!health.error && (
+        <div className={`mb-4 flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2 text-sm ${healthRow?.form_version === HEALTH_FORM_VERSION ? (healthRow.has_risk ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900") : "border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"}`}>
+          <span>
+            📋 {healthRow?.form_version === HEALTH_FORM_VERSION
+              ? (healthRow.has_risk ? "⚠️ " : "") + t("Κάρτα υγείας υπογεγραμμένη στις {date}", { date: dateTime(healthRow.signed_at) })
+              : healthRow ? t("Η κάρτα υγείας χρειάζεται νέα υπογραφή (άλλαξε η φόρμα).") : t("Δεν έχει υπογράψει ακόμα κάρτα υγείας.")}
+          </span>
+          {healthRow && <Link href={`/members/${id}/health`} className="font-medium underline">{t("Προβολή")}</Link>}
+        </div>
+      )}
 
       <div className="mb-4 grid gap-4 sm:grid-cols-3">
         <Card title={t("Συνδρομή")}>

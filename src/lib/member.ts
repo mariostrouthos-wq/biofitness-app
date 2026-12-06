@@ -1,11 +1,16 @@
 import { redirect } from "next/navigation";
 import { getProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { HEALTH_FORM_VERSION } from "@/lib/health-form";
 
 export type MemberRow = { id: string; full_name: string; email: string | null; trainer_id: string | null };
 
-/** For the client app: the signed-in client and their member record (null if the account is not linked yet). */
-export async function requireMember() {
+/**
+ * For the client app: the signed-in client and their member record (null if the account is not linked yet).
+ * Until the member signs the current health declaration, every page sends them to /me/health
+ * (pass `{ health: false }` on the pages that must stay open: the declaration itself and the account page).
+ */
+export async function requireMember({ health = true }: { health?: boolean } = {}) {
   const profile = await getProfile();
   if (!profile) redirect("/login");
   if (profile.role !== "client") redirect("/");
@@ -14,7 +19,21 @@ export async function requireMember() {
   const { data: member } = memberId
     ? await supabase.from("members").select("id, full_name, email, trainer_id").eq("id", memberId).maybeSingle()
     : { data: null };
+  if (health && member && !(await hasSignedHealth(supabase, member.id))) redirect("/me/health");
   return { profile, supabase, member: member as MemberRow | null };
+}
+
+/** Whether the member signed the current version of the health declaration. */
+export async function hasSignedHealth(supabase: Awaited<ReturnType<typeof createClient>>, memberId: string) {
+  const { data, error } = await supabase
+    .from("health_declarations")
+    .select("id")
+    .eq("member_id", memberId)
+    .eq("form_version", HEALTH_FORM_VERSION)
+    .limit(1);
+  // Before the new SQL is run the table does not exist: then nobody is asked yet.
+  if (error) return true;
+  return data.length > 0;
 }
 
 export type PlanExercise = {
