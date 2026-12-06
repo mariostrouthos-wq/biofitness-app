@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
+import { youtubeSearchUrl } from "@/lib/library";
 import { prescriptionParts, type Prescription } from "../prescription";
 import { PrintButton } from "./print-button";
 
-type Row = Prescription & { id: string; position: number; exercises: { name: string; name_en: string | null } };
+type Row = Prescription & { id: string; position: number; exercises: { name: string; name_en: string | null; youtube_url: string | null } };
 type Day = { id: string; week: number; day: number; title: string | null; program_exercises: Row[] };
 
 /** A clean page of the program to print or save as PDF, with boxes to write the kg of each set. */
@@ -17,7 +18,7 @@ export default async function PrintProgram({ params, searchParams }: PageProps<"
   const { supabase } = await requireStaff();
   const { data: program } = await supabase
     .from("programs")
-    .select("id, name, days_per_week, duration_weeks, notes, members(full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset, exercises(name, name_en)))")
+    .select("id, name, days_per_week, duration_weeks, notes, members(full_name), program_days(id, week, day, title, program_exercises(id, position, sets, reps, rest_seconds, note, duration, distance, load, tempo, superset, exercises(name, name_en, youtube_url)))")
     .eq("id", id)
     .maybeSingle();
   if (!program) notFound();
@@ -72,7 +73,7 @@ export default async function PrintProgram({ params, searchParams }: PageProps<"
               {d.program_exercises.map((r, i) => (
                 <tr key={r.id} className="border-b border-zinc-200 align-top">
                   <td className="py-1 text-zinc-500">{r.superset ? `${r.superset}${i + 1}` : i + 1}</td>
-                  <td className="py-1 pr-2 font-medium">{exerciseName(r.exercises, lang)}{r.note && <span className="block text-xs font-normal text-zinc-500">{t(r.note)}</span>}</td>
+                  <td className="py-1 pr-2 font-medium"><a href={r.exercises.youtube_url || youtubeSearchUrl(r.exercises.name, r.exercises.name_en)} className="text-inherit no-underline">{exerciseName(r.exercises, lang)} <span className="text-xs text-red-600">▶</span></a>{r.note && <span className="block text-xs font-normal text-zinc-500">{t(r.note)}</span>}</td>
                   <td className="py-1 pr-2">{prescriptionParts(r, t).join(" · ")}</td>
                   <td className="py-1">
                     <span className="flex flex-wrap gap-1">
