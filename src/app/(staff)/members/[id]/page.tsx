@@ -206,11 +206,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           >
             {t("⚡ Δημιουργία από το προφίλ")}
           </Link>
-          <Link
-            href={`/members/${id}/nutrition`}
-            className="mb-4 flex items-center justify-center gap-2 rounded-lg border border-emerald-600 px-4 py-3 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950"
-          >
-            {t("🥗 Πλάνο διατροφής")}
+          <Link href={`/members/${id}/nutrition`} className="mb-4 block text-center text-sm font-medium text-emerald-700 underline dark:text-emerald-400">
+            🥗 {t("Διατροφή")}
           </Link>
           <form action={assignProgram.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
             <div className="flex-1">
