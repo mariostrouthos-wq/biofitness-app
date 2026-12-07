@@ -10,6 +10,7 @@ const nav = [
   { href: "/members", label: "Μέλη" },
   { href: "/classes", label: "Μαθήματα" },
   { href: "/programs", label: "Προπονήσεις" },
+  { href: "/nutrition", label: "Διατροφή" },
   { href: "/packages", label: "Πακέτα" },
   { href: "/messages", label: "Μηνύματα" },
   { href: "/reports", label: "Αναφορές" },
@@ -37,14 +38,17 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
 
 // Reads the language cookie, so it renders inside Suspense.
 async function NavAndUser() {
-  const { profile } = await requireStaff();
+  const { profile, supabase } = await requireStaff();
   const { t } = await getI18n();
+  // Nutrition plans waiting for the coach (0 before the nutrition SQL exists).
+  const { count: waiting } = await supabase.from("nutrition_plans").select("member_id", { count: "exact", head: true }).eq("status", "pending");
   return (
     <>
       <nav className="flex flex-wrap gap-4 text-sm">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
-            {t(n.label)}
+            {n.href === "/nutrition" && "🥗 "}{t(n.label)}
+            {n.href === "/nutrition" && !!waiting && <span className="ml-1 rounded-full bg-red-600 px-1.5 text-[11px] font-semibold text-white">{waiting}</span>}
           </Link>
         ))}
       </nav>
