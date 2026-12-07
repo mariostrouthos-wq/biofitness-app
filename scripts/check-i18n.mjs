@@ -7,7 +7,7 @@ const GREEK = /[Ͱ-Ͽἀ-῿]/;
 const STRING = /"((?:[^"\\\n]|\\.)*)"/g;
 
 // Files that hold data rather than UI text.
-const SKIP_FILES = ["src/lib/i18n/", "src/lib/import.ts", "src/lib/library.tsx", "src/lib/health-form.ts"];
+const SKIP_FILES = ["src/lib/i18n/", "src/lib/import.ts", "src/lib/library.tsx", "src/lib/health-form.ts", "src/lib/nutrition/sports.ts"];
 // Greek text that is intentionally not translated (or translated inline).
 const IGNORE = new Set(["ΕΛ", "Ελληνικά", "χιλ.", "Δεν υπάρχουν δεδομένα.", "CRM και προγράμματα προπόνησης BioFitness",
   "άέήίόύώϊϋΐΰς", "αεηιουωιυιυσ", // accent-folding alphabet in library.tsx
