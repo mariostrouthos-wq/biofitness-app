@@ -350,4 +350,5 @@ export const elNutrition: Record<string, string> = {
   "Change the client's answers. Saving approves the plan and the client gets a message.": "Αλλάξτε τις απαντήσεις του πελάτη. Με την αποθήκευση το πλάνο εγκρίνεται και ο πελάτης παίρνει μήνυμα.",
   "This client has not filled in the nutrition form yet. Fill it in for them (details come from their profile and measurements), or they do it in the app: Nutrition → Setup.": "Ο πελάτης δεν έχει συμπληρώσει ακόμα τη φόρμα διατροφής. Συμπληρώστε την εσείς (τα στοιχεία έρχονται από το προφίλ και τις μετρήσεις του), ή την κάνει ο ίδιος στην εφαρμογή: Διατροφή → Ρυθμίσεις.",
   "Save & approve": "💾 Αποθήκευση και έγκριση",
+  "No client has sent a nutrition plan yet. Clients do it in the app: Nutrition → Setup.": "Κανένας πελάτης δεν έχει στείλει ακόμα πρόγραμμα διατροφής. Το κάνουν στην εφαρμογή: Διατροφή → Ρυθμίσεις.",
 };
