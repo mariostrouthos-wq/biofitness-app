@@ -26,7 +26,8 @@ for (let i = 0; i < 3000; i++) {
   const raw = {
     sex, age: 14 + Math.floor(rnd() * 70), height_cm: 150 + rnd() * 45, weight_kg: 45 + rnd() * 90,
     body_fat: rnd() < 0.3 ? 8 + rnd() * 35 : null, activity: pick([1, 2, 3, 4]), sessions: Math.floor(rnd() * 7), minutes: pick([30, 45, 60, 90, 120]),
-    train_type: pick(["strength", "mixed", "endurance"]), train_days: [0, 2, 4, 5].filter(() => rnd() < 0.6), train_time: pick(["morning", "midday", "evening", "varies"]),
+    train_type: pick(["strength", "mixed", "endurance"]), sport: rnd() < 0.8 ? pick(N.SPORTS).id : undefined,
+    extra: rnd() < 0.3 ? [{ sport: pick(N.SPORTS).id, sessions: 1 + Math.floor(rnd() * 3), minutes: pick([30, 60, 90]) }] : [], train_days: [0, 2, 4, 5].filter(() => rnd() < 0.6), train_time: pick(["morning", "midday", "evening", "varies"]),
     goal: pick(["lose", "maintain", "gain", "recomp"]), pace: pick(["slow", "normal", "fast"]),
     custom_kcal: rnd() < 0.15 ? 900 + rnd() * 3500 : null, protein_gkg: rnd() < 0.2 ? 1 + rnd() * 2 : null, fat_pct: rnd() < 0.2 ? 18 + rnd() * 25 : null,
     meals: 3 + Math.floor(rnd() * 4), diet: pick(["omnivore", "omnivore", "pescatarian", "vegetarian", "vegan"]), fasting: rnd() < 0.1,
@@ -47,6 +48,10 @@ for (let i = 0; i < 3000; i++) {
   if (s.goal === "lose" && s.custom_kcal == null && t.kcal < t.tdee * 0.74 && t.kcal > t.floor + 5) fail("deficit > 25%", t);
   const wk = Math.abs((t.train.c * s.train_days.length + t.rest.c * (7 - s.train_days.length)) / 7 - t.c);
   if (wk > 2) fail("carb cycling changes weekly carbs", t);
+
+  if (!N.SPORT[s.sport] || s.train_type !== N.SPORT[s.sport].kind) fail("sport not valid", s);
+  if (s.train_days.length && s.sessions !== s.train_days.length) fail("sessions differ from training days", s);
+  if (t.exercise < 0 || t.exercise > t.bmr * 1.5) fail(`training energy ${t.exercise} out of range`, s);
 
   if (t.blocked) continue;
   const allowed = new Set(N.allowedFoods(s).map((f) => f.id));
@@ -72,6 +77,20 @@ const c = N.checkProgress(s, flat, "2026-11-10", "2026-11-27");
 if (!(c.change < 0)) fail("stalled weight loss should lower calories", c);
 const ok = [0, 4, 8, 12, 16].map((d) => ({ on: `2026-11-${String(10 + d).padStart(2, "0")}`, kg: 90 - d * 0.0964 }));
 if (N.checkProgress(s, ok, "2026-11-10", "2026-11-27").change !== 0) fail("on-track should not change", ok);
+
+// Every sport has Greek and English names and a Compendium MET value.
+for (const x of N.SPORTS) if (!x.el || !x.en || !(x.met >= 1.5 && x.met <= 20) || !N.SPORT_GROUPS.some((g) => g.id === x.group)) fail("bad sport", x);
+if (new Set(N.SPORTS.map((x) => x.id)).size !== N.SPORTS.length) fail("duplicate sport id", {});
+// The 2-week check expects exactly the weight change the plan's calories give.
+for (const goal of ["lose", "gain", "recomp"]) for (const pace of ["slow", "normal", "fast"]) {
+  const g = N.sanitizeSettings({ sex: "f", age: 40, height_cm: 165, weight_kg: 75, goal, pace });
+  const t = N.calcTargets(g);
+  const want = ((Math.max(t.goalKcal, t.floor) - t.tdee) * 7) / 7700;
+  if (Math.abs(N.expectedWeekly(g) - want) > 0.01) fail("2-week check expects another pace than the calories", { goal, pace });
+}
+// Older saved plans (type only, no sport) still work.
+if (N.sanitizeSettings({ train_type: "endurance" }).sport !== "jogging") fail("old plan without sport", {});
+console.log(`${N.SPORTS.length} sports in ${N.SPORT_GROUPS.length} groups.`);
 
 if (fails) { console.log(`${fails} problem(s).`); process.exit(1); }
 console.log("OK: nutrition planner checks passed.");
