@@ -34,6 +34,7 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
         {plan.days_per_week && plan.duration_weeks && (
           <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("{d} ημέρες/εβδομάδα · {w} εβδομάδες", { d: plan.days_per_week, w: plan.duration_weeks })}</p>
         )}
+        <Link href="/me/account#fitnutriplans" className="mt-1 inline-block text-sm text-emerald-700 underline dark:text-emerald-400">📱 {t("Δείτε το και στο Fit&NutriPlans")}</Link>
         {plan.notes && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">⚠️ {t(plan.notes)}</p>}
       </div>
 

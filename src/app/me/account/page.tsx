@@ -6,6 +6,7 @@ import Link from "next/link";
 import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
+import { FnpLink } from "./fnp-link";
 
 const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
 
@@ -55,6 +56,8 @@ export default async function AccountPage() {
       )}
 
       {member && <ChatLinks supabase={supabase} />}
+
+      {member && <FnpLink supabase={supabase} />}
 
       {measurements?.data && measurements.data.length > 0 && (
         <section className={card}>
