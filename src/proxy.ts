@@ -31,7 +31,8 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  if (!user && !path.startsWith("/login") && !path.startsWith("/auth/") && path !== "/privacy") {
+  // /api/fnp: Fit&NutriPlans, checked with the member's own key (see src/app/api/fnp/route.ts).
+  if (!user && !path.startsWith("/login") && !path.startsWith("/auth/") && path !== "/privacy" && path !== "/api/fnp") {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
