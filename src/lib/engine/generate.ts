@@ -3,12 +3,12 @@
 // No database, no screens, so the same code can run in BioFitness and later in Anatomy 3D.
 // Text is Greek with {placeholders} (Msg); the app translates it with t().
 import {
-  ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, FOCUS_POOLS, MOVE_POOLS, POOLS, POOL_MUSCLES, REGION_LABEL, REHAB_SAFE, SPORTS, STRESS_NAMES, groupStress, sportOf, stress,
+  ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, FOCUS_POOLS, MOVE_POOLS, POOLS, POOL_MUSCLES, PREHAB, REGION_LABEL, REHAB_SAFE, SPORTS, STRESS_NAMES, groupStress, sportOf, stress,
   type Condition, type Pool, type PoolItem, type Region,
 } from "./pools";
 import type { Check, Day, Goal, Item, LibraryEntry, Level, Model, Move, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "2.2.0";
+export const ENGINE_VERSION = "2.3.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -277,14 +277,17 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   };
 
   const avoid = new Map<string, Msg>();
+  // Which injured areas leave out each name: a rehab / prehab exercise for that same area may still use it (gently).
+  const injRegions = new Map<string, Set<Region>>();
   for (const inj of p.injuries ?? []) {
     if (inj.status === "healed" && !inj.surgery) continue;
     const pain = inj.pain ?? null;
     const moves = new Set(inj.moves ?? []);
     const active = inj.status === "active";
     // Limit = the joint stress from which an exercise is left out; painful movements are left out from a lower stress.
-    const limit = active ? ((pain ?? 0) >= 7 ? 1 : moves.size && pain !== null && pain <= 3 ? 3 : 2) : 3;
-    const moveLimit = active ? 1 : 2;
+    // A chronic problem counts its pain too: 7+/10 is handled like an active injury, 4-6/10 favours gentler exercises (score below).
+    const limit = (pain ?? 0) >= 7 ? 1 : active ? (moves.size && pain !== null && pain <= 3 ? 3 : 2) : 3;
+    const moveLimit = active || (pain ?? 0) >= 7 ? 1 : 2;
     const label = REGION_LABEL[inj.region];
     reasons.push(m(
       moves.size
@@ -292,20 +295,31 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
         : active ? "{region} (ενεργός τραυματισμός): εξαιρούνται οι ασκήσεις που την καταπονούν μέτρια ή πολύ. {hint}" : "{region} (χρόνιο ή παλιό πρόβλημα): εξαιρούνται οι ασκήσεις που την καταπονούν πολύ. {hint}",
       undefined, { tv: { region: label, hint: REGION_HINT[inj.region] }, src: active ? ["silbernagel2007", "clinical"] : ["clinical"] },
     ));
+    if (!active && (pain ?? 0) >= 4) reasons.push(m("{region}: πόνος {pain}/10, οπότε προτιμώνται ασκήσεις που την καταπονούν λιγότερο.", { pain: pain! }, { tv: { region: label }, src: ["clinical"] }));
     if ((pain ?? 0) >= 7) warnings.push(m("Πόνος {pain}/10 ({region}): πρώτα αξιολόγηση από φυσικοθεραπευτή ή γιατρό.", { pain: pain! }, { tv: { region: label }, src: ["clinical"] }));
     if (active && (inj.weeks ?? 0) > 12) warnings.push(m("{region}: πόνος για περισσότερο από 3 μήνες. Χρειάζεται αξιολόγηση από φυσικοθεραπευτή· η φόρτιση αυξάνεται σταδιακά, με πόνο έως 3/10 που υποχωρεί μέχρι την επόμενη μέρα.", undefined, { tv: { region: label }, src: ["silbernagel2007"] }));
     const names = [...[...Object.values(POOLS), ...extras.values()].flatMap((l) => (l as PoolItem[]).map((x) => x.name)), ...STRESS_NAMES()];
     for (const n of names) {
-      if (avoid.has(n)) continue;
       const st = stressOf(n, inj.region);
       const hurts = moves.size > 0 && [...movesOf(n)].some((x) => moves.has(x));
-      if (st >= limit || (hurts && st >= moveLimit)) avoid.set(n, m("{region}", undefined, { tv: { region: label } }));
+      if (st >= limit || (hurts && st >= moveLimit)) {
+        (injRegions.get(n) ?? injRegions.set(n, new Set()).get(n)!).add(inj.region);
+        if (!avoid.has(n)) avoid.set(n, m("{region}", undefined, { tv: { region: label } }));
+      }
     }
   }
-  const acute = (p.injuries ?? []).filter((i) => i.status === "active").map((i) => i.region);
+  // Rehab / prehab every training day for each region that is not healed: gentle ones (acute, surgery or 7+/10),
+  // strengthening ones for a chronic or mild problem; 2 a day from 4/10 up, 1 below.
+  const rehabFor = (p.injuries ?? []).filter((i) => i.status !== "healed" || i.surgery).map((i) => {
+    const pain = i.pain ?? null, gentle = i.status === "active" || !!i.surgery || (pain ?? 0) >= 7;
+    return { region: i.region, pain, status: i.status, gentle, n: (pain ?? (i.status === "active" ? 5 : 2)) >= 4 ? 2 : 1 };
+  });
+  const acute = rehabFor.filter((x) => x.gentle).map((x) => x.region);
   if (acute.length) reasons.push(m("Ενεργός τραυματισμός: στη θέση των ασκήσεων που εξαιρούνται μπαίνουν ήπιες ασκήσεις για την περιοχή (ισομετρικές, κινητικότητα χωρίς πόνο). Για πλήρη αποκατάσταση, δείτε το πρωτόκολλο αποκατάστασης."));
+  if (rehabFor.some((x) => !x.gentle)) reasons.push(m("Χρόνιο ή ήπιο πρόβλημα: κάθε μέρα, μετά την προθέρμανση, ασκήσεις ενδυνάμωσης και πρόληψης για την περιοχή, με πόνο έως 3/10.", undefined, { src: ["silbernagel2007", "clinical"] }));
   const rehab = (p.injuries ?? []).filter((i) => (i.surgery && i.status !== "healed") || i.status === "active").map((i) => i.region);
   for (const r of (p.injuries ?? []).filter((i) => i.surgery && i.status !== "healed").map((i) => i.region)) warnings.push(m("Χειρουργείο ({region}): ξεκινήστε από τη σωστή φάση του πρωτοκόλλου αποκατάστασης και περάστε σε αυτό το πρόγραμμα με έγκριση του θεράποντα.", undefined, { tv: { region: REGION_LABEL[r] } }));
+  const byInjury = new Set(avoid.keys());
   for (const c of cond) for (const n of CONDITION_AVOID[c] ?? []) if (!avoid.has(n)) avoid.set(n, m("{condition}", undefined, { tv: { condition: CONDITION_LABEL[c] } }));
   if (youth && (age ?? 99) < 16) for (const n of ["Hang Snatch", "Power Snatch", "Depth Jump"]) avoid.set(n, m("ηλικία"));
   if (senior) for (const n of ["Depth Jump", "Hurdle Hops", "Tuck Jump", "Hang Snatch", "Power Snatch", "Single-Leg Lateral Hop"]) if (!avoid.has(n)) avoid.set(n, m("ηλικία"));
@@ -317,6 +331,10 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     for (const c of cond) if ([...(FLAG_AVOID[c] ?? "")].some((f) => e.f?.includes(f))) { avoid.set(e.n, m("{condition}", undefined, { tv: { condition: CONDITION_LABEL[c] } })); break; }
     if (!avoid.has(e.n) && (senior || (youth && (age ?? 99) < 16)) && e.f?.includes("J") && e.l >= 2) avoid.set(e.n, m("ηλικία"));
   }
+
+  const condHit = (n: string) => { const e = lib.get(n); return [...cond].some((c) => (CONDITION_AVOID[c] ?? []).includes(n) || (!!e?.m && (CONDITION_AVOID[c] ?? []).includes(e.m)) || [...(FLAG_AVOID[c] ?? "")].some((f) => e?.f?.includes(f))); };
+  const onlyFor = (n: string, r: Region) => { const s = injRegions.get(n) ?? injRegions.get(lib.get(n)?.m ?? ""); return !!s && s.size === 1 && s.has(r); };
+  const rehabOk = (n: string, r: Region) => !never.has(n.toLowerCase()) && (!avoid.has(n) || ((byInjury.has(n) || byInjury.has(lib.get(n)?.m ?? "")) && onlyFor(n, r) && !condHit(n)));
 
   // ---- 4. choose an exercise for a slot
   const used = new Set<string>();
@@ -337,7 +355,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     if (p.goal === "hyp" && (role === "iso" || role === "acc") && machine) s += 1.5;
     if ((li === 0 || senior || lowIntensity) && machine) s += 1.5;
     if ((li === 0 || senior) && x.lvl > 0) s -= 2;
-    for (const inj of sore) s -= stressOf(x.name, inj.region) * 1.5;
+    for (const inj of sore) s -= stressOf(x.name, inj.region) * ((inj.pain ?? 0) >= 4 ? 3 : 1.5);
     s += (prefs.get(x.name.toLowerCase()) ?? 0) * 2;
     if (sportPrefer.has(x.name)) s += 4;
     return s;
@@ -564,15 +582,23 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       }
     }
     const items = [...warmItems, ...rehabWarm, ...chosen];
-    // Acute injury: one gentle exercise a day for each such area (3 at most), in place of the ones left out.
-    for (const r of acute.slice(0, 3)) {
-      const list = REHAB_SAFE[r].filter((n) => exists(n) && !avoid.has(n) && !items.some((x) => x.ex === n));
-      if (!list.length) continue;
-      const n = list[di % list.length];
-      const iso = /Isometrics|Quad Set/.test(n);
-      items.push(item(n, "mob", { sets: iso ? 5 : 2, reps: iso ? null : "10-15", rest: 30, load: null, tempo: null, duration: iso ? "10″" : null, distance: null, note: "χωρίς πόνο (έως 3/10), με την έγκριση του φυσικοθεραπευτή" },
-        m("ήπια άσκηση για: {region}", undefined, { tv: { region: REGION_LABEL[r] } })));
+    // Rehab / prehab block right after the warm-up: gentle exercises for an acute or very painful area, strengthening ones
+    // for a chronic or mild problem (3 areas at most), rotating by day. Each item says the area and the pain (rh).
+    const rehabItems: Item[] = [];
+    for (const x of rehabFor.slice(0, 3)) {
+      const pool = (x.gentle ? REHAB_SAFE[x.region] : [...PREHAB[x.region], ...REHAB_SAFE[x.region]]).filter((n) => exists(n) && rehabOk(n, x.region) && !items.some((y) => y.ex === n) && !rehabItems.some((y) => y.ex === n));
+      for (let k = 0; k < Math.min(x.n, pool.length); k++) {
+        const n = pool[(di * x.n + k) % pool.length];
+        if (rehabItems.some((y) => y.ex === n)) continue;
+        const iso = /Isometrics|Quad Set|Wall Sit|Plank/.test(n);
+        const it = item(n, "mob", { sets: iso ? (x.gentle ? 5 : 4) : x.gentle ? 2 : 3, reps: iso ? null : x.gentle ? "10-15" : "12-15", rest: 30, load: null, tempo: null, duration: iso ? (x.gentle ? "10″" : "30-45″") : null, distance: null,
+          note: x.gentle ? "χωρίς πόνο (έως 3/10), με την έγκριση του φυσικοθεραπευτή" : "πόνος έως 3/10, που υποχωρεί μέχρι την επόμενη μέρα" },
+          m(x.gentle ? "ήπια άσκηση για: {region}" : "ενδυνάμωση και πρόληψη για: {region}", undefined, { tv: { region: REGION_LABEL[x.region] } }));
+        it.rh = { region: x.region, pain: x.pain, kind: x.gentle ? "rehab" : "prehab" };
+        rehabItems.push(it);
+      }
     }
+    items.splice(warmItems.length + rehabWarm.length, 0, ...rehabItems);
     const c = cardio(di, today);
     if (c) items.push(c);
     if (gentle || p.goal === "mob" || p.goal === "health") {
@@ -633,7 +659,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
           if (!c || (POOL_MUSCLES[c.pool] ?? [])[0] !== g) continue;
           const it = item(c.name, "iso", dose(c.name, "iso"), m("περισσότερος εβδομαδιαίος όγκος για: {group}", undefined, { tv: { group: g } }));
           poolOf.set(it, c.pool);
-          const at = dayFor.d.items.findIndex((y) => ROLE_ORDER[y.role] > ROLE_ORDER.iso);
+          const at = dayFor.d.items.findIndex((y) => !y.rh && ROLE_ORDER[y.role] > ROLE_ORDER.iso);
           dayFor.d.items.splice(at < 0 ? dayFor.d.items.length : at, 0, it);
           fixedUp++;
         } else if (v > hi + 2) {
@@ -673,7 +699,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       const it = item(c.name, "iso", dose(c.name, "iso"), m("2 φορές την εβδομάδα για: {group}", undefined, { tv: { group: g } }));
       if (it.sets && it.sets > 2) it.sets = 2;
       poolOf.set(it, c.pool);
-      const at = dayFor.d.items.findIndex((y) => ROLE_ORDER[y.role] > ROLE_ORDER.iso);
+      const at = dayFor.d.items.findIndex((y) => !y.rh && ROLE_ORDER[y.role] > ROLE_ORDER.iso);
       dayFor.d.items.splice(at < 0 ? dayFor.d.items.length : at, 0, it);
       const donor = out.flatMap((d) => d.items).filter((y) => y !== it && (POOL_MUSCLES[poolOf.get(y)!] ?? [])[0] === g && y.role !== "main" && (y.sets ?? 0) > 2).sort((a, b) => b.sets! - a.sets!)[0];
       if (donor) donor.sets! -= 1;
@@ -702,7 +728,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       if (!c) break;
       const it = item(c.name, "iso", dose(c.name, "iso"), m("ισορροπία ώθησης/έλξης"));
       poolOf.set(it, c.pool);
-      const at = d.items.findIndex((x) => ROLE_ORDER[x.role] > ROLE_ORDER.iso);
+      const at = d.items.findIndex((x) => !x.rh && ROLE_ORDER[x.role] > ROLE_ORDER.iso);
       d.items.splice(at < 0 ? d.items.length : at, 0, it);
       pull += it.sets ?? 0; added++;
     }
@@ -728,14 +754,14 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       if (!c || !isUni({ ex: c.name } as Item)) continue;
       const it = item(c.name, "acc", dose(c.name, "acc"), m("μονόπλευρη άσκηση για ισορροπία δεξιού/αριστερού"));
       poolOf.set(it, c.pool);
-      const at = d.items.findIndex((x) => ROLE_ORDER[x.role] > ROLE_ORDER.acc);
+      const at = d.items.findIndex((x) => !x.rh && ROLE_ORDER[x.role] > ROLE_ORDER.acc);
       d.items.splice(at < 0 ? d.items.length : at, 0, it);
       uni = added = true;
       break;
     }
     checks.push({ status: uni ? (added ? "fixed" : "ok") : "warn", msg: uni ? m("Μονόπλευρη άσκηση ποδιών: ναι.", undefined, { src: ["nsca2016"] }) : m("Χωρίς μονόπλευρη άσκηση ποδιών αυτή την εβδομάδα (λόγω τραυματισμού ή εξοπλισμού).", undefined, { src: ["nsca2016"] }) });
   }
-  const unsafe = out.flatMap((d) => d.items).filter((x) => avoid.has(x.ex) && !["warm", "cool"].includes(x.role));
+  const unsafe = out.flatMap((d) => d.items).filter((x) => avoid.has(x.ex) && !(x.rh && rehabOk(x.ex, x.rh.region)) && !["warm", "cool"].includes(x.role));
   checks.push({ status: unsafe.length ? "warn" : "ok", msg: unsafe.length ? m("Έλεγχος ασφάλειας: {n} ασκήσεις χρειάζονται έλεγχο.", { n: unsafe.length }) : m("Έλεγχος ασφάλειας: καμία άσκηση δεν αντενδείκνυται για τους τραυματισμούς και τις παθήσεις.", undefined, { src: ["parq2011"] }) });
 
   // Alternatives for later blocks: none that the day already has, and no two items with the same one.
