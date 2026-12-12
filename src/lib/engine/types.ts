@@ -77,6 +77,8 @@ export type Item = {
   why: Msg | null;
   /** Accessory exercises: what replaces this one in the 2nd, 3rd… block of 4 weeks (same movement, also safe). */
   alt?: string[];
+  /** Rehab / prehab exercise: for which area, the pain the person gave (0-10), gentle (rehab) or strengthening (prehab), and the phase (1 protection, 2 strengthening, 3 return). */
+  rh?: { region: Region; pain: number | null; kind: "rehab" | "prehab"; phase: 1 | 2 | 3 };
 };
 
 export type Day = { title: string; items: Item[]; muscles: string[] };
