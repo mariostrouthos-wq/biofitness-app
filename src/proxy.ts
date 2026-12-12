@@ -32,9 +32,10 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   // /api/fnp: Fit&NutriPlans, checked with the member's own key (see src/app/api/fnp/route.ts).
-  if (!user && !path.startsWith("/login") && !path.startsWith("/auth/") && path !== "/privacy" && path !== "/api/fnp") {
+  if (!user && !path.startsWith("/login") && !path.startsWith("/auth/") && path !== "/join" && path !== "/privacy" && path !== "/api/fnp") {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    // The shared phone app (its user agent ends with "GymApp/<version>") first asks which gym, the website defaults to BioFitness.
+    url.pathname = /GymApp\//.test(request.headers.get("user-agent") ?? "") && !request.cookies.get("gym") ? "/join" : "/login";
     return NextResponse.redirect(url);
   }
 

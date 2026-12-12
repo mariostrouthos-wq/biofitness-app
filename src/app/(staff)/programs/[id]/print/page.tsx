@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { getI18n } from "@/lib/i18n/server";
+import { getMyGym } from "@/lib/gym";
 import { exerciseName } from "@/lib/i18n/core";
 import { youtubeSearchUrl } from "@/lib/library";
 import { prescriptionParts, type Prescription } from "../prescription";
@@ -13,6 +14,7 @@ type Day = { id: string; week: number; day: number; title: string | null; progra
 /** A clean page of the program to print or save as PDF, with boxes to write the kg of each set. */
 export default async function PrintProgram({ params, searchParams }: PageProps<"/programs/[id]/print">) {
   const { t, lang } = await getI18n();
+  const gym = await getMyGym();
   const { id } = await params;
   const { w } = await searchParams;
   const { supabase } = await requireStaff();
@@ -46,7 +48,7 @@ export default async function PrintProgram({ params, searchParams }: PageProps<"
       </div>
 
       <header className="mb-3 border-b border-zinc-400 pb-2">
-        <p className="text-xs font-bold text-emerald-700">BioFitness</p>
+        <p className="text-xs font-bold text-emerald-700">{gym.name}</p>
         <h1 className="text-xl font-semibold">{t(program.name)}</h1>
         <p className="text-zinc-600 print:text-zinc-700">
           {[member?.full_name, program.days_per_week ? t("{n} φορές/εβδομάδα", { n: program.days_per_week }) : null, program.duration_weeks ? t("{n} εβδομάδες", { n: program.duration_weeks }) : null].filter(Boolean).join(" · ")}

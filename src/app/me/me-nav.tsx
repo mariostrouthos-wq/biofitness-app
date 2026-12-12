@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const icons: Record<string, string> = { "/me": "🏋️", "/me/program": "📋", "/me/nutrition": "🥗", "/me/history": "📈", "/me/messages": "💬", "/me/account": "👤" };
+const icons: Record<string, string> = { "/me": "🏋️", "/me/program": "📋", "/me/classes": "📅", "/me/nutrition": "🥗", "/me/history": "📈", "/me/messages": "💬", "/me/account": "👤" };
 
 /** Bottom tab bar of the client app (labels come translated from the server). */
 export function MeNav({ items }: { items: { href: string; label: string }[] }) {

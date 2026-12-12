@@ -19,7 +19,8 @@ create table public.gyms (
   id uuid primary key default gen_random_uuid(),
   code text not null unique check (code ~ '^[a-z0-9][a-z0-9-]{1,30}$'),
   name text not null check (length(name) between 1 and 80),
-  logo_url text check (logo_url is null or logo_url ~ '^https://'),
+  -- Σύνδεσμος https ή μικρή εικόνα που ανέβηκε (data URL, έως ~200 KB)
+  logo_url text check (logo_url is null or (length(logo_url) < 280000 and logo_url ~ '^(https://|data:image/(png|jpeg|webp);base64,)')),
   color text not null default '#059669' check (color ~ '^#[0-9a-fA-F]{6}$'),
   address text,
   phone text,

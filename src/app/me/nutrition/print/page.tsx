@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
+import { getMyGym } from "@/lib/gym";
 import { makeNT } from "@/lib/i18n/nutrition";
 import { requireMember } from "@/lib/member";
 import { FOOD, buildWeek, planTargets, shoppingList, type PlanRow } from "@/lib/nutrition";
@@ -10,6 +11,7 @@ const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 /** Printable plan: the browser's "Save as PDF" makes the PDF. */
 export default async function PrintPage() {
   const { lang } = await getI18n();
+  const gym = await getMyGym();
   const nt = makeNT(lang);
   const { supabase, member } = await requireMember();
   if (!member) redirect("/me");
@@ -23,7 +25,7 @@ export default async function PrintPage() {
   return (
     <div className="bg-white text-[12px] text-black">
       <div className="mb-3 flex items-center justify-between print:hidden"><a href="/me/nutrition" className="underline">← {nt("Back")}</a><PrintButton label={nt("Save as PDF / print")} /></div>
-      <h1 className="text-xl font-bold">BioFitness – {nt("Nutrition plan")} · {member.full_name}</h1>
+      <h1 className="text-xl font-bold">{gym.name} – {nt("Nutrition plan")} · {member.full_name}</h1>
       <p className="mb-3">{targets.kcal} kcal · {nt("Protein")} {targets.p} g · {nt("Carbs")} {targets.c} g · {nt("Fat")} {targets.f} g · {nt("Fibre")} {targets.fib} g · {nt("Water")} {targets.water} L</p>
       {week.map((d) => (
         <section key={d.day} className="mb-3 break-inside-avoid">
