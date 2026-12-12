@@ -18,10 +18,10 @@ export function MeNav({ items }: { items: { href: string; label: string }[] }) {
               <Link
                 href={i.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${active ? "font-semibold text-emerald-600" : "text-zinc-500"}`}
+                className={`flex flex-col items-center gap-0.5 px-0.5 py-2 ${items.length > 6 ? "text-[10px]" : "text-[11px]"} ${active ? "font-semibold text-emerald-600" : "text-zinc-500"}`}
               >
                 <span className="text-lg leading-none" aria-hidden>{icons[i.href]}</span>
-                {i.label}
+                <span className="max-w-full truncate">{i.label}</span>
               </Link>
             </li>
           );

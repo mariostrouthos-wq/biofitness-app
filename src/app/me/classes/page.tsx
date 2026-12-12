@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { requireMember } from "@/lib/member";
@@ -14,6 +15,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
   const { t, time, locale } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
+  await io(); // the time of the request (classes from now on)
 
   const now = today();
   const start = typeof from === "string" && /^\d{4}-\d{2}-\d{2}$/.test(from) && from > now ? from : now;
@@ -33,12 +35,12 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
   ]);
   const ids = (classes ?? []).map((c) => c.id);
-  const [{ data: mine }, { data: spots }] = ids.length
+  const [{ data: mine }, { data: spots, error: spotsError }] = ids.length
     ? await Promise.all([
         supabase.from("bookings").select("class_id, status").eq("member_id", member.id).in("class_id", ids),
         supabase.rpc("class_spots", { ids }),
       ])
-    : [{ data: [] }, { data: [] }];
+    : [{ data: [] }, { data: [], error: null }];
   const myStatus = new Map((mine ?? []).map((b) => [b.class_id, b.status as string]));
   // Before the new SQL runs, class_spots does not exist: then free places are simply not shown.
   const taken = new Map(((spots ?? []) as { class_id: string; taken: number; waiting: number }[]).map((s) => [s.class_id, s]));
@@ -86,7 +88,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
               {list.map((c) => {
                 const status = myStatus.get(c.id);
                 const s = taken.get(c.id);
-                const free = s ? Math.max(c.capacity - s.taken, 0) : null;
+                const free = spotsError ? null : Math.max(c.capacity - (s?.taken ?? 0), 0);
                 const trainer = (c.trainer as unknown as { full_name: string } | null)?.full_name;
                 const active = status === "booked" || status === "attended";
                 return (

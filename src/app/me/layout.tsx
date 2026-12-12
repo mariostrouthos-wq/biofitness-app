@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { getI18n } from "@/lib/i18n/server";
 import { MeNav } from "./me-nav";
 import { getMyGym } from "@/lib/gym";
@@ -34,6 +35,7 @@ async function Nav() {
   const { t } = await getI18n();
   // The classes tab only for gyms that have classes in the next two weeks.
   const supabase = await createClient();
+  await io();
   const { count } = await supabase
     .from("class_sessions")
     .select("id", { count: "exact", head: true })

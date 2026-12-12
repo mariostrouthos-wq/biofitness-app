@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, planProgress, reassessment, requireMember, type MemberRow } from "@/lib/member";
@@ -12,6 +13,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   const { t, date, time } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
+  await io(); // the time of the request (classes from now on)
 
   const [plan, { data: last }, { data: membership }, { count: weekCount }, { data: request }, { data: nextClass }] = await Promise.all([
     currentPlan(supabase, member.id),
