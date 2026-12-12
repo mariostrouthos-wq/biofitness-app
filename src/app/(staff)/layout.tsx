@@ -4,6 +4,7 @@ import { requireStaff } from "@/lib/auth";
 import { signOut } from "@/app/login/actions";
 import { LangSwitch } from "@/components/lang-switch";
 import { getI18n } from "@/lib/i18n/server";
+import { Logo } from "@/components/logo";
 
 const nav = [
   { href: "/", label: "Αρχική" },
@@ -23,7 +24,7 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-screen">
       <header className="border-b border-zinc-200 bg-white print:hidden dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/" className="text-lg font-bold text-emerald-600">BioFitness</Link>
+          <Link href="/" aria-label="BioFitness"><Logo height={30} /></Link>
           <Suspense fallback={<div className="flex-1" />}>
             <NavAndUser />
           </Suspense>
