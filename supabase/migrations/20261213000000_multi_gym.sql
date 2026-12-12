@@ -248,7 +248,7 @@ declare
     'engine_settings', 'profile_templates', 'health_declarations', 'nutrition_plans', 'food_logs',
     'messaging_bots', 'fnp_links',
     -- πίνακες της ενότητας πληρωμών (αν υπάρχουν ήδη)
-    'installments', 'online_payments'
+    'installments', 'online_payments', 'gym_settings'
   ];
   shared text[] := array['exercises', 'programs', 'program_days', 'program_exercises'];
 begin
@@ -305,6 +305,16 @@ create unique index expense_categories_gym_name_idx on public.expense_categories
 alter table public.engine_settings drop constraint engine_settings_pkey, add primary key (gym_id, key);
 alter table public.alert_dismissals drop constraint alert_dismissals_pkey, add primary key (gym_id, key);
 alter table public.messaging_bots drop constraint messaging_bots_pkey, add primary key (gym_id, channel);
+
+-- Στοιχεία αποδείξεων (gym_settings, από την ενότητα πληρωμών): μία γραμμή ανά γυμναστήριο αντί για μία συνολικά.
+-- Το id = 1 μένει, ώστε ο κώδικας που διαβάζει id = 1 να παίρνει (μέσω RLS) τη γραμμή του δικού του γυμναστηρίου.
+do $$ begin
+  if to_regclass('public.gym_settings') is not null then
+    alter table public.gym_settings drop constraint if exists gym_settings_id_check;
+    alter table public.gym_settings drop constraint if exists gym_settings_pkey;
+    alter table public.gym_settings add primary key (gym_id);
+  end if;
+end $$;
 
 -- Αυτόματα μηνύματα: ένας κανόνας στέλνει μόνο σε μέλη του δικού του γυμναστηρίου
 create or replace function public.outbox_same_gym()
