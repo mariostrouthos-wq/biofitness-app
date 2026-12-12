@@ -308,11 +308,14 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       }
     }
   }
-  // Rehab / prehab every training day for each region that is not healed: gentle ones (acute, surgery or 7+/10),
-  // strengthening ones for a chronic or mild problem; 2 a day from 4/10 up, 1 below.
+  // Rehab / prehab every training day for each region that is not healed, by phase:
+  // 1 protection (surgery, 7+/10, or an active injury from 4/10): gentle isometrics and pain-free mobility;
+  // 2 strengthening (chronic 4-6/10, or an active injury up to 3/10): strengthening that spares the area, 2 a day;
+  // 3 return (chronic up to 3/10): 1 strengthening / prevention exercise a day, more volume.
   const rehabFor = (p.injuries ?? []).filter((i) => i.status !== "healed" || i.surgery).map((i) => {
-    const pain = i.pain ?? null, gentle = i.status === "active" || !!i.surgery || (pain ?? 0) >= 7;
-    return { region: i.region, pain, status: i.status, gentle, n: (pain ?? (i.status === "active" ? 5 : 2)) >= 4 ? 2 : 1 };
+    const pain = i.pain ?? null, active = i.status === "active";
+    const phase: 1 | 2 | 3 = i.surgery || (pain ?? 0) >= 7 || (active && (pain === null || pain >= 4)) ? 1 : active || (pain ?? 0) >= 4 ? 2 : 3;
+    return { region: i.region, pain, status: i.status, active, phase, gentle: phase === 1, n: phase === 3 ? 1 : 2 };
   });
   const acute = rehabFor.filter((x) => x.gentle).map((x) => x.region);
   if (acute.length) reasons.push(m("Ενεργός τραυματισμός: στη θέση των ασκήσεων που εξαιρούνται μπαίνουν ήπιες ασκήσεις για την περιοχή (ισομετρικές, κινητικότητα χωρίς πόνο). Για πλήρη αποκατάσταση, δείτε το πρωτόκολλο αποκατάστασης."));
@@ -586,15 +589,19 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     // for a chronic or mild problem (3 areas at most), rotating by day. Each item says the area and the pain (rh).
     const rehabItems: Item[] = [];
     for (const x of rehabFor.slice(0, 3)) {
-      const pool = (x.gentle ? REHAB_SAFE[x.region] : [...PREHAB[x.region], ...REHAB_SAFE[x.region]]).filter((n) => exists(n) && rehabOk(n, x.region) && !items.some((y) => y.ex === n) && !rehabItems.some((y) => y.ex === n));
+      const strong = PREHAB[x.region].filter((n) => !x.active || stressOf(n, x.region) < 2);
+      const pool = (x.gentle ? REHAB_SAFE[x.region] : [...strong, ...REHAB_SAFE[x.region]]).filter((n) => exists(n) && rehabOk(n, x.region) && !items.some((y) => y.ex === n) && !rehabItems.some((y) => y.ex === n));
       for (let k = 0; k < Math.min(x.n, pool.length); k++) {
         const n = pool[(di * x.n + k) % pool.length];
         if (rehabItems.some((y) => y.ex === n)) continue;
         const iso = /Isometrics|Quad Set|Wall Sit|Plank/.test(n);
-        const it = item(n, "mob", { sets: iso ? (x.gentle ? 5 : 4) : x.gentle ? 2 : 3, reps: iso ? null : x.gentle ? "10-15" : "12-15", rest: 30, load: null, tempo: null, duration: iso ? (x.gentle ? "10″" : "30-45″") : null, distance: null,
+        // Dose by phase: 1 short pain-free holds, 2 longer holds / 12-15 reps, 3 more sets.
+        const dose = x.phase === 1 ? { sets: iso ? 5 : 2, reps: iso ? null : "10-15", duration: iso ? "10″" : null }
+          : x.phase === 2 ? { sets: iso ? 4 : 3, reps: iso ? null : "12-15", duration: iso ? "30-45″" : null } : { sets: iso ? 4 : 3, reps: iso ? null : "15", duration: iso ? "45″" : null };
+        const it = item(n, "mob", { ...dose, rest: 30, load: null, tempo: null, distance: null,
           note: x.gentle ? "χωρίς πόνο (έως 3/10), με την έγκριση του φυσικοθεραπευτή" : "πόνος έως 3/10, που υποχωρεί μέχρι την επόμενη μέρα" },
           m(x.gentle ? "ήπια άσκηση για: {region}" : "ενδυνάμωση και πρόληψη για: {region}", undefined, { tv: { region: REGION_LABEL[x.region] } }));
-        it.rh = { region: x.region, pain: x.pain, kind: x.gentle ? "rehab" : "prehab" };
+        it.rh = { region: x.region, pain: x.pain, kind: x.gentle ? "rehab" : "prehab", phase: x.phase };
         rehabItems.push(it);
       }
     }
