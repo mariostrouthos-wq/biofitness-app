@@ -13,6 +13,8 @@ import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
 import { HEALTH_FORM_VERSION } from "@/lib/health-form";
+import { providers } from "@/lib/pay";
+import { PayLink } from "./pay-link";
 import {
   addMeasurement,
   addMembership,
@@ -21,6 +23,8 @@ import {
   checkIn,
   deletePayment,
   inviteMember,
+  sendPayLink,
+  sendReceipt,
   sendStaffMessage,
   updateMember,
 } from "../actions";
@@ -30,7 +34,7 @@ const methodLabel = { cash: "Μετρητά", card: "Κάρτα", bank: "Τρά�
 export default async function MemberPage({ params, searchParams }: PageProps<"/members/[id]">) {
   const { t, date, dateTime, euro } = await getI18n();
   const { id } = await params;
-  const { error, checkedin, saved, invited } = await searchParams;
+  const { error, checkedin, saved, invited, receipt, paylink } = await searchParams;
   const { supabase, profile } = await requireStaff();
 
   const { data: member } = await supabase.from("members").select("*").eq("id", id).maybeSingle();
@@ -41,8 +45,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("profiles").select("id, full_name, email").in("role", ["admin", "trainer"]),
     supabase.from("packages").select("id, name, price").eq("active", true).order("name"),
     supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, price, packages(name)").eq("member_id", id).order("starts_on", { ascending: false }),
-    supabase.from("payments").select("id, amount, method, paid_on, note").eq("member_id", id).order("paid_on", { ascending: false }),
-    supabase.from("member_balances").select("balance").eq("member_id", id).maybeSingle(),
+    supabase.from("payments").select("id, amount, method, provider, paid_on, note, receipt_no, membership_id").eq("member_id", id).order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }),
+    supabase.from("member_dues").select("balance, due_now").eq("member_id", id).maybeSingle(),
     supabase.from("attendance").select("id, checked_in_at").eq("member_id", id).order("checked_in_at", { ascending: false }).limit(10),
     supabase.from("measurements").select("*").eq("member_id", id).order("measured_on", { ascending: false }),
     supabase.from("programs").select("id, name, created_at").eq("member_id", id).order("created_at", { ascending: false }),
@@ -53,6 +57,15 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     supabase.from("whatsapp_inbound").select("id, body, received_at").eq("member_id", id).order("received_at", { ascending: false }).limit(5),
   ]);
   const healthRow = health.data?.[0];
+  const [installments, msDues] = await Promise.all([
+    supabase.from("installments").select("id, membership_id, due_on, amount").eq("member_id", id).order("due_on"),
+    supabase.from("membership_dues").select("membership_id, price, paid").eq("member_id", id),
+  ]);
+  const paidBy = new Map((msDues.data ?? []).map((d) => [d.membership_id as string, Number(d.paid)]));
+  // Oldest membership that is not fully paid: new payments go there by default.
+  const openMembership = [...(memberships.data ?? [])].reverse().find((m) => (paidBy.get(m.id) ?? 0) < Number(m.price));
+  const dueNow = Number(balance.data?.due_now ?? 0);
+  const channelLabel: Record<string, string> = { email: "email", telegram: "Telegram", viber: "Viber" };
 
   const owed = Number(balance.data?.balance ?? 0);
   const current = memberships.data?.find((m) => !m.ends_on || m.ends_on >= today());
@@ -61,12 +74,14 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
   const waNum = waNumber(member.phone);
   const lastMembership = current ?? memberships.data?.[0];
   const lastPackage = (lastMembership?.packages as unknown as { name: string } | null)?.name;
+  const baseUrl = await appUrl();
   const waVars = {
     name: firstName(member.full_name),
+    payLink: `${baseUrl}/pay/${member.pay_token}`,
     package: lastPackage,
     endDate: waDate(lastMembership?.ends_on),
     balance: euro(owed),
-    appUrl: await appUrl(),
+    appUrl: baseUrl,
     email: member.email,
   };
   const waLabels: Record<WaTemplate, string> = {
@@ -98,6 +113,8 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
       <ErrorNote message={typeof error === "string" ? error : null} />
       {checkedin && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Καταγράφηκε η παρουσία.")}</p>}
       {saved && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Αποθηκεύτηκε.")}</p>}
+      {typeof receipt === "string" && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Η απόδειξη μπήκε για αποστολή ({channel}).", { channel: channelLabel[receipt] ?? receipt })}</p>}
+      {typeof paylink === "string" && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Ο σύνδεσμος πληρωμής μπήκε για αποστολή ({channel}).", { channel: channelLabel[paylink] ?? paylink })}</p>}
       {invited && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Η πρόσκληση στάλθηκε στο {email}.", { email: member.email })}</p>}
       <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-900">
         <span>📱 {member.profile_id ? t("Έχει λογαριασμό στην εφαρμογή.") : t("Δεν έχει μπει ακόμα στην εφαρμογή.")}</span>
@@ -140,6 +157,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
         </Card>
         <Card title={t("Υπόλοιπο")}>
           <p className={`text-2xl font-semibold ${owed > 0 ? "text-red-600" : "text-emerald-600"}`}>{euro(owed)}</p>
+          {owed > 0 && dueNow < owed && <p className="text-xs text-zinc-500">{t("Ληξιπρόθεσμο τώρα: {amount}", { amount: euro(dueNow) })}</p>}
         </Card>
         <Card title={t("Τελευταία παρουσία")}>
           <p>{dateTime(visits.data?.[0]?.checked_in_at)}</p>
@@ -148,16 +166,20 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title={t("Συνδρομές")}>
-          <form action={addMembership.bind(null, id)} className="mb-4 grid gap-2 sm:grid-cols-4 sm:items-end">
+          <form action={addMembership.bind(null, id)} className="mb-4 grid gap-2 sm:grid-cols-5 sm:items-end">
             <Select label={t("Πακέτο")} name="package_id" required>
               {packages.data?.map((p) => <option key={p.id} value={p.id}>{p.name} · {euro(p.price)}</option>)}
             </Select>
             <Field label={t("Έναρξη")} name="starts_on" type="date" defaultValue={today()} />
             <Field label={t("Τιμή (κενό = του πακέτου)")} name="price" inputMode="decimal" />
+            <Select label={t("Πληρωμή")} name="installments" defaultValue="1">
+              <option value="1">{t("Εφάπαξ")}</option>
+              {[2, 3, 4, 6, 12].map((n) => <option key={n} value={n}>{t("{n} μηνιαίες δόσεις", { n })}</option>)}
+            </Select>
             <Button type="submit">{t("Προσθήκη")}</Button>
           </form>
           {!packages.data?.length && <p className="mb-2 text-sm text-zinc-500">{t("Φτιάξτε πρώτα πακέτα στη σελίδα")} <Link className="underline" href="/packages">{t("Πακέτα")}</Link>.</p>}
-          <Table head={[t("Πακέτο"), t("Από"), t("Έως"), t("Συνεδρίες"), t("Τιμή")]} empty={!memberships.data?.length}>
+          <Table head={[t("Πακέτο"), t("Από"), t("Έως"), t("Συνεδρίες"), t("Τιμή"), t("Πληρώθηκαν")]} empty={!memberships.data?.length}>
             {memberships.data?.map((m) => (
               <tr key={m.id}>
                 <Td>{(m.packages as unknown as { name: string } | null)?.name}</Td>
@@ -165,14 +187,40 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
                 <Td>{date(m.ends_on)}</Td>
                 <Td>{m.sessions_left ?? "—"}</Td>
                 <Td>{euro(m.price)}</Td>
+                <Td>{euro(paidBy.get(m.id) ?? 0)}</Td>
               </tr>
             ))}
           </Table>
+          {!!installments.data?.length && (
+            <div className="mt-4">
+              <p className="mb-1 text-sm font-medium">{t("Δόσεις")}</p>
+              <ul className="space-y-1 text-sm">
+                {(() => {
+                  // An installment is paid once the membership's payments reach the sum up to it.
+                  const running = new Map<string, number>();
+                  return installments.data.map((i) => {
+                    const upTo = (running.get(i.membership_id) ?? 0) + Number(i.amount);
+                    running.set(i.membership_id, upTo);
+                    const isPaid = (paidBy.get(i.membership_id) ?? 0) >= upTo - 0.005;
+                    const late = !isPaid && i.due_on <= today();
+                    return (
+                      <li key={i.id} className="flex justify-between gap-2">
+                        <span>{date(i.due_on)} · {euro(i.amount)}</span>
+                        <span className={isPaid ? "text-emerald-600" : late ? "font-medium text-red-600" : "text-zinc-500"}>
+                          {isPaid ? t("✓ Πληρώθηκε") : late ? t("Ληξιπρόθεσμη") : t("Επόμενη")}
+                        </span>
+                      </li>
+                    );
+                  });
+                })()}
+              </ul>
+            </div>
+          )}
         </Card>
 
         <Card title={t("Πληρωμές")}>
           <form action={addPayment.bind(null, id)} className="mb-4 grid gap-2 sm:grid-cols-4 sm:items-end">
-            <Field label={t("Ποσό (€)")} name="amount" inputMode="decimal" required defaultValue={owed > 0 ? owed.toFixed(2) : ""} />
+            <Field label={t("Ποσό (€)")} name="amount" inputMode="decimal" required defaultValue={dueNow > 0 ? dueNow.toFixed(2) : owed > 0 ? owed.toFixed(2) : ""} />
             <Select label={t("Τρόπος")} name="method">
               <option value="cash">{t("Μετρητά")}</option>
               <option value="card">{t("Κάρτα")}</option>
@@ -180,16 +228,34 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             </Select>
             <Field label={t("Ημερομηνία")} name="paid_on" type="date" defaultValue={today()} />
             <Button type="submit">{t("Καταχώριση")}</Button>
+            {!!memberships.data?.length && (
+              <div className="sm:col-span-2">
+                <Select label={t("Για τη συνδρομή")} name="membership_id" defaultValue={openMembership?.id ?? ""}>
+                  <option value="">—</option>
+                  {memberships.data.map((m) => (
+                    <option key={m.id} value={m.id}>{(m.packages as unknown as { name: string } | null)?.name} · {date(m.starts_on)}</option>
+                  ))}
+                </Select>
+              </div>
+            )}
+            <label className="flex items-center gap-2 text-sm sm:col-span-2">
+              <input type="checkbox" name="send_receipt" defaultChecked={!!(member.email || member.telegram_chat_id || member.viber_user_id)} className="accent-emerald-600" />
+              {t("Αποστολή απόδειξης στο μέλος")}
+            </label>
           </form>
-          <Table head={[t("Ημερομηνία"), t("Ποσό"), t("Τρόπος"), ""]} empty={!payments.data?.length}>
+          <Table head={[t("Νο"), t("Ημερομηνία"), t("Ποσό"), t("Τρόπος"), ""]} empty={!payments.data?.length}>
             {payments.data?.map((p) => (
               <tr key={p.id}>
+                <Td><Link href={`/print/receipt/${p.id}`} className="text-emerald-700 underline dark:text-emerald-400">🧾 {p.receipt_no}</Link></Td>
                 <Td>{date(p.paid_on)}</Td>
                 <Td>{euro(p.amount)}</Td>
-                <Td>{t(methodLabel[p.method as keyof typeof methodLabel])}</Td>
-                <Td>
+                <Td>{t(methodLabel[p.method as keyof typeof methodLabel])}{p.provider && <span className="text-xs text-zinc-500"> · {t("online")}</span>}</Td>
+                <Td className="whitespace-nowrap">
+                  <form action={sendReceipt.bind(null, id, p.id)} className="inline">
+                    <button className="mr-3 text-xs text-emerald-700 underline dark:text-emerald-400">{t("Αποστολή")}</button>
+                  </form>
                   {profile.role === "admin" && (
-                    <form action={deletePayment.bind(null, id, p.id)}>
+                    <form action={deletePayment.bind(null, id, p.id)} className="inline">
                       <button className="text-xs text-red-600 underline">{t("Διαγραφή")}</button>
                     </form>
                   )}
@@ -197,6 +263,15 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
               </tr>
             ))}
           </Table>
+          <PayLink
+            url={waVars.payLink}
+            owed={owed}
+            dueNow={dueNow}
+            phone={waNum}
+            firstName={firstName(member.full_name)}
+            online={providers().length > 0}
+            send={sendPayLink.bind(null, id)}
+          />
         </Card>
 
         <Card title={t("Προγράμματα προπόνησης")}>

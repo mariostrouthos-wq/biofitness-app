@@ -32,7 +32,9 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   // /api/fnp: Fit&NutriPlans, checked with the member's own key (see src/app/api/fnp/route.ts).
-  if (!user && !path.startsWith("/login") && !path.startsWith("/auth/") && path !== "/privacy" && path !== "/api/fnp") {
+  // /pay/…: the member's pay link (secret token in the address), the return from Viva/Revolut and their webhooks.
+  const open = path.startsWith("/login") || path.startsWith("/auth/") || path === "/privacy" || path === "/api/fnp" || path.startsWith("/pay/") || path.startsWith("/api/pay/");
+  if (!user && !open) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
