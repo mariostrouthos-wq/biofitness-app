@@ -162,3 +162,25 @@ export async function unlinkChat(ch: "telegram" | "viber") {
   if (error) fail("/me/account", "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
   revalidatePath("/me/account");
 }
+
+const FNP_URL = process.env.NEXT_PUBLIC_FNP_URL || "https://fitnutriplans.pages.dev";
+
+/**
+ * Opens Fit&NutriPlans with a new key for this member (older keys stop working).
+ * The key travels in the link's #hash, so it never reaches a server log; the app keeps it and removes it from the address bar.
+ */
+export async function openFitNutriPlans() {
+  const { supabase, member } = await requireMember({ health: false });
+  if (!member) redirect("/me/account");
+  const { data, error } = await supabase.rpc("fnp_link_create");
+  if (error || typeof data !== "string") fail("/me/account", "Δεν έγινε η σύνδεση. Δοκιμάστε ξανά.");
+  redirect(`${FNP_URL}/#bf=${data}`);
+}
+
+/** Disconnects Fit&NutriPlans: every key of this member stops working. */
+export async function unlinkFitNutriPlans() {
+  const { supabase } = await requireMember({ health: false });
+  const { error } = await supabase.rpc("fnp_link_revoke");
+  if (error) fail("/me/account", "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+  revalidatePath("/me/account");
+}

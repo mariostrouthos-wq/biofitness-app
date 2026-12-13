@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offline</title>
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; display: flex; min-height: 100vh; align-items: center; justify-content: center; background: #fafafa; color: #18181b; text-align: center; padding: 24px; box-sizing: border-box; }
+  .box { max-width: 320px; }
+  .icon { font-size: 48px; }
+  button { margin-top: 16px; border: 0; border-radius: 12px; background: #059669; color: #fff; font-size: 17px; font-weight: 600; padding: 12px 28px; }
+  p { color: #52525b; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="icon">📶</div>
+  <h1 id="t">Δεν υπάρχει σύνδεση</h1>
+  <p id="d">Η εφαρμογή χρειάζεται ίντερνετ για το πρόγραμμα, τις κρατήσεις και τα μηνύματα. Έλεγξε το Wi-Fi ή τα δεδομένα και δοκίμασε ξανά.</p>
+  <button id="b" onclick="retry()">Δοκίμασε ξανά</button>
+</div>
+<script>
+  if (!/^el\b/i.test(navigator.language)) {
+    document.getElementById("t").textContent = "No connection";
+    document.getElementById("d").textContent = "The app needs the internet for your program, bookings and messages. Check Wi-Fi or mobile data and try again.";
+    document.getElementById("b").textContent = "Try again";
+  }
+  function retry() {
+    fetch("app.json").then((r) => r.json()).then((a) => { location.href = a.start; }).catch(() => location.reload());
+  }
+</script>
+</body>
+</html>

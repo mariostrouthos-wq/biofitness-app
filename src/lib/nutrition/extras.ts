@@ -6,7 +6,9 @@ import type { Settings, Targets } from "./calc";
 export const SOURCES = [
   { id: "mifflin", text: "Mifflin MD et al. A new predictive equation for resting energy expenditure. Am J Clin Nutr 1990;51:241–7." },
   { id: "katch", text: "Katch-McArdle equation (fat-free mass), McArdle, Katch & Katch, Exercise Physiology." },
-  { id: "compendium", text: "Ainsworth BE et al. Compendium of Physical Activities (MET values), 2011; Herrmann SD et al. 2024 update." },
+  { id: "compendium", text: "Herrmann SD et al. 2024 Adult Compendium of Physical Activities: a third update of the energy costs of human activities. J Sport Health Sci 2024;13(1):6–12 (pacompendium.com). MET × resting energy per hour, as the Compendium recommends." },
+  { id: "iraki", text: "Iraki J et al. Nutrition recommendations for bodybuilders in the off-season: a narrative review. Sports 2019;7(7):154 (gain 0.25–0.5% body weight per week)." },
+  { id: "acsm-fluid", text: "Sawka MN et al. American College of Sports Medicine position stand: exercise and fluid replacement. Med Sci Sports Exerc 2007;39(2):377–90." },
   { id: "issn-protein", text: "Jäger R et al. ISSN Position Stand: protein and exercise. J Int Soc Sports Nutr 2017;14:20." },
   { id: "issn-diets", text: "Aragon AA et al. ISSN Position Stand: diets and body composition. J Int Soc Sports Nutr 2017;14:16." },
   { id: "issn-timing", text: "Kerksick CM et al. ISSN Position Stand: nutrient timing. J Int Soc Sports Nutr 2017;14:33." },

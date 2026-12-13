@@ -5,7 +5,7 @@ import { addDays, today } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
 import { makeNT } from "@/lib/i18n/nutrition";
 import { Card, PageTitle } from "@/components/ui";
-import { DEFAULT_SETTINGS, FOOD, buildWeek, checkProgress, planTargets, sanitizeSettings, type PlanRow, type Settings } from "@/lib/nutrition";
+import { DEFAULT_SETTINGS, FOOD, sportLabel, buildWeek, checkProgress, planTargets, sanitizeSettings, type PlanRow, type Settings } from "@/lib/nutrition";
 import { Setup } from "@/app/me/nutrition/setup";
 import { coachSaveSettings, resetAdjustment, reviewNutrition } from "./actions";
 
@@ -18,6 +18,8 @@ const ageOn = (birth: string, on: string) => {
 const GOAL_FROM_PROGRAM: Record<string, Settings["goal"]> = { fat: "lose", hyp: "gain", str: "maintain", fit: "maintain", end: "maintain", pow: "maintain", ath: "maintain", mob: "maintain", health: "maintain" };
 
 const LABELS: Record<string, string> = { lose: "Lose fat", maintain: "Maintain", gain: "Build muscle", recomp: "Lose fat & build muscle" };
+
+const TRAIN_DAYS: Record<number, number[]> = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
 
 export default async function MemberNutritionPage({ params, searchParams }: PageProps<"/members/[id]/nutrition">) {
   const { id } = await params;
@@ -51,7 +53,8 @@ export default async function MemberNutritionPage({ params, searchParams }: Page
         height_cm: p.height_cm ?? null,
         weight_kg: weights?.[0]?.weight_kg ?? p.weight_kg ?? null,
         body_fat: bf ?? null,
-        sessions: p.days ?? DEFAULT_SETTINGS.sessions,
+        // Training days from the profile's days per week, spread over the week (sessions follow the days).
+        train_days: TRAIN_DAYS[Number(p.days)] ?? DEFAULT_SETTINGS.train_days,
         minutes: p.minutes ?? DEFAULT_SETTINGS.minutes,
         activity: p.job === "active" ? 3 : 1,
         goal: GOAL_FROM_PROGRAM[String(p.goal)] ?? DEFAULT_SETTINGS.goal,
@@ -112,7 +115,7 @@ export default async function MemberNutritionPage({ params, searchParams }: Page
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
             <dt className="text-zinc-500">{nt("Body")}</dt><dd>{s.sex === "f" ? nt("Female") : nt("Male")}, {s.age}, {s.height_cm} cm, {s.weight_kg} kg{s.body_fat ? `, ${s.body_fat}%` : ""}</dd>
             <dt className="text-zinc-500">{nt("Goal")}</dt><dd>{nt(LABELS[s.goal])} ({nt(s.pace)})</dd>
-            <dt className="text-zinc-500">{nt("Training")}</dt><dd>{s.train_days.length}× {s.minutes}′ {nt(s.train_type)}, {nt(s.train_time)}</dd>
+            <dt className="text-zinc-500">{nt("Training")}</dt><dd>{s.sessions}× {s.minutes}′ {sportLabel(s.sport, lang)}, {nt(s.train_time)}{s.extra.length ? ` · ${nt("Also")}: ${s.extra.map((x) => `${sportLabel(x.sport, lang)} ${x.sessions}× ${x.minutes}′`).join(", ")}` : ""}</dd>
             <dt className="text-zinc-500">{nt("Food")}</dt><dd>{nt(s.diet)}{s.fasting ? ", " + nt("fasting") : ""}, {s.meals} {nt("meals")}{s.allergies.length ? `, ${nt("allergies")}: ${s.allergies.map((a) => nt(a)).join(", ")}` : ""}{s.dislikes.length ? `, ${nt("dislikes")}: ${s.dislikes.join(", ")}` : ""}</dd>
             <dt className="text-zinc-500">{nt("Health")}</dt><dd className={flags.length ? "font-medium text-red-700" : ""}>{flags.length ? flags.map((f) => nt(f)).join(", ") : "—"}</dd>
           </dl>

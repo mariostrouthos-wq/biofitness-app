@@ -3,8 +3,16 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin, requireStaff } from "@/lib/auth";
+import { getMyGym } from "@/lib/gym";
 import { dbMessage, fail } from "@/lib/actions";
 import { addDays, num, str, today } from "@/lib/format";
+
+/** The same day N months later (the last day of the month when it is shorter). */
+function addMonths(iso: string, months: number) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last))).toISOString().slice(0, 10);
+}
 
 function memberFields(fd: FormData) {
   return {
@@ -62,15 +70,28 @@ export async function addMembership(memberId: string, fd: FormData) {
   if (pkgErr) fail(back, dbMessage(pkgErr));
   const starts = str(fd, "starts_on") ?? today();
   const price = num(fd, "price") ?? Number(pkg.price);
-  const { error } = await supabase.from("memberships").insert({
+  const { data: ms, error } = await supabase.from("memberships").insert({
     member_id: memberId,
     package_id: packageId,
     starts_on: starts,
     ends_on: pkg.duration_days ? addDays(starts, pkg.duration_days - 1) : null,
     sessions_left: pkg.session_count,
     price,
-  });
+  }).select("id").single();
   if (error) fail(back, dbMessage(error));
+  // Installments: equal monthly parts from the start date (the last part takes the cents left over).
+  const parts = Math.min(24, Math.max(1, Math.round(num(fd, "installments") ?? 1)));
+  if (parts > 1 && price > 0) {
+    const each = Math.floor((price * 100) / parts) / 100;
+    const rows = Array.from({ length: parts }, (_, i) => ({
+      membership_id: ms.id,
+      member_id: memberId,
+      due_on: addMonths(starts, i),
+      amount: i === parts - 1 ? Math.round((price - each * (parts - 1)) * 100) / 100 : each,
+    }));
+    const { error: instErr } = await supabase.from("installments").insert(rows);
+    if (instErr) fail(back, dbMessage(instErr));
+  }
   revalidatePath(back);
   redirect(back);
 }
@@ -81,17 +102,54 @@ export async function addPayment(memberId: string, fd: FormData) {
   const amount = num(fd, "amount");
   if (!amount || amount <= 0) fail(back, "Το ποσό πρέπει να είναι μεγαλύτερο από 0.");
   const method = str(fd, "method");
-  const { error } = await supabase.from("payments").insert({
+  const { data: paid, error } = await supabase.from("payments").insert({
     member_id: memberId,
     membership_id: str(fd, "membership_id"),
     amount,
     method: method === "card" || method === "bank" ? method : "cash",
     paid_on: str(fd, "paid_on") ?? today(),
     note: str(fd, "note"),
-  });
+  }).select("id").single();
   if (error) fail(back, dbMessage(error));
+  if (fd.get("send_receipt") === "on") {
+    const { queueReceipt } = await import("@/lib/pay");
+    const ch = await queueReceipt(supabase, paid.id).catch(() => null);
+    revalidatePath(back);
+    redirect(ch ? `${back}?receipt=${ch}` : `${back}?error=${encodeURIComponent("Η πληρωμή καταχωρίστηκε, αλλά το μέλος δεν έχει email, Telegram ή Viber για την απόδειξη.")}`);
+  }
   revalidatePath(back);
   redirect(back);
+}
+
+/** Sends (again) the receipt of a payment to the member: Telegram / Viber / email, as they prefer. */
+export async function sendReceipt(memberId: string, paymentId: string) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const { queueReceipt } = await import("@/lib/pay");
+  const ch = await queueReceipt(supabase, paymentId, true).catch(() => null);
+  if (!ch) fail(back, "Το μέλος δεν έχει email, Telegram ή Viber για την απόδειξη.");
+  redirect(`${back}?receipt=${ch}`);
+}
+
+/** Sends the member their pay link (optionally for a set amount) on their preferred channel. */
+export async function sendPayLink(memberId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${memberId}`;
+  const { data: m } = await supabase.from("members").select("full_name, pay_token").eq("id", memberId).single();
+  if (!m) fail(back, "Δεν βρέθηκε το μέλος.");
+  const { appUrl } = await import("@/lib/app-url");
+  const amount = num(fd, "amount");
+  const link = `${await appUrl()}/pay/${m.pay_token}${amount && amount > 0 ? `?a=${amount.toFixed(2)}` : ""}`;
+  const name = m.full_name.split(" ")[0];
+  const sum = amount && amount > 0 ? ` ${amount.toFixed(2).replace(".", ",")} €` : "";
+  const { data: ch, error } = await supabase.rpc("queue_member_message", {
+    p_member: memberId,
+    p_subject: "BioFitness: πληρωμή online",
+    p_body: `Γεια σου ${name}! Μπορείς να πληρώσεις${sum} online με κάρτα εδώ: ${link}\n\nHi ${name}! You can pay${sum} online by card here: ${link}`,
+  });
+  if (error) fail(back, dbMessage(error));
+  if (!ch) fail(back, "Το μέλος δεν έχει email, Telegram ή Viber. Στείλτε τον σύνδεσμο με WhatsApp.");
+  redirect(`${back}?paylink=${ch}`);
 }
 
 export async function deletePayment(memberId: string, paymentId: string) {
@@ -164,7 +222,7 @@ export async function inviteMember(id: string) {
   const { data: member } = await supabase.from("members").select("email").eq("id", id).single();
   if (!member?.email) fail(back, "Το μέλος δεν έχει email. Προσθέστε email στα στοιχεία του.");
   const { sendSignInEmail } = await import("@/lib/supabase/mailer");
-  const { error } = await sendSignInEmail(member.email);
+  const { error } = await sendSignInEmail(member.email, (await getMyGym()).code);
   if (error) fail(back, error.status === 429 ? "Πολλές αποστολές. Δοκιμάστε ξανά σε λίγα λεπτά." : "Δεν στάλθηκε η πρόσκληση: " + error.message);
   redirect(`${back}?invited=1`);
 }

@@ -146,14 +146,15 @@ export const HEALTH_FORM = {
 export type HealthLang = "el" | "en";
 
 /** The exact text shown to the member, in their language: saved with the signature. */
-export function formSnapshot(lang: HealthLang) {
+export function formSnapshot(lang: HealthLang, gym = "BioFitness") {
+  const g = (x: string) => x.replaceAll("BioFitness", gym);
   return {
     version: HEALTH_FORM_VERSION,
-    title: HEALTH_FORM.title[lang],
-    intro: HEALTH_FORM.intro[lang],
-    sections: HEALTH_FORM.sections.map((s) => ({ id: s.id, title: s.title[lang] })),
-    questions: HEALTH_FORM.questions.map((q) => ({ id: q.id, section: q.section, text: q.text[lang] })),
-    declarations: HEALTH_FORM.declarations.map((d) => ({ id: d.id, text: d.text[lang] })),
+    title: g(HEALTH_FORM.title[lang]),
+    intro: g(HEALTH_FORM.intro[lang]),
+    sections: HEALTH_FORM.sections.map((s) => ({ id: s.id, title: g(s.title[lang]) })),
+    questions: HEALTH_FORM.questions.map((q) => ({ id: q.id, section: q.section, text: g(q.text[lang]) })),
+    declarations: HEALTH_FORM.declarations.map((d) => ({ id: d.id, text: g(d.text[lang]) })),
   };
 }
 export type FormSnapshot = ReturnType<typeof formSnapshot>;

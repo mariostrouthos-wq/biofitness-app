@@ -243,6 +243,19 @@ export const REHAB_SAFE: Record<Region, string[]> = {
   hip: ["Heel Slide", "Pelvic Tilt"],
 };
 
+/** Strengthening / prehab for a chronic or mild problem (pain up to 6/10), best first: isometrics and hip work for the knee
+    (Rio 2015, Lack 2015), scapular and cuff work for the shoulder, McGill's "big 3" for the lower back, calf raises for the ankle. */
+export const PREHAB: Record<Region, string[]> = {
+  knee: ["Band Wall Sit", "Straight Leg Raise", "Band Clamshell", "Band Side-Lying Leg Raise"],
+  shoulder: ["Band Face Pull", "Band Shoulder Mobility (Wall Slide)", "Band Shoulder Mobility (Prone Swimmer)", "Band Shoulder Mobility (Scapular Push-Up)"],
+  lowback: ["Bird Dog", "Side Plank", "Dead Bug", "Glute Bridge"],
+  hip: ["Band Clamshell", "Glute Bridge", "Band Hip Mobility (External Rotation)", "Band Side-Lying Leg Raise"],
+  ankle: ["Standing Calf Raise", "Seated Calf Raise", "Ankle Alphabet"],
+  elbow: ["Forearm Pronation/Supination", "Elbow Isometrics (flexion/extension)"],
+  wrist: ["Forearm Pronation/Supination", "Wrist Isometrics (flexion/extension)"],
+  neck: ["Chin Tuck", "Band Face Pull", "Neck Isometrics"],
+};
+
 // ---------------------------------------------------------------- health conditions
 export const CONDITIONS = ["hypertension", "diabetes", "heart", "osteoporosis", "asthma", "pregnancy", "postpartum"] as const;
 export type Condition = (typeof CONDITIONS)[number];
