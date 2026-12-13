@@ -12,6 +12,7 @@ type Member = {
   status: string;
   telegram_chat_id: string | null;
   viber_user_id: string | null;
+  preferred_channel?: string | null;
   messages_opt_out: boolean;
   address?: string | null;
   city?: string | null;
@@ -73,6 +74,13 @@ export async function MemberForm({
       )}
       <Field label="Telegram chat ID" name="telegram_chat_id" defaultValue={member?.telegram_chat_id ?? ""} />
       <Field label="Viber user ID" name="viber_user_id" defaultValue={member?.viber_user_id ?? ""} />
+      <Select label={t("Προτιμά μηνύματα στο")} name="preferred_channel" defaultValue={member?.preferred_channel ?? ""}>
+        <option value="">{t("Όπου ορίζει ο κανόνας")}</option>
+        <option value="whatsapp">WhatsApp</option>
+        <option value="telegram">Telegram</option>
+        <option value="viber">Viber</option>
+        <option value="email">Email</option>
+      </Select>
       <label className="flex items-center gap-2 text-sm sm:col-span-2">
         <input type="checkbox" name="messages_opt_out" defaultChecked={member?.messages_opt_out} />
         {t("Δεν θέλει αυτόματα μηνύματα")}

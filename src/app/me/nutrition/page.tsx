@@ -4,7 +4,7 @@ import { makeNT, type NT } from "@/lib/i18n/nutrition";
 import { requireMember } from "@/lib/member";
 import { today } from "@/lib/format";
 import {
-  DEFAULT_SETTINGS, FOOD, SOURCES, buildWeek, checkProgress, planTargets, recipesFor, sanitizeSettings, shoppingList, supplements, swapsFor, timingTips,
+  DEFAULT_SETTINGS, FOOD, sourcesFor, buildWeek, checkProgress, planTargets, recipesFor, sanitizeSettings, shoppingList, supplements, swapsFor, timingTips,
   type Macro, type PlanRow, type Targets,
 } from "@/lib/nutrition";
 import { NotLinked } from "../not-linked";
@@ -63,7 +63,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/me/nut
       {tab === "progress" && <ProgressTab nt={nt} plan={plan} settings={settings} weighs={weighs} fmt={date} applied={!!sp.applied} />}
       {tab === "shop" && (approved ? <Shopping lang={lang} items={shoppingList(buildWeek(settings, targets!))} /> : <Locked nt={nt} plan={plan} />)}
       {tab === "recipes" && <RecipesTab nt={nt} settings={settings} />}
-      {tab === "tips" && targets && <TipsTab nt={nt} settings={settings} targets={targets} />}
+      {tab === "tips" && targets && <TipsTab nt={nt} lang={lang} settings={settings} targets={targets} />}
       {tab === "tips" && !targets && <Locked nt={nt} plan={plan} />}
 
       <p className="pt-4 text-[11px] leading-snug text-zinc-400">
@@ -313,7 +313,7 @@ function RecipesTab({ nt, settings }: { nt: NT; settings: ReturnType<typeof sani
   );
 }
 
-function TipsTab({ nt, settings, targets }: { nt: NT; settings: ReturnType<typeof sanitizeSettings>; targets: Targets }) {
+function TipsTab({ nt, lang, settings, targets }: { nt: NT; lang: "el" | "en"; settings: ReturnType<typeof sanitizeSettings>; targets: Targets }) {
   const w = settings.weight_kg ?? 70;
   return (
     <div className="space-y-4">
@@ -339,11 +339,11 @@ function TipsTab({ nt, settings, targets }: { nt: NT; settings: ReturnType<typeo
         <summary className="cursor-pointer font-semibold">📚 {nt("How we calculate (sources)")}</summary>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-zinc-600 dark:text-zinc-400">
           <li>{nt("Resting energy: Mifflin-St Jeor, or Katch-McArdle when body fat is known.")}</li>
-          <li>{nt("Daily energy: resting × daily-life factor + training (MET values).")}</li>
-          <li>{nt("Goal: deficit by weekly rate (max 25%), or surplus 5–15%. Never below your resting energy.")}</li>
+          <li>{nt("Daily energy: resting × daily-life factor + training (MET of your sport from the 2024 Compendium × your resting kcal per hour).")}</li>
+          <li>{nt("Goal: deficit by weekly rate (max 25%), or surplus for 0.25–0.5% body weight a week (max 20%). Never below your resting energy.")}</li>
           <li>{nt("Protein 1.6–2.2 g/kg (ISSN), fat 20–35%, carbs the rest.")}</li>
         </ol>
-        <ul className="mt-3 space-y-1 text-[11px] text-zinc-500">{SOURCES.map((s) => <li key={s.id}>{s.text}</li>)}</ul>
+        <ul className="mt-3 space-y-1 text-[11px] text-zinc-500">{sourcesFor(lang).map((s) => <li key={s.id}>{s.text}</li>)}</ul>
       </details>
     </div>
   );

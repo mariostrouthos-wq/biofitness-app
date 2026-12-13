@@ -1,4 +1,4 @@
-import { waLink } from "@/lib/whatsapp";
+import { waLink, waNumber } from "@/lib/whatsapp";
 
 export function WhatsAppGlyph({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -23,6 +23,22 @@ export function WhatsAppLink({ phone, text, title, label }: { phone: string | nu
     >
       <WhatsAppGlyph />
       {label && <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">{label}</span>}
+    </a>
+  );
+}
+
+/** Small purple Viber button: opens the member's Viber chat on this phone/computer (free, the staff member types and sends). */
+export function ViberLink({ phone, title }: { phone: string | null | undefined; title: string }) {
+  const n = waNumber(phone);
+  if (!n) return null;
+  return (
+    <a
+      href={`viber://chat?number=%2B${n}`}
+      title={title}
+      aria-label={title}
+      className="inline-flex items-center rounded-md px-1 py-0.5 text-xs font-bold text-[#7360F2] hover:bg-violet-50 dark:hover:bg-violet-950"
+    >
+      V
     </a>
   );
 }

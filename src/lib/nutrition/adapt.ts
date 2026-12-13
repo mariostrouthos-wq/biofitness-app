@@ -1,5 +1,5 @@
 // Every 2 weeks: compare the real weight trend with the expected one and correct calories.
-import type { Settings } from "./calc";
+import { calcTargets, type Settings } from "./calc";
 
 export type Weigh = { on: string; kg: number };
 export type Check = {
@@ -24,11 +24,16 @@ export function trend(points: Weigh[]): number | null {
   return (num / den) * 7;
 }
 
+/**
+ * Expected weight change per week from the plan itself: (goal calories − TDEE) × 7 / 7,700.
+ * Before, losing used the pace without the 25 % cap and the calorie floor, and gaining used a different
+ * pace than the calorie surplus, so the check could ask for changes when the client was on track.
+ */
 export function expectedWeekly(s: Settings) {
-  const w = s.weight_kg ?? 70;
-  if (s.goal === "lose") return -{ slow: 0.005, normal: 0.0075, fast: 0.01 }[s.pace] * w;
-  if (s.goal === "gain") return { slow: 0.0025, normal: 0.004, fast: 0.005 }[s.pace] * w;
-  return 0;
+  if (s.goal === "maintain") return 0;
+  const t = calcTargets({ ...s, custom_kcal: null });
+  if (!t) return 0;
+  return ((Math.max(t.goalKcal, t.floor) - t.tdee) * 7) / 7700;
 }
 
 /** `since` = date of the last calorie change (yyyy-mm-dd). Uses weigh-ins of the last 3 weeks. */

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="el">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>…</title></head>
+<body style="margin:0;font-family:-apple-system,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center">
+<p>…</p>
+<script>
+  // Normally the app loads the web address from capacitor.config.json (server.url); this is only a fallback.
+  fetch("app.json").then((r) => r.json()).then((a) => { location.href = a.start; }).catch(() => {});
+</script>
+</body>
+</html>

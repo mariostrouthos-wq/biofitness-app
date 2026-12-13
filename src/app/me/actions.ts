@@ -141,3 +141,46 @@ export async function swapExercise(dayId: string, programExerciseId: string, toE
   redirect(`${back}?swapped=1`);
 }
 
+
+const CHAT_CHANNELS = ["email", "whatsapp", "telegram", "viber"] as const;
+
+/** The member picks where reminders go (empty = wherever the gym's rule says). */
+export async function setPreferredChannel(fd: FormData) {
+  const { supabase } = await requireMember({ health: false });
+  const v = str(fd, "channel");
+  const ch = v && (CHAT_CHANNELS as readonly string[]).includes(v) ? v : null;
+  const { error } = await supabase.rpc("set_my_preferred_channel", { ch });
+  if (error) fail("/me/account", "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+  revalidatePath("/me/account");
+}
+
+/** Disconnects Telegram or Viber; the old connect link stops working. */
+export async function unlinkChat(ch: "telegram" | "viber") {
+  const { supabase } = await requireMember({ health: false });
+  if (ch !== "telegram" && ch !== "viber") return;
+  const { error } = await supabase.rpc("unlink_my_chat", { ch });
+  if (error) fail("/me/account", "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+  revalidatePath("/me/account");
+}
+
+const FNP_URL = process.env.NEXT_PUBLIC_FNP_URL || "https://fitnutriplans.pages.dev";
+
+/**
+ * Opens Fit&NutriPlans with a new key for this member (older keys stop working).
+ * The key travels in the link's #hash, so it never reaches a server log; the app keeps it and removes it from the address bar.
+ */
+export async function openFitNutriPlans() {
+  const { supabase, member } = await requireMember({ health: false });
+  if (!member) redirect("/me/account");
+  const { data, error } = await supabase.rpc("fnp_link_create");
+  if (error || typeof data !== "string") fail("/me/account", "Δεν έγινε η σύνδεση. Δοκιμάστε ξανά.");
+  redirect(`${FNP_URL}/#bf=${data}`);
+}
+
+/** Disconnects Fit&NutriPlans: every key of this member stops working. */
+export async function unlinkFitNutriPlans() {
+  const { supabase } = await requireMember({ health: false });
+  const { error } = await supabase.rpc("fnp_link_revoke");
+  if (error) fail("/me/account", "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+  revalidatePath("/me/account");
+}

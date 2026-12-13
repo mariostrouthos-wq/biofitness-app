@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin, requireStaff } from "@/lib/auth";
+import { getMyGym } from "@/lib/gym";
 import { dbMessage, fail } from "@/lib/actions";
 import { addDays, num, str, today } from "@/lib/format";
 
@@ -16,6 +17,7 @@ function memberFields(fd: FormData) {
     notes: str(fd, "notes"),
     telegram_chat_id: str(fd, "telegram_chat_id"),
     viber_user_id: str(fd, "viber_user_id"),
+    preferred_channel: str(fd, "preferred_channel"),
     messages_opt_out: fd.get("messages_opt_out") === "on",
     address: str(fd, "address"),
     city: str(fd, "city"),
@@ -157,7 +159,7 @@ export async function inviteMember(id: string) {
   const { data: member } = await supabase.from("members").select("email").eq("id", id).single();
   if (!member?.email) fail(back, "Το μέλος δεν έχει email. Προσθέστε email στα στοιχεία του.");
   const { sendSignInEmail } = await import("@/lib/supabase/mailer");
-  const { error } = await sendSignInEmail(member.email);
+  const { error } = await sendSignInEmail(member.email, (await getMyGym()).code);
   if (error) fail(back, error.status === 429 ? "Πολλές αποστολές. Δοκιμάστε ξανά σε λίγα λεπτά." : "Δεν στάλθηκε η πρόσκληση: " + error.message);
   redirect(`${back}?invited=1`);
 }

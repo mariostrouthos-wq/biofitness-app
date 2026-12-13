@@ -37,6 +37,7 @@ async function createRule(fd: FormData) {
     send_time: str(fd, "send_time") ?? "10:00",
     subject: str(fd, "subject"),
     template,
+    ...(fd.get("use_member_channel") === "on" ? { use_member_channel: true } : {}),
   });
   if (error) fail("/messages", dbMessage(error));
   revalidatePath("/messages");
@@ -67,6 +68,37 @@ async function markWhatsAppRead() {
   revalidatePath("/messages");
 }
 
+async function markChatRead() {
+  "use server";
+  const { supabase } = await requireStaff();
+  const { error } = await supabase.from("chat_inbound").update({ read_at: new Date().toISOString() }).is("read_at", null);
+  if (error) fail("/messages", dbMessage(error));
+  revalidatePath("/messages");
+}
+
+/** Points the Telegram / Viber bot at our webhook and saves the bot's name (the token stays in Supabase secrets). */
+async function setupBot(channel: "telegram" | "viber") {
+  "use server";
+  const { supabase } = await requireAdmin();
+  const { data: { session } } = await supabase.auth.getSession();
+  const name = channel === "telegram" ? "Telegram" : "Viber";
+  let res: Response;
+  try {
+    res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/${channel}-webhook?setup=1`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session?.access_token ?? ""}`, apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "" },
+    });
+  } catch {
+    fail("/messages", `Δεν απάντησε η function ${channel}-webhook.`);
+  }
+  if (res.status === 404) fail("/messages", `Η function ${channel}-webhook δεν έχει ανέβει ακόμη στο Supabase.`);
+  if (res.status === 503) fail("/messages", `Λείπει το token του ${name} στα Secrets του Supabase.`);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.ok) fail("/messages", `${name}: ${json.error ?? res.status}`);
+  revalidatePath("/messages");
+  redirect(`/messages?bot=${channel}`);
+}
+
 async function runNow() {
   "use server";
   const { supabase } = await requireAdmin();
@@ -78,11 +110,11 @@ async function runNow() {
 
 export default async function MessagesPage({ searchParams }: PageProps<"/messages">) {
   const { supabase, profile } = await requireStaff();
-  const { error, queued } = await searchParams;
+  const { error, queued, bot } = await searchParams;
   const isAdmin = profile.role === "admin";
   const { t, dateTime } = await getI18n();
 
-  const [{ data: rules }, { data: outbox }, { data: replies }] = await Promise.all([
+  const [{ data: rules }, { data: outbox }, { data: replies }, { data: chats }, { data: bots }, { count: telegramCount }, { count: viberCount }] = await Promise.all([
     supabase.from("message_rules").select("*").order("created_at"),
     supabase
       .from("message_outbox")
@@ -94,7 +126,18 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
       .select("id, from_number, from_name, body, received_at, read_at, member_id, members(full_name)")
       .order("received_at", { ascending: false })
       .limit(30),
+    supabase
+      .from("chat_inbound")
+      .select("id, channel, from_name, body, received_at, read_at, member_id, members(full_name)")
+      .order("received_at", { ascending: false })
+      .limit(30),
+    supabase.from("messaging_bots").select("channel, username, uri"),
+    supabase.from("members").select("id", { count: "exact", head: true }).not("telegram_chat_id", "is", null),
+    supabase.from("members").select("id", { count: "exact", head: true }).not("viber_user_id", "is", null),
   ]);
+  const chatUnread = chats?.filter((r) => !r.read_at).length ?? 0;
+  const telegramBot = bots?.find((b) => b.channel === "telegram");
+  const viberBot = bots?.find((b) => b.channel === "viber");
   const unread = replies?.filter((r) => !r.read_at).length ?? 0;
 
   return (
@@ -103,6 +146,37 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
       <ErrorNote message={typeof error === "string" ? error : null} />
       {typeof queued === "string" && (
         <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Μπήκαν {n} νέα μηνύματα στην ουρά.", { n: queued })}</p>
+      )}
+
+      {typeof bot === "string" && (
+        <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Το bot ρυθμίστηκε. Τα μέλη βλέπουν τώρα το κουμπί σύνδεσης στην εφαρμογή (Λογαριασμός).")}</p>
+      )}
+
+      {!!chats?.length && (
+        <div className="mb-4">
+          <Card
+            title={
+              <span className="flex flex-wrap items-center justify-between gap-2">
+                <span>{t("Απαντήσεις στο Telegram / Viber")}{chatUnread > 0 && <span className="ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-xs text-white">{t("{n} νέες", { n: chatUnread })}</span>}</span>
+                {chatUnread > 0 && <form action={markChatRead}><button className="text-xs font-normal underline">{t("Σήμανση ως διαβασμένες")}</button></form>}
+              </span>
+            }
+          >
+            <Table head={[t("Ώρα"), t("Από"), t("Κανάλι"), t("Μήνυμα")]} empty={false}>
+              {chats.map((r) => {
+                const member = r.members as unknown as { full_name: string } | null;
+                return (
+                  <tr key={r.id} className={r.read_at ? "" : "font-medium"}>
+                    <Td className="text-xs whitespace-nowrap">{dateTime(r.received_at)}</Td>
+                    <Td>{member ? <Link className="underline" href={`/members/${r.member_id}`}>{member.full_name}</Link> : (r.from_name ?? t("Άγνωστος"))}</Td>
+                    <Td>{t(channels[r.channel as keyof typeof channels])}</Td>
+                    <Td className="max-w-md whitespace-pre-line text-sm">{r.body}</Td>
+                  </tr>
+                );
+              })}
+            </Table>
+          </Card>
+        </div>
       )}
 
       {!!replies?.length && (
@@ -142,7 +216,10 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
               <tr key={r.id} className={r.active ? "" : "opacity-50"}>
                 <Td className="font-medium">{r.name}</Td>
                 <Td>{t(triggers[r.trigger as keyof typeof triggers].label)}</Td>
-                <Td>{t(channels[r.channel as keyof typeof channels])}</Td>
+                <Td>
+                  {t(channels[r.channel as keyof typeof channels])}
+                  {r.use_member_channel && <span className="block text-xs text-zinc-500">{t("ή όπου προτιμά το μέλος")}</span>}
+                </Td>
                 <Td className="text-xs">
                   {r.trigger === "scheduled" ? r.send_on : r.trigger === "balance_due" ? t("≥ {min} €, κάθε {n} ημ.", { min: r.min_amount ?? 0.01, n: r.repeat_days }) : t("{n} ημ.", { n: r.offset_days })} · {String(r.send_time).slice(0, 5)}
                 </Td>
@@ -173,6 +250,10 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
                 {Object.entries(channels).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
               </Select>
               <Field label={t("Ώρα αποστολής")} name="send_time" type="time" defaultValue="10:00" />
+              <label className="flex items-center gap-2 text-sm sm:col-span-4">
+                <input type="checkbox" name="use_member_channel" defaultChecked />
+                {t("Στείλε όπου προτιμά το μέλος (Telegram, Viber, WhatsApp, email), αν έχει συνδεθεί εκεί. Αλλιώς στο κανάλι του κανόνα.")}
+              </label>
               <Field label={t("Ημέρες (πριν / χωρίς check-in)")} name="offset_days" type="number" defaultValue={0} />
               <Field label={t("Ελάχιστη οφειλή (€)")} name="min_amount" inputMode="decimal" />
               <Field label={t("Επανάληψη οφειλής (ημέρες)")} name="repeat_days" type="number" min={1} defaultValue={7} />
@@ -189,6 +270,29 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
               </div>
               <div><Button type="submit">{t("Αποθήκευση κανόνα")}</Button></div>
             </form>
+          </Card>
+        </div>
+      )}
+
+      {isAdmin && (
+        <div className="mb-4">
+          <Card title={t("Telegram και Viber")}>
+            <div className="grid gap-4 text-sm sm:grid-cols-2">
+              <div className="space-y-2">
+                <p className="font-medium">Telegram <span className="font-normal text-emerald-700">· {t("δωρεάν")}</span></p>
+                <p className="text-zinc-600 dark:text-zinc-400">
+                  {telegramBot ? t("Bot: @{name} · {n} μέλη συνδεδεμένα", { name: telegramBot.username ?? "?", n: telegramCount ?? 0 }) : t("Δεν έχει ρυθμιστεί ακόμη.")}
+                </p>
+                <form action={setupBot.bind(null, "telegram")}><Button type="submit">{telegramBot ? t("Ρύθμιση ξανά") : t("Ρύθμιση Telegram")}</Button></form>
+              </div>
+              <div className="space-y-2">
+                <p className="font-medium">Viber <span className="font-normal text-amber-700">· {t("100 €/μήνα + χρέωση ανά μήνυμα από τη Viber")}</span></p>
+                <p className="text-zinc-600 dark:text-zinc-400">
+                  {viberBot ? t("Bot: {name} · {n} μέλη συνδεδεμένα", { name: viberBot.username ?? "?", n: viberCount ?? 0 }) : t("Δεν έχει ρυθμιστεί ακόμη.")}
+                </p>
+                <form action={setupBot.bind(null, "viber")}><Button type="submit">{viberBot ? t("Ρύθμιση ξανά") : t("Ρύθμιση Viber")}</Button></form>
+              </div>
+            </div>
           </Card>
         </div>
       )}

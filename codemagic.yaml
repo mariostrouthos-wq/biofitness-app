@@ -1,0 +1,90 @@
+# Εφαρμογή μελών για τα stores (Capacitor, φάκελος mobile/). Ανοίγει την περιοχή μελών (/me) της πλατφόρμας·
+# κάθε μέλος βλέπει το όνομα και το λογότυπο του δικού του γυμναστηρίου.
+# Member app for the stores (Capacitor, folder mobile/). Builds only when started by hand in Codemagic.
+#
+# Μεταβλητές (Codemagic → app → Environment variables, ομάδα "gymapp"):
+#   APP_NAME  όνομα κάτω από το εικονίδιο (προεπιλογή BioFitness)
+#   APP_ID    bundle id (προεπιλογή com.mariostrouthos.gymapp) — δεν αλλάζει μετά την πρώτη υποβολή
+#   GYM_CODE  μόνο για εφαρμογή ενός γυμναστηρίου (επί πληρωμή, στον δικό του λογαριασμό Apple)
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: anatomy3d
+    environment:
+      node: 22
+      xcode: latest
+      groups:
+        - gymapp
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mariostrouthos.gymapp
+      vars:
+        BUNDLE_ID: com.mariostrouthos.gymapp
+        CAP_DIR: mobile
+    triggering:
+      events: []
+    scripts:
+      - name: Εγκατάσταση και έργο iOS / Install and iOS project
+        script: |
+          cd "$CAP_DIR"
+          npm install --no-audit --no-fund
+          node make-config.mjs
+          rm -rf ios
+          npx cap add ios
+          npx cap sync ios
+          ./ios-setup.sh "$BUILD_NUMBER"
+      - name: Υπογραφή / Code signing
+        script: xcode-project use-profiles --project "$CAP_DIR/ios/App/App.xcodeproj"
+      - name: Build IPA
+        script: xcode-project build-ipa --project "$CAP_DIR/ios/App/App.xcodeproj" --scheme App
+      - name: Αποστολή στην Apple / Upload to App Store Connect
+        script: |
+          set -e
+          N=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')
+          if [ "$N" = "0" ]; then
+            echo "Φτιάξε πρώτα την εφαρμογή στο App Store Connect (Bundle ID $BUNDLE_ID) και ξανατρέξε. / Create the app record first."
+            exit 0
+          fi
+          app-store-connect publish --path build/ios/ipa/*.ipa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+  android-aab:
+    name: Android → .aab (Google Play)
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - gymapp_upload
+      groups:
+        - gymapp
+      vars:
+        CAP_DIR: mobile
+    triggering:
+      events: []
+    scripts:
+      - name: Εγκατάσταση και έργο Android / Install and Android project
+        script: |
+          cd "$CAP_DIR"
+          npm install --no-audit --no-fund
+          node make-config.mjs
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+          node android-setup.mjs "$BUILD_NUMBER"
+      - name: Build .aab
+        script: |
+          cd "$CAP_DIR/android"
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
+    artifacts:
+      - mobile/android/app/build/outputs/bundle/release/*.aab

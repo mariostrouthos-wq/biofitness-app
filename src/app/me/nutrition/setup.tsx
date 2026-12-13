@@ -3,14 +3,18 @@
 import { useMemo, useState, useTransition } from "react";
 import type { Lang } from "@/lib/i18n/core";
 import { makeNT } from "@/lib/i18n/nutrition";
-import { ALLERGENS, calcTargets, missingInputs, type Settings } from "@/lib/nutrition";
+import { ALLERGENS, SPORT, SPORTS, SPORT_GROUPS, calcTargets, fold, missingInputs, type Settings } from "@/lib/nutrition";
 import { saveSettings } from "./actions";
 
 const box = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 space-y-3";
 const input = "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-export function Setup({ lang, initial, hasPlan }: { lang: Lang; initial: Settings; hasPlan: boolean }) {
+/**
+ * The nutrition form with a live result. The client uses it in the app (sends to the coach); the coach uses the
+ * same form on the member's page (`coach`: own save action and label, result bar at the bottom of the form).
+ */
+export function Setup({ lang, initial, hasPlan, coach }: { lang: Lang; initial: Settings; hasPlan: boolean; coach?: { save: (json: string) => Promise<void>; label: string } }) {
   const nt = makeNT(lang);
   const [s, setS] = useState<Settings>(initial);
   const [pending, start] = useTransition();
@@ -38,7 +42,7 @@ export function Setup({ lang, initial, hasPlan }: { lang: Lang; initial: Setting
   );
 
   return (
-    <form action={() => start(() => saveSettings(JSON.stringify(s)))} className="space-y-4 pb-28">
+    <form action={() => start(() => (coach ? coach.save : saveSettings)(JSON.stringify(s)))} className={`space-y-4 ${coach ? "" : "pb-28"}`}>
       <section className={box}>
         <h2 className="font-semibold">1. {nt("About you")}</h2>
         {Chips({ value: s.sex ?? ("" as "m"), options: [["m", "Male"], ["f", "Female"]], onChange: (v) => set("sex", v) })}
@@ -65,12 +69,32 @@ export function Setup({ lang, initial, hasPlan }: { lang: Lang; initial: Setting
             <span className="text-zinc-600 dark:text-zinc-400">{nt("Minutes per session")}</span>
             <input className={input} type="number" inputMode="numeric" defaultValue={s.minutes} onChange={(e) => set("minutes", Number(e.target.value) || 0)} />
           </label>
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-zinc-600 dark:text-zinc-400">{nt("Type")}</span>
-            <select className={input} value={s.train_type} onChange={(e) => set("train_type", e.target.value as Settings["train_type"])}>
-              <option value="strength">{nt("Weights")}</option><option value="mixed">{nt("Mixed / classes")}</option><option value="endurance">{nt("Running, cycling, sport")}</option>
-            </select>
-          </label>
+        </div>
+        <div className="space-y-1 text-sm">
+          <span className="text-zinc-600 dark:text-zinc-400">{nt("Main sport / training")}</span>
+          <SportSelect lang={lang} value={s.sport} onChange={(v) => setS((x) => ({ ...x, sport: v, train_type: SPORT[v].kind }))} placeholder={nt("Search sport…")} />
+          {t && <p className="text-xs text-zinc-500">{nt("{met} MET · about {k} kcal per session above rest", { met: t.met, k: t.sessionKcal })}</p>}
+        </div>
+        <div className="space-y-2">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">{nt("Other sports in the week (optional)")}</p>
+          {s.extra.map((x, i) => {
+            const upd = (v: Partial<typeof x>) => set("extra", s.extra.map((y, j) => (j === i ? { ...y, ...v } : y)));
+            return (
+              <div key={i} className="space-y-2 rounded-xl border border-zinc-200 p-2 dark:border-zinc-800">
+                <SportSelect lang={lang} value={x.sport} onChange={(v) => upd({ sport: v })} placeholder={nt("Search sport…")} />
+                <div className="flex items-end gap-2">
+                  <label className="flex flex-1 flex-col gap-1 text-xs"><span className="text-zinc-500">{nt("Times per week")}</span>
+                    <input className={input} type="number" inputMode="numeric" min={1} max={14} value={x.sessions} onChange={(e) => upd({ sessions: Math.max(1, Number(e.target.value) || 1) })} /></label>
+                  <label className="flex flex-1 flex-col gap-1 text-xs"><span className="text-zinc-500">{nt("Minutes per session")}</span>
+                    <input className={input} type="number" inputMode="numeric" min={10} max={300} value={x.minutes} onChange={(e) => upd({ minutes: Number(e.target.value) || 0 })} /></label>
+                  <button type="button" onClick={() => set("extra", s.extra.filter((_, j) => j !== i))} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">{nt("Remove")}</button>
+                </div>
+              </div>
+            );
+          })}
+          {s.extra.length < 3 && (
+            <button type="button" onClick={() => set("extra", [...s.extra, { sport: "football", sessions: 1, minutes: 60 }])} className="rounded-lg border border-dashed border-zinc-400 px-3 py-1.5 text-sm">+ {nt("Add another sport")}</button>
+          )}
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{nt("Usually train in the")}</p>
         {Chips({ value: s.train_time, options: [["morning", "Morning"], ["midday", "Midday"], ["evening", "Evening"], ["varies", "It varies"]], onChange: (v) => set("train_time", v) })}
@@ -123,7 +147,7 @@ export function Setup({ lang, initial, hasPlan }: { lang: Lang; initial: Setting
       </section>
 
       {/* Live result, stuck to the bottom above the tab bar */}
-      <div className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 border-t border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+      <div className={`${coach ? "sticky bottom-0 rounded-xl border" : "fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] border-t"} z-20 border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95`}>
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1 text-sm">
             {missing.length ? (
@@ -136,11 +160,40 @@ export function Setup({ lang, initial, hasPlan }: { lang: Lang; initial: Setting
             ) : null}
           </div>
           <button disabled={!!missing.length || pending} className="shrink-0 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50">
-            {pending ? "…" : hasPlan ? nt("Save & send to coach") : nt("Send to my coach")}
+            {pending ? "…" : coach ? coach.label : hasPlan ? nt("Save & send to coach") : nt("Send to my coach")}
           </button>
         </div>
       </div>
     </form>
+  );
+}
+
+/** Every sport, grouped, with a search box (accent-free, Greek or English). */
+function SportSelect({ lang, value, onChange, placeholder }: { lang: Lang; value: string; onChange: (v: string) => void; placeholder: string }) {
+  const [q, setQ] = useState("");
+  const label = (id: string) => (lang === "el" ? SPORT[id].el : SPORT[id].en);
+  const f = fold(q.trim());
+  const hits = f ? SPORTS.filter((x) => fold(`${x.el} ${x.en}`).includes(f)) : SPORTS;
+  return (
+    <div className="space-y-1">
+      <input className={input} value={q} placeholder={placeholder} onChange={(e) => {
+        setQ(e.target.value);
+        const g = fold(e.target.value.trim());
+        const first = g && SPORTS.find((x) => fold(`${x.el} ${x.en}`).includes(g));
+        if (first && !fold(`${SPORT[value].el} ${SPORT[value].en}`).includes(g)) onChange(first.id);
+      }} />
+      <select className={input} value={value} onChange={(e) => onChange(e.target.value)}>
+        {!hits.some((x) => x.id === value) && <option value={value}>{label(value)}</option>}
+        {SPORT_GROUPS.map((g) => {
+          const list = hits.filter((x) => x.group === g.id);
+          return list.length ? (
+            <optgroup key={g.id} label={lang === "el" ? g.el : g.en}>
+              {list.map((x) => <option key={x.id} value={x.id}>{label(x.id)}</option>)}
+            </optgroup>
+          ) : null;
+        })}
+      </select>
+    </div>
   );
 }
 
