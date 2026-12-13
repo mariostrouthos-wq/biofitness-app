@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, planProgress, reassessment, requireMember, type MemberRow } from "@/lib/member";
@@ -9,18 +10,25 @@ import { NotLinked } from "./not-linked";
 
 export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   const { done } = await searchParams;
-  const { t, date } = await getI18n();
+  const { t, date, time } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
+  await io(); // the time of the request (classes from now on)
 
-  const [plan, { data: last }, { data: membership }, { count: weekCount }, { data: request }] = await Promise.all([
+  const [plan, { data: last }, { data: membership }, { count: weekCount }, { data: request }, { data: nextClass }] = await Promise.all([
     currentPlan(supabase, member.id),
     supabase.from("workout_sessions").select("program_day_id, title, performed_on").eq("member_id", member.id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("memberships").select("ends_on, sessions_left, packages(name)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("workout_sessions").select("id", { count: "exact", head: true }).eq("member_id", member.id).gte("performed_on", weekStart()),
     // Before the new SQL is run this table does not exist: then there is simply no questionnaire card.
     supabase.from("profile_requests").select("status, created_at").eq("member_id", member.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    // The member's next booked class
+    supabase.from("bookings").select("status, class_sessions!inner(title, starts_at)").eq("member_id", member.id).in("status", ["booked", "waitlisted"])
+      .gte("class_sessions.starts_at", new Date().toISOString()).order("starts_at", { referencedTable: "class_sessions", ascending: true }).limit(20),
   ]);
+  const upcoming = (nextClass ?? [])
+    .map((b) => ({ status: b.status, ...(b.class_sessions as unknown as { title: string; starts_at: string }) }))
+    .sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0];
   const check = reassessment(plan, request, today());
   const { data: planSessions } = plan
     ? await supabase.from("workout_sessions").select("program_day_id, performed_on").eq("member_id", member.id).in("program_day_id", plan.days.map((d) => d.id))
@@ -102,6 +110,14 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           <p className="truncate text-xs text-zinc-500">{last?.title ? t(last.title) : ""}</p>
         </div>
       </div>
+
+      {upcoming && (
+        <Link href="/me/classes" className="block rounded-2xl border border-zinc-200 bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <span className="text-xs text-zinc-500">📅 {t("Επόμενο μάθημα")}</span>
+          <span className="mt-0.5 block font-semibold">{upcoming.title} · {date(upcoming.starts_at)} {time(upcoming.starts_at)}</span>
+          {upcoming.status === "waitlisted" && <span className="text-xs text-amber-700 dark:text-amber-400">⏳ {t("Σε αναμονή")}</span>}
+        </Link>
+      )}
 
       {membership && (
         <Link href="/me/account" className={`block rounded-2xl border p-4 text-sm ${daysLeft != null && daysLeft <= 7 ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}>

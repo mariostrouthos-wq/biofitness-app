@@ -33,10 +33,15 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   // /api/fnp: Fit&NutriPlans, checked with the member's own key (see src/app/api/fnp/route.ts).
   // /pay/…: the member's pay link (secret token in the address), the return from Viva/Revolut and their webhooks.
-  const open = path.startsWith("/login") || path.startsWith("/auth/") || path === "/privacy" || path === "/api/fnp" || path.startsWith("/pay/") || path.startsWith("/api/pay/");
+  const open = path.startsWith("/login") || path.startsWith("/auth/") || path === "/join" || path === "/privacy" || path === "/api/fnp" || path.startsWith("/pay/") || path.startsWith("/api/pay/");
   if (!user && !open) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    // The shared phone app (its user agent ends with "GymApp/<version>") first asks which gym, the website defaults to BioFitness.
+    // A gym's own branded app says which gym ("Gym/<code>") and goes straight to its sign-in page.
+    const ua = request.headers.get("user-agent") ?? "";
+    const ownGym = ua.match(/ Gym\/([a-z0-9-]+)/)?.[1];
+    url.pathname = /GymApp\//.test(ua) && !request.cookies.get("gym") && !ownGym ? "/join" : "/login";
+    if (ownGym) url.search = `?gym=${ownGym}`;
     return NextResponse.redirect(url);
   }
 

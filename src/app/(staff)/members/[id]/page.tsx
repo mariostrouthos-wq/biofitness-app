@@ -15,6 +15,7 @@ import { getI18n } from "@/lib/i18n/server";
 import { HEALTH_FORM_VERSION } from "@/lib/health-form";
 import { providers } from "@/lib/pay";
 import { PayLink } from "./pay-link";
+import { getMyGym } from "@/lib/gym";
 import {
   addMeasurement,
   addMembership,
@@ -83,6 +84,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     balance: euro(owed),
     appUrl: baseUrl,
     email: member.email,
+    gym: (await getMyGym()).name,
   };
   const waLabels: Record<WaTemplate, string> = {
     free: t("Ελεύθερο μήνυμα"),

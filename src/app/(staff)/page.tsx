@@ -5,10 +5,12 @@ import { Card, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 import { WhatsAppLink } from "@/components/whatsapp";
 import { firstName, waDate, waMessage } from "@/lib/whatsapp";
+import { getMyGym } from "@/lib/gym";
 import { CoachAlerts } from "./coach-alerts";
 
 export default async function Dashboard() {
   const { t, date, euro, time } = await getI18n();
+  const gymName = (await getMyGym()).name;
   const staff = await requireStaff();
   const { supabase } = staff;
   const day = today();
@@ -71,7 +73,7 @@ export default async function Dashboard() {
                       <WhatsAppLink
                         phone={member?.phone}
                         title={t("Υπενθύμιση λήξης στο WhatsApp")}
-                        text={waMessage("expiring", "el", { name: firstName(member?.full_name), package: pkg?.name, endDate: waDate(m.ends_on), appUrl: "" })}
+                        text={waMessage("expiring", "el", { name: firstName(member?.full_name), package: pkg?.name, endDate: waDate(m.ends_on), appUrl: "", gym: gymName })}
                       />
                     </span>
                   </Td>
@@ -91,7 +93,7 @@ export default async function Dashboard() {
                     <WhatsAppLink
                       phone={debtorOf.get(b.member_id as string)?.phone}
                       title={t("Υπενθύμιση οφειλής στο WhatsApp")}
-                      text={waMessage("balance", "el", { name: firstName(debtorOf.get(b.member_id as string)?.full_name), balance: euro(b.balance), appUrl: "" })}
+                      text={waMessage("balance", "el", { name: firstName(debtorOf.get(b.member_id as string)?.full_name), balance: euro(b.balance), appUrl: "", gym: gymName })}
                     />
                   </span>
                 </Td>
