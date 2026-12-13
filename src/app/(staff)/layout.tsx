@@ -14,6 +14,7 @@ const nav = [
   { href: "/programs", label: "Προπονήσεις" },
   { href: "/nutrition", label: "Διατροφή" },
   { href: "/packages", label: "Πακέτα" },
+  { href: "/payments", label: "Πληρωμές" },
   { href: "/messages", label: "Μηνύματα" },
   { href: "/reports", label: "Αναφορές" },
   { href: "/expenses", label: "Έξοδα" },
