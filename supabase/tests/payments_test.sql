@@ -73,5 +73,5 @@ do $$ begin
   assert has_function_privilege('service_role', 'public.record_online_payment(uuid,text)', 'execute'), 'service role records';
 end $$;
 do $$ begin
-  assert (select vat_rate from public.gym_settings) = 19, 'default VAT 19%';
+  assert (select vat_rate from public.gym_settings where gym_id = public.default_gym_id()) = 19, 'default VAT 19%';
 end $$;

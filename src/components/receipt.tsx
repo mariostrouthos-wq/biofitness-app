@@ -2,10 +2,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getI18n } from "@/lib/i18n/server";
 import { PrintButton } from "@/components/print-button";
 
-export const RECEIPT_SELECT = "id, receipt_no, amount, method, provider, paid_on, note, created_at, member_id, members(full_name, email, phone), memberships(starts_on, ends_on, packages(name))";
+export const RECEIPT_SELECT = "id, gym_id, receipt_no, amount, method, provider, paid_on, note, created_at, member_id, members(full_name, email, phone), memberships(starts_on, ends_on, packages(name))";
 
 type Row = {
-  id: string; receipt_no: number; amount: number; method: string; provider: string | null; paid_on: string; note: string | null; member_id: string;
+  id: string; gym_id: string; receipt_no: number; amount: number; method: string; provider: string | null; paid_on: string; note: string | null; member_id: string;
   members: { full_name: string; email: string | null; phone: string | null } | null;
   memberships: { starts_on: string; ends_on: string | null; packages: { name: string } | null } | null;
 };
@@ -16,7 +16,7 @@ export async function loadReceipt(db: SupabaseClient, id: string) {
   if (!data) return null;
   const row = data as unknown as Row;
   const [{ data: gym }, { data: dues }] = await Promise.all([
-    db.from("gym_settings").select("name, legal_name, address, branch_address, phone, email, vat_no, reg_no, vat_rate, receipt_footer").eq("id", 1).maybeSingle(),
+    db.from("gym_settings").select("name, legal_name, address, branch_address, phone, email, vat_no, reg_no, vat_rate, receipt_footer").eq("gym_id", row.gym_id).maybeSingle(),
     db.from("member_dues").select("balance").eq("member_id", row.member_id).maybeSingle(),
   ]);
   return { row, gym, balance: Number(dues?.balance ?? 0) };

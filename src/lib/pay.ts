@@ -189,9 +189,9 @@ export async function confirmOrder(provider: Provider, orderRef: string, vivaTx?
 
 /** Queues the receipt message (Telegram / Viber / email, as the member prefers). Once per payment, unless it is a resend. */
 export async function queueReceipt(db: SupabaseClient, paymentId: string, resend = false) {
-  const { data: p } = await db.from("payments").select("id, member_id, amount, paid_on, receipt_no, members(full_name, pay_token)").eq("id", paymentId).single();
+  const { data: p } = await db.from("payments").select("id, gym_id, member_id, amount, paid_on, receipt_no, members(full_name, pay_token)").eq("id", paymentId).single();
   if (!p) return null;
-  const { data: gym } = await db.from("gym_settings").select("name, app_url").eq("id", 1).maybeSingle();
+  const { data: gym } = await db.from("gym_settings").select("name, app_url").eq("gym_id", p.gym_id).maybeSingle();
   const name = (p.members as unknown as { full_name: string } | null)?.full_name?.split(" ")[0] ?? "";
   const amount = Number(p.amount).toFixed(2).replace(".", ",") + " €";
   const url = `${(gym?.app_url ?? "https://biofitness-app.vercel.app").replace(/\/$/, "")}/pay/${(p.members as unknown as { pay_token: string } | null)?.pay_token}/r/${p.id}`;

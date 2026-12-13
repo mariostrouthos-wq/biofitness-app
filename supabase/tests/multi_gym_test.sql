@@ -114,5 +114,13 @@ do $$ begin
   assert public.is_staff() and (select code from public.gyms) = 'xfitness', 'now trainer of X';
   assert not public.accept_gym_invite(), 'only once';
 end $$;
+-- Each gym has its own receipt details; staff see only their own row
+do $$ begin
+  assert (select count(*) from public.gym_settings) = 1, 'one settings row visible';
+  assert (select name from public.gym_settings) = 'Xfitness', 'new gym got its own settings';
+end $$;
 reset role;
+do $$ begin
+  assert (select count(*) from public.gym_settings) = (select count(*) from public.gyms), 'a settings row per gym';
+end $$;
 select 'multi gym ok';
