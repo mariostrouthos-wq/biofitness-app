@@ -341,3 +341,8 @@ language sql stable security definer set search_path = public as $$
   where auth.uid() is not null and b.class_id = any(ids) and b.gym_id = public.my_gym_id()
   group by b.class_id
 $$;
+
+-- Δικαιώματα ρητά (τα νέα έργα Supabase δεν τα δίνουν πάντα αυτόματα)
+grant execute on function public.my_gym_id(), public.default_gym_id(), public.is_platform_admin(),
+  public.class_spots(uuid[]), public.link_my_member() to authenticated;
+grant select on public.gyms, public.gym_invites to service_role;
