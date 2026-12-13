@@ -7,7 +7,8 @@ import { service, serviceOn } from "@/lib/pay";
 export async function payable(token: string, a?: unknown) {
   if (!serviceOn() || !/^[0-9a-f]{32}$/.test(token)) return null;
   const db = service();
-  const { data: m } = await db.from("members").select("id, full_name, email").eq("pay_token", token).maybeSingle();
+  const { data: m, error } = await db.from("members").select("id, full_name, email").eq("pay_token", token).maybeSingle();
+  if (error) console.error("pay link lookup", error.code, error.message);
   if (!m) return null;
   const [{ data: dues }, { data: ms }, { data: gym }] = await Promise.all([
     db.from("member_dues").select("balance, due_now").eq("member_id", m.id).maybeSingle(),

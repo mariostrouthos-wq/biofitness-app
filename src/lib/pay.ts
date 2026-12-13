@@ -22,12 +22,23 @@ export const vivaOn = () => !!(env("VIVA_CLIENT_ID") && env("VIVA_CLIENT_SECRET"
 export const revolutOn = () => !!env("REVOLUT_SECRET_KEY");
 export const serviceOn = () => !!env("SUPABASE_SERVICE_ROLE_KEY");
 export function providers(): Provider[] {
-  if (!serviceOn()) return [];
+  if (!serviceOn()) {
+    console.error("payments: SUPABASE_SERVICE_ROLE_KEY is not set");
+    return [];
+  }
   return [vivaOn() ? "viva" : null, revolutOn() ? "revolut" : null].filter(Boolean) as Provider[];
 }
 
 /** Server-only client that bypasses RLS. Used only for the pay link and confirmations. */
 export function service(): SupabaseClient {
+  // A wrong key (e.g. the anon key) silently sees no rows: warn when the key is not a service key.
+  const k = env("SUPABASE_SERVICE_ROLE_KEY");
+  if (k.startsWith("eyJ")) {
+    try {
+      const role = JSON.parse(atob(k.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role;
+      if (role !== "service_role") console.error("payments: SUPABASE_SERVICE_ROLE_KEY has role", role, "(needs service_role)");
+    } catch {}
+  }
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
