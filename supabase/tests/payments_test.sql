@@ -67,3 +67,8 @@ do $$ begin
 end $$;
 reset role;
 select 'payments ok';
+do $$ begin
+  assert has_table_privilege('service_role', 'public.member_dues', 'select'), 'service role reads dues';
+  assert has_table_privilege('service_role', 'public.online_payments', 'insert'), 'service role writes orders';
+  assert has_function_privilege('service_role', 'public.record_online_payment(uuid,text)', 'execute'), 'service role records';
+end $$;
