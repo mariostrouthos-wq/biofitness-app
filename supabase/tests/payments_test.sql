@@ -72,3 +72,6 @@ do $$ begin
   assert has_table_privilege('service_role', 'public.online_payments', 'insert'), 'service role writes orders';
   assert has_function_privilege('service_role', 'public.record_online_payment(uuid,text)', 'execute'), 'service role records';
 end $$;
+do $$ begin
+  assert (select vat_rate from public.gym_settings) = 19, 'default VAT 19%';
+end $$;

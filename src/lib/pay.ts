@@ -198,8 +198,8 @@ export async function queueReceipt(db: SupabaseClient, paymentId: string, resend
   const gymName = gym?.name ?? "BioFitness";
   const { data: ch } = await db.rpc("queue_member_message", {
     p_member: p.member_id,
-    p_subject: `${gymName}: απόδειξη Νο ${p.receipt_no}`,
-    p_body: `Γεια σου ${name}! Λάβαμε την πληρωμή σου ${amount}. Ευχαριστούμε!\nΑπόδειξη Νο ${p.receipt_no}: ${url}\n\nHi ${name}! We received your payment of ${amount}. Thank you!\nReceipt No ${p.receipt_no}: ${url}`,
+    p_subject: `${gymName}: τιμολόγιο / απόδειξη Νο ${p.receipt_no}`,
+    p_body: `Γεια σου ${name}! Λάβαμε την πληρωμή σου ${amount}. Ευχαριστούμε!\nΤιμολόγιο / Απόδειξη Νο ${p.receipt_no}: ${url}\n\nHi ${name}! We received your payment of ${amount}. Thank you!\nInvoice / Receipt No ${p.receipt_no}: ${url}`,
     p_key: resend ? null : `receipt:${p.id}`,
   });
   return ch as string | null;

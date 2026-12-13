@@ -14,7 +14,9 @@ async function saveGym(fd: FormData) {
   const name = str(fd, "name");
   if (!name) fail("/payments", "Το όνομα είναι υποχρεωτικό.");
   const { error } = await supabase.from("gym_settings").update({
-    name, address: str(fd, "address"), phone: str(fd, "phone"), email: str(fd, "email"), vat_no: str(fd, "vat_no"),
+    name, legal_name: str(fd, "legal_name"), address: str(fd, "address"), branch_address: str(fd, "branch_address"),
+    phone: str(fd, "phone"), email: str(fd, "email"), vat_no: str(fd, "vat_no"), reg_no: str(fd, "reg_no"),
+    vat_rate: Math.min(99, Math.max(0, Number(str(fd, "vat_rate")?.replace(",", ".") ?? 19) || 0)),
     receipt_footer: str(fd, "receipt_footer"), updated_at: new Date().toISOString(),
   }).eq("id", 1);
   if (error) fail("/payments", dbMessage(error));
@@ -99,14 +101,18 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
           </Table>
         </Card>
 
-        <Card title={t("Στοιχεία στην απόδειξη")}>
+        <Card title={t("Στοιχεία στο τιμολόγιο")}>
           {profile.role === "admin" ? (
             <form action={saveGym} className="grid gap-2 sm:grid-cols-2">
-              <Field label={t("Όνομα")} name="name" defaultValue={gym.data?.name ?? "BioFitness"} required />
-              <Field label={t("Διεύθυνση")} name="address" defaultValue={gym.data?.address ?? ""} />
+              <Field label={t("Επωνυμία εταιρείας")} name="legal_name" defaultValue={gym.data?.legal_name ?? ""} />
+              <Field label={t("Εμπορική ονομασία")} name="name" defaultValue={gym.data?.name ?? "BioFitness"} required />
+              <Field label={t("Διεύθυνση έδρας")} name="address" defaultValue={gym.data?.address ?? ""} />
+              <Field label={t("Διεύθυνση γυμναστηρίου")} name="branch_address" defaultValue={gym.data?.branch_address ?? ""} />
               <Field label={t("Τηλέφωνο")} name="phone" defaultValue={gym.data?.phone ?? ""} />
               <Field label="Email" name="email" type="email" defaultValue={gym.data?.email ?? ""} />
               <Field label={t("ΑΦΜ / VAT")} name="vat_no" defaultValue={gym.data?.vat_no ?? ""} />
+              <Field label={t("Αριθμός εγγραφής (ΗΕ)")} name="reg_no" defaultValue={gym.data?.reg_no ?? ""} />
+              <Field label={t("ΦΠΑ % (μέσα στις τιμές)")} name="vat_rate" inputMode="decimal" defaultValue={String(gym.data?.vat_rate ?? 19)} />
               <Field label={t("Κείμενο στο τέλος")} name="receipt_footer" defaultValue={gym.data?.receipt_footer ?? ""} />
               <div className="sm:col-span-2"><Button type="submit">{t("Αποθήκευση")}</Button></div>
             </form>
