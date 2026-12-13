@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { requireMember } from "@/lib/member";
 import { formSnapshot, HEALTH_FORM_VERSION } from "@/lib/health-form";
+import { getMyGym } from "@/lib/gym";
 import { NotLinked } from "../not-linked";
 import { HealthForm } from "./health-form";
 import { SignedDeclaration } from "@/components/health-declaration";
@@ -36,7 +37,7 @@ export default async function HealthPage({ searchParams }: PageProps<"/me/health
     );
   }
 
-  const form = formSnapshot(lang);
+  const form = formSnapshot(lang, (await getMyGym()).name);
   return (
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">

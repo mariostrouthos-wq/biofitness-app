@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireMember } from "@/lib/member";
 import { getI18n } from "@/lib/i18n/server";
 import { formSnapshot, HEALTH_FORM, HEALTH_FORM_VERSION } from "@/lib/health-form";
+import { getMyGym } from "@/lib/gym";
 
 export type HealthInput = {
   answers: Record<string, boolean>;
@@ -57,7 +58,7 @@ export async function signHealthDeclaration(input: HealthInput): Promise<{ error
     member_id: member.id,
     form_version: HEALTH_FORM_VERSION,
     lang,
-    form: formSnapshot(lang),
+    form: formSnapshot(lang, (await getMyGym()).name),
     answers,
     has_risk: hasRisk,
     details: details || null,

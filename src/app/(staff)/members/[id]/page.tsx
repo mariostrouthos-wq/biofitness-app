@@ -13,6 +13,7 @@ import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
 import { HEALTH_FORM_VERSION } from "@/lib/health-form";
+import { getMyGym } from "@/lib/gym";
 import {
   addMeasurement,
   addMembership,
@@ -68,6 +69,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
     balance: euro(owed),
     appUrl: await appUrl(),
     email: member.email,
+    gym: (await getMyGym()).name,
   };
   const waLabels: Record<WaTemplate, string> = {
     free: t("Ελεύθερο μήνυμα"),

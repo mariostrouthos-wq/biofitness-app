@@ -1,0 +1,20 @@
+{
+  "name": "gym-member-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Store app (Capacitor) for gym members: opens the member area of the BioFitness platform; each member sees their own gym's name and logo",
+  "type": "module",
+  "scripts": {
+    "config": "node make-config.mjs",
+    "android": "node make-config.mjs && npx cap sync android && node android-setup.mjs && npx cap open android",
+    "ios": "node make-config.mjs && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/lib/i18n/server";
+import { getMyGym } from "@/lib/gym";
 import { exerciseName } from "@/lib/i18n/core";
 import { youtubeSearchUrl } from "@/lib/library";
 import { PrintButton } from "@/components/print-button";
@@ -32,6 +33,7 @@ async function PrintProgram({ params }: { params: PageProps<"/print/program/[id]
   const profile = await getProfile();
   if (!profile) redirect("/login");
   const { t, lang, date } = await getI18n();
+  const gym = await getMyGym();
   const supabase = await createClient();
   const { data: program } = await supabase
     .from("programs")
@@ -52,7 +54,7 @@ async function PrintProgram({ params }: { params: PageProps<"/print/program/[id]
         <PrintButton label={t("🖨️ Εκτύπωση / Αποθήκευση PDF")} />
       </div>
       <header className="mb-4 border-b-2 border-emerald-600 pb-2">
-        <p className="text-xs font-bold tracking-wide text-emerald-700">BioFitness</p>
+        <p className="text-xs font-bold tracking-wide text-emerald-700">{gym.name}</p>
         <h1 className="text-xl font-bold">{t(program.name)}</h1>
         <p className="text-zinc-600">
           {member && <>{member} · </>}

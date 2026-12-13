@@ -4,6 +4,8 @@ import { requireStaff } from "@/lib/auth";
 import { signOut } from "@/app/login/actions";
 import { LangSwitch } from "@/components/lang-switch";
 import { getI18n } from "@/lib/i18n/server";
+import { getMyGym } from "@/lib/gym";
+import { GymBrand } from "@/components/gym-brand";
 
 const nav = [
   { href: "/", label: "Αρχική" },
@@ -23,7 +25,6 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-screen">
       <header className="border-b border-zinc-200 bg-white print:hidden dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/" className="text-lg font-bold text-emerald-600">BioFitness</Link>
           <Suspense fallback={<div className="flex-1" />}>
             <NavAndUser />
           </Suspense>
@@ -40,10 +41,12 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
 async function NavAndUser() {
   const { profile, supabase } = await requireStaff();
   const { t } = await getI18n();
+  const gym = await getMyGym();
   // Nutrition plans waiting for the coach (0 before the nutrition SQL exists).
   const { count: waiting } = await supabase.from("nutrition_plans").select("member_id", { count: "exact", head: true }).eq("status", "pending");
   return (
     <>
+      <Link href="/"><GymBrand gym={gym} /></Link>
       <nav className="flex flex-wrap gap-4 text-sm">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
@@ -54,6 +57,8 @@ async function NavAndUser() {
       </nav>
       <div className="ml-auto flex items-center gap-3 text-sm text-zinc-500">
         <span>{profile.full_name || profile.email} · {profile.role === "admin" ? t("Διαχειριστής") : t("Προπονητής")}</span>
+        {profile.role === "admin" && <Link href="/gym" className="underline">{t("Γυμναστήριο")}</Link>}
+        {profile.is_platform_admin && <Link href="/platform" className="underline">{t("Πλατφόρμα")}</Link>}
         <LangSwitch />
         <form action={signOut}><button className="underline">{t("Έξοδος")}</button></form>
       </div>
