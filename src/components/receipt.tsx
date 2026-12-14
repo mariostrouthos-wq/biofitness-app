@@ -30,7 +30,7 @@ export async function Receipt({ data, back }: { data: NonNullable<Awaited<Return
   const { row, gym, balance } = data;
   const pkg = row.memberships?.packages?.name;
   // Prices include VAT: split the paid amount into net + VAT (rounded to cents).
-  const vatRate = Number(gym?.vat_rate ?? 19);
+  const vatRate = Number(gym?.vat_rate ?? 5);
   const net = Math.round((Number(row.amount) / (1 + vatRate / 100)) * 100) / 100;
   const vat = Math.round((Number(row.amount) - net) * 100) / 100;
   const method = t(methodLabel[row.method] ?? row.method) + (row.provider ? ` (${row.provider === "viva" ? "Viva Wallet" : "Revolut"})` : "");
