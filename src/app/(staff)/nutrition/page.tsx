@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireNutrition } from "@/lib/gym";
 import { requireStaff } from "@/lib/auth";
 import { Card, PageTitle } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
@@ -9,6 +10,7 @@ const GOAL: Record<string, string> = { lose: "Lose fat", maintain: "Maintain", g
 
 /** All clients' nutrition plans in one place: waiting for approval first. */
 export default async function NutritionListPage() {
+  await requireNutrition("/");
   const { lang, dateTime } = await getI18n();
   const nt = makeNT(lang);
   const { supabase } = await requireStaff();

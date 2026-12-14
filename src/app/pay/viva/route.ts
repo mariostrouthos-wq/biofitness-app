@@ -9,6 +9,12 @@ export async function GET(req: NextRequest) {
   const res = order ? await confirmOrder("viva", order, tx || undefined).catch(() => null) : null;
   const to = req.nextUrl.clone();
   to.search = "";
+  if (res?.platform) {
+    // A gym paid its platform subscription
+    to.pathname = "/gym";
+    to.searchParams.set(res.paid ? "billing_paid" : "billing_failed", "1");
+    return NextResponse.redirect(to);
+  }
   if (!res?.token) { to.pathname = "/"; return NextResponse.redirect(to); }
   to.pathname = `/pay/${res.token}`;
   to.searchParams.set(res.paid ? "paid" : "failed", "1");

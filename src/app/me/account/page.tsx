@@ -5,6 +5,7 @@ import { signOut } from "@/app/login/actions";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { today } from "@/lib/format";
+import { getMyGym, nutritionOn } from "@/lib/gym";
 import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
@@ -32,6 +33,7 @@ export default async function AccountPage() {
       ])
     : [null, null, null, null, null, null, null];
   const canBuy = (shop?.count ?? 0) > 0;
+  const gym = await getMyGym();
   const owed = Number(balance?.data?.balance ?? 0);
   const dueNow = Number(balance?.data?.due_now ?? 0);
 
@@ -54,7 +56,7 @@ export default async function AccountPage() {
             { href: "/me/nutrition", icon: "🥗", label: t("Διατροφή"), sub: t("Πλάνο, ημερολόγιο, λίστα") },
             { href: "/me/messages", icon: "💬", label: t("Μηνύματα"), sub: t("Από το γυμναστήριο") },
             { href: "/me/check", icon: "📝", label: t("Ερωτηματολόγιο"), sub: t("Στόχοι και τεστ δύναμης") },
-          ].map((x) => (
+          ].filter((x) => x.href !== "/me/nutrition" || nutritionOn(gym)).map((x) => (
             <Link key={x.href} href={x.href} className={`${card} block active:scale-[0.98]`}>
               <span className="text-2xl" aria-hidden>{x.icon}</span>
               <span className="mt-1 block font-semibold">{x.label}</span>

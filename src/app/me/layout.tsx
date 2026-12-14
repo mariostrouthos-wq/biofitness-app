@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { io } from "next/cache";
 import { getI18n } from "@/lib/i18n/server";
 import { MeNav } from "./me-nav";
-import { getMyGym } from "@/lib/gym";
+import { getMyGym, nutritionOn } from "@/lib/gym";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, dayStartIso, today } from "@/lib/format";
 import { GymBrand } from "@/components/gym-brand";
@@ -73,7 +73,11 @@ async function Nav() {
       items={[
         { href: "/me", label: t("Σήμερα") },
         { href: "/me/program", label: t("Πρόγραμμα") },
-        count ? { href: "/me/classes", label: t("Μαθήματα") } : { href: "/me/nutrition", label: t("Διατροφή") },
+        count
+          ? { href: "/me/classes", label: t("Μαθήματα") }
+          : nutritionOn(await getMyGym())
+            ? { href: "/me/nutrition", label: t("Διατροφή") }
+            : { href: "/me/card", label: t("Κάρτα μέλους") },
         { href: "/me/history", label: t("Εξέλιξη") },
         { href: "/me/account", label: t("Εγώ") },
       ]}
