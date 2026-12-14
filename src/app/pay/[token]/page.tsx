@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { LangSwitch } from "@/components/lang-switch";
-import { providers, service, settlePending } from "@/lib/pay";
+import { gymKeys, providers, service, settlePending } from "@/lib/pay";
 import { payable } from "./payable";
 import { startPayment } from "./actions";
 
@@ -33,7 +33,7 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
   const info = await payable(token, sp.a);
   if (!info) notFound();
   const { t, euro, date } = await getI18n();
-  const list = providers();
+  const list = providers(await gymKeys(info.gymId));
   const { data: recent } = await service()
     .from("payments").select("id, receipt_no, amount, paid_on").eq("member_id", info.memberId)
     .order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }).limit(5);

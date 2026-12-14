@@ -3,19 +3,21 @@ import { appUrl } from "@/lib/app-url";
 import { getI18n } from "@/lib/i18n/server";
 import { Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
 import { GymBrand } from "@/components/gym-brand";
-import type { Gym } from "@/lib/gym";
-import { createGym, setGymActive } from "../gym/actions";
+import { monthlyFee, type Gym } from "@/lib/gym";
+import { addPaidMonth, createGym, setGymActive, setGymFlag, setGymPrices } from "../gym/actions";
 
 /** Platform owner: every gym that uses the app, and a form for a new one. */
 export default async function PlatformPage({ searchParams }: PageProps<"/platform">) {
   const { error, created } = await searchParams;
-  const { t, date } = await getI18n();
+  const { t, date, euro } = await getI18n();
   const { supabase } = await requirePlatformAdmin();
   const [{ data: gyms }, { data: invites }] = await Promise.all([
-    supabase.from("gyms").select("id, code, name, logo_url, color, active, is_default, created_at").order("created_at"),
+    supabase.from("gyms").select("*").order("created_at"),
     supabase.from("gym_invites").select("gym_id, email, accepted_at").eq("role", "admin"),
   ]);
   const base = await appUrl();
+  const now = new Date();
+  const monthly = (gyms ?? []).filter((g) => g.active).reduce((s, g) => s + monthlyFee(g as Gym), 0);
 
   return (
     <>
@@ -27,7 +29,7 @@ export default async function PlatformPage({ searchParams }: PageProps<"/platfor
         </p>
       )}
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-        <Card title={t("Γυμναστήρια")}>
+        <Card title={`${t("Γυμναστήρια")} · ${euro(monthly)}/${t("μήνα")}`}>
           <ul className="divide-y divide-zinc-200 text-sm dark:divide-zinc-800">
             {gyms?.map((g) => {
               const admins = invites?.filter((i) => i.gym_id === g.id) ?? [];
@@ -42,9 +44,29 @@ export default async function PlatformPage({ searchParams }: PageProps<"/platfor
                     </p>
                   </div>
                   {!g.is_default && (
-                    <form action={setGymActive.bind(null, g.id, !g.active)}>
-                      <button className="text-xs underline">{g.active ? t("Απενεργοποίηση") : t("Ενεργοποίηση")}</button>
-                    </form>
+                    <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                      <span className={g.paid_until && new Date(g.paid_until) >= now ? "text-emerald-700 dark:text-emerald-400" : "font-medium text-red-600"}>
+                        {euro(monthlyFee(g as Gym))}/{t("μήνα")} · {g.paid_until ? t("Πληρωμένο έως {date}", { date: date(g.paid_until) }) : t("Δεν έχει πληρωθεί ακόμα.")}
+                      </span>
+                      <form action={setGymFlag.bind(null, g.id, "nutrition_enabled", !g.nutrition_enabled)}>
+                        <button className="underline">🥗 {g.nutrition_enabled ? t("Διατροφή: ναι") : t("Διατροφή: όχι")}</button>
+                      </form>
+                      <form action={setGymFlag.bind(null, g.id, "require_2fa", !g.require_2fa)}>
+                        <button className="underline">🔒 {g.require_2fa ? t("2 βήματα: υποχρεωτικά") : t("2 βήματα: προαιρετικά")}</button>
+                      </form>
+                      <form action={addPaidMonth.bind(null, g.id)}>
+                        <button className="underline">{t("+1 μήνας πληρωμένος (εκτός εφαρμογής)")}</button>
+                      </form>
+                      <form action={setGymPrices.bind(null, g.id)} className="flex items-center gap-1">
+                        <input name="plan_price" defaultValue={Number(g.plan_price)} inputMode="decimal" aria-label={t("Τιμή πλατφόρμας")} className="w-14 rounded border px-1 py-0.5 dark:bg-zinc-800" />
+                        <span>+</span>
+                        <input name="nutrition_price" defaultValue={Number(g.nutrition_price)} inputMode="decimal" aria-label={t("Τιμή διατροφής")} className="w-12 rounded border px-1 py-0.5 dark:bg-zinc-800" />
+                        <button className="underline">{t("Τιμές")}</button>
+                      </form>
+                      <form action={setGymActive.bind(null, g.id, !g.active)}>
+                        <button className="underline">{g.active ? t("Απενεργοποίηση") : t("Ενεργοποίηση")}</button>
+                      </form>
+                    </div>
                   )}
                 </li>
               );

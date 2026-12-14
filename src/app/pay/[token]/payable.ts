@@ -34,6 +34,7 @@ export async function payable(token: string, a?: unknown) {
     .sort((x, y) => String(x.starts_on).localeCompare(String(y.starts_on)));
   return {
     memberId: m.id as string,
+    gymId: (m.gym_id as string | null) ?? null,
     fullName: m.full_name as string,
     firstName: String(m.full_name).split(" ")[0],
     email: m.email as string | null,

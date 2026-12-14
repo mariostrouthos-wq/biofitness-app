@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireNutrition } from "@/lib/gym";
 import { getI18n } from "@/lib/i18n/server";
 import { contentLang } from "@/lib/i18n/core";
 import { makeNT, type NT } from "@/lib/i18n/nutrition";
@@ -22,6 +23,7 @@ const card = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ri
 const todayIndex = () => (new Date(today() + "T00:00:00Z").getUTCDay() + 6) % 7;
 
 export default async function NutritionPage({ searchParams }: PageProps<"/me/nutrition">) {
+  await requireNutrition("/me");
   const sp = await searchParams;
   const { lang: uiLang, date } = await getI18n();
   const lang = contentLang(uiLang);
