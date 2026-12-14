@@ -12,7 +12,7 @@ export async function ExerciseInfo({ row, index }: { row: PlanExercise; index: n
   const e = row.exercises;
   const name = exerciseName(e, lang);
   const images = e.image_urls ?? [];
-  const instructions = lang === "en" ? e.instructions_en ?? e.instructions : e.instructions ?? e.instructions_en;
+  const instructions = lang !== "el" ? e.instructions_en ?? e.instructions : e.instructions ?? e.instructions_en;
   const ytThumb = youtubeId(e.youtube_url);
   const thumb = images[0] ?? (ytThumb ? `https://i.ytimg.com/vi/${ytThumb}/mqdefault.jpg` : null);
   return (

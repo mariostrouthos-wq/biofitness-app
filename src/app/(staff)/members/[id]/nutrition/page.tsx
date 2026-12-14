@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { addDays, today } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
+import { contentLang } from "@/lib/i18n/core";
 import { makeNT } from "@/lib/i18n/nutrition";
 import { Card, PageTitle } from "@/components/ui";
 import { DEFAULT_SETTINGS, FOOD, sportLabel, buildWeek, checkProgress, planTargets, sanitizeSettings, type PlanRow, type Settings } from "@/lib/nutrition";
@@ -24,7 +25,8 @@ const TRAIN_DAYS: Record<number, number[]> = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 
 export default async function MemberNutritionPage({ params, searchParams }: PageProps<"/members/[id]/nutrition">) {
   const { id } = await params;
   const sp = await searchParams;
-  const { lang, date } = await getI18n();
+  const { lang: uiLang, date } = await getI18n();
+  const lang = contentLang(uiLang);
   const nt = makeNT(lang);
   const { supabase } = await requireStaff();
   const { data: member } = await supabase.from("members").select("id, full_name, birth_date").eq("id", id).maybeSingle();

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
+import { contentLang } from "@/lib/i18n/core";
 import { requireMember } from "@/lib/member";
 import { formSnapshot, HEALTH_FORM_VERSION } from "@/lib/health-form";
 import { getMyGym } from "@/lib/gym";
@@ -11,7 +12,8 @@ import { LangSwitch } from "@/components/lang-switch";
 /** The health declaration: every member signs it before using the app (and again when the form changes). */
 export default async function HealthPage({ searchParams }: PageProps<"/me/health">) {
   const { signed } = await searchParams;
-  const { t, lang } = await getI18n();
+  const { t, lang: uiLang } = await getI18n();
+  const lang = contentLang(uiLang);
   const { supabase, member, profile } = await requireMember({ health: false });
   if (!member) return <NotLinked email={profile.email} />;
 

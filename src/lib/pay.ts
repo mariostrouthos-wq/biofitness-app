@@ -1,5 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+/** Language of the Viva checkout page (it has no Russian: English instead). */
+const VIVA_LANG: Record<string, string> = { el: "el-GR", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES", it: "it-IT", pt: "pt-PT", nl: "nl-NL", pl: "pl-PL" };
+
 /*
  * Online πληρωμές μελών με κάρτα: Viva Wallet (Smart Checkout) ή Revolut Business (Merchant API).
  * Το μέλος διαλέγει. Ό,τι λέει ο πάροχος (επιστροφή ή webhook) ελέγχεται πάντα στο API του πριν καταχωριστεί.
@@ -81,7 +84,7 @@ export async function vivaOrder(o: { amount: number; description: string; email?
       merchantTrns: o.ref,
       sourceCode: env("VIVA_SOURCE_CODE") || "Default",
       paymentTimeout: 1800,
-      customer: { email: o.email || undefined, fullName: o.fullName, requestLang: o.lang === "en" ? "en-GB" : "el-GR" },
+      customer: { email: o.email || undefined, fullName: o.fullName, requestLang: VIVA_LANG[o.lang] ?? "en-GB" },
     }),
     cache: "no-store",
   });

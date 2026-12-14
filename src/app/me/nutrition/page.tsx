@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
+import { contentLang } from "@/lib/i18n/core";
 import { makeNT, type NT } from "@/lib/i18n/nutrition";
 import { requireMember } from "@/lib/member";
 import { today } from "@/lib/format";
@@ -22,7 +23,8 @@ const todayIndex = () => (new Date(today() + "T00:00:00Z").getUTCDay() + 6) % 7;
 
 export default async function NutritionPage({ searchParams }: PageProps<"/me/nutrition">) {
   const sp = await searchParams;
-  const { lang, date } = await getI18n();
+  const { lang: uiLang, date } = await getI18n();
+  const lang = contentLang(uiLang);
   const nt = makeNT(lang);
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
