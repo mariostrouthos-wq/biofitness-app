@@ -86,4 +86,11 @@ export const enPayments: Record<string, string> = {
   "Αριθμός εγγραφής (ΗΕ)": "Company reg. no",
   "ΦΠΑ % (μέσα στις τιμές)": "VAT % (included in prices)",
   "Στοιχεία στο τιμολόγιο": "Details on the invoice",
+  "Αγορά ή ανανέωση πακέτου": "Buy or renew a package",
+  "Η νέα συνδρομή ξεκινά σήμερα ή μόλις λήξει η τωρινή σου.": "The new membership starts today, or when your current one ends.",
+  "Αγορά ή ανανέωση πακέτου με κάρτα": "Buy or renew a package by card",
+  "Αγορά online από τους πελάτες": "Members can buy it online",
+  "Online": "Online",
+  "Ναι": "Yes",
+  "Όχι": "No",
 };
