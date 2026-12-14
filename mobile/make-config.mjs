@@ -1,7 +1,7 @@
 // Φτιάχνει το capacitor.config.json από τις μεταβλητές του Codemagic (ή τις προεπιλογές).
 // Builds capacitor.config.json from environment variables (Codemagic) or the defaults below.
-//   APP_NAME   όνομα στο κινητό / name under the icon            (default: BioFitness)
-//   APP_ID     bundle id / application id (ΔΕΝ αλλάζει μετά την πρώτη υποβολή) (default: com.mariostrouthos.gymapp)
+//   APP_NAME   όνομα στο κινητό / name under the icon            (default: BioZeus)
+//   APP_ID     bundle id / application id (ΔΕΝ αλλάζει μετά την πρώτη υποβολή) (default: com.biozeusfitness.app)
 //   APP_URL    η διεύθυνση της εφαρμογής / the web app            (default: https://biofitness-app.vercel.app)
 //   GYM_CODE   μόνο για εφαρμογή ενός γυμναστηρίου (επί πληρωμή): ανοίγει κατευθείαν αυτό το γυμναστήριο
 //              only for a single-gym branded app: skips the gym-code screen
@@ -10,8 +10,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const name = process.env.APP_NAME || "BioFitness";
-const id = process.env.APP_ID || "com.mariostrouthos.gymapp";
+const name = process.env.APP_NAME || "BioZeus";
+const id = process.env.APP_ID || "com.biozeusfitness.app";
 const url = (process.env.APP_URL || "https://biofitness-app.vercel.app").replace(/\/$/, "");
 const gym = (process.env.GYM_CODE || "").trim().toLowerCase();
 const host = new URL(url).host;

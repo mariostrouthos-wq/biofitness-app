@@ -25,6 +25,7 @@ async function JoinForm({ searchParams }: { searchParams: PageProps<"/join">["se
   const { t } = await getI18n();
   return (
     <div className="w-full max-w-sm">
+      <p className="mb-4 text-center text-xl font-extrabold tracking-wide text-zinc-800 dark:text-zinc-100">BioZeus</p>
       <form action={chooseGym} className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <h1 className="text-center text-2xl font-semibold">{t("Το γυμναστήριό σου")}</h1>
         <p className="text-center text-sm text-zinc-500">{t("Γράψε τον κωδικό που σου έδωσε το γυμναστήριο ή σκάναρε το QR στη ρεσεψιόν.")}</p>
