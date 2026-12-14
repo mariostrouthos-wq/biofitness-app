@@ -35,12 +35,15 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
   ]);
   const ids = (classes ?? []).map((c) => c.id);
-  const [{ data: mine }, { data: spots, error: spotsError }] = ids.length
+  const [{ data: mine }, { data: spots, error: spotsError }, { data: places }] = ids.length
     ? await Promise.all([
         supabase.from("bookings").select("class_id, status").eq("member_id", member.id).in("class_id", ids),
         supabase.rpc("class_spots", { ids }),
+        // Before the new SQL runs this function does not exist: then the place in the queue is simply not shown.
+        supabase.rpc("my_wait_position", { ids }),
       ])
-    : [{ data: [] }, { data: [], error: null }];
+    : [{ data: [] }, { data: [], error: null }, { data: [] }];
+  const place = new Map(((places ?? []) as { class_id: string; place: number }[]).map((p) => [p.class_id, p.place]));
   const myStatus = new Map((mine ?? []).map((b) => [b.class_id, b.status as string]));
   // Before the new SQL runs, class_spots does not exist: then free places are simply not shown.
   const taken = new Map(((spots ?? []) as { class_id: string; taken: number; waiting: number }[]).map((s) => [s.class_id, s]));
@@ -78,7 +81,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
         <Link href={href(end)} className="rounded-lg border border-zinc-300 px-3 py-1.5 dark:border-zinc-700">{t("Επόμενη")} →</Link>
       </div>
 
-      {!classes?.length && <p className="rounded-2xl border border-zinc-200 bg-white p-4 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
+      {!classes?.length && <p className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-800 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
 
       <div className="space-y-5">
         {[...byDay.entries()].map(([d, list]) => (
@@ -92,7 +95,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                 const trainer = (c.trainer as unknown as { full_name: string } | null)?.full_name;
                 const active = status === "booked" || status === "attended";
                 return (
-                  <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}>
+                  <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-transparent bg-white shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="font-semibold">{time(c.starts_at)} · {c.title}</p>
@@ -102,8 +105,8 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                           {c.location_id && locName.has(c.location_id) ? ` · ${locName.get(c.location_id)}` : ""}
                         </p>
                         <p className="mt-1 text-xs">
-                          {active ? <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {t("Έχεις θέση")}</span>
-                            : status === "waitlisted" ? <span className="font-medium text-amber-700 dark:text-amber-400">⏳ {t("Σε αναμονή")}</span>
+                          {active ? <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {t("Έχεις θέση")} · <a href={`/me/classes/ics/${c.id}`} className="underline">{t("Στο ημερολόγιο")}</a></span>
+                            : status === "waitlisted" ? <span className="font-medium text-amber-700 dark:text-amber-400">⏳ {place.has(c.id) ? t("Σε αναμονή · είσαι {n}ος", { n: place.get(c.id)! }) : t("Σε αναμονή")}</span>
                             : free == null ? null
                             : free > 0 ? <span className="text-zinc-600 dark:text-zinc-400">{t("{n} ελεύθερες θέσεις", { n: free })}</span>
                             : <span className="text-amber-700 dark:text-amber-400">{t("Πλήρες")}{s?.waiting ? ` · ${t("{n} σε αναμονή", { n: s.waiting })}` : ""}</span>}

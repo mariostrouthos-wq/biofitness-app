@@ -6,6 +6,7 @@ import { getMyGym } from "@/lib/gym";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, dayStartIso, today } from "@/lib/format";
 import { GymBrand } from "@/components/gym-brand";
+import { GymTheme } from "@/components/gym-theme";
 import Link from "next/link";
 import { getProfile } from "@/lib/auth";
 
@@ -48,7 +49,13 @@ async function TestBanner() {
 }
 
 async function Brand() {
-  return <GymBrand gym={await getMyGym()} />;
+  const gym = await getMyGym();
+  return (
+    <>
+      <GymTheme gym={gym} />
+      <GymBrand gym={gym} />
+    </>
+  );
 }
 
 async function Nav() {
@@ -66,11 +73,9 @@ async function Nav() {
       items={[
         { href: "/me", label: t("Σήμερα") },
         { href: "/me/program", label: t("Πρόγραμμα") },
-        ...(count ? [{ href: "/me/classes", label: t("Μαθήματα") }] : []),
-        { href: "/me/nutrition", label: t("Διατροφή") },
-        { href: "/me/history", label: t("Ιστορικό") },
-        { href: "/me/messages", label: t("Μηνύματα") },
-        { href: "/me/account", label: t("Λογαριασμός") },
+        count ? { href: "/me/classes", label: t("Μαθήματα") } : { href: "/me/nutrition", label: t("Διατροφή") },
+        { href: "/me/history", label: t("Εξέλιξη") },
+        { href: "/me/account", label: t("Εγώ") },
       ]}
     />
   );

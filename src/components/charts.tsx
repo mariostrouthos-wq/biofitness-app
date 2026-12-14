@@ -8,8 +8,9 @@ import { useState } from "react";
  * mode are stepped separately. Text always uses text colours, never series colours.
  */
 
-export type Lang = "el" | "en";
-const loc = (lang: Lang) => (lang === "en" ? "en-IE" : "el-GR");
+export type Lang = string;
+const LOC: Record<string, string> = { el: "el-GR", en: "en-IE", de: "de-DE", fr: "fr-FR", es: "es-ES", it: "it-IT", pt: "pt-PT", nl: "nl-NL", pl: "pl-PL", ru: "ru-RU" };
+const loc = (lang: Lang) => LOC[lang] ?? "en-IE";
 const fmtEuro = (n: number, lang: Lang = "el") =>
   new Intl.NumberFormat(loc(lang), { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 const fmtNum = (n: number, lang: Lang = "el") => new Intl.NumberFormat(loc(lang)).format(n);
@@ -25,7 +26,7 @@ function niceMax(v: number) {
 }
 
 function compact(n: number, f: Fmt, lang: Lang) {
-  const s = n >= 100000 ? `${fmtNum(Math.round(n / 1000), lang)}${lang === "en" ? "k" : "χιλ."}` : fmtNum(n, lang);
+  const s = n >= 100000 ? `${fmtNum(Math.round(n / 1000), lang)}${lang === "el" ? "χιλ." : "k"}` : fmtNum(n, lang);
   return f === "euro" ? `${s} €` : s;
 }
 
@@ -129,7 +130,7 @@ export function BarChart({
 export function HBarList({ rows, format = "number", color = "var(--viz-1)", lang = "el" }: { rows: { label: string; value: number; sub?: string }[]; format?: Fmt; color?: string; lang?: Lang }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
   const f = fmt(format, lang);
-  if (!rows.length) return <p className="text-sm text-zinc-500">{lang === "en" ? "No data." : "Δεν υπάρχουν δεδομένα."}</p>;
+  if (!rows.length) return <p className="text-sm text-zinc-500">{lang === "el" ? "Δεν υπάρχουν δεδομένα." : "No data."}</p>;
   return (
     <ul className="space-y-2">
       {rows.map((r) => (

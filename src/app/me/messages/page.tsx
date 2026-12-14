@@ -29,7 +29,7 @@ export default async function MessagesPage({ searchParams }: PageProps<"/me/mess
           const mine = m.sender_id === profile.id;
           return (
             <li key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${mine ? "bg-emerald-600 text-white" : "border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}>
+              <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${mine ? "bg-emerald-600 text-white" : "bg-white shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-800 dark:bg-zinc-900"}`}>
                 {!mine && <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">{gym.name}</p>}
                 <p className="whitespace-pre-line">{m.body}</p>
                 <p className={`mt-0.5 text-[10px] ${mine ? "text-emerald-100" : "text-zinc-400"}`}>{dateTime(m.created_at)}</p>

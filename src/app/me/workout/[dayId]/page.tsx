@@ -101,7 +101,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           <Link href={`/me/workout/${day.id}`} className="underline">{t("Αλλαγή")}</Link>
         </p>
       ) : (
-        <form className="mb-4 space-y-2 rounded-2xl border border-zinc-200 bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <form className="mb-4 space-y-2 rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 text-sm dark:ring-zinc-800 dark:bg-zinc-900">
           <p className="font-semibold">{t("Πώς νιώθετε σήμερα;")} <span className="font-normal text-zinc-500">{t("(προαιρετικό)")}</span></p>
           {([
             ["sl", t("😴 Ύπνος"), [t("Κακός"), t("Μέτριος"), t("Καλός")]],
@@ -147,7 +147,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
             );
           }
           return (
-            <section key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <section key={r.id} className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
               <ExerciseInfo row={r} index={i + 1} />
               <table className="mt-3 w-full text-sm">
                 <thead>
