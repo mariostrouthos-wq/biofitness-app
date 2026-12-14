@@ -124,3 +124,24 @@ do $$ begin
   assert (select count(*) from public.gym_settings) = (select count(*) from public.gyms), 'a settings row per gym';
 end $$;
 select 'multi gym ok';
+
+-- Staff can try the client app with their own test member (inactive, own gym); clients cannot
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
+do $$
+declare a uuid; b uuid;
+begin
+  a := public.my_test_member();
+  b := public.my_test_member();
+  assert a = b, 'one test member per staff account';
+  assert public.my_member_id() = a, 'staff account linked to its test member';
+  assert (select status from public.members where id = a) = 'inactive', 'test member is inactive';
+  assert (select g.code from public.members m join public.gyms g on g.id = m.gym_id where m.id = a) = 'xfitness', 'test member in own gym';
+end $$;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+do $$ begin
+  begin perform public.my_test_member(); assert false, 'client must not create a test member';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+select 'staff test member ok';

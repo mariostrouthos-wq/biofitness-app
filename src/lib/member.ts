@@ -13,14 +13,16 @@ export type MemberRow = { id: string; full_name: string; email: string | null; t
 export async function requireMember({ health = true }: { health?: boolean } = {}) {
   const profile = await getProfile();
   if (!profile) redirect("/login");
-  if (profile.role !== "client") redirect("/");
   const supabase = await createClient();
-  const { data: memberId } = await supabase.rpc("link_my_member");
+  // Staff (owner, trainers) see the client app with their own test member ("try as a client").
+  const test = profile.role !== "client";
+  const { data: memberId, error } = await supabase.rpc(test ? "my_test_member" : "link_my_member");
+  if (test && error) redirect("/");
   const { data: member } = memberId
     ? await supabase.from("members").select("id, full_name, email, trainer_id").eq("id", memberId).maybeSingle()
     : { data: null };
   if (health && member && !(await hasSignedHealth(supabase, member.id))) redirect("/me/health");
-  return { profile, supabase, member: member as MemberRow | null };
+  return { profile, supabase, member: member as MemberRow | null, test };
 }
 
 /** Whether the member signed the current version of the health declaration. */
