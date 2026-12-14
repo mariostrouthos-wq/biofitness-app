@@ -73,11 +73,9 @@ async function Nav() {
       items={[
         { href: "/me", label: t("Σήμερα") },
         { href: "/me/program", label: t("Πρόγραμμα") },
-        ...(count ? [{ href: "/me/classes", label: t("Μαθήματα") }] : []),
-        { href: "/me/nutrition", label: t("Διατροφή") },
-        { href: "/me/history", label: t("Ιστορικό") },
-        { href: "/me/messages", label: t("Μηνύματα") },
-        { href: "/me/account", label: t("Λογαριασμός") },
+        count ? { href: "/me/classes", label: t("Μαθήματα") } : { href: "/me/nutrition", label: t("Διατροφή") },
+        { href: "/me/history", label: t("Εξέλιξη") },
+        { href: "/me/account", label: t("Εγώ") },
       ]}
     />
   );

@@ -101,7 +101,7 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
       })}
 
       {plan.description && (
-        <details className="rounded-2xl border border-zinc-200 bg-white p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <details className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 text-sm dark:ring-zinc-800 dark:bg-zinc-900">
           <summary className="cursor-pointer font-medium">{t("Για το πρόγραμμα")}</summary>
           <LinkedText text={t(plan.description)} className="mt-2 whitespace-pre-line text-zinc-600 dark:text-zinc-400" />
         </details>

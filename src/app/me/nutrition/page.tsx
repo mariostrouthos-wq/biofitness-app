@@ -17,7 +17,7 @@ const TABS = [
   ["plan", "🍽️", "Plan"], ["diary", "📒", "Diary"], ["progress", "⚖️", "Progress"], ["shop", "🛒", "Shopping"], ["recipes", "🥘", "Recipes"], ["tips", "💡", "Tips"], ["setup", "⚙️", "Setup"],
 ] as const;
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
+const card = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
 const todayIndex = () => (new Date(today() + "T00:00:00Z").getUTCDay() + 6) % 7;
 
 export default async function NutritionPage({ searchParams }: PageProps<"/me/nutrition">) {

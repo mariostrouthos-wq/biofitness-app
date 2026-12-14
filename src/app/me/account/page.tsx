@@ -3,17 +3,22 @@ import { requireMember } from "@/lib/member";
 import { LangSwitch } from "@/components/lang-switch";
 import { signOut } from "@/app/login/actions";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { today } from "@/lib/format";
 import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
 import { FnpLink } from "./fnp-link";
 
-const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
+const card = "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
 export default async function AccountPage() {
   const { t, date, euro } = await getI18n();
   const { supabase, member, profile } = await requireMember({ health: false });
+  // Inside the store app there is nothing to install.
+  const nativeApp = /GymApp\//.test((await headers()).get("user-agent") ?? "");
 
   const [memberships, balance, measurements, payments, installments, me, shop] = member
     ? await Promise.all([
@@ -32,15 +37,31 @@ export default async function AccountPage() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">{member?.full_name ?? profile.full_name}</h1>
-        <p className="text-sm text-zinc-500">{profile.email}</p>
+      <div className="flex items-center gap-3">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xl font-semibold text-white" aria-hidden>
+          {initials(member?.full_name ?? profile.full_name)}
+        </span>
+        <div className="min-w-0">
+          <h1 className="truncate text-2xl font-semibold">{member?.full_name ?? profile.full_name}</h1>
+          <p className="truncate text-sm text-zinc-500">{profile.email}</p>
+        </div>
       </div>
       {!member && <NotLinked email={profile.email} />}
       {member && (
-        <Link href="/me/check" className={`${card} block text-sm font-medium text-emerald-700 dark:text-emerald-400`}>
-          📝 {t("Ερωτηματολόγιο και τεστ δύναμης")} →
-        </Link>
+        <nav className="grid grid-cols-2 gap-3">
+          {[
+            { href: "/me/card", icon: "🪪", label: t("Κάρτα μέλους"), sub: t("QR για τη ρεσεψιόν") },
+            { href: "/me/nutrition", icon: "🥗", label: t("Διατροφή"), sub: t("Πλάνο, ημερολόγιο, λίστα") },
+            { href: "/me/messages", icon: "💬", label: t("Μηνύματα"), sub: t("Από το γυμναστήριο") },
+            { href: "/me/check", icon: "📝", label: t("Ερωτηματολόγιο"), sub: t("Στόχοι και τεστ δύναμης") },
+          ].map((x) => (
+            <Link key={x.href} href={x.href} className={`${card} block active:scale-[0.98]`}>
+              <span className="text-2xl" aria-hidden>{x.icon}</span>
+              <span className="mt-1 block font-semibold">{x.label}</span>
+              <span className="block text-xs text-zinc-500">{x.sub}</span>
+            </Link>
+          ))}
+        </nav>
       )}
 
       {memberships && (
@@ -111,7 +132,7 @@ export default async function AccountPage() {
         </section>
       )}
 
-      <section className={card}>
+      {!nativeApp && <section className={card}>
         <h2 className="mb-2 font-semibold">{t("Βάλτε την εφαρμογή στο κινητό")}</h2>
         <InstallButton label={t("Εγκατάσταση εφαρμογής")} />
         <ul className="space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -119,7 +140,7 @@ export default async function AccountPage() {
           <li><b>Android:</b> {t("στο Chrome πατήστε ⋮ και μετά «Εγκατάσταση εφαρμογής» ή «Προσθήκη στην αρχική οθόνη».")}</li>
           <li>{t("Την πρώτη φορά που θα την ανοίξετε, συνδεθείτε ξανά με τον κωδικό από το email.")}</li>
         </ul>
-      </section>
+      </section>}
 
       <div className="flex items-center justify-between">
         <LangSwitch />
