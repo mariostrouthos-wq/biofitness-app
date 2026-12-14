@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { requireMember } from "@/lib/member";
 import { getI18n } from "@/lib/i18n/server";
+import { contentLang } from "@/lib/i18n/core";
 import { formSnapshot, HEALTH_FORM, HEALTH_FORM_VERSION } from "@/lib/health-form";
 import { getMyGym } from "@/lib/gym";
 
@@ -27,7 +28,8 @@ const clip = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(
  * so what is stored is exactly the version the app showed.
  */
 export async function signHealthDeclaration(input: HealthInput): Promise<{ error: string | null }> {
-  const { t, lang } = await getI18n();
+  const { t, lang: uiLang } = await getI18n();
+  const lang = contentLang(uiLang);
   const { supabase, member } = await requireMember({ health: false });
   if (!member) return { error: t("Ο λογαριασμός σας δεν έχει συνδεθεί ακόμα με μέλος.") };
 

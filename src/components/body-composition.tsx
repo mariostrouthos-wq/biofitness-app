@@ -21,7 +21,7 @@ const SEG_ORDER: Segment[] = ["right_arm", "left_arm", "trunk", "right_leg", "le
  * first measurement, and a line per value over time. Works for staff and for the member (RLS).
  */
 export async function BodyComposition({ supabase, memberId, card }: { supabase: Supabase; memberId: string; card: string }) {
-  const { t, lang, date } = await getI18n();
+  const { t, lang, locale, date } = await getI18n();
   const labels = bodyFieldLabels(t);
   const { data } = await supabase
     .from("measurements")
@@ -33,7 +33,7 @@ export async function BodyComposition({ supabase, memberId, card }: { supabase: 
   const rows = ((data ?? []) as unknown as Row[]).filter((r) => BODY_FIELDS.some((f) => r[f] != null));
   if (!rows.length) return null;
 
-  const fmt = (v: number) => new Intl.NumberFormat(lang === "en" ? "en-GB" : "el-GR", { maximumFractionDigits: 1 }).format(v);
+  const fmt = (v: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(v);
   const short = (d: string) => date(d).replace(/[./-]?\s?\d{4}$/, "");
   const series = (f: BodyField) => rows.filter((r) => r[f] != null).map((r) => ({ on: r.measured_on, v: Number(r[f]) }));
   const latest = rows[rows.length - 1];

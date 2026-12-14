@@ -58,9 +58,10 @@ async function NavAndUser() {
       </nav>
       <div className="ml-auto flex items-center gap-3 text-sm text-zinc-500">
         <span>{profile.full_name || profile.email} · {profile.role === "admin" ? t("Διαχειριστής") : t("Προπονητής")}</span>
+        <Link href="/me" className="underline" title={t("Δείτε την εφαρμογή όπως ένας πελάτης, με δοκιμαστικό μέλος")}>📱 {t("Ως πελάτης")}</Link>
         {profile.role === "admin" && <Link href="/gym" className="underline">{t("Γυμναστήριο")}</Link>}
         {profile.is_platform_admin && <Link href="/platform" className="underline">{t("Πλατφόρμα")}</Link>}
-        <LangSwitch />
+        <LangSwitch only={["el", "en"]} />
         <form action={signOut}><button className="underline">{t("Έξοδος")}</button></form>
       </div>
     </>

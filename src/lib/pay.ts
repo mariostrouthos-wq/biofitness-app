@@ -1,5 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+/** Language of the Viva checkout page (it has no Russian: English instead). */
+const VIVA_LANG: Record<string, string> = { el: "el-GR", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES", it: "it-IT", pt: "pt-PT", nl: "nl-NL", pl: "pl-PL" };
+
 /*
  * Online πληρωμές μελών με κάρτα: Viva Wallet (Smart Checkout) ή Revolut Business (Merchant API).
  * Το μέλος διαλέγει. Ό,τι λέει ο πάροχος (επιστροφή ή webhook) ελέγχεται πάντα στο API του πριν καταχωριστεί.
@@ -62,6 +65,14 @@ async function vivaToken() {
   return j.access_token as string;
 }
 
+/**
+ * Viva order codes are 16-digit numbers, sent as JSON numbers: above 2^53 JSON.parse would round them
+ * (and the payment would never match its order), so they are read from the raw text.
+ */
+export function vivaNumber(raw: string, field: string) {
+  return raw.match(new RegExp(`"${field}"\\s*:\\s*"?(\\d{1,32})`, "i"))?.[1] ?? "";
+}
+
 export async function vivaOrder(o: { amount: number; description: string; email?: string | null; fullName: string; ref: string; lang: string }) {
   const tok = await vivaToken();
   const r = await fetch(V().api + "/checkout/v2/orders", {
@@ -73,13 +84,14 @@ export async function vivaOrder(o: { amount: number; description: string; email?
       merchantTrns: o.ref,
       sourceCode: env("VIVA_SOURCE_CODE") || "Default",
       paymentTimeout: 1800,
-      customer: { email: o.email || undefined, fullName: o.fullName, requestLang: o.lang === "en" ? "en-GB" : "el-GR" },
+      customer: { email: o.email || undefined, fullName: o.fullName, requestLang: VIVA_LANG[o.lang] ?? "en-GB" },
     }),
     cache: "no-store",
   });
-  const j = await r.json().catch(() => ({}));
-  if (!j.orderCode) throw new Error("viva order " + r.status + " " + JSON.stringify(j).slice(0, 200));
-  return { orderRef: String(j.orderCode), url: V().www + "/web2?ref=" + j.orderCode };
+  const raw = await r.text().catch(() => "");
+  const code = vivaNumber(raw, "orderCode");
+  if (!code) throw new Error("viva order " + r.status + " " + raw.slice(0, 200));
+  return { orderRef: code, url: V().www + "/web2?ref=" + code };
 }
 
 /** A Viva transaction: paid (statusId F), with its order code and amount in euros. */
@@ -87,9 +99,11 @@ export async function vivaTransaction(id: string) {
   const tok = await vivaToken();
   const r = await fetch(V().api + "/checkout/v2/transactions/" + encodeURIComponent(id), { headers: { authorization: "Bearer " + tok }, cache: "no-store" });
   if (!r.ok) return null;
-  const j = await r.json().catch(() => null);
+  const raw = await r.text().catch(() => "");
+  let j: { statusId?: string; amount?: number } | null = null;
+  try { j = JSON.parse(raw); } catch {}
   if (!j) return null;
-  return { paid: j.statusId === "F", orderRef: String(j.orderCode ?? ""), amount: Number(j.amount) };
+  return { paid: j.statusId === "F", orderRef: vivaNumber(raw, "orderCode"), amount: Number(j.amount) };
 }
 
 /** The key Viva asks for when a webhook URL is added (GET on the webhook). */
@@ -136,7 +150,7 @@ export async function revolutOrder(o: { amount: number; description: string; ema
 export async function revolutOrderState(id: string) {
   const j = await rev("GET", "/api/orders/" + encodeURIComponent(id));
   if (!j) return null;
-  return { paid: j.state === "completed", amount: Number(j.amount) / 100 };
+  return { paid: j.state === "completed" && String(j.currency ?? "EUR").toUpperCase() === "EUR", amount: Number(j.amount) / 100 };
 }
 
 export async function revolutSignatureOk(raw: string, ts: string, signature: string) {
@@ -187,11 +201,43 @@ export async function confirmOrder(provider: Provider, orderRef: string, vivaTx?
   return { token, paid: true };
 }
 
+/**
+ * Records card payments whose member never came back from the card page (closed the tab, slow bank, "pending").
+ * Only Revolut can be asked by our order id alone; Viva needs its webhook. Safe to run often: confirmOrder checks
+ * every order with Revolut and records it once.
+ */
+export async function settlePending(opts: { memberId?: string; payToken?: string; limit?: number } = {}) {
+  if (!serviceOn() || !env("REVOLUT_SECRET_KEY")) return 0;
+  const db = service();
+  let memberId = opts.memberId;
+  if (!memberId && opts.payToken) {
+    const { data: m } = await db.from("members").select("id").eq("pay_token", opts.payToken).maybeSingle();
+    if (!m) return 0;
+    memberId = m.id as string;
+  }
+  let q = db
+    .from("online_payments")
+    .select("order_ref")
+    .eq("provider", "revolut")
+    .eq("status", "pending")
+    .gte("created_at", new Date(Date.now() - 7 * 86_400_000).toISOString())
+    .order("created_at", { ascending: false })
+    .limit(opts.limit ?? 10);
+  if (memberId) q = q.eq("member_id", memberId);
+  const { data } = await q;
+  let n = 0;
+  for (const o of data ?? []) {
+    const r = await confirmOrder("revolut", String(o.order_ref)).catch(() => null);
+    if (r?.paid) n++;
+  }
+  return n;
+}
+
 /** Queues the receipt message (Telegram / Viber / email, as the member prefers). Once per payment, unless it is a resend. */
 export async function queueReceipt(db: SupabaseClient, paymentId: string, resend = false) {
-  const { data: p } = await db.from("payments").select("id, member_id, amount, paid_on, receipt_no, members(full_name, pay_token)").eq("id", paymentId).single();
+  const { data: p } = await db.from("payments").select("id, gym_id, member_id, amount, paid_on, receipt_no, members(full_name, pay_token)").eq("id", paymentId).single();
   if (!p) return null;
-  const { data: gym } = await db.from("gym_settings").select("name, app_url").eq("id", 1).maybeSingle();
+  const { data: gym } = await db.from("gym_settings").select("name, app_url").eq("gym_id", p.gym_id).maybeSingle();
   const name = (p.members as unknown as { full_name: string } | null)?.full_name?.split(" ")[0] ?? "";
   const amount = Number(p.amount).toFixed(2).replace(".", ",") + " €";
   const url = `${(gym?.app_url ?? "https://biofitness-app.vercel.app").replace(/\/$/, "")}/pay/${(p.members as unknown as { pay_token: string } | null)?.pay_token}/r/${p.id}`;

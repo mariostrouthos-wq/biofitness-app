@@ -13,12 +13,15 @@ export async function startPayment(token: string, fd: FormData) {
   if (!providers().includes(provider)) redirect(`${back}?failed=1`);
   const info = await payable(token, fd.get("a"));
   if (!info) redirect(back);
-  const amount = Number(fd.get("amount"));
-  if (!info.choices.some((c) => Math.abs(c.amount - amount) < 0.005)) redirect(back);
+  // Either an amount owed, or a package to buy ("pkg:<id>"): the price always comes from the database.
+  const pick = String(fd.get("amount") ?? "");
+  const pkg = pick.startsWith("pkg:") ? info.packages.find((p) => p.id === pick.slice(4)) : undefined;
+  const amount = pkg ? pkg.price : Number(pick);
+  if (!pkg && !info.choices.some((c) => Math.abs(c.amount - amount) < 0.005)) redirect(back);
 
   const db = service();
   const id = crypto.randomUUID();
-  const description = `${info.gymName} · ${info.fullName}`;
+  const description = `${info.gymName} · ${pkg ? `${pkg.name} · ` : ""}${info.fullName}`;
   let order: { orderRef: string; url: string };
   try {
     order = provider === "viva"
@@ -29,7 +32,8 @@ export async function startPayment(token: string, fd: FormData) {
     redirect(`${back}?failed=1`);
   }
   const { error } = await db.from("online_payments").insert({
-    id, member_id: info.memberId, membership_id: info.membershipId, amount, provider, order_ref: order.orderRef,
+    id, member_id: info.memberId, membership_id: pkg ? null : info.membershipId, package_id: pkg?.id ?? null,
+    amount, provider, order_ref: order.orderRef,
   });
   if (error) {
     console.error("online_payments insert", error.message);

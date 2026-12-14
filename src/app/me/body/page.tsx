@@ -12,7 +12,7 @@ const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-8
 
 /** Member: body composition from the Tanita scale, with the MyTANITA app one tap away. */
 export default async function BodyPage() {
-  const { t, lang } = await getI18n();
+  const { t, locale } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
   const fieldNames = Object.fromEntries(Object.entries(bodyFieldLabels(t)).map(([k, v]) => [k, v.name])) as Record<BodyField, string>;
@@ -32,7 +32,7 @@ export default async function BodyPage() {
       {body ?? <p className={`${card} text-sm text-zinc-500`}>{t("Δεν υπάρχουν ακόμα μετρήσεις. Ανεβάστε το αρχείο από τη MyTANITA ή ζητήστε μια μέτρηση στο γυμναστήριο.")}</p>}
       <section className={card}>
         <h2 className="mb-2 font-semibold">{t("Ανέβασμα από τη MyTANITA")}</h2>
-        <TanitaImport mode={{ kind: "self" }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} lang={lang} />
+        <TanitaImport mode={{ kind: "self" }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} locale={locale} />
       </section>
     </div>
   );

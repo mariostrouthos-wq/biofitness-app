@@ -35,9 +35,9 @@ function guess(members: PickerMember[], p: TanitaReading["person"]) {
  * Upload of a Tanita export (MyTANITA app, TANITA App Universe, scale SD card). The file is read in the browser,
  * shown for a check, and saved only on "Save". In bulk mode every person in the file is matched to a member.
  */
-export function TanitaImport({ mode, labels: L, fieldNames, lang }: { mode: Mode; labels: TanitaImportLabels; fieldNames: Record<BodyField, string>; lang: "el" | "en" }) {
+export function TanitaImport({ mode, labels: L, fieldNames, locale }: { mode: Mode; labels: TanitaImportLabels; fieldNames: Record<BodyField, string>; locale: string }) {
   const router = useRouter();
-  const date = (iso: string) => new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "el-GR", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+  const date = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
   const [parsed, setParsed] = useState<TanitaParse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<SaveResult | null>(null);

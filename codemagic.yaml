@@ -3,8 +3,8 @@
 # Member app for the stores (Capacitor, folder mobile/). Builds only when started by hand in Codemagic.
 #
 # Μεταβλητές (Codemagic → app → Environment variables, ομάδα "gymapp"):
-#   APP_NAME  όνομα κάτω από το εικονίδιο (προεπιλογή BioFitness)
-#   APP_ID    bundle id (προεπιλογή com.mariostrouthos.gymapp) — δεν αλλάζει μετά την πρώτη υποβολή
+#   APP_NAME  όνομα κάτω από το εικονίδιο (προεπιλογή BioZeus)
+#   APP_ID    bundle id (προεπιλογή com.biozeusfitness.app) — δεν αλλάζει μετά την πρώτη υποβολή
 #   GYM_CODE  μόνο για εφαρμογή ενός γυμναστηρίου (επί πληρωμή, στον δικό του λογαριασμό Apple)
 workflows:
   ios-testflight:
@@ -20,9 +20,9 @@ workflows:
         - gymapp
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.mariostrouthos.gymapp
+        bundle_identifier: com.biozeusfitness.app
       vars:
-        BUNDLE_ID: com.mariostrouthos.gymapp
+        BUNDLE_ID: com.biozeusfitness.app
         CAP_DIR: mobile
     triggering:
       events: []

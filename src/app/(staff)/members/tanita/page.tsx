@@ -9,7 +9,7 @@ import type { BodyField } from "@/lib/tanita";
 
 /** Staff: one Tanita file with many members (TANITA App Universe "Export all" or the scale's SD card). */
 export default async function TanitaBulkPage() {
-  const { t, lang } = await getI18n();
+  const { t, locale } = await getI18n();
   const { supabase } = await requireStaff();
   const members: PickerMember[] = [];
   for (let from = 0; ; from += 1000) {
@@ -28,7 +28,7 @@ export default async function TanitaBulkPage() {
           <li>{t("Ανεβάστε το αρχείο εδώ. Κάθε άτομο του αρχείου αντιστοιχίζεται σε μέλος με το email ή το όνομα· ελέγξτε και διορθώστε όπου χρειάζεται.")}</li>
           <li>{t("Πατήστε Αποθήκευση. Μετρήσεις που υπάρχουν ήδη παραλείπονται, οπότε μπορείτε να ανεβάζετε το ίδιο αρχείο ξανά.")}</li>
         </ol>
-        <TanitaImport mode={{ kind: "bulk", members }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} lang={lang} />
+        <TanitaImport mode={{ kind: "bulk", members }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} locale={locale} />
       </Card>
     </div>
   );

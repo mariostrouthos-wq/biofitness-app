@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { LangSwitch } from "@/components/lang-switch";
-import { providers, service } from "@/lib/pay";
+import { providers, service, settlePending } from "@/lib/pay";
 import { payable } from "./payable";
 import { startPayment } from "./actions";
 
@@ -21,11 +21,15 @@ export default function PayPage(props: PageProps<"/pay/[token]">) {
   );
 }
 
+const choice =
+  "flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-zinc-200 px-4 py-3 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 dark:border-zinc-700 dark:has-[:checked]:bg-emerald-950";
 const card = "rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900";
 
 async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
   const { token } = await params;
   const sp = await searchParams;
+  // A card payment that never came back here (closed tab, slow bank) is picked up now, before the balance is shown.
+  if (/^[0-9a-f]{32}$/.test(token)) await settlePending({ payToken: token, limit: 5 }).catch(() => 0);
   const info = await payable(token, sp.a);
   if (!info) notFound();
   const { t, euro, date } = await getI18n();
@@ -69,12 +73,12 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t("Δεν χρωστάς τίποτα. Ευχαριστούμε!")}</p>
         )}
 
-        {info.choices.length > 0 && (list.length ? (
+        {(info.choices.length > 0 || info.packages.length > 0) && (list.length ? (
           <form action={startPayment.bind(null, token)} className="mt-4 space-y-3">
             {typeof sp.a === "string" && <input type="hidden" name="a" value={sp.a} />}
             <fieldset className="space-y-2">
               {info.choices.map((c, i) => (
-                <label key={c.key} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-zinc-200 px-4 py-3 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 dark:border-zinc-700 dark:has-[:checked]:bg-emerald-950">
+                <label key={c.key} className={choice}>
                   <span className="flex items-center gap-2 text-sm">
                     <input type="radio" name="amount" value={c.amount.toFixed(2)} defaultChecked={i === 0} className="accent-emerald-600" />
                     {label[c.key]}
@@ -83,6 +87,30 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
                 </label>
               ))}
             </fieldset>
+            {info.packages.length > 0 && (
+              <fieldset className="space-y-2">
+                <legend className="mb-2 text-sm font-medium">{t("Αγορά ή ανανέωση πακέτου")}</legend>
+                {info.packages.map((p, i) => (
+                  <label key={p.id} className={choice}>
+                    <span className="flex items-center gap-2 text-sm">
+                      <input type="radio" name="amount" value={`pkg:${p.id}`} defaultChecked={!info.choices.length && i === 0} className="accent-emerald-600" />
+                      <span>
+                        {p.name}
+                        <span className="block text-xs text-zinc-500">
+                          {[
+                            p.days && t("{n} ημέρες", { n: p.days }),
+                            p.sessions && t("{n} επισκέψεις", { n: p.sessions }),
+                            p.credits && `${p.credits} credits`,
+                          ].filter(Boolean).join(" · ")}
+                        </span>
+                      </span>
+                    </span>
+                    <span className="text-lg font-semibold">{euro(p.price)}</span>
+                  </label>
+                ))}
+                <p className="text-xs text-zinc-500">{t("Η νέα συνδρομή ξεκινά σήμερα ή μόλις λήξει η τωρινή σου.")}</p>
+              </fieldset>
+            )}
             <p className="text-xs text-zinc-500">{t("Διάλεξε πώς θα πληρώσεις με κάρτα:")}</p>
             <div className="grid gap-2">
               {list.includes("viva") && (

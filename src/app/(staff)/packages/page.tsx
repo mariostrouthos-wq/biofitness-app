@@ -32,11 +32,20 @@ async function createPackage(fd: FormData) {
     weekly_visits: num(fd, "weekly_visits"),
     credits: num(fd, "credits"),
     off_peak_only: fd.get("off_peak_only") === "on",
+    sell_online: fd.get("sell_online") === "on",
     location_id: str(fd, "location_id"),
   });
   if (error) fail("/packages", dbMessage(error));
   revalidatePath("/packages");
   redirect("/packages");
+}
+
+async function toggleOnline(id: string, sell_online: boolean) {
+  "use server";
+  const { supabase } = await requireAdmin();
+  const { error } = await supabase.from("packages").update({ sell_online }).eq("id", id);
+  if (error) fail("/packages", dbMessage(error));
+  revalidatePath("/packages");
 }
 
 async function togglePackage(id: string, active: boolean) {
@@ -78,13 +87,16 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" name="off_peak_only" /> {t("Μόνο off-peak ώρες")}
             </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="sell_online" /> {t("Αγορά online από τους πελάτες")}
+            </label>
             <Button type="submit">{t("Προσθήκη")}</Button>
           </form>
         </Card>
       )}
       <div className="mt-4">
         <Card>
-          <Table head={[t("Όνομα"), t("Είδος"), t("Τιμή"), t("Διάρκεια"), t("Επισκέψεις / credits"), ""]} empty={!packages?.length}>
+          <Table head={[t("Όνομα"), t("Είδος"), t("Τιμή"), t("Διάρκεια"), t("Επισκέψεις / credits"), t("Online"), ""]} empty={!packages?.length}>
             {packages?.map((p) => (
               <tr key={p.id} className={p.active ? "" : "opacity-50"}>
                 <Td className="font-medium">
@@ -101,6 +113,15 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
                     p.credits && `${p.credits} credits`,
                     p.off_peak_only && "off-peak",
                   ].filter(Boolean).join(" · ") || "—"}
+                </Td>
+                <Td>
+                  {isAdmin ? (
+                    <form action={toggleOnline.bind(null, p.id, !p.sell_online)}>
+                      <button className={`text-xs ${p.sell_online ? "font-medium text-emerald-700 dark:text-emerald-400" : "text-zinc-500 underline"}`}>
+                        {p.sell_online ? `✓ ${t("Ναι")}` : t("Όχι")}
+                      </button>
+                    </form>
+                  ) : p.sell_online ? `✓ ${t("Ναι")}` : "—"}
                 </Td>
                 <Td>
                   {isAdmin && (

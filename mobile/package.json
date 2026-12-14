@@ -2,7 +2,7 @@
   "name": "gym-member-app",
   "private": true,
   "version": "1.0.0",
-  "description": "Store app (Capacitor) for gym members: opens the member area of the BioFitness platform; each member sees their own gym's name and logo",
+  "description": "Store app (Capacitor) for gym members: opens the member area of the BioZeus platform; each member sees their own gym's name and logo",
   "type": "module",
   "scripts": {
     "config": "node make-config.mjs",

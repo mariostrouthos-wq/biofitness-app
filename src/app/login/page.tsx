@@ -8,6 +8,7 @@ import { HashSession } from "./hash-session";
 import { getI18n } from "@/lib/i18n/server";
 import { DEFAULT_GYM, chosenGym, gymByCode } from "@/lib/gym";
 import { GymBrand } from "@/components/gym-brand";
+import { GymTheme } from "@/components/gym-theme";
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
@@ -30,7 +31,7 @@ async function LoginForm({ searchParams }: { searchParams: PageProps<"/login">["
   const fromLink = typeof gymParam === "string" ? await gymByCode(gymParam) : null;
   const gym = fromLink ?? (await chosenGym()) ?? DEFAULT_GYM;
   const err = <ErrorNote message={typeof error === "string" ? error : null} />;
-  const title = <h1 className="text-center"><GymBrand gym={gym} size="lg" /></h1>;
+  const title = <h1 className="text-center"><GymTheme gym={gym} /><GymBrand gym={gym} size="lg" /></h1>;
 
   let body;
   if (staff) {

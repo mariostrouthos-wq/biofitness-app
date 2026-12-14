@@ -39,7 +39,7 @@ import {
 const methodLabel = { cash: "Μετρητά", card: "Κάρτα", bank: "Τράπεζα" } as const;
 
 export default async function MemberPage({ params, searchParams }: PageProps<"/members/[id]">) {
-  const { t, lang, date, dateTime, euro } = await getI18n();
+  const { t, locale, date, dateTime, euro } = await getI18n();
   const { id } = await params;
   const { error, checkedin, saved, invited, receipt, paylink } = await searchParams;
   const { supabase, profile } = await requireStaff();
@@ -332,7 +332,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           <details className="mb-4 rounded-lg border border-sky-200 bg-sky-50/50 p-3 dark:border-sky-900 dark:bg-sky-950/30">
             <summary className="cursor-pointer text-sm font-medium">📲 {t("Εισαγωγή από Tanita (MyTANITA / ζυγαριά)")}</summary>
             <div className="mt-3">
-              <TanitaImport mode={{ kind: "member", memberId: id }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} lang={lang} />
+              <TanitaImport mode={{ kind: "member", memberId: id }} labels={tanitaImportLabels(t)} fieldNames={fieldNames} locale={locale} />
             </div>
           </details>
           <form action={addMeasurement.bind(null, id)} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:items-end">

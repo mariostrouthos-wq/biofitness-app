@@ -7,13 +7,16 @@ import { service, serviceOn } from "@/lib/pay";
 export async function payable(token: string, a?: unknown) {
   if (!serviceOn() || !/^[0-9a-f]{32}$/.test(token)) return null;
   const db = service();
-  const { data: m, error } = await db.from("members").select("id, full_name, email").eq("pay_token", token).maybeSingle();
+  const { data: m, error } = await db.from("members").select("id, gym_id, full_name, email").eq("pay_token", token).maybeSingle();
   if (error) console.error("pay link lookup", error.code, error.message);
   if (!m) return null;
-  const [{ data: dues }, { data: ms }, { data: gym }] = await Promise.all([
+  const [{ data: dues }, { data: ms }, { data: gym }, { data: pkgs }] = await Promise.all([
     db.from("member_dues").select("balance, due_now").eq("member_id", m.id).maybeSingle(),
     db.from("membership_dues").select("membership_id, starts_on, price, paid").eq("member_id", m.id),
-    db.from("gym_settings").select("name").eq("id", 1).maybeSingle(),
+    db.from("gym_settings").select("name").eq("gym_id", m.gym_id).maybeSingle(),
+    // Packages the gym sells online: the member can buy or renew one by card.
+    db.from("packages").select("id, name, price, duration_days, session_count, credits")
+      .eq("gym_id", m.gym_id).eq("active", true).eq("sell_online", true).gt("price", 0).order("price"),
   ]);
   const balance = Math.max(0, Number(dues?.balance ?? 0));
   const dueNow = Math.min(balance, Math.max(0, Number(dues?.due_now ?? 0)));
@@ -39,5 +42,13 @@ export async function payable(token: string, a?: unknown) {
     dueNow: round(dueNow),
     membershipId: (open[0]?.membership_id as string | undefined) ?? null,
     choices,
+    packages: (pkgs ?? []).map((p) => ({
+      id: p.id as string,
+      name: p.name as string,
+      price: round(Number(p.price)),
+      days: p.duration_days as number | null,
+      sessions: p.session_count as number | null,
+      credits: p.credits as number | null,
+    })),
   };
 }

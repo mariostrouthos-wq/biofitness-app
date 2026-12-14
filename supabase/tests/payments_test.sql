@@ -73,5 +73,25 @@ do $$ begin
   assert has_function_privilege('service_role', 'public.record_online_payment(uuid,text)', 'execute'), 'service role records';
 end $$;
 do $$ begin
-  assert (select vat_rate from public.gym_settings) = 19, 'default VAT 19%';
+  assert (select vat_rate from public.gym_settings where gym_id = public.default_gym_id()) = 5, 'default VAT 5% (gyms in Cyprus)';
 end $$;
+
+-- buying a package online: the membership is created when the bank confirms, after the current one ends
+insert into public.packages (name, kind, price, duration_days, session_count, sell_online) values ('Μηνιαία online', 'monthly', 50, 30, 12, true);
+do $$
+declare mid uuid := (select id from public.members where email = 'd@bio.test');
+declare pk uuid := (select id from public.packages where name = 'Μηνιαία online');
+declare oid uuid; pid uuid; ms public.memberships;
+begin
+  update public.memberships set ends_on = current_date + 5 where member_id = mid;
+  insert into public.online_payments (member_id, package_id, amount, provider, order_ref) values (mid, pk, 50, 'viva', 'pk-1') returning id into oid;
+  pid := public.record_online_payment(oid, 'tx-pk');
+  assert pid = public.record_online_payment(oid, 'tx-pk'), 'package order idempotent';
+  select * into ms from public.memberships where package_id = pk;
+  assert ms.member_id = mid and ms.price = 50 and ms.sessions_left = 12, 'membership from package';
+  assert ms.starts_on = current_date + 6 and ms.ends_on = current_date + 35, 'starts after current one ends';
+  assert (select membership_id from public.payments where id = pid) = ms.id, 'payment on the new membership';
+  assert (select count(*) from public.memberships where package_id = pk) = 1, 'one membership';
+  assert (select receipt_no from public.payments where id = pid) is not null, 'invoice number';
+end $$;
+select 'package online ok';

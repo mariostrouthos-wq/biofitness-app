@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { str } from "@/lib/format";
-import { providers } from "@/lib/pay";
+import { providers, settlePending } from "@/lib/pay";
 import { Button, Card, ErrorNote, Field, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -16,7 +16,7 @@ async function saveGym(fd: FormData) {
   const { error } = await supabase.from("gym_settings").update({
     name, legal_name: str(fd, "legal_name"), address: str(fd, "address"), branch_address: str(fd, "branch_address"),
     phone: str(fd, "phone"), email: str(fd, "email"), vat_no: str(fd, "vat_no"), reg_no: str(fd, "reg_no"),
-    vat_rate: Math.min(99, Math.max(0, Number(str(fd, "vat_rate")?.replace(",", ".") ?? 19) || 0)),
+    vat_rate: Math.min(99, Math.max(0, Number(str(fd, "vat_rate")?.replace(",", ".") ?? 5) || 0)),
     receipt_footer: str(fd, "receipt_footer"), updated_at: new Date().toISOString(),
   }).eq("id", 1);
   if (error) fail("/payments", dbMessage(error));
@@ -31,6 +31,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
   const { t, date, dateTime, euro } = await getI18n();
   const { supabase, profile } = await requireStaff();
   const { error, saved } = await searchParams;
+  await settlePending({ limit: 20 }).catch(() => 0);
   const [dues, recent, online, gym] = await Promise.all([
     supabase.from("member_dues").select("member_id, balance, due_now, members(full_name, status)").gt("due_now", 0).order("due_now", { ascending: false }).limit(100),
     supabase.from("payments").select("id, receipt_no, amount, method, provider, paid_on, members(id, full_name)").order("receipt_no", { ascending: false }).limit(30),
@@ -112,7 +113,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
               <Field label="Email" name="email" type="email" defaultValue={gym.data?.email ?? ""} />
               <Field label={t("ΑΦΜ / VAT")} name="vat_no" defaultValue={gym.data?.vat_no ?? ""} />
               <Field label={t("Αριθμός εγγραφής (ΗΕ)")} name="reg_no" defaultValue={gym.data?.reg_no ?? ""} />
-              <Field label={t("ΦΠΑ % (μέσα στις τιμές)")} name="vat_rate" inputMode="decimal" defaultValue={String(gym.data?.vat_rate ?? 19)} />
+              <Field label={t("ΦΠΑ % (μέσα στις τιμές)")} name="vat_rate" inputMode="decimal" defaultValue={String(gym.data?.vat_rate ?? 5)} />
               <Field label={t("Κείμενο στο τέλος")} name="receipt_footer" defaultValue={gym.data?.receipt_footer ?? ""} />
               <div className="sm:col-span-2"><Button type="submit">{t("Αποθήκευση")}</Button></div>
             </form>

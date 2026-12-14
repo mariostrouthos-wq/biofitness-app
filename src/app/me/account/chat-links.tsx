@@ -5,7 +5,7 @@ import { setPreferredChannel, unlinkChat } from "../actions";
 type Db = Awaited<ReturnType<typeof createClient>>;
 type Links = { token: string; preferred: string | null; telegram: boolean; viber: boolean; whatsapp: boolean; email: boolean };
 
-const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
+const card = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
 const btn = "inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium text-white";
 
 /** Where the member gets reminders: connect Telegram / Viber and pick the preferred channel. */
