@@ -31,7 +31,6 @@ const questions: HealthQuestion[] = [
   { id: "diabetes", section: "chronic", text: { el: "Έχεις διαβήτη (τύπου 1 ή 2);", en: "Do you have diabetes (type 1 or 2)?" } },
   { id: "respiratory", section: "chronic", text: { el: "Έχεις άσθμα ή άλλη πάθηση των πνευμόνων (π.χ. ΧΑΠ);", en: "Do you have asthma or another lung condition (e.g. COPD)?" } },
   { id: "neuro", section: "chronic", text: { el: "Έχεις επιληψία ή άλλη νευρολογική πάθηση;", en: "Do you have epilepsy or another neurological condition?" } },
-  { id: "cancer", section: "chronic", text: { el: "Έχεις ή είχες καρκίνο τα τελευταία 5 χρόνια;", en: "Do you have cancer, or have you had cancer in the past 5 years?" } },
   { id: "kidney_liver", section: "chronic", text: { el: "Έχεις πάθηση στα νεφρά, στο συκώτι ή στον θυρεοειδή;", en: "Do you have a kidney, liver or thyroid condition?" } },
   { id: "other_chronic", section: "chronic", text: { el: "Έχεις κάποια άλλη χρόνια πάθηση ή κατάσταση υγείας (σωματική ή ψυχική) που μπορεί να επηρεάσει την άσκηση;", en: "Do you have any other chronic physical or mental health condition that could affect exercise?" } },
   // Medication
