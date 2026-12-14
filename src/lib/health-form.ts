@@ -20,14 +20,13 @@ const sections: HealthSection[] = [
 
 const questions: HealthQuestion[] = [
   // Heart and circulation
-  { id: "heart", section: "heart", text: { el: "Σου έχει πει ποτέ γιατρός ότι έχεις πρόβλημα με την καρδιά;", en: "Has a doctor ever told you that you have a heart condition?" } },
+  { id: "heart", section: "heart", text: { el: "Έχεις οποιοδήποτε πρόβλημα, πάθηση ή πόνο στην καρδιά (π.χ. στεφανιαία νόσο, αρρυθμία, πρόβλημα στις βαλβίδες, καρδιακή ανεπάρκεια, έμφραγμα ή επέμβαση στην καρδιά στο παρελθόν);", en: "Do you have any heart problem, condition or pain (e.g. coronary artery disease, arrhythmia, a heart valve problem, heart failure, or a past heart attack or heart surgery)?" } },
   { id: "blood_pressure", section: "heart", text: { el: "Έχεις υψηλή αρτηριακή πίεση (υπέρταση);", en: "Do you have high blood pressure (hypertension)?" } },
   { id: "chest_pain", section: "heart", text: { el: "Νιώθεις πόνο ή σφίξιμο στο στήθος σε ηρεμία, στις καθημερινές σου δραστηριότητες ή όταν γυμνάζεσαι;", en: "Do you feel pain or tightness in your chest at rest, during daily activities, or when you exercise?" } },
   { id: "palpitations", section: "heart", text: { el: "Έχεις νιώσει ταχυπαλμίες ή ακανόνιστο χτύπο της καρδιάς;", en: "Have you had palpitations or an irregular heartbeat?" } },
   { id: "dizziness", section: "heart", text: { el: "Τους τελευταίους 12 μήνες έχασες την ισορροπία σου από ζάλη ή έχασες τις αισθήσεις σου (λιποθυμία);", en: "In the past 12 months, have you lost your balance because of dizziness, or lost consciousness (fainted)?" } },
   { id: "breath", section: "heart", text: { el: "Λαχανιάζεις ασυνήθιστα πολύ με μικρή προσπάθεια;", en: "Do you get unusually short of breath with little effort?" } },
   { id: "stroke_clot", section: "heart", text: { el: "Είχες ποτέ εγκεφαλικό, θρόμβωση ή εμβολή;", en: "Have you ever had a stroke, a blood clot (thrombosis) or an embolism?" } },
-  { id: "family_heart", section: "heart", text: { el: "Είχε κάποιος στενός συγγενής σου (γονιός, αδελφός/ή) καρδιακό επεισόδιο ή αιφνίδιο θάνατο πριν τα 55 (άνδρας) ή τα 65 (γυναίκα);", en: "Has a close relative (parent, brother or sister) had a heart attack or sudden death before 55 (men) or 65 (women)?" } },
   // Chronic conditions
   { id: "diabetes", section: "chronic", text: { el: "Έχεις διαβήτη (τύπου 1 ή 2);", en: "Do you have diabetes (type 1 or 2)?" } },
   { id: "respiratory", section: "chronic", text: { el: "Έχεις άσθμα ή άλλη πάθηση των πνευμόνων (π.χ. ΧΑΠ);", en: "Do you have asthma or another lung condition (e.g. COPD)?" } },
