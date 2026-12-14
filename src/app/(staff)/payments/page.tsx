@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { str } from "@/lib/format";
-import { providers } from "@/lib/pay";
+import { providers, settlePending } from "@/lib/pay";
 import { Button, Card, ErrorNote, Field, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -31,6 +31,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
   const { t, date, dateTime, euro } = await getI18n();
   const { supabase, profile } = await requireStaff();
   const { error, saved } = await searchParams;
+  await settlePending({ limit: 20 }).catch(() => 0);
   const [dues, recent, online, gym] = await Promise.all([
     supabase.from("member_dues").select("member_id, balance, due_now, members(full_name, status)").gt("due_now", 0).order("due_now", { ascending: false }).limit(100),
     supabase.from("payments").select("id, receipt_no, amount, method, provider, paid_on, members(id, full_name)").order("receipt_no", { ascending: false }).limit(30),

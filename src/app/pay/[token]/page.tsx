@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { LangSwitch } from "@/components/lang-switch";
-import { providers, service } from "@/lib/pay";
+import { providers, service, settlePending } from "@/lib/pay";
 import { payable } from "./payable";
 import { startPayment } from "./actions";
 
@@ -28,6 +28,8 @@ const card = "rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-8
 async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
   const { token } = await params;
   const sp = await searchParams;
+  // A card payment that never came back here (closed tab, slow bank) is picked up now, before the balance is shown.
+  if (/^[0-9a-f]{32}$/.test(token)) await settlePending({ payToken: token, limit: 5 }).catch(() => 0);
   const info = await payable(token, sp.a);
   if (!info) notFound();
   const { t, euro, date } = await getI18n();

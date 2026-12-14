@@ -147,7 +147,7 @@ export async function revolutOrder(o: { amount: number; description: string; ema
 export async function revolutOrderState(id: string) {
   const j = await rev("GET", "/api/orders/" + encodeURIComponent(id));
   if (!j) return null;
-  return { paid: j.state === "completed", amount: Number(j.amount) / 100 };
+  return { paid: j.state === "completed" && String(j.currency ?? "EUR").toUpperCase() === "EUR", amount: Number(j.amount) / 100 };
 }
 
 export async function revolutSignatureOk(raw: string, ts: string, signature: string) {
@@ -196,6 +196,38 @@ export async function confirmOrder(provider: Provider, orderRef: string, vivaTx?
   }
   await queueReceipt(db, String(paymentId)).catch((e) => console.error("receipt", e));
   return { token, paid: true };
+}
+
+/**
+ * Records card payments whose member never came back from the card page (closed the tab, slow bank, "pending").
+ * Only Revolut can be asked by our order id alone; Viva needs its webhook. Safe to run often: confirmOrder checks
+ * every order with Revolut and records it once.
+ */
+export async function settlePending(opts: { memberId?: string; payToken?: string; limit?: number } = {}) {
+  if (!serviceOn() || !env("REVOLUT_SECRET_KEY")) return 0;
+  const db = service();
+  let memberId = opts.memberId;
+  if (!memberId && opts.payToken) {
+    const { data: m } = await db.from("members").select("id").eq("pay_token", opts.payToken).maybeSingle();
+    if (!m) return 0;
+    memberId = m.id as string;
+  }
+  let q = db
+    .from("online_payments")
+    .select("order_ref")
+    .eq("provider", "revolut")
+    .eq("status", "pending")
+    .gte("created_at", new Date(Date.now() - 7 * 86_400_000).toISOString())
+    .order("created_at", { ascending: false })
+    .limit(opts.limit ?? 10);
+  if (memberId) q = q.eq("member_id", memberId);
+  const { data } = await q;
+  let n = 0;
+  for (const o of data ?? []) {
+    const r = await confirmOrder("revolut", String(o.order_ref)).catch(() => null);
+    if (r?.paid) n++;
+  }
+  return n;
 }
 
 /** Queues the receipt message (Telegram / Viber / email, as the member prefers). Once per payment, unless it is a resend. */
