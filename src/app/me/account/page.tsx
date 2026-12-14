@@ -15,7 +15,7 @@ export default async function AccountPage() {
   const { t, date, euro } = await getI18n();
   const { supabase, member, profile } = await requireMember({ health: false });
 
-  const [memberships, balance, measurements, payments, installments, me] = member
+  const [memberships, balance, measurements, payments, installments, me, shop] = member
     ? await Promise.all([
         supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, packages(name)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(5),
         supabase.from("member_dues").select("balance, due_now").eq("member_id", member.id).maybeSingle(),
@@ -23,8 +23,10 @@ export default async function AccountPage() {
         supabase.from("payments").select("id, amount, paid_on, receipt_no").eq("member_id", member.id).order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }).limit(10),
         supabase.from("installments").select("id, due_on, amount").eq("member_id", member.id).gte("due_on", today()).order("due_on").limit(3),
         supabase.from("members").select("pay_token").eq("id", member.id).maybeSingle(),
+        supabase.from("packages").select("id", { count: "exact", head: true }).eq("active", true).eq("sell_online", true).gt("price", 0),
       ])
-    : [null, null, null, null, null, null];
+    : [null, null, null, null, null, null, null];
+  const canBuy = (shop?.count ?? 0) > 0;
   const owed = Number(balance?.data?.balance ?? 0);
   const dueNow = Number(balance?.data?.due_now ?? 0);
 
@@ -58,9 +60,9 @@ export default async function AccountPage() {
           </ul>
           {owed > 0 && <p className="mt-2 text-sm font-medium text-red-600">{t("Υπόλοιπο προς πληρωμή: {amount}", { amount: euro(owed) })}</p>}
           {owed > 0 && dueNow < owed && <p className="text-xs text-zinc-500">{t("ληξιπρόθεσμο τώρα: {amount}", { amount: euro(dueNow) })}</p>}
-          {owed > 0 && me?.data?.pay_token && (
+          {(owed > 0 || canBuy) && me?.data?.pay_token && (
             <Link href={`/pay/${me.data.pay_token}`} className="mt-3 block rounded-xl bg-emerald-600 px-4 py-3 text-center font-medium text-white hover:bg-emerald-700">
-              💳 {t("Πλήρωσε online με κάρτα")}
+              💳 {owed > 0 ? t("Πλήρωσε online με κάρτα") : t("Αγορά ή ανανέωση πακέτου με κάρτα")}
             </Link>
           )}
           {owed > 0 && !!installments?.data?.length && (
