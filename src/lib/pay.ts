@@ -62,6 +62,14 @@ async function vivaToken() {
   return j.access_token as string;
 }
 
+/**
+ * Viva order codes are 16-digit numbers, sent as JSON numbers: above 2^53 JSON.parse would round them
+ * (and the payment would never match its order), so they are read from the raw text.
+ */
+export function vivaNumber(raw: string, field: string) {
+  return raw.match(new RegExp(`"${field}"\\s*:\\s*"?(\\d{1,32})`, "i"))?.[1] ?? "";
+}
+
 export async function vivaOrder(o: { amount: number; description: string; email?: string | null; fullName: string; ref: string; lang: string }) {
   const tok = await vivaToken();
   const r = await fetch(V().api + "/checkout/v2/orders", {
@@ -77,9 +85,10 @@ export async function vivaOrder(o: { amount: number; description: string; email?
     }),
     cache: "no-store",
   });
-  const j = await r.json().catch(() => ({}));
-  if (!j.orderCode) throw new Error("viva order " + r.status + " " + JSON.stringify(j).slice(0, 200));
-  return { orderRef: String(j.orderCode), url: V().www + "/web2?ref=" + j.orderCode };
+  const raw = await r.text().catch(() => "");
+  const code = vivaNumber(raw, "orderCode");
+  if (!code) throw new Error("viva order " + r.status + " " + raw.slice(0, 200));
+  return { orderRef: code, url: V().www + "/web2?ref=" + code };
 }
 
 /** A Viva transaction: paid (statusId F), with its order code and amount in euros. */
@@ -87,9 +96,11 @@ export async function vivaTransaction(id: string) {
   const tok = await vivaToken();
   const r = await fetch(V().api + "/checkout/v2/transactions/" + encodeURIComponent(id), { headers: { authorization: "Bearer " + tok }, cache: "no-store" });
   if (!r.ok) return null;
-  const j = await r.json().catch(() => null);
+  const raw = await r.text().catch(() => "");
+  let j: { statusId?: string; amount?: number } | null = null;
+  try { j = JSON.parse(raw); } catch {}
   if (!j) return null;
-  return { paid: j.statusId === "F", orderRef: String(j.orderCode ?? ""), amount: Number(j.amount) };
+  return { paid: j.statusId === "F", orderRef: vivaNumber(raw, "orderCode"), amount: Number(j.amount) };
 }
 
 /** The key Viva asks for when a webhook URL is added (GET on the webhook). */
