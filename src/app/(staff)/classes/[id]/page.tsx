@@ -15,7 +15,7 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
 
   const { data: c } = await supabase
     .from("class_sessions")
-    .select("id, title, starts_at, duration_min, capacity, bookings(id, status, members(id, full_name))")
+    .select("*, trainer:profiles(full_name, email), bookings(id, status, members(id, full_name))")
     .eq("id", id)
     .maybeSingle();
   if (!c) notFound();
@@ -36,6 +36,14 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
         {c.title} · {dateTime(c.starts_at)}
       </PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
+      {(c.kind === "pt" || c.mode === "online" || c.notes || c.trainer) && (
+        <p className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+          {c.kind === "pt" && <span>🏋️ Personal training</span>}
+          {c.trainer && <span>{t("Προπονητής")}: {(c.trainer as { full_name: string; email: string }).full_name || (c.trainer as { email: string }).email}</span>}
+          {c.mode === "online" && (c.video_url ? <a href={c.video_url} target="_blank" rel="noreferrer" className="text-sky-700 underline">💻 {t("Βιντεοκλήση")}</a> : <span>💻 Online</span>)}
+          {c.notes && <span>📝 {c.notes}</span>}
+        </p>
+      )}
       <Card title={t("Κρατήσεις {n}/{max}", { n: active, max: c.capacity })}>
         <form action={bookMember.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
           <div className="flex-1">

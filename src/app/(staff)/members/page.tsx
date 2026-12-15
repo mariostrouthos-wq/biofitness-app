@@ -6,8 +6,9 @@ import { ViberLink, WhatsAppLink } from "@/components/whatsapp";
 
 export default async function MembersPage({ searchParams }: PageProps<"/members">) {
   const { t, date, euro } = await getI18n();
-  const { supabase } = await requireStaff();
-  const { q, status } = await searchParams;
+  const { supabase, profile } = await requireStaff();
+  const { q, status, mine } = await searchParams;
+  const onlyMine = mine === "1";
   const search = typeof q === "string" ? q.trim() : "";
   const showInactive = status === "all";
 
@@ -21,6 +22,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
     query = query.or(`full_name.ilike.%${s}%,phone.ilike.%${s}%,email.ilike.%${s}%`);
   }
   if (!showInactive) query = query.eq("status", "active");
+  if (onlyMine) query = query.eq("trainer_id", profile.id);
   const { data: members } = await query;
   const ids = members?.map((m) => m.id) ?? [];
   const { data: balances } = ids.length
@@ -48,6 +50,9 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
             className="min-w-64 flex-1 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="status" value="all" defaultChecked={showInactive} /> {t("Και ανενεργά")}
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="mine" value="1" defaultChecked={onlyMine} /> {t("Οι πελάτες μου")}
           </label>
           <button className="rounded-lg border px-3 py-2 text-sm">{t("Αναζήτηση")}</button>
         </form>

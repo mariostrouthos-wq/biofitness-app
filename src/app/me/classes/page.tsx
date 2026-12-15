@@ -6,6 +6,8 @@ import { addDays, dayStartIso, today } from "@/lib/format";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../not-linked";
 import { bookClass, cancelClass } from "./actions";
+import { CalendarLinks } from "@/components/calendar-links";
+import { appUrl } from "@/lib/app-url";
 
 const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Nicosia" }).format(new Date(iso));
 
@@ -25,14 +27,16 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
 
   let query = supabase
     .from("class_sessions")
-    .select("id, title, starts_at, duration_min, capacity, location_id, trainer:profiles(full_name)")
+    .select("*, trainer:profiles(full_name)") // "*": kind/mode/video_url exist only after the calendar SQL
     .gte("starts_at", start === now ? new Date().toISOString() : dayStartIso(start))
     .lt("starts_at", dayStartIso(end))
     .order("starts_at");
   if (location) query = query.eq("location_id", location);
-  const [{ data: classes }, { data: locations }] = await Promise.all([
+  const [{ data: classes }, { data: locations }, { data: calToken }, base] = await Promise.all([
     query,
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
+    supabase.rpc("my_calendar_token"),
+    appUrl(),
   ]);
   const ids = (classes ?? []).map((c) => c.id);
   const [{ data: mine }, { data: spots, error: spotsError }, { data: places }] = ids.length
@@ -64,7 +68,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
   return (
     <div>
       <h1 className="mb-1 text-2xl font-semibold">{t("Μαθήματα")}</h1>
-      <p className="mb-4 text-sm text-zinc-500">{t("Κλείσε θέση στα ομαδικά μαθήματα του γυμναστηρίου.")}</p>
+      <p className="mb-4 text-sm text-zinc-500">{t("Κλείσε θέση στα μαθήματα ή ραντεβού με γυμναστή, στο γυμναστήριο ή online.")}</p>
       <ErrorNote message={typeof error === "string" ? error : null} />
 
       {(locations?.length ?? 0) > 1 && (
@@ -94,20 +98,23 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                 const free = spotsError ? null : Math.max(c.capacity - (s?.taken ?? 0), 0);
                 const trainer = (c.trainer as unknown as { full_name: string } | null)?.full_name;
                 const active = status === "booked" || status === "attended";
+                const pt = c.kind === "pt";
+                const online = c.mode === "online";
                 return (
                   <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-transparent bg-white shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="font-semibold">{time(c.starts_at)} · {c.title}</p>
+                        <p className="font-semibold">{time(c.starts_at)} · {pt ? "🏋️ " : ""}{c.title}{online ? " · 💻 Online" : ""}</p>
                         <p className="text-xs text-zinc-500">
                           {t("{n} λεπτά", { n: c.duration_min })}
                           {trainer ? ` · ${trainer}` : ""}
                           {c.location_id && locName.has(c.location_id) ? ` · ${locName.get(c.location_id)}` : ""}
                         </p>
                         <p className="mt-1 text-xs">
-                          {active ? <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {t("Έχεις θέση")} · <a href={`/me/classes/ics/${c.id}`} className="underline">{t("Στο ημερολόγιο")}</a></span>
+                          {active ? <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {pt ? t("Έχεις ραντεβού") : t("Έχεις θέση")} · <a href={`/me/classes/ics/${c.id}`} className="underline">{t("Στο ημερολόγιο")}</a>{online && c.video_url && <> · <a href={c.video_url} target="_blank" rel="noreferrer" className="underline">💻 {t("Μπες στη βιντεοκλήση")}</a></>}</span>
                             : status === "waitlisted" ? <span className="font-medium text-amber-700 dark:text-amber-400">⏳ {place.has(c.id) ? t("Σε αναμονή · είσαι {n}ος", { n: place.get(c.id)! }) : t("Σε αναμονή")}</span>
                             : free == null ? null
+                            : pt && free > 0 ? <span className="text-sky-700 dark:text-sky-400">{t("Ελεύθερη ώρα με γυμναστή")}</span>
                             : free > 0 ? <span className="text-zinc-600 dark:text-zinc-400">{t("{n} ελεύθερες θέσεις", { n: free })}</span>
                             : <span className="text-amber-700 dark:text-amber-400">{t("Πλήρες")}{s?.waiting ? ` · ${t("{n} σε αναμονή", { n: s.waiting })}` : ""}</span>}
                         </p>
@@ -129,6 +136,14 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
           </section>
         ))}
       </div>
+
+      {typeof calToken === "string" && (
+        <section className="mt-6 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800">
+          <h2 className="mb-1 font-semibold">📅 {t("Όλα σου τα ραντεβού στο κινητό σου")}</h2>
+          <p className="mb-3 text-sm text-zinc-500">{t("Πάτησε μία φορά: κάθε νέα κράτηση, αλλαγή ή ακύρωση εμφανίζεται μόνη της στο ημερολόγιό σου.")}</p>
+          <CalendarLinks base={base} token={calToken} />
+        </section>
+      )}
     </div>
   );
 }

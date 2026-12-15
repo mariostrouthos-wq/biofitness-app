@@ -9,6 +9,7 @@ import { GymBrand } from "@/components/gym-brand";
 
 const nav = [
   { href: "/", label: "Αρχική" },
+  { href: "/calendar", label: "Ημερολόγιο" },
   { href: "/members", label: "Μέλη" },
   { href: "/classes", label: "Μαθήματα" },
   { href: "/programs", label: "Προπονήσεις" },

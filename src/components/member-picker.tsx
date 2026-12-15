@@ -24,12 +24,14 @@ export function memberMatches(m: PickerMember, query: string) {
  * A member dropdown with a search box above it: type part of a name, a phone number or an email
  * and the list narrows to the matching members. Sends the chosen id as `name` (default member_id).
  */
-export function MemberPicker({ members, label, searchPlaceholder, noMatch, name = "member_id" }: {
+export function MemberPicker({ members, label, searchPlaceholder, noMatch, name = "member_id", emptyLabel }: {
   members: PickerMember[];
   label: string;
   searchPlaceholder: string;
   noMatch: string;
   name?: string;
+  /** When set, choosing no member is allowed and the empty choice shows this text. */
+  emptyLabel?: string;
 }) {
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState("");
@@ -50,8 +52,8 @@ export function MemberPicker({ members, label, searchPlaceholder, noMatch, name 
         aria-label={searchPlaceholder}
         className={box}
       />
-      <select name={name} required value={value} onChange={(e) => setPicked(e.target.value)} aria-label={label} className={box}>
-        <option value="" disabled>{shown.length ? "—" : noMatch}</option>
+      <select name={name} required={!emptyLabel} value={value} onChange={(e) => setPicked(e.target.value)} aria-label={label} className={box}>
+        <option value="" disabled={!emptyLabel}>{emptyLabel ?? (shown.length ? "—" : noMatch)}</option>
         {shown.slice(0, 300).map((m) => (
           <option key={m.id} value={m.id}>
             {[m.full_name, m.phone, m.email].filter(Boolean).join(" · ")}

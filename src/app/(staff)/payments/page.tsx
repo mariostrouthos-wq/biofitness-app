@@ -7,6 +7,8 @@ import { str } from "@/lib/format";
 import { gymKeys, providers, settlePending } from "@/lib/pay";
 import { Button, Card, ErrorNote, Field, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
+import { today } from "@/lib/format";
+import { StatusBoard, validMonth, validStatus } from "./status-board";
 
 async function saveGym(fd: FormData) {
   "use server";
@@ -30,7 +32,9 @@ const methodLabel: Record<string, string> = { cash: "Μετρητά", card: "Κ�
 export default async function PaymentsPage({ searchParams }: PageProps<"/payments">) {
   const { t, date, dateTime, euro } = await getI18n();
   const { supabase, profile } = await requireStaff();
-  const { error, saved } = await searchParams;
+  const { error, saved, pm, ps, pt, sent } = await searchParams;
+  const now = today();
+  const trainerFilter = typeof pt === "string" && /^[0-9a-f-]{36}$/.test(pt) ? pt : "all";
   await settlePending({ gymId: profile.gym_id ?? null, limit: 20 }).catch(() => 0);
   const [dues, recent, online, gym] = await Promise.all([
     supabase.from("member_dues").select("member_id, balance, due_now, members(full_name, status)").gt("due_now", 0).order("due_now", { ascending: false }).limit(100),
@@ -47,6 +51,9 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
       <PageTitle>{t("Πληρωμές")}</PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
       {saved && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Αποθηκεύτηκε.")}</p>}
+      {typeof sent === "string" && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Ο σύνδεσμος πληρωμής στάλθηκε ({channel}).", { channel: sent })}</p>}
+
+      <StatusBoard supabase={supabase} month={validMonth(pm, now)} status={validStatus(ps)} trainer={trainerFilter} meId={profile.id} today={now} />
 
       <div className="mb-4 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-900">
         💳 {active.length

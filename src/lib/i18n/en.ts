@@ -4,6 +4,7 @@ import { enLibrary } from "./en-library";
 import { enRehab } from "./en-rehab";
 import { enCatalog } from "./en-catalog";
 import { enPayments } from "./en-payments";
+import { enCalendar } from "./en-calendar";
 
 export const en: Record<string, string> = {
   // ---- Training section: programs + exercise library together
@@ -683,6 +684,7 @@ export const en: Record<string, string> = {
   "Ολοκλήρωση προπόνησης": "Finish workout",
 
   ...enPayments,
+  ...enCalendar,
   ...enLibrary,
   ...enRehab,
   ...enCatalog,
