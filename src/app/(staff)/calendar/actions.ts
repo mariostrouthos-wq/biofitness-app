@@ -87,3 +87,49 @@ export async function deleteAvailability(backTo: string, id: string) {
   revalidatePath("/calendar");
   redirect(back);
 }
+
+/** A trainer's own personal training package (clients prepay it, then book that many sessions). */
+export async function addPtPackage(backTo: string, trainerId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = backTo.startsWith("/calendar") ? backTo : "/calendar";
+  const name = str(fd, "name");
+  const sessions = num(fd, "session_count");
+  const price = num(fd, "price");
+  if (!name || !sessions || sessions < 1 || price == null || price <= 0) fail(back, "Συμπληρώστε όνομα, συνεδρίες και τιμή.");
+  const days = num(fd, "duration_days");
+  const { error } = await supabase.from("packages").insert({
+    name,
+    kind: "personal",
+    price,
+    session_count: Math.round(sessions),
+    duration_days: days && days > 0 ? Math.round(days) : null,
+    trainer_id: trainerId,
+    sell_online: true,
+  });
+  if (error) fail(back, dbMessage(error));
+  revalidatePath("/calendar");
+  redirect(back);
+}
+
+export async function togglePtPackage(backTo: string, id: string, active: boolean) {
+  const { supabase } = await requireStaff();
+  const back = backTo.startsWith("/calendar") ? backTo : "/calendar";
+  const { error } = await supabase.from("packages").update({ active, sell_online: active }).eq("id", id);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath("/calendar");
+  redirect(back);
+}
+
+/** How many hours before a PT session a client may cancel and get the session back (admin). */
+export async function setCancelHours(backTo: string, fd: FormData) {
+  const { supabase, profile } = await requireStaff();
+  const back = backTo.startsWith("/calendar") ? backTo : "/calendar";
+  if (profile.role !== "admin") fail(back, "Μόνο ο διαχειριστής.");
+  const hours = Math.min(Math.max(Math.round(num(fd, "pt_cancel_hours") ?? 12), 0), 168);
+  let q = supabase.from("gym_settings").update({ pt_cancel_hours: hours });
+  q = profile.gym_id ? q.eq("gym_id", profile.gym_id) : q.eq("id", 1);
+  const { error } = await q;
+  if (error) fail(back, dbMessage(error));
+  revalidatePath("/calendar");
+  redirect(back);
+}

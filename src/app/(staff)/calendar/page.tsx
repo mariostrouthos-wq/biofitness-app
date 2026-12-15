@@ -7,7 +7,7 @@ import { MemberPicker } from "@/components/member-picker";
 import { LocationSelect } from "@/components/location-select";
 import { CalendarLinks } from "@/components/calendar-links";
 import { getI18n } from "@/lib/i18n/server";
-import { addAvailability, createAppointment, deleteAvailability, resetCalendarLink } from "./actions";
+import { addAvailability, addPtPackage, createAppointment, deleteAvailability, resetCalendarLink, setCancelHours, togglePtPackage } from "./actions";
 
 const WEEKDAYS = ["Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο", "Κυριακή"];
 const MODE_LABEL: Record<string, string> = { gym: "Στο γυμναστήριο", online: "Online", both: "Γυμναστήριο ή online" };
@@ -48,6 +48,16 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   const { data: hours } = await supabase.from("trainer_availability").select("*").eq("trainer_id", hoursOf).order("weekday").order("start_time");
   const canEditHours = profile.role === "admin" || hoursOf === profile.id;
   const hoursName = hoursOf === profile.id ? null : trainers?.find((x) => x.id === hoursOf);
+  const monthStart = `${today().slice(0, 7)}-01`;
+  const [{ data: ptPackages }, { data: sales }, { data: ptMonth }, { data: settings }] = await Promise.all([
+    supabase.from("packages").select("*").eq("trainer_id", hoursOf).order("active", { ascending: false }).order("price"),
+    supabase.from("payments").select("amount, memberships!inner(packages!inner(trainer_id))").eq("memberships.packages.trainer_id", hoursOf).gte("paid_on", monthStart),
+    supabase.from("class_sessions").select("id, bookings(status)").eq("trainer_id", hoursOf).eq("kind", "pt").gte("starts_at", dayStartIso(monthStart)).lt("starts_at", new Date().toISOString()),
+    supabase.from("gym_settings").select("*").limit(1).maybeSingle(),
+  ]);
+  const salesTotal = (sales ?? []).reduce((a, x) => a + Number(x.amount), 0);
+  const ptDone = (ptMonth ?? []).filter((x) => (x.bookings as { status: string }[]).some((b) => b.status === "attended" || b.status === "booked")).length;
+  const ptNoShow = (ptMonth ?? []).filter((x) => (x.bookings as { status: string }[]).some((b) => b.status === "no_show")).length;
   const sessions = (data ?? []) as unknown as Row[];
   const locName = new Map(locations?.map((l) => [l.id, l.name]));
   const people = (s: Row) => s.bookings.filter((b) => b.status === "booked" || b.status === "attended").map((b) => b.members).filter(Boolean) as { id: string; full_name: string }[];
@@ -203,6 +213,48 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
             <p className="text-sm text-zinc-500">{t("Τρέξτε πρώτα το νέο SQL (ημερολόγιο γυμναστών) στο Supabase.")}</p>
           )}
         </Card>
+        <div className="lg:col-span-3">
+          <Card title={hoursName ? t("Πακέτα personal training: {name}", { name: hoursName.full_name || hoursName.email }) : t("Τα πακέτα μου (προπληρωμή)")}>
+            <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{t("Ο πελάτης αγοράζει πακέτο με κάρτα και κλείνει τόσα ραντεβού όσες συνεδρίες πλήρωσε. Αν έχετε έστω ένα ενεργό πακέτο, χωρίς προπληρωμή δεν κλείνεται ραντεβού μαζί σας.")}</p>
+            <div className="mb-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"><p className="text-sm text-zinc-500">{t("Πωλήσεις πακέτων αυτόν τον μήνα")}</p><p className="text-2xl font-semibold">{euro(salesTotal)}</p></div>
+              <div className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"><p className="text-sm text-zinc-500">{t("Συνεδρίες PT αυτόν τον μήνα (ως τώρα)")}</p><p className="text-2xl font-semibold">{ptDone}</p></div>
+              <div className="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"><p className="text-sm text-zinc-500">{t("Δεν ήρθαν")}</p><p className="text-2xl font-semibold">{ptNoShow}</p></div>
+            </div>
+            {ptPackages?.length ? (
+              <ul className="mb-4 divide-y divide-zinc-100 text-sm dark:divide-zinc-800">
+                {ptPackages.map((p) => (
+                  <li key={p.id} className={`flex flex-wrap items-center justify-between gap-2 py-2 ${p.active ? "" : "opacity-50"}`}>
+                    <span>
+                      <span className="font-medium">{p.name}</span>
+                      <span className="text-zinc-500"> · {t("{n} συνεδρίες", { n: p.session_count })} · {euro(p.price)}{p.duration_days ? ` · ${t("ισχύει {n} ημέρες", { n: p.duration_days })}` : ""}</span>
+                    </span>
+                    {canEditHours && (
+                      <form action={togglePtPackage.bind(null, back, p.id, !p.active)}><button className="text-xs underline">{p.active ? t("Παύση") : t("Ενεργοποίηση")}</button></form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mb-4 text-sm text-zinc-500">{t("Δεν υπάρχουν πακέτα ακόμα. Χωρίς πακέτα οι πελάτες κλείνουν χωρίς προπληρωμή.")}</p>
+            )}
+            {canEditHours && (
+              <form action={addPtPackage.bind(null, back, hoursOf)} className="grid gap-3 sm:grid-cols-5 sm:items-end">
+                <div className="sm:col-span-2"><Field label={t("Όνομα")} name="name" required placeholder={t("π.χ. 10 συνεδρίες PT")} /></div>
+                <Field label={t("Συνεδρίες")} name="session_count" type="number" min={1} max={200} required defaultValue={10} />
+                <Field label={t("Τιμή (€)")} name="price" inputMode="decimal" required placeholder="300" />
+                <Field label={t("Ισχύς σε ημέρες (προαιρετικό)")} name="duration_days" type="number" min={1} placeholder="90" />
+                <div className="sm:col-span-5"><Button type="submit">{t("Προσθήκη πακέτου")}</Button></div>
+              </form>
+            )}
+            {profile.role === "admin" && (
+              <form action={setCancelHours.bind(null, back)} className="mt-4 flex flex-wrap items-end gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                <Field label={t("Ακύρωση με επιστροφή συνεδρίας μέχρι (ώρες πριν)")} name="pt_cancel_hours" type="number" min={0} max={168} defaultValue={String(settings?.pt_cancel_hours ?? 12)} />
+                <Button type="submit" variant="ghost">{t("Αποθήκευση")}</Button>
+              </form>
+            )}
+          </Card>
+        </div>
         <div className="lg:col-span-3">
           <Card title={hoursName ? t("Ώρες διαθεσιμότητας: {name}", { name: hoursName.full_name || hoursName.email }) : t("Οι ώρες μου (κλείνουν οι πελάτες μόνοι τους)")}>
             <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{t("Οι πελάτες βλέπουν αυτές τις ώρες στην εφαρμογή και κλείνουν όποια είναι ελεύθερη. Ό,τι έχει ήδη ραντεβού ή μάθημα φαίνεται «κλεισμένο», χωρίς ονόματα, και δεν μπορεί να κλειστεί δεύτερη φορά.")}</p>

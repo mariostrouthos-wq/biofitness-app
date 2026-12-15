@@ -57,6 +57,22 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.trainer_overlap(uuid, timestamptz, int, uuid) from public, anon;
 
+-- «Κλεισμένη» ώρα για τον πελάτη: μάθημα, ή ραντεβού PT με κράτηση. Ένα ραντεβού PT που ακυρώθηκε
+-- (χωρίς κράτηση) είναι πάλι ελεύθερο και το κλείνει ο επόμενος.
+create or replace function public.trainer_busy(p_trainer uuid, p_start timestamptz, p_min int)
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.class_sessions c
+    where c.trainer_id = p_trainer
+      and c.starts_at < p_start + make_interval(mins => p_min)
+      and c.starts_at + make_interval(mins => c.duration_min) > p_start
+      and (c.kind is distinct from 'pt'
+           or exists (select 1 from public.bookings b where b.class_id = c.id and b.status in ('booked', 'attended', 'waitlisted')))
+  )
+$$;
+revoke all on function public.trainer_busy(uuid, timestamptz, int) from public, anon;
+
 create or replace function public.class_sessions_no_overlap()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
@@ -98,7 +114,7 @@ language sql stable security definer set search_path = public as $$
          generate_series(0, (extract(epoch from (b.end_time - b.start_time)) / 60 / b.slot_min)::int - 1) k
   )
   select s.starts_at, s.duration_min, s.mode, s.location_id,
-         public.trainer_overlap(p_trainer, s.starts_at, s.duration_min) as busy
+         public.trainer_busy(p_trainer, s.starts_at, s.duration_min) as busy
   from slots s
   where auth.uid() is not null and s.starts_at > now()
   order by s.starts_at
@@ -125,6 +141,20 @@ begin
   if s.busy then raise exception 'Αυτή η ώρα μόλις κλείστηκε. Διάλεξε άλλη.' using errcode = 'P0001'; end if;
   if s.mode <> 'both' and p_mode is distinct from s.mode then p_mode := s.mode; end if;
   if p_mode not in ('gym', 'online') then p_mode := 'gym'; end if;
+  -- Ένα ραντεβού που ακυρώθηκε στην ίδια ώρα ξαναχρησιμοποιείται
+  select c.id into sid from public.class_sessions c
+    where c.trainer_id = p_trainer and c.starts_at = p_start and c.kind = 'pt'
+      and not exists (select 1 from public.bookings b where b.class_id = c.id and b.status in ('booked', 'attended', 'waitlisted'))
+    limit 1;
+  if sid is not null then
+    update public.class_sessions set mode = p_mode, video_url = case when p_mode = 'online' then video_url end where id = sid;
+    -- (update, not «on conflict»: οι triggers της εισαγωγής θα έτρεχαν και θα χρέωναν δύο φορές)
+    update public.bookings set status = 'booked' where class_id = sid and member_id = me;
+    if not found then
+      insert into public.bookings (class_id, member_id, status, gym_id) values (sid, me, 'booked', public.my_gym_id());
+    end if;
+    return sid;
+  end if;
   insert into public.class_sessions (title, kind, mode, trainer_id, starts_at, duration_min, capacity, location_id, gym_id)
     values ('Personal training', 'pt', p_mode, p_trainer, p_start, s.duration_min, 1,
             case when p_mode = 'online' then null else s.location_id end, public.my_gym_id())

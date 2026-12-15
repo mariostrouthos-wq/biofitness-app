@@ -14,7 +14,7 @@ const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Eu
 /** Class timetable for members: book, join the waiting list, cancel. */
 export default async function ClassesPage({ searchParams }: PageProps<"/me/classes">) {
   const { error, from, loc, tr } = await searchParams;
-  const { t, time, locale } = await getI18n();
+  const { t, time, locale, euro } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
   await io(); // the time of the request (classes from now on)
@@ -45,6 +45,17 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
   const { data: slotRows } = coach
     ? await supabase.rpc("trainer_slots", { p_trainer: coach.id, p_from: start, p_days: 7 })
     : { data: [] };
+  // Prepaid sessions: a trainer who sells PT packages is booked only with sessions the member has paid for.
+  const [{ data: sells }, { data: credits }, { data: coachPkgs }, { data: me }] = coach
+    ? await Promise.all([
+        supabase.rpc("trainer_sells_pt", { p_trainer: coach.id }),
+        supabase.rpc("my_pt_sessions"),
+        supabase.from("packages").select("id, name, price, session_count, duration_days").eq("trainer_id", coach.id).eq("active", true).eq("sell_online", true).order("price"),
+        supabase.from("members").select("pay_token").eq("id", member.id).maybeSingle(),
+      ])
+    : [{ data: false }, { data: [] }, { data: [] }, { data: null }];
+  const left = ((credits ?? []) as { trainer_id: string; sessions_left: number }[]).find((c) => c.trainer_id === coach?.id)?.sessions_left ?? 0;
+  const needsPack = sells === true && left <= 0;
   const slots = (slotRows ?? []) as { starts_at: string; duration_min: number; mode: string; location_id: string | null; busy: boolean }[];
   const slotDays = new Map<string, typeof slots>();
   for (const sl of slots) slotDays.set(dayKey(sl.starts_at), [...(slotDays.get(dayKey(sl.starts_at)) ?? []), sl]);
@@ -101,6 +112,24 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
         <section className="mb-6 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800">
           <h2 className="mb-1 font-semibold">🏋️ {t("Κλείσε ραντεβού με γυμναστή")}</h2>
           <p className="mb-3 text-sm text-zinc-500">{t("Οι γκρι ώρες είναι ήδη κλεισμένες.")}</p>
+          {sells === true && (
+            <p className={`mb-3 rounded-xl px-3 py-2 text-sm ${needsPack ? "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"}`}>
+              {needsPack ? t("Για να κλείσεις ραντεβού με {name}, αγόρασε πρώτα πακέτο συνεδριών.", { name: coach.full_name }) : t("Σου μένουν {n} προπληρωμένες συνεδρίες με {name}.", { n: left, name: coach.full_name })}
+            </p>
+          )}
+          {needsPack && !!coachPkgs?.length && me?.pay_token && (
+            <div className="mb-4 grid gap-2 sm:grid-cols-2">
+              {coachPkgs.map((p) => (
+                <a key={p.id} href={`/pay/${me.pay_token}?pkg=${p.id}`} className="flex items-center justify-between rounded-xl border border-emerald-600 px-3 py-2 text-sm hover:bg-emerald-50 dark:hover:bg-emerald-950">
+                  <span>
+                    <span className="font-medium">{p.name}</span>
+                    <span className="block text-xs text-zinc-500">{t("{n} συνεδρίες", { n: p.session_count })}{p.duration_days ? ` · ${t("ισχύει {n} ημέρες", { n: p.duration_days })}` : ""}</span>
+                  </span>
+                  <span className="font-semibold">{euro(p.price)} →</span>
+                </a>
+              ))}
+            </div>
+          )}
           {coaches.length > 1 && (
             <div className="mb-3 flex flex-wrap gap-2 text-sm">
               {coaches.map((c) => (
@@ -115,8 +144,8 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                   <p className="mb-1 text-xs font-semibold capitalize text-zinc-500">{dayTitle(d)}</p>
                   <div className="flex flex-wrap gap-2">
                     {list.map((sl) =>
-                      sl.busy ? (
-                        <span key={sl.starts_at} className="rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-400 line-through dark:bg-zinc-800" title={t("Κλεισμένο")}>{time(sl.starts_at)}</span>
+                      sl.busy || needsPack ? (
+                        <span key={sl.starts_at} className={`rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-400 dark:bg-zinc-800 ${sl.busy ? "line-through" : ""}`} title={sl.busy ? t("Κλεισμένο") : undefined}>{time(sl.starts_at)}</span>
                       ) : (
                         (sl.mode === "both" ? ["gym", "online"] : [sl.mode]).map((m) => (
                           <form key={sl.starts_at + m} action={bookTrainerSlot.bind(null, coach.id, sl.starts_at, m, week)}>
