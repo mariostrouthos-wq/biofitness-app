@@ -7,7 +7,10 @@ import { MemberPicker } from "@/components/member-picker";
 import { LocationSelect } from "@/components/location-select";
 import { CalendarLinks } from "@/components/calendar-links";
 import { getI18n } from "@/lib/i18n/server";
-import { createAppointment, resetCalendarLink } from "./actions";
+import { addAvailability, createAppointment, deleteAvailability, resetCalendarLink } from "./actions";
+
+const WEEKDAYS = ["Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο", "Κυριακή"];
+const MODE_LABEL: Record<string, string> = { gym: "Στο γυμναστήριο", online: "Online", both: "Γυμναστήριο ή online" };
 
 const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Nicosia" }).format(new Date(iso));
 
@@ -41,6 +44,10 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
     supabase.from("members").select("id, full_name, phone, email").eq("status", "active").order("full_name").range(0, 4999),
     supabase.rpc("my_calendar_token"),
   ]);
+  const hoursOf = who === "all" ? profile.id : who;
+  const { data: hours } = await supabase.from("trainer_availability").select("*").eq("trainer_id", hoursOf).order("weekday").order("start_time");
+  const canEditHours = profile.role === "admin" || hoursOf === profile.id;
+  const hoursName = hoursOf === profile.id ? null : trainers?.find((x) => x.id === hoursOf);
   const sessions = (data ?? []) as unknown as Row[];
   const locName = new Map(locations?.map((l) => [l.id, l.name]));
   const people = (s: Row) => s.bookings.filter((b) => b.status === "booked" || b.status === "attended").map((b) => b.members).filter(Boolean) as { id: string; full_name: string }[];
@@ -196,6 +203,47 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
             <p className="text-sm text-zinc-500">{t("Τρέξτε πρώτα το νέο SQL (ημερολόγιο γυμναστών) στο Supabase.")}</p>
           )}
         </Card>
+        <div className="lg:col-span-3">
+          <Card title={hoursName ? t("Ώρες διαθεσιμότητας: {name}", { name: hoursName.full_name || hoursName.email }) : t("Οι ώρες μου (κλείνουν οι πελάτες μόνοι τους)")}>
+            <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{t("Οι πελάτες βλέπουν αυτές τις ώρες στην εφαρμογή και κλείνουν όποια είναι ελεύθερη. Ό,τι έχει ήδη ραντεβού ή μάθημα φαίνεται «κλεισμένο», χωρίς ονόματα, και δεν μπορεί να κλειστεί δεύτερη φορά.")}</p>
+            {hours?.length ? (
+              <ul className="mb-4 divide-y divide-zinc-100 text-sm dark:divide-zinc-800">
+                {hours.map((h) => (
+                  <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <span>
+                      <span className="font-medium">{t(WEEKDAYS[h.weekday - 1])}</span> {String(h.start_time).slice(0, 5)}–{String(h.end_time).slice(0, 5)}
+                      <span className="text-zinc-500"> · {t("ανά {n} λεπτά", { n: h.slot_min })} · {t(MODE_LABEL[h.mode] ?? h.mode)}{h.location_id && locName.has(h.location_id) ? ` · ${locName.get(h.location_id)}` : ""}</span>
+                    </span>
+                    {canEditHours && (
+                      <form action={deleteAvailability.bind(null, back, h.id)}><button className="text-xs text-red-600 underline">{t("Αφαίρεση")}</button></form>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mb-4 text-sm text-zinc-500">{t("Δεν έχουν οριστεί ώρες ακόμα.")}</p>
+            )}
+            {canEditHours && (
+              <form action={addAvailability.bind(null, back, hoursOf)} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+                <fieldset className="flex flex-wrap gap-3 text-sm sm:col-span-4">
+                  {WEEKDAYS.map((d, i) => (
+                    <label key={d} className="flex items-center gap-1"><input type="checkbox" name="weekday" value={i + 1} defaultChecked={i < 5} /> {t(d)}</label>
+                  ))}
+                </fieldset>
+                <Field label={t("Από")} name="start_time" type="time" required defaultValue="08:00" />
+                <Field label={t("Έως")} name="end_time" type="time" required defaultValue="13:00" />
+                <Field label={t("Διάρκεια ραντεβού (λεπτά)")} name="slot_min" type="number" min={15} max={240} step={5} defaultValue={60} />
+                <Select label={t("Πού")} name="mode" defaultValue="gym">
+                  <option value="gym">{t("Στο γυμναστήριο")}</option>
+                  <option value="online">Online</option>
+                  <option value="both">{t("Γυμναστήριο ή online")}</option>
+                </Select>
+                <LocationSelect locations={locations ?? []} />
+                <Button type="submit">{t("Προσθήκη ωρών")}</Button>
+              </form>
+            )}
+          </Card>
+        </div>
       </div>
     </>
   );

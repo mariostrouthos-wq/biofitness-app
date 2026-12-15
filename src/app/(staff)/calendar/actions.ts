@@ -52,3 +52,38 @@ export async function resetCalendarLink() {
   revalidatePath("/calendar");
   redirect("/calendar?reset=1");
 }
+
+/** The hours a trainer works (clients book free slots inside them). */
+export async function addAvailability(backTo: string, trainerId: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = backTo.startsWith("/calendar") ? backTo : "/calendar";
+  const days = fd.getAll("weekday").map(Number).filter((d) => d >= 1 && d <= 7);
+  const start = str(fd, "start_time");
+  const end = str(fd, "end_time");
+  if (!days.length || !start || !end) fail(back, "Διαλέξτε μέρες και ώρες.");
+  if (end <= start) fail(back, "Η ώρα λήξης πρέπει να είναι μετά την ώρα έναρξης.");
+  const mode = ["gym", "online", "both"].includes(str(fd, "mode") ?? "") ? str(fd, "mode") : "gym";
+  const { error } = await supabase.from("trainer_availability").insert(
+    days.map((weekday) => ({
+      trainer_id: trainerId,
+      weekday,
+      start_time: start,
+      end_time: end,
+      slot_min: Math.min(Math.max(num(fd, "slot_min") ?? 60, 15), 240),
+      mode,
+      location_id: mode === "online" ? null : str(fd, "location_id"),
+    })),
+  );
+  if (error) fail(back, dbMessage(error));
+  revalidatePath("/calendar");
+  redirect(back);
+}
+
+export async function deleteAvailability(backTo: string, id: string) {
+  const { supabase } = await requireStaff();
+  const back = backTo.startsWith("/calendar") ? backTo : "/calendar";
+  const { error } = await supabase.from("trainer_availability").delete().eq("id", id);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath("/calendar");
+  redirect(back);
+}

@@ -5,7 +5,7 @@ import { requireMember } from "@/lib/member";
 import { addDays, dayStartIso, today } from "@/lib/format";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../not-linked";
-import { bookClass, cancelClass } from "./actions";
+import { bookClass, bookTrainerSlot, cancelClass } from "./actions";
 import { CalendarLinks } from "@/components/calendar-links";
 import { appUrl } from "@/lib/app-url";
 
@@ -13,7 +13,7 @@ const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Eu
 
 /** Class timetable for members: book, join the waiting list, cancel. */
 export default async function ClassesPage({ searchParams }: PageProps<"/me/classes">) {
-  const { error, from, loc } = await searchParams;
+  const { error, from, loc, tr } = await searchParams;
   const { t, time, locale } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
@@ -38,6 +38,17 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
     supabase.rpc("my_calendar_token"),
     appUrl(),
   ]);
+  // Book a trainer: their working hours, free or taken (no names)
+  const { data: trainerList } = await supabase.rpc("gym_trainers");
+  const coaches = (trainerList ?? []) as { id: string; full_name: string }[];
+  const coach = coaches.find((c) => c.id === tr) ?? coaches.find((c) => c.id === member.trainer_id) ?? coaches[0] ?? null;
+  const { data: slotRows } = coach
+    ? await supabase.rpc("trainer_slots", { p_trainer: coach.id, p_from: start, p_days: 7 })
+    : { data: [] };
+  const slots = (slotRows ?? []) as { starts_at: string; duration_min: number; mode: string; location_id: string | null; busy: boolean }[];
+  const slotDays = new Map<string, typeof slots>();
+  for (const sl of slots) slotDays.set(dayKey(sl.starts_at), [...(slotDays.get(dayKey(sl.starts_at)) ?? []), sl]);
+
   const ids = (classes ?? []).map((c) => c.id);
   const [{ data: mine }, { data: spots, error: spotsError }, { data: places }] = ids.length
     ? await Promise.all([
@@ -61,6 +72,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
     const p = new URLSearchParams();
     if (f) p.set("from", f);
     if (l) p.set("loc", l);
+    if (typeof tr === "string" && /^[0-9a-f-]{36}$/.test(tr)) p.set("tr", tr);
     const s = p.toString();
     return `/me/classes${s ? `?${s}` : ""}`;
   };
@@ -84,6 +96,46 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
         {week ? <Link href={href(addDays(start, -7) > now ? addDays(start, -7) : null)} className="rounded-lg border border-zinc-300 px-3 py-1.5 dark:border-zinc-700">← {t("Προηγούμενη")}</Link> : <span />}
         <Link href={href(end)} className="rounded-lg border border-zinc-300 px-3 py-1.5 dark:border-zinc-700">{t("Επόμενη")} →</Link>
       </div>
+
+      {coach && (
+        <section className="mb-6 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800">
+          <h2 className="mb-1 font-semibold">🏋️ {t("Κλείσε ραντεβού με γυμναστή")}</h2>
+          <p className="mb-3 text-sm text-zinc-500">{t("Οι γκρι ώρες είναι ήδη κλεισμένες.")}</p>
+          {coaches.length > 1 && (
+            <div className="mb-3 flex flex-wrap gap-2 text-sm">
+              {coaches.map((c) => (
+                <Link key={c.id} href={`/me/classes?${new URLSearchParams({ ...(week ? { from: week } : {}), ...(location ? { loc: location } : {}), tr: c.id })}`} className={`rounded-full border px-3 py-1 ${coach.id === c.id ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{c.full_name}</Link>
+              ))}
+            </div>
+          )}
+          {slotDays.size ? (
+            <div className="space-y-3">
+              {[...slotDays.entries()].map(([d, list]) => (
+                <div key={d}>
+                  <p className="mb-1 text-xs font-semibold capitalize text-zinc-500">{dayTitle(d)}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {list.map((sl) =>
+                      sl.busy ? (
+                        <span key={sl.starts_at} className="rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-400 line-through dark:bg-zinc-800" title={t("Κλεισμένο")}>{time(sl.starts_at)}</span>
+                      ) : (
+                        (sl.mode === "both" ? ["gym", "online"] : [sl.mode]).map((m) => (
+                          <form key={sl.starts_at + m} action={bookTrainerSlot.bind(null, coach.id, sl.starts_at, m, week)}>
+                            <button type="submit" className="rounded-xl border border-emerald-600 px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950">
+                              {time(sl.starts_at)}{m === "online" ? " · 💻" : ""}
+                            </button>
+                          </form>
+                        ))
+                      ),
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-zinc-500">{t("Δεν υπάρχουν ώρες αυτές τις μέρες.")}</p>
+          )}
+        </section>
+      )}
 
       {!classes?.length && <p className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-800 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
 
