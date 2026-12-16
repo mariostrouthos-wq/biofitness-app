@@ -55,7 +55,8 @@ workflows:
 
   android-aab:
     name: Android → .aab (Google Play)
-    instance_type: linux_x2
+    # Το δωρεάν πλάνο του Codemagic τρέχει μόνο σε Mac mini M2 / free plan has only the Mac mini M2
+    instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
       node: 22
