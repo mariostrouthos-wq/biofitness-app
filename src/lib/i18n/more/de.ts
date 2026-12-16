@@ -606,4 +606,11 @@ export const de: Record<string, string> = {
   "Κάποια τιμή δεν είναι έγκυρη.": "Einer der Werte ist ungültig.",
   "Δεν έχετε δικαίωμα για αυτή την ενέργεια.": "Du hast keine Berechtigung für diese Aktion.",
   "Κάτι πήγε στραβά: ": "Etwas ist schiefgelaufen: ",
+  "Υπηρεσίες και επισκέψεις": "Leistungen und Besuche",
+  "1 ημέρα": "1 Tag",
+  "1 επίσκεψη": "1 Besuch",
+  "Πληρωμή με κάρτα": "Mit Karte bezahlen",
+  "Οφειλή": "Offener Betrag",
+  "Πακέτα": "Pakete",
+  "Συνδρομές": "Mitgliedschaften",
 };

@@ -606,4 +606,11 @@ export const nl: Record<string, string> = {
   "Κάποια τιμή δεν είναι έγκυρη.": "Een van de waarden is ongeldig.",
   "Δεν έχετε δικαίωμα για αυτή την ενέργεια.": "Je hebt geen toestemming voor deze actie.",
   "Κάτι πήγε στραβά: ": "Er ging iets mis: ",
+  "Υπηρεσίες και επισκέψεις": "Diensten en bezoeken",
+  "1 ημέρα": "1 dag",
+  "1 επίσκεψη": "1 bezoek",
+  "Πληρωμή με κάρτα": "Betalen met kaart",
+  "Οφειλή": "Openstaand bedrag",
+  "Πακέτα": "Pakketten",
+  "Συνδρομές": "Abonnementen",
 };
