@@ -1356,4 +1356,8 @@ export const en: Record<string, string> = {
   "έως {date}": "until {date}",
   "μήνα": "month",
   "τώρα με τα κλειδιά της πλατφόρμας": "now with the platform's keys",
+  "Υπηρεσίες και επισκέψεις": "Services and visits",
+  "1 ημέρα": "1 day",
+  "1 επίσκεψη": "1 visit",
+  "Πληρωμή με κάρτα": "Pay by card",
 };
