@@ -64,3 +64,14 @@ export async function familyClass(classId: string, memberId: string, cancel: boo
   revalidatePath("/me/classes");
   redirect(back(week, memberId));
 }
+
+/** The member books a free hour of a trainer (the database checks that nobody else took it). */
+export async function bookTrainerSlot(trainerId: string, startsAt: string, mode: string, week: string | null) {
+  const { supabase, member } = await requireMember();
+  if (!member) redirect("/me");
+  const { error } = await supabase.rpc("book_trainer_slot", { p_trainer: trainerId, p_start: startsAt, p_mode: mode });
+  if (error) fail(back(week), error.code === "P0001" ? error.message : "Η κράτηση δεν έγινε. Δοκιμάστε ξανά.");
+  revalidatePath("/me/classes");
+  revalidatePath("/me");
+  redirect(back(week));
+}

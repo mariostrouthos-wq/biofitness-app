@@ -42,6 +42,8 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
   const { data: recent } = await service()
     .from("payments").select("id, receipt_no, amount, paid_on").eq("member_id", info.memberId)
     .order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }).limit(5);
+  // A link from the app's "buy a PT package" button preselects that package.
+  const wanted = typeof sp.pkg === "string" && info.packages.some((p) => p.id === sp.pkg) ? sp.pkg : null;
   const label = { set: t("Ποσό που ζητήθηκε"), due: t("Ληξιπρόθεσμο τώρα"), all: t("Όλο το υπόλοιπο") };
 
   return (
@@ -88,6 +90,7 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
             action={startPayment.bind(null, token)}
             hidden={typeof sp.a === "string" ? { a: sp.a } : undefined}
             providers={list}
+            initial={wanted ? `pkg:${wanted}` : undefined}
             auto={autoOk ? {
               label: t("Αυτόματη ανανέωση με την ίδια κάρτα"),
               note: t("Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ)."),

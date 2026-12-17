@@ -264,7 +264,7 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
               <div className="sm:col-span-4"><Field label={t("Θέμα (για email)")} name="subject" /></div>
               <div className="sm:col-span-4">
                 <TextArea
-                  label={t("Κείμενο. Μπορείτε να γράψετε {{first_name}}, {{name}}, {{end_date}}, {{package}}, {{balance}}, {{class}}, {{time}}, {{review_link}}")}
+                  label={t("Κείμενο. Μπορείτε να γράψετε {{first_name}}, {{name}}, {{end_date}}, {{package}}, {{balance}}, {{class}}, {{date}}, {{time}}, {{trainer}}, {{place}}, {{review_link}}")}
                   name="template"
                   rows={3}
                   required

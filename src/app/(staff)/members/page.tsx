@@ -6,27 +6,40 @@ import { ViberLink, WhatsAppLink } from "@/components/whatsapp";
 
 export default async function MembersPage({ searchParams }: PageProps<"/members">) {
   const { t, date, euro } = await getI18n();
-  const { supabase } = await requireStaff();
-  const { q, status } = await searchParams;
+  const { supabase, profile } = await requireStaff();
+  const { q, status, mine, sort } = await searchParams;
+  const onlyMine = mine === "1";
+  const order = sort === "expiry" || sort === "balance" || sort === "newest" ? sort : "name";
   const search = typeof q === "string" ? q.trim() : "";
   const showInactive = status === "all";
 
   let query = supabase
     .from("members")
-    .select("id, full_name, phone, email, status, memberships(ends_on)")
-    .order("full_name")
-    .limit(200);
+    .select("id, full_name, phone, email, status, created_at, memberships(ends_on)")
+    .order(order === "newest" ? "created_at" : "full_name", { ascending: order !== "newest" })
+    .limit(order === "name" || order === "newest" ? 200 : 3000);
   if (search) {
     const s = search.replace(/[%,()]/g, " ");
     query = query.or(`full_name.ilike.%${s}%,phone.ilike.%${s}%,email.ilike.%${s}%`);
   }
   if (!showInactive) query = query.eq("status", "active");
-  const { data: members } = await query;
-  const ids = members?.map((m) => m.id) ?? [];
-  const { data: balances } = ids.length
-    ? await supabase.from("member_balances").select("member_id, balance").in("member_id", ids)
-    : { data: [] };
-  const balanceOf = new Map(balances?.map((b) => [b.member_id as string, Number(b.balance)]));
+  if (onlyMine) query = query.eq("trainer_id", profile.id);
+  const { data: found } = await query;
+  const allIds = found?.map((m) => m.id) ?? [];
+  const balanceOf = new Map<string, number>();
+  for (let i = 0; i < allIds.length; i += 300) {
+    const { data: balances } = await supabase.from("member_balances").select("member_id, balance").in("member_id", allIds.slice(i, i + 300));
+    for (const b of balances ?? []) balanceOf.set(b.member_id as string, Number(b.balance));
+  }
+  const endsOf = (m: NonNullable<typeof found>[number]) =>
+    (m.memberships as { ends_on: string | null }[]).map((x) => x.ends_on).filter(Boolean).sort().pop() ?? null;
+  const members = [...(found ?? [])]
+    .sort((a, b) =>
+      order === "balance" ? (balanceOf.get(b.id) ?? 0) - (balanceOf.get(a.id) ?? 0)
+      : order === "expiry" ? (endsOf(a) ?? "9999").localeCompare(endsOf(b) ?? "9999")
+      : 0,
+    )
+    .slice(0, 200);
 
   return (
     <>
@@ -51,10 +64,19 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="status" value="all" defaultChecked={showInactive} /> {t("Και ανενεργά")}
           </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="mine" value="1" defaultChecked={onlyMine} /> {t("Οι πελάτες μου")}
+          </label>
+          <select name="sort" defaultValue={order} aria-label={t("Ταξινόμηση")} className="rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950">
+            <option value="name">{t("Ταξινόμηση: όνομα")}</option>
+            <option value="expiry">{t("Ταξινόμηση: λήγουν πρώτα")}</option>
+            <option value="balance">{t("Ταξινόμηση: χρωστούν περισσότερα")}</option>
+            <option value="newest">{t("Ταξινόμηση: νεότερα μέλη")}</option>
+          </select>
           <button className="rounded-lg border px-3 py-2 text-sm">{t("Αναζήτηση")}</button>
         </form>
-        <Table head={[t("Όνομα"), t("Τηλέφωνο"), t("Λήξη συνδρομής"), t("Υπόλοιπο"), ""]} empty={!members?.length}>
-          {members?.map((m) => {
+        <Table head={[t("Όνομα"), t("Τηλέφωνο"), t("Λήξη συνδρομής"), t("Υπόλοιπο"), ""]} empty={!members.length}>
+          {members.map((m) => {
             const ends = (m.memberships as { ends_on: string | null }[])
               .map((x) => x.ends_on)
               .filter(Boolean)

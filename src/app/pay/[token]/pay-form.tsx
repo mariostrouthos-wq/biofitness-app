@@ -15,6 +15,7 @@ export function PayForm({
   providers,
   labels,
   auto,
+  initial,
 }: {
   action: (fd: FormData) => void;
   items: PayItem[];
@@ -23,11 +24,14 @@ export function PayForm({
   labels: { due: string; packages: string; plans: string; services: string; payViva: string; payRevolut: string; secure: string; startsNote: string };
   /** Automatic renewal by card (Viva only), offered for memberships when the gym has switched it on. */
   auto?: { label: string; note: string };
+  /** A package to show picked when the page opens (e.g. a trainer's PT pack from the class page). */
+  initial?: string;
 }) {
   const due = items.filter((i) => i.group === "due");
   const pkgs = [...items.filter((i) => i.group === "plan"), ...items.filter((i) => i.group === "service")];
-  const [tab, setTab] = useState<"due" | "packages">(due.length ? "due" : "packages");
-  const [picked, setPicked] = useState((due.length ? due : pkgs)[0]?.value ?? "");
+  const start = initial && pkgs.some((p) => p.value === initial) ? initial : null;
+  const [tab, setTab] = useState<"due" | "packages">(due.length && !start ? "due" : "packages");
+  const [picked, setPicked] = useState(start ?? (due.length ? due : pkgs)[0]?.value ?? "");
   const sel = items.find((i) => i.value === picked);
   const [renew, setRenew] = useState(false);
   const canRenew = !!auto && sel?.group === "plan" && providers.includes("viva");

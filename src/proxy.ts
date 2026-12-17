@@ -33,7 +33,7 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   // /api/fnp: Fit&NutriPlans, checked with the member's own key (see src/app/api/fnp/route.ts).
   // /pay/…: the member's pay link (secret token in the address), the return from Viva/Revolut and their webhooks.
-  const open = path.startsWith("/login") || path.startsWith("/auth/") || path === "/join" || path === "/privacy" || path === "/api/fnp" || path.startsWith("/pay/") || path.startsWith("/api/pay/") || path.startsWith("/lead/");
+  const open = path.startsWith("/login") || path.startsWith("/auth/") || path === "/join" || path === "/privacy" || path === "/api/fnp" || path.startsWith("/pay/") || path.startsWith("/api/pay/") || path.startsWith("/lead/") || path.startsWith("/cal/");
   if (!user && !open) {
     const url = request.nextUrl.clone();
     // The shared phone app (its user agent ends with "GymApp/<version>") first asks which gym, the website defaults to BioFitness.
