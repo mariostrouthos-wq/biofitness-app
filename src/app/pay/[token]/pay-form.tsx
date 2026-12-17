@@ -14,18 +14,24 @@ export function PayForm({
   hidden,
   providers,
   labels,
+  auto,
 }: {
   action: (fd: FormData) => void;
   items: PayItem[];
   hidden?: Record<string, string>;
   providers: ("viva" | "revolut")[];
   labels: { due: string; packages: string; plans: string; services: string; payViva: string; payRevolut: string; secure: string; startsNote: string };
+  /** Automatic renewal by card (Viva only), offered for memberships when the gym has switched it on. */
+  auto?: { label: string; note: string };
 }) {
   const due = items.filter((i) => i.group === "due");
   const pkgs = [...items.filter((i) => i.group === "plan"), ...items.filter((i) => i.group === "service")];
   const [tab, setTab] = useState<"due" | "packages">(due.length ? "due" : "packages");
   const [picked, setPicked] = useState((due.length ? due : pkgs)[0]?.value ?? "");
   const sel = items.find((i) => i.value === picked);
+  const [renew, setRenew] = useState(false);
+  const canRenew = !!auto && sel?.group === "plan" && providers.includes("viva");
+  const renewOn = canRenew && renew;
   const shown = tab === "due" ? due : pkgs;
   const row = (i: PayItem) => (
     <label
@@ -91,13 +97,22 @@ export function PayForm({
               <span className="shrink-0 text-lg font-bold tabular-nums">{sel.amount}</span>
             </p>
           )}
-          <div className={`grid gap-2 ${providers.length > 1 ? "grid-cols-[2fr_1fr]" : ""}`}>
+          {canRenew && (
+            <label className="flex items-start gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm dark:bg-emerald-950">
+              <input type="checkbox" name="auto_renew" checked={renew} onChange={(e) => setRenew(e.target.checked)} className="mt-0.5 h-5 w-5 accent-emerald-600" />
+              <span>
+                <span className="font-medium">{auto!.label}</span>
+                {renew && <span className="block text-xs text-zinc-600 dark:text-zinc-400">{auto!.note}</span>}
+              </span>
+            </label>
+          )}
+          <div className={`grid gap-2 ${providers.length > 1 && !renewOn ? "grid-cols-[2fr_1fr]" : ""}`}>
             {providers.includes("viva") && (
               <button name="provider" value="viva" disabled={!sel} className="rounded-xl bg-emerald-600 px-4 py-3.5 font-semibold text-white active:bg-emerald-700 disabled:opacity-50">
                 💳 {labels.payViva}
               </button>
             )}
-            {providers.includes("revolut") && (
+            {providers.includes("revolut") && !renewOn && (
               <button name="provider" value="revolut" disabled={!sel} className="rounded-xl bg-zinc-900 px-3 py-3.5 text-sm font-semibold text-white active:bg-zinc-700 disabled:opacity-50 dark:bg-white dark:text-zinc-900">
                 {labels.payRevolut}
               </button>

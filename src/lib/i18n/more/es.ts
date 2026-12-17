@@ -640,4 +640,9 @@ export const es: Record<string, string> = {
   "Η ακύρωση έκλεισε": "Cancelación cerrada",
   "Κράτηση για:": "Reservar para:",
   "Χωρίς ακύρωση": "Sin cancelación",
+  "Αυτόματη ανανέωση: {amount} στις {date}": "Renovación automática: {amount} el {date}",
+  "Διακοπή αυτόματης ανανέωσης": "Detener la renovación automática",
+  "Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.": "El último cargo no se realizó. Lo intentaremos de nuevo en 2 días.",
+  "Αυτόματη ανανέωση με την ίδια κάρτα": "Renovar automáticamente con la misma tarjeta",
+  "Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ).": "Tu tarjeta se cobra automáticamente el mismo precio cuando termina la membresía. Puedes detenerlo cuando quieras en la app (Yo).",
 };

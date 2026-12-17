@@ -640,4 +640,9 @@ export const pl: Record<string, string> = {
   "Η ακύρωση έκλεισε": "Odwołanie zamknięte",
   "Κράτηση για:": "Rezerwacja dla:",
   "Χωρίς ακύρωση": "Bez odwołania",
+  "Αυτόματη ανανέωση: {amount} στις {date}": "Automatyczne odnowienie: {amount} dnia {date}",
+  "Διακοπή αυτόματης ανανέωσης": "Wyłącz automatyczne odnowienie",
+  "Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.": "Ostatnie obciążenie się nie udało. Spróbujemy ponownie za 2 dni.",
+  "Αυτόματη ανανέωση με την ίδια κάρτα": "Odnawiaj automatycznie tą samą kartą",
+  "Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ).": "Karta zostanie automatycznie obciążona tą samą kwotą, gdy karnet się skończy. Możesz to wyłączyć w każdej chwili w aplikacji (Ja).",
 };

@@ -640,4 +640,9 @@ export const nl: Record<string, string> = {
   "Η ακύρωση έκλεισε": "Annuleren gesloten",
   "Κράτηση για:": "Boeken voor:",
   "Χωρίς ακύρωση": "Niet annuleerbaar",
+  "Αυτόματη ανανέωση: {amount} στις {date}": "Automatische verlenging: {amount} op {date}",
+  "Διακοπή αυτόματης ανανέωσης": "Automatische verlenging stoppen",
+  "Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.": "De laatste afschrijving is niet gelukt. We proberen het over 2 dagen opnieuw.",
+  "Αυτόματη ανανέωση με την ίδια κάρτα": "Automatisch verlengen met dezelfde kaart",
+  "Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ).": "Je kaart wordt automatisch met dezelfde prijs belast als het abonnement afloopt. Je kunt dit altijd stoppen in de app (Ik).",
 };

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { LangSwitch } from "@/components/lang-switch";
-import { gymKeys, providers, service, settlePending } from "@/lib/pay";
+import { canRecur, gymKeys, providers, service, settlePending } from "@/lib/pay";
 import { payable } from "./payable";
 import { startPayment } from "./actions";
 import { PayForm, type PayItem } from "./pay-form";
@@ -33,7 +33,11 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
   const info = await payable(token, sp.a);
   if (!info) notFound();
   const { t, euro, date } = await getI18n();
-  const list = providers(await gymKeys(info.gymId));
+  const keys = await gymKeys(info.gymId);
+  const list = providers(keys);
+  // Automatic renewal: only if the gym switched it on (before the new SQL the column does not exist: off).
+  const { data: gymRow } = info.gymId ? await service().from("gyms").select("*").eq("id", info.gymId).maybeSingle() : { data: null };
+  const autoOk = !!(gymRow as { auto_billing?: boolean } | null)?.auto_billing && canRecur(keys);
   const inApp = /GymApp\//.test((await headers()).get("user-agent") ?? "") || sp.from === "app";
   const { data: recent } = await service()
     .from("payments").select("id, receipt_no, amount, paid_on").eq("member_id", info.memberId)
@@ -84,6 +88,10 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
             action={startPayment.bind(null, token)}
             hidden={typeof sp.a === "string" ? { a: sp.a } : undefined}
             providers={list}
+            auto={autoOk ? {
+              label: t("Αυτόματη ανανέωση με την ίδια κάρτα"),
+              note: t("Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ)."),
+            } : undefined}
             items={[
               ...info.choices.map((c): PayItem => ({ value: c.amount.toFixed(2), title: label[c.key], amount: euro(c.amount), group: "due" })),
               ...info.packages.map((p): PayItem => ({

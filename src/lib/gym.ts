@@ -24,6 +24,7 @@ export type Gym = {
   // CRM rules (set by the gym's admin)
   cancel_hours?: number;
   google_review_url?: string | null;
+  auto_billing?: boolean;
 };
 
 /** Whether the gym has the nutrition add-on (BioFitness always; others for +10 €/month). Before the SQL runs: yes. */

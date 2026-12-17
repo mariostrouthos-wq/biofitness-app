@@ -11,6 +11,7 @@ import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
 import { FnpLink } from "./fnp-link";
 import { InviteFriend } from "./invite-friend";
+import { stopMyRenewal } from "./renew-actions";
 import { appUrl } from "@/lib/app-url";
 
 const card = "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
@@ -40,6 +41,9 @@ export default async function AccountPage() {
   // Before the new SQL runs, my_family does not exist and members have no referral code: both cards stay hidden.
   const { data: familyRows } = member ? await supabase.rpc("my_family") : { data: null };
   const family = ((familyRows ?? []) as { id: string; full_name: string; is_head: boolean; is_me: boolean; pay_token: string | null }[]);
+  const { data: renewal } = member
+    ? await supabase.from("auto_renewals").select("id, amount, next_charge_on, fails, packages(name)").eq("kind", "member").eq("member_id", member.id).eq("active", true).maybeSingle()
+    : { data: null };
   const referral = (me?.data as { referral_code?: string } | null)?.referral_code;
   const inviteLink = referral ? `${await appUrl()}/lead/${gym.code}?ref=${referral}` : null;
   const dueNow = Number(balance?.data?.due_now ?? 0);
@@ -94,6 +98,16 @@ export default async function AccountPage() {
             <Link href={`/pay/${me.data.pay_token}`} className="mt-3 block rounded-xl bg-emerald-600 px-4 py-3 text-center font-medium text-white hover:bg-emerald-700">
               💳 {owed > 0 ? t("Πλήρωσε online με κάρτα") : t("Αγορά ή ανανέωση πακέτου με κάρτα")}
             </Link>
+          )}
+          {renewal && (
+            <div className="mt-3 rounded-xl bg-emerald-50 px-3 py-2 text-sm dark:bg-emerald-950">
+              <p>🔁 {t("Αυτόματη ανανέωση: {amount} στις {date}", { amount: euro(Number(renewal.amount)), date: date(renewal.next_charge_on) })}</p>
+              {(renewal.packages as unknown as { name: string } | null)?.name && <p className="text-xs text-zinc-500">{(renewal.packages as unknown as { name: string }).name}</p>}
+              {renewal.fails > 0 && <p className="text-xs text-red-600">{t("Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.")}</p>}
+              <form action={stopMyRenewal.bind(null, renewal.id)} className="mt-1">
+                <button className="text-xs text-zinc-600 underline dark:text-zinc-400">{t("Διακοπή αυτόματης ανανέωσης")}</button>
+              </form>
+            </div>
           )}
           {owed > 0 && !!installments?.data?.length && (
             <div className="mt-3 text-sm">
