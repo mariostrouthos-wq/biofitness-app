@@ -15,7 +15,7 @@ const mondayOf = (d: string) => addDays(d, -((new Date(d + "T00:00:00Z").getUTCD
  * estimated 1RM per session for the most trained exercises, and body weight. Works for staff and for the member (RLS).
  */
 /** compact: only sets per week and body weight (the member's history page shows workouts and strength itself). */
-export async function ProgressCharts({ supabase, memberId, card, compact }: { supabase: Supabase; memberId: string; card: string; compact?: boolean }) {
+export async function ProgressCharts({ supabase, memberId, card, compact, noWeight }: { supabase: Supabase; memberId: string; card: string; compact?: boolean; noWeight?: boolean }) {
   const { t, lang, date } = await getI18n();
   const day = today();
   const from = addDays(mondayOf(day), -77);
@@ -24,7 +24,7 @@ export async function ProgressCharts({ supabase, memberId, card, compact }: { su
     supabase.from("measurements").select("measured_on, weight_kg").eq("member_id", memberId).not("weight_kg", "is", null).order("measured_on").limit(24),
   ]);
   const rows = (logs ?? []) as unknown as Row[];
-  if (!rows.length && (weights ?? []).length < 2) return null;
+  if (!rows.length && (noWeight || (weights ?? []).length < 2)) return null;
 
   // Weeks: workouts (distinct days) and sets.
   const weeks = Array.from({ length: 12 }, (_, i) => addDays(from, i * 7));
@@ -50,7 +50,7 @@ export async function ProgressCharts({ supabase, memberId, card, compact }: { su
     best.set(r.exercise_id, per);
   }
   const top = [...best.entries()].filter(([, s]) => s.size >= 2).sort((a, b) => b[1].size - a[1].size).slice(0, 3);
-  const weightRows = (weights ?? []).map((w) => ({ on: w.measured_on as string, kg: Number(w.weight_kg) }));
+  const weightRows = noWeight ? [] : (weights ?? []).map((w) => ({ on: w.measured_on as string, kg: Number(w.weight_kg) }));
   const short = (d: string) => date(d).replace(/[./-]?\d{4}$/, "");
 
   return (

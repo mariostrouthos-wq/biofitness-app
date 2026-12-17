@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
 import { requireMember } from "@/lib/member";
@@ -97,6 +98,7 @@ export default async function HistoryPage() {
           </ul>
         </section>
       )}
+      <Link href="/me/body" className="block rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:ring-zinc-800 dark:bg-zinc-900 p-4 text-sm font-medium text-sky-700 dark:text-sky-400">⚖️ {t("Σύσταση σώματος (Tanita)")} →</Link>
       <ProgressCharts compact supabase={supabase} memberId={member.id} card="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900" />
       {best.size > 0 && (
         <section className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
