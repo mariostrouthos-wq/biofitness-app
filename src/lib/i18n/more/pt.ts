@@ -645,4 +645,11 @@ export const pt: Record<string, string> = {
   "Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.": "A última cobrança não foi feita. Vamos tentar de novo daqui a 2 dias.",
   "Αυτόματη ανανέωση με την ίδια κάρτα": "Renovar automaticamente com o mesmo cartão",
   "Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ).": "O cartão é cobrado automaticamente com o mesmo preço quando a mensalidade termina. Podes parar quando quiseres na app (Eu).",
+  "Ειδοποιήσεις στο κινητό": "Notificações no telemóvel",
+  "Μαθαίνεις αμέσως όταν ελευθερωθεί θέση και σου θυμίζουμε τα μαθήματά σου. Το πολύ 3 την εβδομάδα.": "Sabe logo quando abre uma vaga e recebe lembretes das tuas aulas. No máximo 3 por semana.",
+  "Ενεργοποίηση ειδοποιήσεων": "Ativar notificações",
+  "Οι ειδοποιήσεις είναι ενεργές": "As notificações estão ativas",
+  "Οι ειδοποιήσεις είναι κλειστές. Άνοιξέ τις από τις Ρυθμίσεις του κινητού → BioZeus → Ειδοποιήσεις.": "As notificações estão desligadas. Ativa-as em Definições do telemóvel → BioZeus → Notificações.",
+  "Δεν έγινε. Δοκίμασε ξανά σε λίγο.": "Não funcionou. Tenta novamente daqui a pouco.",
+  "Εφαρμογή (ειδοποιήσεις)": "App (notificações)",
 };

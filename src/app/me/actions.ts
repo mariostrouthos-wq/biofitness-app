@@ -142,7 +142,7 @@ export async function swapExercise(dayId: string, programExerciseId: string, toE
 }
 
 
-const CHAT_CHANNELS = ["email", "whatsapp", "telegram", "viber"] as const;
+const CHAT_CHANNELS = ["email", "whatsapp", "telegram", "viber", "push"] as const;
 
 /** The member picks where reminders go (empty = wherever the gym's rule says). */
 export async function setPreferredChannel(fd: FormData) {

@@ -11,9 +11,11 @@ const btn = "inline-flex items-center justify-center rounded-lg px-3 py-2 text-s
 /** Where the member gets reminders: connect Telegram / Viber and pick the preferred channel. */
 export async function ChatLinks({ supabase }: { supabase: Db }) {
   const { t } = await getI18n();
-  const [{ data: rows, error }, { data: bots }] = await Promise.all([
+  const [{ data: rows, error }, { data: bots }, { count: devices }] = await Promise.all([
     supabase.rpc("my_chat_links"),
     supabase.from("messaging_bots").select("channel, username, uri"),
+    // Phones with the app's notifications on (before the push SQL runs the table is missing: count stays null)
+    supabase.from("push_tokens").select("id", { count: "exact", head: true }),
   ]);
   // Before the new SQL is run the function does not exist: show nothing.
   const me = (rows as Links[] | null)?.[0];
@@ -21,6 +23,7 @@ export async function ChatLinks({ supabase }: { supabase: Db }) {
   const telegramBot = bots?.find((b) => b.channel === "telegram")?.username;
   const viberUri = bots?.find((b) => b.channel === "viber")?.uri;
   const options = [
+    (devices ?? 0) > 0 && ["push", t("Εφαρμογή (ειδοποιήσεις)")],
     me.whatsapp && ["whatsapp", "WhatsApp"],
     me.telegram && ["telegram", "Telegram"],
     me.viber && ["viber", "Viber"],
@@ -70,7 +73,7 @@ export async function ChatLinks({ supabase }: { supabase: Db }) {
         <form action={setPreferredChannel} className="mt-3 flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm">
             <span className="text-zinc-600 dark:text-zinc-400">{t("Προτιμώ μηνύματα στο")}</span>
-            <select name="channel" defaultValue={me.preferred ?? ""} className="rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950">
+            <select key={me.preferred ?? ""} name="channel" defaultValue={me.preferred ?? ""} className="rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950">
               <option value="">{t("Όπου επιλέγει το γυμναστήριο")}</option>
               {options.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
             </select>
