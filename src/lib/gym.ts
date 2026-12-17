@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 /** What a gym looks like to its members and staff (name, logo, colour). */
@@ -13,7 +14,29 @@ export type Gym = {
   phone?: string | null;
   email?: string | null;
   website?: string | null;
+  // Platform subscription (changed only by the platform owner)
+  nutrition_enabled?: boolean;
+  require_2fa?: boolean;
+  plan_price?: number | string;
+  nutrition_price?: number | string;
+  paid_until?: string | null;
+  is_default?: boolean;
+  // CRM rules (set by the gym's admin)
+  cancel_hours?: number;
+  google_review_url?: string | null;
+  auto_billing?: boolean;
 };
+
+/** Whether the gym has the nutrition add-on (BioFitness always; others for +10 €/month). Before the SQL runs: yes. */
+export const nutritionOn = (g: Gym) => g.nutrition_enabled !== false;
+
+/** For nutrition pages: a gym without the nutrition add-on goes back to `back`. */
+export async function requireNutrition(back: string) {
+  if (!nutritionOn(await getMyGym())) redirect(back);
+}
+
+/** What the gym pays the platform per month. */
+export const monthlyFee = (g: Gym) => Number(g.plan_price ?? 0) + (g.nutrition_enabled ? Number(g.nutrition_price ?? 0) : 0);
 
 /** BioFitness: the first gym, and what everyone sees until the multi-gym SQL has run. */
 export const DEFAULT_GYM: Gym = { id: null, code: "biofitness", name: "BioFitness", logo_url: null, color: "#059669" };
@@ -33,7 +56,7 @@ export const getMyGym = cache(async (): Promise<Gym> => {
   if (error || !profile?.gym_id) return DEFAULT_GYM;
   const { data } = await supabase
     .from("gyms")
-    .select("id, code, name, logo_url, color, address, phone, email, website")
+    .select("*") // "*": columns added by later SQL are simply missing until it runs
     .eq("id", profile.gym_id)
     .maybeSingle();
   return (data as Gym | null) ?? DEFAULT_GYM;

@@ -2,10 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin, requirePlatformAdmin } from "@/lib/auth";
+import { requireAdmin, requirePlatformAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { str } from "@/lib/format";
-import { GYM_CODE, normCode } from "@/lib/gym";
+import { GYM_CODE, monthlyFee, normCode, type Gym } from "@/lib/gym";
+import { canRecur, platformKeys, providers, revolutOrder, service, vivaOrder } from "@/lib/pay";
+import { appUrl } from "@/lib/app-url";
+import { getLang } from "@/lib/i18n/server";
 
 const COLOR = /^#[0-9a-fA-F]{6}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,6 +47,15 @@ export async function saveGym(fd: FormData) {
     website: str(fd, "website"),
   };
   if (logo !== undefined) row.logo_url = logo;
+  if (fd.has("cancel_hours")) {
+    const h = Number(fd.get("cancel_hours"));
+    if (!Number.isInteger(h) || h < 0 || h > 168) fail("/gym", "Κάποια τιμή δεν είναι έγκυρη.");
+    row.cancel_hours = h;
+    const review = str(fd, "google_review_url");
+    if (review && !/^https:\/\//.test(review)) fail("/gym", "Ο σύνδεσμος πρέπει να ξεκινά με https://");
+    row.google_review_url = review;
+  }
+  if (fd.has("auto_billing_shown")) row.auto_billing = fd.get("auto_billing") === "on";
   const { error } = await supabase.from("gyms").update(row).eq("id", profile.gym_id!);
   if (error) fail("/gym", dbMessage(error));
   revalidatePath("/", "layout");
@@ -111,4 +123,99 @@ export async function setGymActive(id: string, active: boolean) {
   await supabase.from("gyms").update({ active }).eq("id", id).eq("is_default", false);
   revalidatePath("/platform");
   redirect("/platform");
+}
+
+const KEY_FIELDS = ["viva_client_id", "viva_client_secret", "viva_source_code", "viva_merchant_id", "viva_api_key", "revolut_secret_key", "revolut_webhook_secret"] as const;
+
+/**
+ * The gym's admin enters its own Viva / Revolut keys, so its members pay into the gym's own account.
+ * Empty fields keep what is saved; a ticked "remove" clears that provider. The keys are never shown again.
+ */
+export async function savePaymentKeys(fd: FormData) {
+  const { supabase } = await requireAdmin();
+  const p: Record<string, string> = {};
+  for (const k of KEY_FIELDS) {
+    const v = String(fd.get(k) ?? "").trim();
+    if (v) p[k] = v;
+  }
+  if (fd.get("clear_viva") === "on") for (const k of KEY_FIELDS.filter((k) => k.startsWith("viva_"))) p[k] = "";
+  if (fd.get("clear_revolut") === "on") for (const k of KEY_FIELDS.filter((k) => k.startsWith("revolut_"))) p[k] = "";
+  if (!Object.keys(p).length) redirect("/gym#payments");
+  const { error } = await supabase.rpc("set_gym_payment_keys", { p });
+  if (error) fail("/gym", dbMessage(error));
+  revalidatePath("/gym");
+  redirect("/gym?keys=1#payments");
+}
+
+/** The gym pays its platform subscription by card (into the platform's own account). */
+export async function payPlatform(fd: FormData) {
+  const { profile } = await requireAdmin();
+  const provider = fd.get("provider") === "revolut" ? "revolut" : "viva";
+  const months = [1, 3, 6, 12].includes(Number(fd.get("months"))) ? Number(fd.get("months")) : 1;
+  const keys = platformKeys();
+  if (!providers(keys).includes(provider)) fail("/gym", "Η πληρωμή με κάρτα δεν είναι διαθέσιμη αυτή τη στιγμή.");
+  const db = service();
+  const { data: gym } = await db.from("gyms").select("*").eq("id", profile.gym_id!).single();
+  const amount = Math.round(monthlyFee(gym as Gym) * months * 100) / 100;
+  if (!(amount > 0)) fail("/gym", "Δεν υπάρχει ποσό για πληρωμή.");
+  const autoRenew = fd.get("auto_renew") === "on" && provider === "viva" && canRecur(keys);
+  const id = crypto.randomUUID();
+  const description = `BioZeus · ${gym.name} · ${months} ${months === 1 ? "month" : "months"}`;
+  let order: { orderRef: string; url: string };
+  try {
+    order = provider === "viva"
+      ? await vivaOrder(keys, { amount, description, email: profile.email, fullName: gym.name, ref: `gym:${id}`, lang: await getLang(), recurring: autoRenew })
+      : await revolutOrder(keys, { amount, description, email: profile.email, ref: `gym:${id}`, redirectUrl: `${await appUrl()}/pay/revolut?p=${id}` });
+  } catch (e) {
+    console.error("platform pay", provider, e);
+    fail("/gym", "Η πληρωμή δεν ξεκίνησε. Δοκιμάστε ξανά.");
+  }
+  const { error } = await db.from("platform_payments").insert({ id, gym_id: gym.id, months, amount, provider, order_ref: order.orderRef, created_by: profile.id, ...(autoRenew ? { auto_renew: true } : {}) });
+  if (error) fail("/gym", dbMessage(error));
+  redirect(order.url);
+}
+
+/** Platform owner: switch the nutrition add-on (+10 €/month) or the 2-step rule for a gym's admins. */
+export async function setGymFlag(id: string, flag: "nutrition_enabled" | "require_2fa", on: boolean) {
+  const { supabase } = await requirePlatformAdmin();
+  const { error } = await supabase.from("gyms").update({ [flag]: on }).eq("id", id);
+  if (error) fail("/platform", dbMessage(error));
+  revalidatePath("/", "layout");
+  redirect("/platform");
+}
+
+/** Platform owner: the monthly prices of one gym (e.g. a discount for a pilot gym). */
+export async function setGymPrices(id: string, fd: FormData) {
+  const { supabase } = await requirePlatformAdmin();
+  const plan = Number(String(fd.get("plan_price") ?? "").replace(",", "."));
+  const nutrition = Number(String(fd.get("nutrition_price") ?? "").replace(",", "."));
+  if (!(plan >= 0 && plan < 10000 && nutrition >= 0 && nutrition < 10000)) fail("/platform", "Μη έγκυρη τιμή.");
+  const { error } = await supabase.from("gyms").update({ plan_price: plan, nutrition_price: nutrition }).eq("id", id);
+  if (error) fail("/platform", dbMessage(error));
+  revalidatePath("/platform");
+  redirect("/platform");
+}
+
+/** Platform owner: a gym paid outside the app (bank transfer, cash): +1 month on its subscription. */
+export async function addPaidMonth(id: string) {
+  const { supabase } = await requirePlatformAdmin();
+  const { data: g } = await supabase.from("gyms").select("*").eq("id", id).single();
+  const amount = monthlyFee(g as Gym);
+  if (!(amount > 0)) fail("/platform", "Αυτό το γυμναστήριο δεν έχει συνδρομή.");
+  const { data: p, error } = await supabase.from("platform_payments").insert({ gym_id: id, months: 1, amount, provider: "manual" }).select("id").single();
+  if (error) fail("/platform", dbMessage(error));
+  const { error: e2 } = await supabase.rpc("record_platform_payment", { p_id: p.id });
+  if (e2) fail("/platform", dbMessage(e2));
+  revalidatePath("/platform");
+  redirect("/platform");
+}
+
+/** Stop an automatic renewal (the gym's own platform subscription, or a member's). */
+export async function stopAutoRenewal(id: string, back: string) {
+  const { supabase } = await requireStaff();
+  const { error } = await supabase.rpc("cancel_auto_renewal", { p_id: id });
+  const to = back.startsWith("/") ? back : "/gym";
+  if (error) fail(to, dbMessage(error));
+  revalidatePath(to);
+  redirect(to);
 }

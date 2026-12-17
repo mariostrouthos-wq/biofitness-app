@@ -253,3 +253,28 @@ export async function addFitnessTest(memberId: string, fd: FormData) {
   revalidatePath(back);
   redirect(`${back}?saved=1`);
 }
+
+/** Family: add another member to this member's family (this member, or their family's head, pays and books for them). */
+export async function addToFamily(id: string, fd: FormData) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${id}`;
+  const other = str(fd, "member_id");
+  if (!other || other === id) fail(back, "Διαλέξτε άλλο μέλος.");
+  const { data: me } = await supabase.from("members").select("family_id").eq("id", id).maybeSingle();
+  const head = me?.family_id ?? id;
+  const { count } = await supabase.from("members").select("id", { count: "exact", head: true }).eq("family_id", other);
+  if (count) fail(back, "Αυτό το μέλος είναι ήδη υπεύθυνος άλλης οικογένειας.");
+  const { error } = await supabase.from("members").update({ family_id: head }).eq("id", other);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}
+
+export async function removeFromFamily(id: string, other: string) {
+  const { supabase } = await requireStaff();
+  const back = `/members/${id}`;
+  const { error } = await supabase.from("members").update({ family_id: null }).eq("id", other);
+  if (error) fail(back, dbMessage(error));
+  revalidatePath(back);
+  redirect(back);
+}

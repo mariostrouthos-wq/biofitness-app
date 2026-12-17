@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireNutrition } from "@/lib/gym";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { addDays, today } from "@/lib/format";
@@ -23,6 +24,7 @@ const LABELS: Record<string, string> = { lose: "Lose fat", maintain: "Maintain",
 const TRAIN_DAYS: Record<number, number[]> = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
 
 export default async function MemberNutritionPage({ params, searchParams }: PageProps<"/members/[id]/nutrition">) {
+  await requireNutrition("/members");
   const { id } = await params;
   const sp = await searchParams;
   const { lang: uiLang, date } = await getI18n();

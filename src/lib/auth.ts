@@ -23,12 +23,22 @@ export async function getProfile(): Promise<Profile | null> {
   return (data as Profile) ?? null;
 }
 
-/** For pages and server actions that only staff (admin or trainer) may use. */
-export async function requireStaff() {
+/**
+ * For pages and server actions that only staff (admin or trainer) may use.
+ * Two-step sign-in: a staff account with an authenticator app must enter its 6-digit code after signing in
+ * (/login/2fa). Admins of a gym that requires it must first set one up (/security).
+ */
+export async function requireStaff(opts: { setup2fa?: boolean } = {}) {
   const profile = await getProfile();
   if (!profile) redirect("/login");
   if (profile.role === "client") redirect("/me");
   const supabase = await createClient();
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") redirect("/login/2fa");
+  if (!opts.setup2fa && profile.role === "admin" && aal?.nextLevel !== "aal2" && profile.gym_id) {
+    const { data: g } = await supabase.from("gyms").select("*").eq("id", profile.gym_id).maybeSingle();
+    if (g?.require_2fa === true) redirect("/security?required=1");
+  }
   return { profile, supabase };
 }
 

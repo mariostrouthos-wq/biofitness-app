@@ -4,12 +4,13 @@ import { requireStaff } from "@/lib/auth";
 import { signOut } from "@/app/login/actions";
 import { LangSwitch } from "@/components/lang-switch";
 import { getI18n } from "@/lib/i18n/server";
-import { getMyGym } from "@/lib/gym";
+import { getMyGym, nutritionOn } from "@/lib/gym";
 import { GymBrand } from "@/components/gym-brand";
 
 const nav = [
   { href: "/", label: "Αρχική" },
   { href: "/members", label: "Μέλη" },
+  { href: "/leads", label: "Leads" },
   { href: "/classes", label: "Μαθήματα" },
   { href: "/programs", label: "Προπονήσεις" },
   { href: "/nutrition", label: "Διατροφή" },
@@ -40,7 +41,8 @@ export default function StaffLayout({ children }: LayoutProps<"/">) {
 
 // Reads the language cookie, so it renders inside Suspense.
 async function NavAndUser() {
-  const { profile, supabase } = await requireStaff();
+  // The page itself enforces the 2-step rule (here it would loop on /security)
+  const { profile, supabase } = await requireStaff({ setup2fa: true });
   const { t } = await getI18n();
   const gym = await getMyGym();
   // Nutrition plans waiting for the coach (0 before the nutrition SQL exists).
@@ -49,7 +51,7 @@ async function NavAndUser() {
     <>
       <Link href="/"><GymBrand gym={gym} /></Link>
       <nav className="flex flex-wrap gap-4 text-sm">
-        {nav.map((n) => (
+        {nav.filter((n) => n.href !== "/nutrition" || nutritionOn(gym)).map((n) => (
           <Link key={n.href} href={n.href} className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
             {n.href === "/nutrition" && "🥗 "}{t(n.label)}
             {n.href === "/nutrition" && !!waiting && <span className="ml-1 rounded-full bg-red-600 px-1.5 text-[11px] font-semibold text-white">{waiting}</span>}
@@ -59,6 +61,7 @@ async function NavAndUser() {
       <div className="ml-auto flex items-center gap-3 text-sm text-zinc-500">
         <span>{profile.full_name || profile.email} · {profile.role === "admin" ? t("Διαχειριστής") : t("Προπονητής")}</span>
         <Link href="/me" className="underline" title={t("Δείτε την εφαρμογή όπως ένας πελάτης, με δοκιμαστικό μέλος")}>📱 {t("Ως πελάτης")}</Link>
+        <Link href="/security" className="underline" title={t("Σύνδεση σε 2 βήματα")}>🔒</Link>
         {profile.role === "admin" && <Link href="/gym" className="underline">{t("Γυμναστήριο")}</Link>}
         {profile.is_platform_admin && <Link href="/platform" className="underline">{t("Πλατφόρμα")}</Link>}
         <LangSwitch only={["el", "en"]} />

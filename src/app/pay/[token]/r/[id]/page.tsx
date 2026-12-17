@@ -23,5 +23,9 @@ async function View({ params }: { params: PageProps<"/pay/[token]/r/[id]">["para
   const data = await loadReceipt(db, id);
   if (!data || data.row.member_id !== member.id) notFound();
   const { t } = await getI18n();
-  return <Receipt data={data} back={<Link href={`/pay/${token}`} className="text-zinc-500 underline">← {t("Πληρωμή")}</Link>} />;
+  return (
+    <div className="min-h-dvh bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+      <Receipt data={data} back={<Link href={`/pay/${token}`} className="py-2 pr-4 text-base font-medium text-emerald-700">‹ {t("Πληρωμή")}</Link>} />
+    </div>
+  );
 }

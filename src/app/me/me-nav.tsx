@@ -18,6 +18,14 @@ const ICONS: Record<string, React.ReactNode> = {
     </>
   ),
   "/me/nutrition": <path d="M12 21c-4.5 0-8-3.5-8-8 0-3 2-5 4.5-5 1.5 0 2.5.6 3.5.6S14 8 15.5 8C18 8 20 10 20 13c0 4.5-3.5 8-8 8zM12 8.5C12 6 13.5 4 16 3.5" />,
+  "/me/card": (
+    <>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+      <path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 18.5h1.5M18.5 14v1.5" />
+    </>
+  ),
   "/me/history": <path d="M4 19.5h16M6.5 16l4-5 3 3 5-7" />,
   "/me/account": (
     <>

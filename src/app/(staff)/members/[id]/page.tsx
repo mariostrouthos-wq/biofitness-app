@@ -19,9 +19,10 @@ import { appUrl } from "@/lib/app-url";
 import { firstName, waDate, waMessage, waNumber, WA_TEMPLATES, type WaLang, type WaTemplate } from "@/lib/whatsapp";
 import { getI18n } from "@/lib/i18n/server";
 import { HEALTH_FORM_VERSION } from "@/lib/health-form";
-import { providers } from "@/lib/pay";
+import { gymKeys, providers } from "@/lib/pay";
 import { PayLink } from "./pay-link";
-import { getMyGym } from "@/lib/gym";
+import { FamilyCard } from "./family-card";
+import { getMyGym, nutritionOn } from "@/lib/gym";
 import {
   addMeasurement,
   addMembership,
@@ -278,7 +279,7 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             dueNow={dueNow}
             phone={waNum}
             firstName={firstName(member.full_name)}
-            online={providers().length > 0}
+            online={providers(await gymKeys(profile.gym_id ?? null)).length > 0}
             send={sendPayLink.bind(null, id)}
           />
         </Card>
@@ -290,9 +291,11 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
           >
             {t("⚡ Δημιουργία από το προφίλ")}
           </Link>
-          <Link href={`/members/${id}/nutrition`} className="mb-4 block text-center text-sm font-medium text-emerald-700 underline dark:text-emerald-400">
-            🥗 {t("Διατροφή")}
-          </Link>
+          {nutritionOn(await getMyGym()) && (
+            <Link href={`/members/${id}/nutrition`} className="mb-4 block text-center text-sm font-medium text-emerald-700 underline dark:text-emerald-400">
+              🥗 {t("Διατροφή")}
+            </Link>
+          )}
           <form action={assignProgram.bind(null, id)} className="mb-4 flex flex-wrap items-end gap-2">
             <div className="flex-1">
               <Select label={t("Ανάθεση από πρότυπο")} name="program_id" required>
@@ -433,6 +436,12 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             </form>
           </Card>
         </div>
+
+        {"referral_code" in member && (
+          <div className="lg:col-span-2">
+            <FamilyCard member={member as unknown as Parameters<typeof FamilyCard>[0]["member"]} />
+          </div>
+        )}
 
         <div className="lg:col-span-2">
           <Card title={t("Στοιχεία μέλους")}>

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { str } from "@/lib/format";
-import { providers, settlePending } from "@/lib/pay";
+import { gymKeys, providers, settlePending } from "@/lib/pay";
 import { Button, Card, ErrorNote, Field, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -31,14 +31,14 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
   const { t, date, dateTime, euro } = await getI18n();
   const { supabase, profile } = await requireStaff();
   const { error, saved } = await searchParams;
-  await settlePending({ limit: 20 }).catch(() => 0);
+  await settlePending({ gymId: profile.gym_id ?? null, limit: 20 }).catch(() => 0);
   const [dues, recent, online, gym] = await Promise.all([
     supabase.from("member_dues").select("member_id, balance, due_now, members(full_name, status)").gt("due_now", 0).order("due_now", { ascending: false }).limit(100),
     supabase.from("payments").select("id, receipt_no, amount, method, provider, paid_on, members(id, full_name)").order("receipt_no", { ascending: false }).limit(30),
     supabase.from("online_payments").select("id, amount, provider, status, created_at, members(id, full_name)").order("created_at", { ascending: false }).limit(20),
     supabase.from("gym_settings").select("*").eq("id", 1).maybeSingle(),
   ]);
-  const active = providers();
+  const active = providers(await gymKeys(profile.gym_id ?? null));
   const totalDue = (dues.data ?? []).reduce((s, d) => s + Number(d.due_now), 0);
   type M = { id?: string; full_name: string; status?: string } | null;
 
