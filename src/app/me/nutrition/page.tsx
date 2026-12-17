@@ -19,7 +19,7 @@ const TABS = [
   ["plan", "🍽️", "Plan"], ["diary", "📒", "Diary"], ["progress", "⚖️", "Progress"], ["shop", "🛒", "Shopping"], ["recipes", "🥘", "Recipes"], ["tips", "💡", "Tips"], ["setup", "⚙️", "Setup"],
 ] as const;
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const card = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
+const card = "rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
 const todayIndex = () => (new Date(today() + "T00:00:00Z").getUTCDay() + 6) % 7;
 
 export default async function NutritionPage({ searchParams }: PageProps<"/me/nutrition">) {
@@ -47,7 +47,7 @@ export default async function NutritionPage({ searchParams }: PageProps<"/me/nut
       <h1 className="text-2xl font-semibold">🥗 {nt("Nutrition")}</h1>
       <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {TABS.map(([key, icon, label]) => (
-          <Link key={key} href={`/me/nutrition?tab=${key}`} className={`shrink-0 rounded-full px-3 py-1.5 text-sm ${tab === key ? "bg-emerald-600 font-semibold text-white" : "border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900"}`}>
+          <Link key={key} href={`/me/nutrition?tab=${key}`} className={`shrink-0 rounded-full px-3 py-2 text-sm ${tab === key ? "bg-emerald-600 font-semibold text-white" : "border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900"}`}>
             {icon} {nt(label)}
           </Link>
         ))}
@@ -159,7 +159,7 @@ function PlanTab({ nt, plan, targets, approved, settings, sp }: { nt: NT; plan: 
         <>
           <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4">
             {DAYS.map((name, i) => (
-              <Link key={name} href={`/me/nutrition?tab=plan&day=${i}`} className={`shrink-0 rounded-lg px-3 py-1.5 text-sm ${i === day ? "bg-zinc-900 font-semibold text-white dark:bg-white dark:text-zinc-900" : "bg-white dark:bg-zinc-900"}`}>
+              <Link key={name} href={`/me/nutrition?tab=plan&day=${i}`} className={`shrink-0 rounded-lg px-3 py-2 text-sm ${i === day ? "bg-zinc-900 font-semibold text-white dark:bg-white dark:text-zinc-900" : "bg-white dark:bg-zinc-900"}`}>
                 {nt(name)}{week[i].train ? " 💪" : ""}
               </Link>
             ))}
@@ -270,7 +270,7 @@ function ProgressTab({ nt, plan, settings, weighs, fmt, applied }: { nt: NT; pla
           <p className="text-zinc-600 dark:text-zinc-400">{nt(check.reason)}</p>
           {check.change !== 0 && check.due && plan?.status === "approved" && (
             <form action={applyCheck}>
-              <button className="w-full rounded-lg bg-emerald-600 py-2 font-medium text-white">{nt("Apply: {n} kcal a day", { n: (check.change > 0 ? "+" : "") + check.change })}</button>
+              <button className="w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white">{nt("Apply: {n} kcal a day", { n: (check.change > 0 ? "+" : "") + check.change })}</button>
             </form>
           )}
           {check.change !== 0 && !check.due && <p className="text-xs text-zinc-500">{nt("Next change possible 14 days after the last one.")}</p>}

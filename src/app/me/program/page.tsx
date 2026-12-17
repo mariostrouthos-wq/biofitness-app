@@ -29,7 +29,7 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
       <div>
         <div className="flex items-start justify-between gap-2">
           <h1 className="text-2xl font-semibold">{t(plan.name)}</h1>
-          <Link href={`/print/program/${plan.id}`} className="shrink-0 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-700">🖨️ PDF</Link>
+          <Link href={`/print/program/${plan.id}`} className="shrink-0 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">🖨️ PDF</Link>
         </div>
         {plan.days_per_week && plan.duration_weeks && (
           <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("{d} ημέρες/εβδομάδα · {w} εβδομάδες", { d: plan.days_per_week, w: plan.duration_weeks })}</p>
@@ -58,7 +58,7 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
               key={x.week}
               href={`/me/program?w=${x.week}`}
               aria-current={x.week === week.week ? "page" : undefined}
-              className={`flex shrink-0 flex-col items-center rounded-xl border px-3 py-1.5 text-sm ${x.week === week.week ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}
+              className={`flex shrink-0 flex-col items-center rounded-xl border px-3 py-2 text-sm ${x.week === week.week ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}
             >
               <span className="font-semibold">{x.done ? "✓ " : ""}{x.week}</span>
               <span className={`text-[10px] ${x.week === week.week ? "text-white/80" : "text-zinc-500"}`}>{x.deload ? t("Ξεκούραση") : t("Εβδ.")}</span>
@@ -101,7 +101,7 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
       })}
 
       {plan.description && (
-        <details className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 text-sm dark:ring-zinc-800 dark:bg-zinc-900">
+        <details className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 text-sm dark:ring-zinc-800 dark:bg-zinc-900">
           <summary className="cursor-pointer font-medium">{t("Για το πρόγραμμα")}</summary>
           <LinkedText text={t(plan.description)} className="mt-2 whitespace-pre-line text-zinc-600 dark:text-zinc-400" />
         </details>

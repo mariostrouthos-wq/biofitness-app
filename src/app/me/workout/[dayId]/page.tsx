@@ -14,7 +14,7 @@ import { finishWorkout, swapExercise } from "../../actions";
 import { RestTimer } from "./rest-timer";
 import { FillTargets } from "./fill-targets";
 
-const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-center text-base dark:border-zinc-700 dark:bg-zinc-950";
+const input = "w-full rounded-lg border border-zinc-300 bg-white px-2 py-2.5 text-center text-base dark:border-zinc-700 dark:bg-zinc-950";
 
 export default async function WorkoutPage({ params, searchParams }: PageProps<"/me/workout/[dayId]">) {
   const { dayId } = await params;
@@ -101,7 +101,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           <Link href={`/me/workout/${day.id}`} className="underline">{t("Αλλαγή")}</Link>
         </p>
       ) : (
-        <form className="mb-4 space-y-2 rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 text-sm dark:ring-zinc-800 dark:bg-zinc-900">
+        <form className="mb-4 space-y-2 rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 text-sm dark:ring-zinc-800 dark:bg-zinc-900">
           <p className="font-semibold">{t("Πώς νιώθετε σήμερα;")} <span className="font-normal text-zinc-500">{t("(προαιρετικό)")}</span></p>
           {([
             ["sl", t("😴 Ύπνος"), [t("Κακός"), t("Μέτριος"), t("Καλός")]],
@@ -119,7 +119,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
               ))}
             </fieldset>
           ))}
-          <button className="w-full rounded-lg border border-emerald-600 py-2 font-medium text-emerald-700 dark:text-emerald-400">{t("Προσαρμογή της σημερινής προπόνησης")}</button>
+          <button className="w-full rounded-xl border border-emerald-600 py-3 font-semibold text-emerald-700 dark:text-emerald-400">{t("Προσαρμογή της σημερινής προπόνησης")}</button>
         </form>
       )}
 
@@ -147,7 +147,7 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
             );
           }
           return (
-            <section key={r.id} className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+            <section key={r.id} className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
               <ExerciseInfo row={r} index={i + 1} />
               <table className="mt-3 w-full text-sm">
                 <thead>

@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import Link from "next/link";
+import { ExerciseThumb } from "./exercise-thumb";
 import { getI18n } from "@/lib/i18n/server";
 import { currentPlan, dayLabel, planProgress, reassessment, requireMember, type MemberRow } from "@/lib/member";
 import { addDays, dayStartIso, today } from "@/lib/format";
@@ -9,7 +10,7 @@ import { newRecords, recordMsg, render } from "@/lib/engine";
 import { historyByExercise, type LogRow } from "@/lib/progress";
 import { NotLinked } from "./not-linked";
 
-const card = "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+const card = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800";
 const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Nicosia" }).format(new Date(iso));
 
 export default async function TodayPage({ searchParams }: PageProps<"/me">) {
@@ -69,7 +70,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           <p className="text-sm capitalize text-zinc-500">{longDate.format(new Date())}</p>
           <h1 className="text-2xl font-semibold">{t("Γεια σου, {name}!", { name: firstName })}</h1>
         </div>
-        <Link href="/me/card" aria-label={t("Κάρτα μέλους")} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-sm font-medium shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800">
+        <Link href="/me/card" aria-label={t("Κάρτα μέλους")} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-sm font-medium shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
             <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" />
           </svg>
@@ -93,6 +94,13 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           <p className="mt-1 text-sm opacity-90">
             {t(plan.name)} · {t("{n} ασκήσεις", { n: next.program_exercises.length })}
           </p>
+          {next.program_exercises.length > 0 && (
+            <div className="mt-3 flex gap-2 overflow-hidden" aria-hidden>
+              {next.program_exercises.filter((r) => !/^(ζέσταμα|αποθεραπεία)/.test(r.note ?? "")).slice(0, 5).map((r) => (
+                <ExerciseThumb key={r.id} e={r.exercises} className="h-14 w-14 ring-2 ring-white/50" />
+              ))}
+            </div>
+          )}
           {progress && progress.weeks.length > 1 && (
             <p className="mt-1 text-sm opacity-90">
               {t("Εβδομάδα {w} από {n}", { w: next.week, n: progress.weeks.length })}
@@ -109,7 +117,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           </Link>
         </section>
       ) : (
-        <section className="rounded-2xl bg-white p-5 text-sm text-zinc-600 shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+        <section className="rounded-2xl bg-white p-5 text-sm text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:ring-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
           {t("Ο προπονητής σας δεν σας έχει δώσει πρόγραμμα ακόμα.")}
         </section>
       )}
@@ -186,7 +194,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
       )}
 
       {membership && (
-        <Link href="/me/account" className={`block rounded-2xl border p-4 text-sm ${daysLeft != null && daysLeft <= 7 ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200" : "border-transparent bg-white shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
+        <Link href="/me/account" className={`block rounded-2xl border p-4 text-sm ${daysLeft != null && daysLeft <= 7 ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200" : "border-transparent bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
           <span className="font-medium">{(membership.packages as unknown as { name: string } | null)?.name ?? t("Συνδρομή")}</span>
           {" · "}
           {ends ? (daysLeft != null && daysLeft < 0 ? t("Έληξε στις {date}", { date: date(ends) }) : t("Λήγει {date}", { date: date(ends) })) : t("Χωρίς λήξη")}

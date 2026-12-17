@@ -114,7 +114,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
         <Link href={href(end)} className="rounded-lg border border-zinc-300 px-3 py-1.5 dark:border-zinc-700">{t("Επόμενη")} →</Link>
       </div>
 
-      {!classes?.length && <p className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-800 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
+      {!classes?.length && <p className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:ring-zinc-800 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
 
       <div className="space-y-5">
         {[...byDay.entries()].map(([d, list]) => (
@@ -128,7 +128,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                 const trainer = (c.trainer as unknown as { full_name: string } | null)?.full_name;
                 const active = status === "booked" || status === "attended";
                 return (
-                  <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-transparent bg-white shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
+                  <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-transparent bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="font-semibold">{time(c.starts_at)} · {c.title}</p>

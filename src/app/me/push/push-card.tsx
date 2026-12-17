@@ -8,7 +8,7 @@ import { savePushToken, removePushToken } from "./actions";
 type Labels = { title: string; text: string; enable: string; on: string; off: string; denied: string; failed: string };
 type State = "hidden" | "off" | "on" | "denied" | "busy" | "failed";
 
-const card = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
+const card = "rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
 
 /** In the store app: turn notifications on or off for this phone. Hidden in a browser. */
 export function PushCard({ l }: { l: Labels }) {
