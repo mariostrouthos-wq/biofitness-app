@@ -225,7 +225,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                           {c.location_id && locName.has(c.location_id) ? ` · ${locName.get(c.location_id)}` : ""}
                         </p>
                         <p className="mt-1 text-xs">
-                          {active ? <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {pt ? t("Έχεις ραντεβού") : t("Έχεις θέση")} · <a href={`/me/classes/ics/${c.id}`} className="underline">{t("Στο ημερολόγιο")}</a>{online && c.video_url && <> · <a href={c.video_url} target="_blank" rel="noreferrer" className="underline">💻 {t("Μπες στη βιντεοκλήση")}</a></>}</span>
+                          {active ? <span className="font-medium text-emerald-700 dark:text-emerald-400">✓ {pt ? t("Έχεις ραντεβού") : t("Έχεις θέση")} <a href={`/me/classes/ics/${c.id}`} className="ml-1 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">📅 {t("Στο ημερολόγιο")}</a>{online && c.video_url && <> · <a href={c.video_url} target="_blank" rel="noreferrer" className="underline">💻 {t("Μπες στη βιντεοκλήση")}</a></>}</span>
                             : status === "waitlisted" ? <span className="font-medium text-amber-700 dark:text-amber-400">⏳ {place.has(c.id) ? t("Σε αναμονή · είσαι {n}ος", { n: place.get(c.id)! }) : t("Σε αναμονή")}</span>
                             : free == null ? null
                             : pt && free > 0 ? <span className="text-sky-700 dark:text-sky-400">{t("Ελεύθερη ώρα με γυμναστή")}</span>

@@ -21,24 +21,28 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   await io(); // the time of the request (classes from now on)
 
   const since = addDays(today(), -182);
-  const [plan, { data: last }, { data: membership }, { data: request }, { data: nextClass }, { data: recent }, { data: visitsIn }, { count: totalWorkouts }, { data: joined }] = await Promise.all([
+  const [plan, { data: last }, { data: membership }, { data: request }, { data: nextClass }, { data: recent }, { data: visitsIn }, { count: totalWorkouts }, { data: joined }, { count: totalVisits }] = await Promise.all([
     currentPlan(supabase, member.id),
     supabase.from("workout_sessions").select("program_day_id, title, performed_on").eq("member_id", member.id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("memberships").select("ends_on, sessions_left, packages(name)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(1).maybeSingle(),
     // Before the new SQL is run this table does not exist: then there is simply no questionnaire card.
     supabase.from("profile_requests").select("status, created_at").eq("member_id", member.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     // The member's next booked class
-    supabase.from("bookings").select("status, class_sessions!inner(title, starts_at)").eq("member_id", member.id).in("status", ["booked", "waitlisted"])
+    supabase.from("bookings").select("status, class_sessions!inner(id, title, starts_at)").eq("member_id", member.id).in("status", ["booked", "waitlisted"])
       .gte("class_sessions.starts_at", new Date().toISOString()).order("starts_at", { referencedTable: "class_sessions", ascending: true }).limit(20),
     // Visit days of the last 6 months (workouts and front-desk check-ins) for the week card and the streak.
     supabase.from("workout_sessions").select("performed_on").eq("member_id", member.id).gte("performed_on", since).limit(1000),
     supabase.from("attendance").select("checked_in_at").eq("member_id", member.id).gte("checked_in_at", dayStartIso(since)).limit(1000),
     supabase.from("workout_sessions").select("id", { count: "exact", head: true }).eq("member_id", member.id),
     supabase.from("members").select("joined_on").eq("id", member.id).maybeSingle(),
+    supabase.from("attendance").select("id", { count: "exact", head: true }).eq("member_id", member.id),
   ]);
   const upcoming = (nextClass ?? [])
-    .map((b) => ({ status: b.status, ...(b.class_sessions as unknown as { title: string; starts_at: string }) }))
+    .map((b) => ({ status: b.status, ...(b.class_sessions as unknown as { id: string; title: string; starts_at: string }) }))
     .sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0];
+  // Place on the waiting list of the next class (before the SQL that adds it runs: no number)
+  const { data: waitRows } = upcoming?.status === "waitlisted" ? await supabase.rpc("my_wait_position", { ids: [upcoming.id] }) : { data: null };
+  const waitPlace = ((waitRows ?? []) as { class_id: string; place: number }[])[0]?.place;
   const check = reassessment(plan, request, today());
   const { data: planSessions } = plan
     ? await supabase.from("workout_sessions").select("program_day_id, performed_on").eq("member_id", member.id).in("program_day_id", plan.days.map((d) => d.id))
@@ -56,7 +60,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   const days = weekDays(visits, today());
   const thisWeek = days.filter((d) => d.visited).length;
   const streak = weekStreak(visits, today(), goal);
-  const medals = badges({ workouts: totalWorkouts ?? 0, best: Math.max(bestStreak(visits, goal), streak), monthsMember: joined?.joined_on ? monthsBetween(joined.joined_on, today()) : 0 });
+  const medals = badges({ workouts: totalWorkouts ?? 0, visits: totalVisits ?? 0, best: Math.max(bestStreak(visits, goal), streak), monthsMember: joined?.joined_on ? monthsBetween(joined.joined_on, today()) : 0 });
   const earned = medals.filter((b) => b.earned);
   const nextMedal = medals.filter((b) => !b.earned).sort((a, b) => b.progress - a.progress)[0];
   const narrow = new Intl.DateTimeFormat(locale, { weekday: "narrow", timeZone: "UTC" });
@@ -186,11 +190,20 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
       </section>
 
       {upcoming && (
-        <Link href="/me/classes" className={`${card} block text-sm`}>
-          <span className="text-xs text-zinc-500">📅 {t("Επόμενο μάθημα")}</span>
-          <span className="mt-0.5 block font-semibold">{upcoming.title} · {date(upcoming.starts_at)} {time(upcoming.starts_at)}</span>
-          {upcoming.status === "waitlisted" && <span className="text-xs text-amber-700 dark:text-amber-400">⏳ {t("Σε αναμονή")}</span>}
-        </Link>
+        <div className={`${card} flex items-center gap-3 text-sm`}>
+          <Link href="/me/classes" className="min-w-0 flex-1">
+            <span className="text-xs text-zinc-500">📅 {t("Επόμενο μάθημα")}</span>
+            <span className="mt-0.5 block font-semibold">{upcoming.title} · {date(upcoming.starts_at)} {time(upcoming.starts_at)}</span>
+            {upcoming.status === "waitlisted" && (
+              <span className="text-xs text-amber-700 dark:text-amber-400">⏳ {waitPlace ? t("Σε αναμονή · είσαι {n}ος", { n: waitPlace }) : t("Σε αναμονή")}</span>
+            )}
+          </Link>
+          {upcoming.status !== "waitlisted" && (
+            <a href={`/me/classes/ics/${upcoming.id}`} className="shrink-0 rounded-xl bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              + {t("Στο ημερολόγιο")}
+            </a>
+          )}
+        </div>
       )}
 
       {membership && (

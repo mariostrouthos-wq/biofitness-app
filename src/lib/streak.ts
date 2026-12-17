@@ -61,9 +61,10 @@ export function bestStreak(visits: Set<string>, goal: number) {
 export type Badge = { id: string; icon: string; label: string; vars?: Record<string, number>; earned: boolean; progress: number };
 
 /** Milestones: workouts logged, weeks in a row, months as a member. Labels are Greek keys for t(). */
-export function badges({ workouts, best, monthsMember }: { workouts: number; best: number; monthsMember: number }): Badge[] {
+export function badges({ workouts, visits = 0, best, monthsMember }: { workouts: number; visits?: number; best: number; monthsMember: number }): Badge[] {
   const rows: [id: string, icon: string, label: string, have: number, need: number][] = [
     ["w1", "🎯", "Πρώτη προπόνηση", workouts, 1],
+    ["v10", "🚪", "{n} επισκέψεις", visits, 10],
     ["w10", "💪", "{n} προπονήσεις", workouts, 10],
     ["w25", "🏅", "{n} προπονήσεις", workouts, 25],
     ["w50", "🥈", "{n} προπονήσεις", workouts, 50],
