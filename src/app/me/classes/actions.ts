@@ -5,7 +5,14 @@ import { redirect } from "next/navigation";
 import { fail } from "@/lib/actions";
 import { requireMember } from "@/lib/member";
 
-const back = (week: string | null) => `/me/classes${week ? `?from=${week}` : ""}`;
+const back = (week: string | null, forId: string | null = null) => {
+  const p = new URLSearchParams();
+  if (week) p.set("from", week);
+  if (forId) p.set("for", forId);
+  const s = p.toString();
+  return `/me/classes${s ? `?${s}` : ""}`;
+};
+const LATE = "Δεν γίνεται ακύρωση τόσο κοντά στην ώρα του μαθήματος.";
 
 /** The member books a class (or joins the waiting list when it is full). A cancelled booking is reopened. */
 export async function bookClass(classId: string, week: string | null) {
@@ -26,7 +33,7 @@ export async function bookClass(classId: string, week: string | null) {
   redirect(back(week));
 }
 
-/** The member cancels their booking or leaves the waiting list. */
+/** The member cancels their booking or leaves the waiting list. Only up to the gym's cancel window (24 hours). */
 export async function cancelClass(classId: string, week: string | null) {
   const { supabase, member } = await requireMember();
   if (!member) redirect("/me");
@@ -36,10 +43,26 @@ export async function cancelClass(classId: string, week: string | null) {
     .eq("class_id", classId)
     .eq("member_id", member.id)
     .in("status", ["booked", "waitlisted"]);
-  if (error) fail(back(week), "Η ακύρωση δεν έγινε. Δοκιμάστε ξανά.");
+  if (error) fail(back(week), error.code === "P0002" ? LATE : "Η ακύρωση δεν έγινε. Δοκιμάστε ξανά.");
   revalidatePath("/me/classes");
   revalidatePath("/me");
   redirect(back(week));
+}
+
+/** Book or cancel for a family member (the database checks the family link and the same rules). */
+export async function familyClass(classId: string, memberId: string, cancel: boolean, week: string | null) {
+  const { supabase, member } = await requireMember();
+  if (!member) redirect("/me");
+  const { error } = await supabase.rpc("family_booking", { p_class: classId, p_member: memberId, p_cancel: cancel });
+  if (error) {
+    const msg = error.code === "P0002" && cancel ? LATE
+      : error.code === "P0001" ? "Το μάθημα είναι πλήρες."
+      : error.code === "42501" ? "Δεν έχετε δικαίωμα για αυτή την ενέργεια."
+      : cancel ? "Η ακύρωση δεν έγινε. Δοκιμάστε ξανά." : "Η κράτηση δεν έγινε. Δοκιμάστε ξανά.";
+    fail(back(week, memberId), msg);
+  }
+  revalidatePath("/me/classes");
+  redirect(back(week, memberId));
 }
 
 /** The member books a free hour of a trainer (the database checks that nobody else took it). */

@@ -29,7 +29,7 @@ export function Shopping({ lang, items }: { lang: Lang; items: Row[] }) {
         const rows = items.filter((r) => r.role === k);
         if (!rows.length) return null;
         return (
-          <section key={k} className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+          <section key={k} className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
             <h2 className="mb-2 font-semibold">{nt(label)}</h2>
             <ul className="space-y-1 text-sm">
               {rows.map((r) => (

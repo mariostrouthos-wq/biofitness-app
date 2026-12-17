@@ -14,7 +14,9 @@ const triggers = {
   balance_due: { label: "Οφειλή", offset: "—" },
   inactive: { label: "Δεν έρχεται", offset: "Ημέρες χωρίς check-in" },
   scheduled: { label: "Μία φορά σε όλους", offset: "—" },
-  session_reminder: { label: "Υπενθύμιση ραντεβού / μαθήματος", offset: "—" },
+  class_reminder: { label: "Υπενθύμιση μαθήματος", offset: "Ώρες πριν το μάθημα" },
+  trial_followup: { label: "Μετά τη δοκιμή (leads)", offset: "Ημέρες μετά τη δοκιμή" },
+  review_request: { label: "Αίτημα κριτικής Google", offset: "Μετά από τόσες επισκέψεις" },
 } as const;
 const channels = { email: "Email", sms: "SMS", whatsapp: "WhatsApp", viber: "Viber", telegram: "Telegram", push: "Push (εφαρμογή)" } as const;
 const statusLabel = { pending: "Σε αναμονή", sent: "Στάλθηκε", failed: "Απέτυχε", skipped: "Παραλείφθηκε" } as const;
@@ -36,7 +38,6 @@ async function createRule(fd: FormData) {
     repeat_days: num(fd, "repeat_days") ?? 7,
     send_on: str(fd, "send_on"),
     send_time: str(fd, "send_time") ?? "10:00",
-    ...(trigger === "session_reminder" ? { offset_hours: Math.min(Math.max(num(fd, "offset_hours") ?? 24, 1), 168) } : {}),
     subject: str(fd, "subject"),
     template,
     ...(fd.get("use_member_channel") === "on" ? { use_member_channel: true } : {}),
@@ -217,13 +218,13 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
             {rules?.map((r) => (
               <tr key={r.id} className={r.active ? "" : "opacity-50"}>
                 <Td className="font-medium">{r.name}</Td>
-                <Td>{t(triggers[r.trigger as keyof typeof triggers].label)}</Td>
+                <Td>{t(triggers[r.trigger as keyof typeof triggers]?.label ?? r.trigger)}</Td>
                 <Td>
                   {t(channels[r.channel as keyof typeof channels])}
                   {r.use_member_channel && <span className="block text-xs text-zinc-500">{t("ή όπου προτιμά το μέλος")}</span>}
                 </Td>
                 <Td className="text-xs">
-                  {r.trigger === "session_reminder" ? t("{n} ώρες πριν", { n: r.offset_hours ?? 24 }) : r.trigger === "scheduled" ? r.send_on : r.trigger === "balance_due" ? t("≥ {min} €, κάθε {n} ημ.", { min: r.min_amount ?? 0.01, n: r.repeat_days }) : t("{n} ημ.", { n: r.offset_days })} · {String(r.send_time).slice(0, 5)}
+                  {r.trigger === "scheduled" ? r.send_on : r.trigger === "balance_due" ? t("≥ {min} €, κάθε {n} ημ.", { min: r.min_amount ?? 0.01, n: r.repeat_days }) : r.trigger === "class_reminder" ? t("{n} ώρες πριν", { n: r.offset_days }) : r.trigger === "review_request" ? t("{n} επισκέψεις", { n: r.offset_days }) : t("{n} ημ.", { n: r.offset_days })}{r.trigger === "class_reminder" || r.trigger === "trial_followup" ? "" : ` · ${String(r.send_time).slice(0, 5)}`}
                 </Td>
                 <Td className="max-w-xs truncate text-xs text-zinc-500">{r.template}</Td>
                 <Td>
@@ -256,15 +257,14 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
                 <input type="checkbox" name="use_member_channel" defaultChecked />
                 {t("Στείλε όπου προτιμά το μέλος (Telegram, Viber, WhatsApp, email), αν έχει συνδεθεί εκεί. Αλλιώς στο κανάλι του κανόνα.")}
               </label>
-              <Field label={t("Ημέρες (πριν / χωρίς check-in)")} name="offset_days" type="number" defaultValue={0} />
+              <Field label={t("Ημέρες (πριν / χωρίς check-in) · ώρες για υπενθύμιση μαθήματος · επισκέψεις για κριτική")} name="offset_days" type="number" defaultValue={0} />
               <Field label={t("Ελάχιστη οφειλή (€)")} name="min_amount" inputMode="decimal" />
               <Field label={t("Επανάληψη οφειλής (ημέρες)")} name="repeat_days" type="number" min={1} defaultValue={7} />
               <Field label={t("Ημερομηνία (για «μία φορά»)")} name="send_on" type="date" />
-              <Field label={t("Ώρες πριν το ραντεβού (για υπενθύμιση)")} name="offset_hours" type="number" min={1} max={168} defaultValue={24} />
               <div className="sm:col-span-4"><Field label={t("Θέμα (για email)")} name="subject" /></div>
               <div className="sm:col-span-4">
                 <TextArea
-                  label={t("Κείμενο. Μπορείτε να γράψετε {{first_name}}, {{name}}, {{end_date}}, {{package}}, {{balance}}. Για υπενθύμιση ραντεβού: {{class}}, {{date}}, {{time}}, {{trainer}}, {{place}}")}
+                  label={t("Κείμενο. Μπορείτε να γράψετε {{first_name}}, {{name}}, {{end_date}}, {{package}}, {{balance}}, {{class}}, {{date}}, {{time}}, {{trainer}}, {{place}}, {{review_link}}")}
                   name="template"
                   rows={3}
                   required

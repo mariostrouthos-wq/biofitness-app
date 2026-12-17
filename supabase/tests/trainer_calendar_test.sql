@@ -1,6 +1,7 @@
 -- Trainer calendar: PT appointments are private, free PT slots are visible, calendar tokens, session reminders.
 -- Runs after the other tests (members A = c1, C = c3 (B became a trainer of another gym), admin = a1).
 reset role;
+reset request.jwt.claim.sub;
 insert into public.class_sessions (title, kind, starts_at, capacity) values
   ('PT A', 'pt', now() + interval '3 hours', 1),
   ('PT free', 'pt', now() + interval '5 hours', 1),

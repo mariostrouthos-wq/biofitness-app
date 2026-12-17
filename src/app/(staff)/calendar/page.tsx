@@ -7,7 +7,7 @@ import { MemberPicker } from "@/components/member-picker";
 import { LocationSelect } from "@/components/location-select";
 import { CalendarLinks } from "@/components/calendar-links";
 import { getI18n } from "@/lib/i18n/server";
-import { addAvailability, addPtPackage, createAppointment, deleteAvailability, resetCalendarLink, setCancelHours, togglePtPackage } from "./actions";
+import { addAvailability, addPtPackage, createAppointment, deleteAvailability, resetCalendarLink, togglePtPackage } from "./actions";
 
 const WEEKDAYS = ["Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο", "Κυριακή"];
 const MODE_LABEL: Record<string, string> = { gym: "Στο γυμναστήριο", online: "Online", both: "Γυμναστήριο ή online" };
@@ -49,11 +49,10 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   const canEditHours = profile.role === "admin" || hoursOf === profile.id;
   const hoursName = hoursOf === profile.id ? null : trainers?.find((x) => x.id === hoursOf);
   const monthStart = `${today().slice(0, 7)}-01`;
-  const [{ data: ptPackages }, { data: sales }, { data: ptMonth }, { data: settings }] = await Promise.all([
+  const [{ data: ptPackages }, { data: sales }, { data: ptMonth }] = await Promise.all([
     supabase.from("packages").select("*").eq("trainer_id", hoursOf).order("active", { ascending: false }).order("price"),
     supabase.from("payments").select("amount, memberships!inner(packages!inner(trainer_id))").eq("memberships.packages.trainer_id", hoursOf).gte("paid_on", monthStart),
     supabase.from("class_sessions").select("id, bookings(status)").eq("trainer_id", hoursOf).eq("kind", "pt").gte("starts_at", dayStartIso(monthStart)).lt("starts_at", new Date().toISOString()),
-    supabase.from("gym_settings").select("*").limit(1).maybeSingle(),
   ]);
   const salesTotal = (sales ?? []).reduce((a, x) => a + Number(x.amount), 0);
   const ptDone = (ptMonth ?? []).filter((x) => (x.bookings as { status: string }[]).some((b) => b.status === "attended" || b.status === "booked")).length;
@@ -247,12 +246,10 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
                 <div className="sm:col-span-5"><Button type="submit">{t("Προσθήκη πακέτου")}</Button></div>
               </form>
             )}
-            {profile.role === "admin" && (
-              <form action={setCancelHours.bind(null, back)} className="mt-4 flex flex-wrap items-end gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
-                <Field label={t("Ακύρωση με επιστροφή συνεδρίας μέχρι (ώρες πριν)")} name="pt_cancel_hours" type="number" min={0} max={168} defaultValue={String(settings?.pt_cancel_hours ?? 12)} />
-                <Button type="submit" variant="ghost">{t("Αποθήκευση")}</Button>
-              </form>
-            )}
+            <p className="mt-4 border-t border-zinc-100 pt-4 text-xs text-zinc-500 dark:border-zinc-800">
+              {t("Ο πελάτης ακυρώνει και παίρνει πίσω τη συνεδρία μέχρι τις ώρες που ορίζονται στις ρυθμίσεις γυμναστηρίου. Αργότερα η ακύρωση δεν γίνεται.")}
+              {profile.role === "admin" && <> <Link href="/gym" className="underline">{t("Αλλαγή")}</Link></>}
+            </p>
           </Card>
         </div>
         <div className="lg:col-span-3">

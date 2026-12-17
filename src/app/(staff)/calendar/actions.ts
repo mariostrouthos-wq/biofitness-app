@@ -119,17 +119,3 @@ export async function togglePtPackage(backTo: string, id: string, active: boolea
   revalidatePath("/calendar");
   redirect(back);
 }
-
-/** How many hours before a PT session a client may cancel and get the session back (admin). */
-export async function setCancelHours(backTo: string, fd: FormData) {
-  const { supabase, profile } = await requireStaff();
-  const back = backTo.startsWith("/calendar") ? backTo : "/calendar";
-  if (profile.role !== "admin") fail(back, "Μόνο ο διαχειριστής.");
-  const hours = Math.min(Math.max(Math.round(num(fd, "pt_cancel_hours") ?? 12), 0), 168);
-  let q = supabase.from("gym_settings").update({ pt_cancel_hours: hours });
-  q = profile.gym_id ? q.eq("gym_id", profile.gym_id) : q.eq("id", 1);
-  const { error } = await q;
-  if (error) fail(back, dbMessage(error));
-  revalidatePath("/calendar");
-  redirect(back);
-}

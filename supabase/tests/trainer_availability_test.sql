@@ -1,6 +1,7 @@
 -- Trainer availability, member self-booking without double bookings, platform privacy.
 -- Runs after trainer_calendar_test.sql (admin a1 = platform admin of BioFitness, members A = c1, C = c3; b1 = admin of gym X).
 reset role;
+reset request.jwt.claim.sub;
 select set_config('test.day', (current_date + 2)::text, false);
 set role authenticated;
 

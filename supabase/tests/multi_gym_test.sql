@@ -39,7 +39,7 @@ end $$;
 -- Same member email and location name as BioFitness is fine in another gym
 insert into public.members (full_name, email) values ('Πελάτης Χ', 'a@bio.test');
 insert into public.locations (name) values ('Pilates studio');
-insert into public.class_sessions (title, starts_at, capacity) values ('Yoga X', now() + interval '1 day', 5);
+insert into public.class_sessions (title, starts_at, capacity) values ('Yoga X', now() + interval '2 days', 5);
 insert into public.engine_settings (key, value) values ('prefs', '{"x":1}') on conflict (gym_id, key) do update set value = excluded.value;
 do $$ begin
   assert (select count(*) from public.members) = 1, 'X has its own member';

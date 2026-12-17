@@ -97,4 +97,6 @@ export const enCalendar: Record<string, string> = {
   "ισχύει {n} ημέρες": "valid {n} days",
   "π.χ. 10 συνεδρίες PT": "e.g. 10 PT sessions",
   "Χρειάζεσαι προπληρωμένες συνεδρίες με αυτόν τον γυμναστή. Αγόρασε πακέτο.": "You need prepaid sessions with this trainer. Buy a package.",
+  "Ο πελάτης ακυρώνει και παίρνει πίσω τη συνεδρία μέχρι τις ώρες που ορίζονται στις ρυθμίσεις γυμναστηρίου. Αργότερα η ακύρωση δεν γίνεται.": "Clients can cancel and get the session back up to the hours set in the gym settings. Later cancellation is not possible.",
+  "Κείμενο. Μπορείτε να γράψετε {{first_name}}, {{name}}, {{end_date}}, {{package}}, {{balance}}, {{class}}, {{date}}, {{time}}, {{trainer}}, {{place}}, {{review_link}}": "Text. You can use {{first_name}}, {{name}}, {{end_date}}, {{package}}, {{balance}}, {{class}}, {{date}}, {{time}}, {{trainer}}, {{place}}, {{review_link}}",
 };

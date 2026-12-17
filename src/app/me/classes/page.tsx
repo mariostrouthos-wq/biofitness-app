@@ -5,7 +5,8 @@ import { requireMember } from "@/lib/member";
 import { addDays, dayStartIso, today } from "@/lib/format";
 import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../not-linked";
-import { bookClass, bookTrainerSlot, cancelClass } from "./actions";
+import { getMyGym } from "@/lib/gym";
+import { bookClass, bookTrainerSlot, cancelClass, familyClass } from "./actions";
 import { CalendarLinks } from "@/components/calendar-links";
 import { appUrl } from "@/lib/app-url";
 
@@ -13,7 +14,7 @@ const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Eu
 
 /** Class timetable for members: book, join the waiting list, cancel. */
 export default async function ClassesPage({ searchParams }: PageProps<"/me/classes">) {
-  const { error, from, loc, tr } = await searchParams;
+  const { error, from, loc, tr, for: forParam } = await searchParams;
   const { t, time, locale, euro } = await getI18n();
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
@@ -32,12 +33,19 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
     .lt("starts_at", dayStartIso(end))
     .order("starts_at");
   if (location) query = query.eq("location_id", location);
-  const [{ data: classes }, { data: locations }, { data: calToken }, base] = await Promise.all([
+  const [{ data: classes }, { data: locations }, gym, { data: familyRows }, { data: calToken }, base] = await Promise.all([
     query,
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
+    getMyGym(),
+    // Before the new SQL runs this function does not exist: then there is no family switch.
+    supabase.rpc("my_family"),
     supabase.rpc("my_calendar_token"),
     appUrl(),
   ]);
+  const family = (familyRows ?? []) as { id: string; full_name: string; is_me: boolean }[];
+  const other = typeof forParam === "string" ? family.find((f) => f.id === forParam && !f.is_me) ?? null : null;
+  const cancelHours = (gym as { cancel_hours?: number }).cancel_hours ?? 24;
+  const lateMs = cancelHours * 3600_000;
   // Book a trainer: their working hours, free or taken (no names)
   const { data: trainerList } = await supabase.rpc("gym_trainers");
   const coaches = (trainerList ?? []) as { id: string; full_name: string }[];
@@ -63,14 +71,16 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
   const ids = (classes ?? []).map((c) => c.id);
   const [{ data: mine }, { data: spots, error: spotsError }, { data: places }] = ids.length
     ? await Promise.all([
-        supabase.from("bookings").select("class_id, status").eq("member_id", member.id).in("class_id", ids),
+        other
+          ? supabase.rpc("family_bookings", { p_member: other.id, ids })
+          : supabase.from("bookings").select("class_id, status").eq("member_id", member.id).in("class_id", ids),
         supabase.rpc("class_spots", { ids }),
         // Before the new SQL runs this function does not exist: then the place in the queue is simply not shown.
         supabase.rpc("my_wait_position", { ids }),
       ])
     : [{ data: [] }, { data: [], error: null }, { data: [] }];
   const place = new Map(((places ?? []) as { class_id: string; place: number }[]).map((p) => [p.class_id, p.place]));
-  const myStatus = new Map((mine ?? []).map((b) => [b.class_id, b.status as string]));
+  const myStatus = new Map(((mine ?? []) as { class_id: string; status: string }[]).map((b) => [b.class_id, b.status]));
   // Before the new SQL runs, class_spots does not exist: then free places are simply not shown.
   const taken = new Map(((spots ?? []) as { class_id: string; taken: number; waiting: number }[]).map((s) => [s.class_id, s]));
   const locName = new Map(locations?.map((l) => [l.id, l.name]));
@@ -84,6 +94,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
     if (f) p.set("from", f);
     if (l) p.set("loc", l);
     if (typeof tr === "string" && /^[0-9a-f-]{36}$/.test(tr)) p.set("tr", tr);
+    if (other) p.set("for", other.id);
     const s = p.toString();
     return `/me/classes${s ? `?${s}` : ""}`;
   };
@@ -93,6 +104,28 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
       <h1 className="mb-1 text-2xl font-semibold">{t("Μαθήματα")}</h1>
       <p className="mb-4 text-sm text-zinc-500">{t("Κλείσε θέση στα μαθήματα ή ραντεβού με γυμναστή, στο γυμναστήριο ή online.")}</p>
       <ErrorNote message={typeof error === "string" ? error : null} />
+      <p className="mb-4 rounded-xl bg-zinc-100 px-3 py-2 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        {t("Δωρεάν ακύρωση μέχρι {n} ώρες πριν το μάθημα. Μετά δεν γίνεται ακύρωση.", { n: cancelHours })}
+      </p>
+
+      {family.length > 1 && (
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-zinc-500">{t("Κράτηση για:")}</span>
+          {family.map((f) => {
+            const on = other ? other.id === f.id : f.is_me;
+            const p = new URLSearchParams();
+            if (week) p.set("from", week);
+            if (location) p.set("loc", location);
+            if (!f.is_me) p.set("for", f.id);
+            const q = p.toString();
+            return (
+              <Link key={f.id} href={`/me/classes${q ? `?${q}` : ""}`} className={`rounded-full border px-3 py-1 ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>
+                {f.is_me ? t("Εγώ") : f.full_name.split(" ")[0]}
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       {(locations?.length ?? 0) > 1 && (
         <div className="mb-4 flex flex-wrap gap-2 text-sm">
@@ -166,7 +199,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
         </section>
       )}
 
-      {!classes?.length && <p className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:ring-zinc-800 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
+      {!classes?.length && <p className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:ring-zinc-800 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
 
       <div className="space-y-5">
         {[...byDay.entries()].map(([d, list]) => (
@@ -182,7 +215,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                 const pt = c.kind === "pt";
                 const online = c.mode === "online";
                 return (
-                  <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-transparent bg-white shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
+                  <li key={c.id} className={`rounded-2xl border p-4 ${active ? "border-emerald-300 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950" : "border-transparent bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="font-semibold">{time(c.starts_at)} · {pt ? "🏋️ " : ""}{c.title}{online ? " · 💻 Online" : ""}</p>
@@ -201,12 +234,17 @@ export default async function ClassesPage({ searchParams }: PageProps<"/me/class
                         </p>
                       </div>
                       {active || status === "waitlisted" ? (
-                        <form action={cancelClass.bind(null, c.id, week)}>
-                          <button type="submit" className="shrink-0 rounded-xl border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">{status === "waitlisted" ? t("Έξοδος") : t("Ακύρωση")}</button>
-                        </form>
+                        status !== "waitlisted" && new Date(c.starts_at).getTime() - Date.now() < lateMs ? (
+                          <span className="shrink-0 max-w-28 text-right text-xs text-zinc-500">{t("Η ακύρωση έκλεισε")}</span>
+                        ) : (
+                          <form action={other ? familyClass.bind(null, c.id, other.id, true, week) : cancelClass.bind(null, c.id, week)}>
+                            <button type="submit" className="shrink-0 rounded-xl border border-zinc-300 px-4 py-2.5 text-sm dark:border-zinc-700">{status === "waitlisted" ? t("Έξοδος") : t("Ακύρωση")}</button>
+                          </form>
+                        )
                       ) : (
-                        <form action={bookClass.bind(null, c.id, week)}>
-                          <button type="submit" className={`shrink-0 rounded-xl px-3 py-2 text-sm font-semibold text-white ${free === 0 ? "bg-amber-600" : "bg-emerald-600"}`}>{free === 0 ? t("Αναμονή") : t("Κράτηση")}</button>
+                        <form action={other ? familyClass.bind(null, c.id, other.id, false, week) : bookClass.bind(null, c.id, week)} className="shrink-0 text-right">
+                          <button type="submit" className={`rounded-xl px-4 py-2.5 text-sm font-semibold text-white ${free === 0 ? "bg-amber-600" : "bg-emerald-600"}`}>{free === 0 ? t("Αναμονή") : t("Κράτηση")}</button>
+                          {free !== 0 && new Date(c.starts_at).getTime() - Date.now() < lateMs && <p className="mt-1 text-[11px] text-zinc-500">{t("Χωρίς ακύρωση")}</p>}
                         </form>
                       )}
                     </div>

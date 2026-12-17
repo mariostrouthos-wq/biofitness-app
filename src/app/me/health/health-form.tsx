@@ -11,7 +11,7 @@ export type HealthLabels = {
   declare: string; name: string; sign: string; signHint: string; clear: string; submit: string; sending: string; riskNote: string;
 };
 
-const box = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
+const box = "rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
 const input = "w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950";
 
 /** The health declaration the member fills in and signs. */

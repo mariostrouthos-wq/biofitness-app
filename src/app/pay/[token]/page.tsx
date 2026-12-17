@@ -3,9 +3,11 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { LangSwitch } from "@/components/lang-switch";
-import { gymKeys, providers, service, settlePending } from "@/lib/pay";
+import { canRecur, gymKeys, providers, service, settlePending } from "@/lib/pay";
 import { payable } from "./payable";
 import { startPayment } from "./actions";
+import { PayForm, type PayItem } from "./pay-form";
+import { headers } from "next/headers";
 
 /**
  * The member's pay link (sent by the staff, in reminders, or from /me): pay what is owed with a card,
@@ -13,7 +15,7 @@ import { startPayment } from "./actions";
  */
 export default function PayPage(props: PageProps<"/pay/[token]">) {
   return (
-    <div className="mx-auto min-h-dvh max-w-md p-4">
+    <div className="mx-auto min-h-dvh max-w-md px-4 pb-4">
       <Suspense fallback={<p className="p-6 text-sm text-zinc-500">…</p>}>
         <Pay {...props} />
       </Suspense>
@@ -21,8 +23,6 @@ export default function PayPage(props: PageProps<"/pay/[token]">) {
   );
 }
 
-const choice =
-  "flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-zinc-200 px-4 py-3 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 dark:border-zinc-700 dark:has-[:checked]:bg-emerald-950";
 const card = "rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900";
 
 async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
@@ -33,7 +33,12 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
   const info = await payable(token, sp.a);
   if (!info) notFound();
   const { t, euro, date } = await getI18n();
-  const list = providers(await gymKeys(info.gymId));
+  const keys = await gymKeys(info.gymId);
+  const list = providers(keys);
+  // Automatic renewal: only if the gym switched it on (before the new SQL the column does not exist: off).
+  const { data: gymRow } = info.gymId ? await service().from("gyms").select("*").eq("id", info.gymId).maybeSingle() : { data: null };
+  const autoOk = !!(gymRow as { auto_billing?: boolean } | null)?.auto_billing && canRecur(keys);
+  const inApp = /GymApp\//.test((await headers()).get("user-agent") ?? "") || sp.from === "app";
   const { data: recent } = await service()
     .from("payments").select("id, receipt_no, amount, paid_on").eq("member_id", info.memberId)
     .order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }).limit(5);
@@ -43,8 +48,13 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
 
   return (
     <div className="space-y-4">
-      <header className="flex items-center justify-between">
-        <p className="text-lg font-bold text-emerald-600">{info.gymName}</p>
+      <header className="sticky top-0 z-20 -mx-4 flex items-center justify-between gap-3 border-b border-zinc-200 bg-white/95 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+        {/* In the phone app there is no browser back button: always a way back to the app */}
+        {inApp ? (
+          <Link href="/me/account" className="-ml-1 flex min-h-11 items-center gap-1 pr-2 text-[15px] font-medium text-emerald-700 dark:text-emerald-400">‹ {t("Πίσω")}</Link>
+        ) : (
+          <p className="text-lg font-bold text-emerald-600">{info.gymName}</p>
+        )}
         <LangSwitch />
       </header>
 
@@ -76,58 +86,41 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
         )}
 
         {(info.choices.length > 0 || info.packages.length > 0) && (list.length ? (
-          <form action={startPayment.bind(null, token)} className="mt-4 space-y-3">
-            {typeof sp.a === "string" && <input type="hidden" name="a" value={sp.a} />}
-            <fieldset className="space-y-2">
-              {info.choices.map((c, i) => (
-                <label key={c.key} className={choice}>
-                  <span className="flex items-center gap-2 text-sm">
-                    <input type="radio" name="amount" value={c.amount.toFixed(2)} defaultChecked={!wanted && i === 0} className="accent-emerald-600" />
-                    {label[c.key]}
-                  </span>
-                  <span className="text-lg font-semibold">{euro(c.amount)}</span>
-                </label>
-              ))}
-            </fieldset>
-            {info.packages.length > 0 && (
-              <fieldset className="space-y-2">
-                <legend className="mb-2 text-sm font-medium">{t("Αγορά ή ανανέωση πακέτου")}</legend>
-                {info.packages.map((p, i) => (
-                  <label key={p.id} className={choice}>
-                    <span className="flex items-center gap-2 text-sm">
-                      <input type="radio" name="amount" value={`pkg:${p.id}`} defaultChecked={wanted ? p.id === wanted : !info.choices.length && i === 0} className="accent-emerald-600" />
-                      <span>
-                        {p.name}
-                        <span className="block text-xs text-zinc-500">
-                          {[
-                            p.days && t("{n} ημέρες", { n: p.days }),
-                            p.sessions && t("{n} επισκέψεις", { n: p.sessions }),
-                            p.credits && `${p.credits} credits`,
-                          ].filter(Boolean).join(" · ")}
-                        </span>
-                      </span>
-                    </span>
-                    <span className="text-lg font-semibold">{euro(p.price)}</span>
-                  </label>
-                ))}
-                <p className="text-xs text-zinc-500">{t("Η νέα συνδρομή ξεκινά σήμερα ή μόλις λήξει η τωρινή σου.")}</p>
-              </fieldset>
-            )}
-            <p className="text-xs text-zinc-500">{t("Διάλεξε πώς θα πληρώσεις με κάρτα:")}</p>
-            <div className="grid gap-2">
-              {list.includes("viva") && (
-                <button name="provider" value="viva" className="rounded-xl bg-emerald-600 px-4 py-3 font-medium text-white hover:bg-emerald-700">
-                  💳 {t("Κάρτα μέσω Viva Wallet")}
-                </button>
-              )}
-              {list.includes("revolut") && (
-                <button name="provider" value="revolut" className="rounded-xl bg-zinc-900 px-4 py-3 font-medium text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900">
-                  💳 {t("Κάρτα ή Revolut Pay μέσω Revolut")}
-                </button>
-              )}
-            </div>
-            <p className="text-xs text-zinc-500">🔒 {t("Τα στοιχεία της κάρτας τα βάζεις στη σελίδα της τράπεζας. Εμείς δεν τα βλέπουμε.")}</p>
-          </form>
+          <PayForm
+            action={startPayment.bind(null, token)}
+            hidden={typeof sp.a === "string" ? { a: sp.a } : undefined}
+            providers={list}
+            initial={wanted ? `pkg:${wanted}` : undefined}
+            auto={autoOk ? {
+              label: t("Αυτόματη ανανέωση με την ίδια κάρτα"),
+              note: t("Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ)."),
+            } : undefined}
+            items={[
+              ...info.choices.map((c): PayItem => ({ value: c.amount.toFixed(2), title: label[c.key], amount: euro(c.amount), group: "due" })),
+              ...info.packages.map((p): PayItem => ({
+                value: `pkg:${p.id}`,
+                title: p.name,
+                sub: [
+                  p.days && (p.days === 1 ? t("1 ημέρα") : t("{n} ημέρες", { n: p.days })),
+                  p.sessions && (p.sessions === 1 ? t("1 επίσκεψη") : t("{n} επισκέψεις", { n: p.sessions })),
+                  p.credits && `${p.credits} credits`,
+                ].filter(Boolean).join(" · ") || undefined,
+                amount: euro(p.price),
+                // Memberships (a month or more) first, then single services and visits
+                group: (p.days ?? 0) >= 28 && !(p.sessions && p.sessions <= 1) ? "plan" : "service",
+              })),
+            ]}
+            labels={{
+              due: t("Οφειλή"),
+              packages: t("Πακέτα"),
+              plans: t("Συνδρομές"),
+              services: t("Υπηρεσίες και επισκέψεις"),
+              payViva: t("Πληρωμή με κάρτα"),
+              payRevolut: "Revolut Pay",
+              secure: t("Τα στοιχεία της κάρτας τα βάζεις στη σελίδα της τράπεζας. Εμείς δεν τα βλέπουμε."),
+              startsNote: t("Η νέα συνδρομή ξεκινά σήμερα ή μόλις λήξει η τωρινή σου."),
+            }}
+          />
         ) : (
           <p className="mt-4 rounded-xl bg-zinc-50 px-4 py-3 text-sm text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
             {t("Η online πληρωμή δεν είναι ακόμα ενεργή. Μπορείς να πληρώσεις στη ρεσεψιόν.")}

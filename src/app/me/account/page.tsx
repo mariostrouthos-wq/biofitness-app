@@ -10,8 +10,12 @@ import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
 import { FnpLink } from "./fnp-link";
+import { InviteFriend } from "./invite-friend";
+import { PushCard } from "../push/push-card";
+import { stopMyRenewal } from "./renew-actions";
+import { appUrl } from "@/lib/app-url";
 
-const card = "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+const card = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800";
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
@@ -28,13 +32,21 @@ export default async function AccountPage() {
         supabase.from("measurements").select("id, measured_on, weight_kg, body_fat_pct, waist_cm").eq("member_id", member.id).order("measured_on", { ascending: false }).limit(10),
         supabase.from("payments").select("id, amount, paid_on, receipt_no").eq("member_id", member.id).order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }).limit(10),
         supabase.from("installments").select("id, due_on, amount").eq("member_id", member.id).gte("due_on", today()).order("due_on").limit(3),
-        supabase.from("members").select("pay_token").eq("id", member.id).maybeSingle(),
+        supabase.from("members").select("*").eq("id", member.id).maybeSingle(),
         supabase.from("packages").select("id", { count: "exact", head: true }).eq("active", true).eq("sell_online", true).gt("price", 0),
       ])
     : [null, null, null, null, null, null, null];
   const canBuy = (shop?.count ?? 0) > 0;
   const gym = await getMyGym();
   const owed = Number(balance?.data?.balance ?? 0);
+  // Before the new SQL runs, my_family does not exist and members have no referral code: both cards stay hidden.
+  const { data: familyRows } = member ? await supabase.rpc("my_family") : { data: null };
+  const family = ((familyRows ?? []) as { id: string; full_name: string; is_head: boolean; is_me: boolean; pay_token: string | null }[]);
+  const { data: renewal } = member
+    ? await supabase.from("auto_renewals").select("id, amount, next_charge_on, fails, packages(name)").eq("kind", "member").eq("member_id", member.id).eq("active", true).maybeSingle()
+    : { data: null };
+  const referral = (me?.data as { referral_code?: string } | null)?.referral_code;
+  const inviteLink = referral ? `${await appUrl()}/lead/${gym.code}?ref=${referral}` : null;
   const dueNow = Number(balance?.data?.due_now ?? 0);
 
   return (
@@ -88,6 +100,16 @@ export default async function AccountPage() {
               💳 {owed > 0 ? t("Πλήρωσε online με κάρτα") : t("Αγορά ή ανανέωση πακέτου με κάρτα")}
             </Link>
           )}
+          {renewal && (
+            <div className="mt-3 rounded-xl bg-emerald-50 px-3 py-2 text-sm dark:bg-emerald-950">
+              <p>🔁 {t("Αυτόματη ανανέωση: {amount} στις {date}", { amount: euro(Number(renewal.amount)), date: date(renewal.next_charge_on) })}</p>
+              {(renewal.packages as unknown as { name: string } | null)?.name && <p className="text-xs text-zinc-500">{(renewal.packages as unknown as { name: string }).name}</p>}
+              {renewal.fails > 0 && <p className="text-xs text-red-600">{t("Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.")}</p>}
+              <form action={stopMyRenewal.bind(null, renewal.id)} className="mt-1">
+                <button className="text-xs text-zinc-600 underline dark:text-zinc-400">{t("Διακοπή αυτόματης ανανέωσης")}</button>
+              </form>
+            </div>
+          )}
           {owed > 0 && !!installments?.data?.length && (
             <div className="mt-3 text-sm">
               <p className="text-xs text-zinc-500">{t("Επόμενες δόσεις")}</p>
@@ -109,6 +131,50 @@ export default async function AccountPage() {
             ))}
           </ul>
         </section>
+      )}
+
+      {family.length > 1 && (
+        <section className={card}>
+          <h2 className="mb-2 font-semibold">👨‍👩‍👧 {t("Οικογένεια")}</h2>
+          <ul className="space-y-2 text-sm">
+            {family.map((f) => (
+              <li key={f.id} className="flex items-center justify-between gap-2">
+                <span>{f.full_name}{f.is_me ? ` (${t("εγώ")})` : ""}</span>
+                {f.pay_token && !f.is_me && <Link href={`/pay/${f.pay_token}`} className="text-emerald-700 underline dark:text-emerald-400">💳 {t("Πληρωμή")}</Link>}
+              </li>
+            ))}
+          </ul>
+          <Link href="/me/classes" className="mt-3 block text-sm text-emerald-700 underline dark:text-emerald-400">{t("Κλείσε μάθημα για μέλος της οικογένειας")}</Link>
+        </section>
+      )}
+
+      {inviteLink && (
+        <InviteFriend
+          link={inviteLink}
+          text={t("Έλα να γυμναστούμε μαζί στο {gym}! Κλείσε δωρεάν δοκιμή εδώ:", { gym: gym.name })}
+          labels={{
+            title: t("Φέρε έναν φίλο"),
+            sub: t("Στείλε του τον σύνδεσμό σου για δωρεάν δοκιμή. Το γυμναστήριο βλέπει ότι ήρθε από σένα."),
+            whatsapp: "WhatsApp",
+            share: t("Κοινοποίηση"),
+            copy: t("Αντιγραφή συνδέσμου"),
+            copied: t("Αντιγράφηκε ✓"),
+          }}
+        />
+      )}
+
+      {member && nativeApp && (
+        <PushCard
+          l={{
+            title: t("Ειδοποιήσεις στο κινητό"),
+            text: t("Μαθαίνεις αμέσως όταν ελευθερωθεί θέση και σου θυμίζουμε τα μαθήματά σου. Το πολύ 3 την εβδομάδα."),
+            enable: t("Ενεργοποίηση ειδοποιήσεων"),
+            on: t("Οι ειδοποιήσεις είναι ενεργές"),
+            off: t("Απενεργοποίηση"),
+            denied: t("Οι ειδοποιήσεις είναι κλειστές. Άνοιξέ τις από τις Ρυθμίσεις του κινητού → BioZeus → Ειδοποιήσεις."),
+            failed: t("Δεν έγινε. Δοκίμασε ξανά σε λίγο."),
+          }}
+        />
       )}
 
       {member && <ChatLinks supabase={supabase} />}

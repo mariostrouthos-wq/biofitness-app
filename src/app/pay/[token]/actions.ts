@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { appUrl } from "@/lib/app-url";
 import { getLang } from "@/lib/i18n/server";
-import { gymKeys, providers, revolutOrder, service, vivaOrder, type Provider } from "@/lib/pay";
+import { canRecur, gymKeys, providers, revolutOrder, service, vivaOrder, type Provider } from "@/lib/pay";
 import { payable } from "./payable";
 
 /** The member picked an amount and a provider: make the order there and send them to its card page. */
@@ -22,12 +22,18 @@ export async function startPayment(token: string, fd: FormData) {
   if (!pkg && !info.choices.some((c) => Math.abs(c.amount - amount) < 0.005)) redirect(back);
 
   const db = service();
+  // "Renew automatically": a membership of a month or more, by Viva, when the gym offers it.
+  let autoRenew = false;
+  if (fd.get("auto_renew") === "on" && pkg && provider === "viva" && (pkg.days ?? 0) >= 28 && canRecur(keys)) {
+    const { data: g } = await db.from("gyms").select("*").eq("id", info.gymId ?? "").maybeSingle();
+    autoRenew = !!(g as { auto_billing?: boolean } | null)?.auto_billing;
+  }
   const id = crypto.randomUUID();
   const description = `${info.gymName} · ${pkg ? `${pkg.name} · ` : ""}${info.fullName}`;
   let order: { orderRef: string; url: string };
   try {
     order = provider === "viva"
-      ? await vivaOrder(keys, { amount, description, email: info.email, fullName: info.fullName, ref: `bf:${id}`, lang: await getLang() })
+      ? await vivaOrder(keys, { amount, description, email: info.email, fullName: info.fullName, ref: `bf:${id}`, lang: await getLang(), recurring: autoRenew })
       : await revolutOrder(keys, { amount, description, email: info.email, ref: `bf:${id}`, redirectUrl: `${await appUrl()}/pay/revolut?id=${id}` });
   } catch (e) {
     console.error("pay start", provider, e);
@@ -35,7 +41,7 @@ export async function startPayment(token: string, fd: FormData) {
   }
   const { error } = await db.from("online_payments").insert({
     id, member_id: info.memberId, membership_id: pkg ? null : info.membershipId, package_id: pkg?.id ?? null,
-    amount, provider, order_ref: order.orderRef,
+    amount, provider, order_ref: order.orderRef, ...(autoRenew ? { auto_renew: true } : {}),
   });
   if (error) {
     console.error("online_payments insert", error.message);

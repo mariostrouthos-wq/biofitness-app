@@ -59,7 +59,7 @@ export function DiaryAdd({ lang, date }: { lang: Lang; date: string }) {
 
   const g = Number(grams.replace(",", ".")) || 0;
   return (
-    <section className="space-y-3 rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+    <section className="space-y-3 rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
       <h2 className="font-semibold">➕ {nt("Add food")}</h2>
       {!chosen ? (
         <>

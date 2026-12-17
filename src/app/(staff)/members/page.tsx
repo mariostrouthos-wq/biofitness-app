@@ -46,6 +46,8 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
       <PageTitle
         action={
           <div className="flex flex-wrap gap-2">
+            <Link href="/members/at-risk" className="rounded-lg border border-amber-500 px-4 py-2 text-sm text-amber-800 dark:text-amber-300">{t("⚠️ Σε κίνδυνο")}</Link>
+            <Link href="/kiosk" className="rounded-lg border px-4 py-2 text-sm">{t("📷 Kiosk check-in")}</Link>
             <Link href="/members/health" className="rounded-lg border px-4 py-2 text-sm">{t("📋 Κάρτες υγείας")}</Link>
             <a href="/members/export" download className="rounded-lg border px-4 py-2 text-sm">{t("Εξαγωγή Excel")}</a>
             <Link href="/members/import" className="rounded-lg border px-4 py-2 text-sm">{t("Εισαγωγή")}</Link>
