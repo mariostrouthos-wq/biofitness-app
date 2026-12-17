@@ -645,4 +645,11 @@ export const nl: Record<string, string> = {
   "Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.": "De laatste afschrijving is niet gelukt. We proberen het over 2 dagen opnieuw.",
   "Αυτόματη ανανέωση με την ίδια κάρτα": "Automatisch verlengen met dezelfde kaart",
   "Η κάρτα χρεώνεται αυτόματα την ίδια τιμή όταν λήγει η συνδρομή. Τη σταματάς όποτε θέλεις από την εφαρμογή (Εγώ).": "Je kaart wordt automatisch met dezelfde prijs belast als het abonnement afloopt. Je kunt dit altijd stoppen in de app (Ik).",
+  "Ειδοποιήσεις στο κινητό": "Meldingen op je telefoon",
+  "Μαθαίνεις αμέσως όταν ελευθερωθεί θέση και σου θυμίζουμε τα μαθήματά σου. Το πολύ 3 την εβδομάδα.": "Weet meteen wanneer er een plek vrijkomt en krijg herinneringen voor je lessen. Hooguit 3 per week.",
+  "Ενεργοποίηση ειδοποιήσεων": "Meldingen aanzetten",
+  "Οι ειδοποιήσεις είναι ενεργές": "Meldingen staan aan",
+  "Οι ειδοποιήσεις είναι κλειστές. Άνοιξέ τις από τις Ρυθμίσεις του κινητού → BioZeus → Ειδοποιήσεις.": "Meldingen staan uit. Zet ze aan via Instellingen van je telefoon → BioZeus → Meldingen.",
+  "Δεν έγινε. Δοκίμασε ξανά σε λίγο.": "Dat lukte niet. Probeer het zo opnieuw.",
+  "Εφαρμογή (ειδοποιήσεις)": "App (meldingen)",
 };

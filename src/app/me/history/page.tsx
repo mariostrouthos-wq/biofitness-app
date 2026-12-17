@@ -63,7 +63,7 @@ export default async function HistoryPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">{t("Ιστορικό")}</h1>
       {sessions.length > 0 && (
-        <section className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+        <section className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
           <h2 className="mb-2 font-semibold">📅 {t("Προπονήσεις ανά εβδομάδα")}</h2>
           <div className="flex h-20 items-end gap-1.5" role="img" aria-label={perWeek.join(", ")}>
             {perWeek.map((n, i) => (
@@ -77,7 +77,7 @@ export default async function HistoryPage() {
         </section>
       )}
       {trends.length > 0 && (
-        <section className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+        <section className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
           <h2 className="font-semibold">📈 {t("Η δύναμή μου")}</h2>
           <p className="mb-3 text-xs text-zinc-500">{t("Εκτιμώμενο μέγιστο (1 επανάληψη) από τα κιλά και τις επαναλήψεις σας.")}</p>
           <ul className="space-y-3">
@@ -98,10 +98,10 @@ export default async function HistoryPage() {
           </ul>
         </section>
       )}
-      <Link href="/me/body" className="block rounded-2xl bg-white p-4 text-sm font-medium text-sky-700 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:text-sky-400 dark:ring-zinc-800">⚖️ {t("Σύσταση σώματος (Tanita)")} →</Link>
-      <ProgressCharts compact supabase={supabase} memberId={member.id} card="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900" />
+      <Link href="/me/body" className="block rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:ring-zinc-800 dark:bg-zinc-900 p-4 text-sm font-medium text-sky-700 dark:text-sky-400">⚖️ {t("Σύσταση σώματος (Tanita)")} →</Link>
+      <ProgressCharts compact supabase={supabase} memberId={member.id} card="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900" />
       {best.size > 0 && (
-        <section className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+        <section className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
           <h2 className="mb-2 font-semibold">🏆 {t("Τα ρεκόρ μου")}</h2>
           <ul className="space-y-1 text-sm">
             {[...best.values()].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12).map((b) => (
@@ -117,7 +117,7 @@ export default async function HistoryPage() {
         const byExercise = new Map<string, Log[]>();
         for (const l of [...s.workout_logs].sort((a, b) => a.set_number - b.set_number)) byExercise.set(l.exercise_id, [...(byExercise.get(l.exercise_id) ?? []), l]);
         return (
-          <details key={s.id} className="rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
+          <details key={s.id} className="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900">
             <summary className="cursor-pointer">
               <span className="font-semibold">{s.title ? t(s.title) : t("Προπόνηση")}</span>
               <span className="ml-2 text-sm text-zinc-500">{date(s.performed_on)}</span>

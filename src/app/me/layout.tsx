@@ -9,6 +9,7 @@ import { GymBrand } from "@/components/gym-brand";
 import { GymTheme } from "@/components/gym-theme";
 import Link from "next/link";
 import { getProfile } from "@/lib/auth";
+import { PushSync } from "./push/push-sync";
 
 export default function MeLayout({ children }: LayoutProps<"/me">) {
   return (
@@ -29,6 +30,7 @@ export default function MeLayout({ children }: LayoutProps<"/me">) {
       <Suspense fallback={null}>
         <Nav />
       </Suspense>
+      <PushSync />
     </div>
   );
 }

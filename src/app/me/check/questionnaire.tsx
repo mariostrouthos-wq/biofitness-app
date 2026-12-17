@@ -80,7 +80,7 @@ export function Questionnaire({ initial, testable, lastTests, L }: {
               const on = (p.focus ?? []).includes(f.value);
               return (
                 <button key={f.value} type="button" onClick={() => set("focus", toggle(p.focus ?? [], f.value).slice(0, 4))}
-                  className={`rounded-lg border px-3 py-1.5 text-sm ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{f.label}</button>
+                  className={`rounded-lg border px-3 py-2 text-sm ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-zinc-300 dark:border-zinc-700"}`}>{f.label}</button>
               );
             })}
           </div>

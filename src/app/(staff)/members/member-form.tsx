@@ -80,6 +80,7 @@ export async function MemberForm({
         <option value="telegram">Telegram</option>
         <option value="viber">Viber</option>
         <option value="email">Email</option>
+        <option value="push">{t("Εφαρμογή (ειδοποιήσεις)")}</option>
       </Select>
       <label className="flex items-center gap-2 text-sm sm:col-span-2">
         <input type="checkbox" name="messages_opt_out" defaultChecked={member?.messages_opt_out} />

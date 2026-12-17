@@ -11,10 +11,11 @@ import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
 import { FnpLink } from "./fnp-link";
 import { InviteFriend } from "./invite-friend";
+import { PushCard } from "../push/push-card";
 import { stopMyRenewal } from "./renew-actions";
 import { appUrl } from "@/lib/app-url";
 
-const card = "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+const card = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800";
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
@@ -164,6 +165,20 @@ export default async function AccountPage() {
             share: t("Κοινοποίηση"),
             copy: t("Αντιγραφή συνδέσμου"),
             copied: t("Αντιγράφηκε ✓"),
+          }}
+        />
+      )}
+
+      {member && nativeApp && (
+        <PushCard
+          l={{
+            title: t("Ειδοποιήσεις στο κινητό"),
+            text: t("Μαθαίνεις αμέσως όταν ελευθερωθεί θέση και σου θυμίζουμε τα μαθήματά σου. Το πολύ 3 την εβδομάδα."),
+            enable: t("Ενεργοποίηση ειδοποιήσεων"),
+            on: t("Οι ειδοποιήσεις είναι ενεργές"),
+            off: t("Απενεργοποίηση"),
+            denied: t("Οι ειδοποιήσεις είναι κλειστές. Άνοιξέ τις από τις Ρυθμίσεις του κινητού → BioZeus → Ειδοποιήσεις."),
+            failed: t("Δεν έγινε. Δοκίμασε ξανά σε λίγο."),
           }}
         />
       )}

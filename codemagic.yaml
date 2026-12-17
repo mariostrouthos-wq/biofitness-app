@@ -19,8 +19,11 @@ workflows:
       groups:
         - gymapp
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.biozeusfitness.app
+        # Profile with Push Notifications (regenerated 2026-12-17); the older biozeus_app_store has no push
+        provisioning_profiles:
+          - biozeus_app_store_push
+        certificates:
+          - fnp_distribution
       vars:
         BUNDLE_ID: com.biozeusfitness.app
         CAP_DIR: mobile

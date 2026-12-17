@@ -6,7 +6,7 @@ import { makeNT } from "@/lib/i18n/nutrition";
 import { ALLERGENS, SPORT, SPORTS, SPORT_GROUPS, calcTargets, fold, missingInputs, type Settings } from "@/lib/nutrition";
 import { saveSettings } from "./actions";
 
-const box = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900 space-y-3";
+const box = "rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900 space-y-3";
 const input = "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -27,7 +27,7 @@ export function Setup({ lang, initial, hasPlan, coach }: { lang: Lang; initial: 
   const Chips = <T extends string | number>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) => (
     <div className="flex flex-wrap gap-2">
       {options.map(([v, label]) => (
-        <button key={String(v)} type="button" onClick={() => onChange(v)} className={`rounded-full px-3 py-1.5 text-sm ${value === v ? "bg-emerald-600 font-semibold text-white" : "border border-zinc-300 dark:border-zinc-700"}`}>{nt(label)}</button>
+        <button key={String(v)} type="button" onClick={() => onChange(v)} className={`rounded-full px-3 py-2 text-sm ${value === v ? "bg-emerald-600 font-semibold text-white" : "border border-zinc-300 dark:border-zinc-700"}`}>{nt(label)}</button>
       ))}
     </div>
   );
@@ -93,7 +93,7 @@ export function Setup({ lang, initial, hasPlan, coach }: { lang: Lang; initial: 
             );
           })}
           {s.extra.length < 3 && (
-            <button type="button" onClick={() => set("extra", [...s.extra, { sport: "football", sessions: 1, minutes: 60 }])} className="rounded-lg border border-dashed border-zinc-400 px-3 py-1.5 text-sm">+ {nt("Add another sport")}</button>
+            <button type="button" onClick={() => set("extra", [...s.extra, { sport: "football", sessions: 1, minutes: 60 }])} className="rounded-lg border border-dashed border-zinc-400 px-3 py-2 text-sm">+ {nt("Add another sport")}</button>
           )}
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{nt("Usually train in the")}</p>
@@ -124,7 +124,7 @@ export function Setup({ lang, initial, hasPlan, coach }: { lang: Lang; initial: 
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{nt("Allergies / intolerances")}</p>
         <div className="flex flex-wrap gap-2">
           {ALLERGENS.map((a) => (
-            <button key={a} type="button" onClick={() => set("allergies", toggle(s.allergies, a))} className={`rounded-full px-3 py-1.5 text-sm ${s.allergies.includes(a) ? "bg-red-600 font-semibold text-white" : "border border-zinc-300 dark:border-zinc-700"}`}>{nt(a)}</button>
+            <button key={a} type="button" onClick={() => set("allergies", toggle(s.allergies, a))} className={`rounded-full px-3 py-2 text-sm ${s.allergies.includes(a) ? "bg-red-600 font-semibold text-white" : "border border-zinc-300 dark:border-zinc-700"}`}>{nt(a)}</button>
           ))}
         </div>
         <label className="flex flex-col gap-1 text-sm">
