@@ -14,7 +14,7 @@ do $$ begin
   assert (select profile_id from public.members where email = 'a@bio.test') is not null, 'member should link to account by email';
 end $$;
 
-insert into public.class_sessions (title, starts_at, capacity) values ('HIIT', now() + interval '1 day', 1);
+insert into public.class_sessions (title, starts_at, capacity) values ('HIIT', now() + interval '2 days', 1);
 
 set role authenticated;
 

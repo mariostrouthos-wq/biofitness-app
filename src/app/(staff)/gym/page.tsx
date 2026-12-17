@@ -95,6 +95,12 @@ export default async function GymPage({ searchParams }: PageProps<"/gym">) {
             <Field label={t("Τηλέφωνο")} name="phone" defaultValue={gym.phone ?? ""} />
             <Field label="Email" name="email" type="email" defaultValue={gym.email ?? ""} />
             <Field label={t("Ιστοσελίδα")} name="website" defaultValue={gym.website ?? ""} />
+            {gym.cancel_hours !== undefined && (
+              <>
+                <Field label={t("Δωρεάν ακύρωση μαθήματος μέχρι (ώρες πριν)")} name="cancel_hours" type="number" min={0} max={168} defaultValue={gym.cancel_hours} />
+                <Field label={t("Σύνδεσμος για κριτική Google (στέλνεται μετά από 10 επισκέψεις)")} name="google_review_url" type="url" placeholder="https://g.page/r/..." defaultValue={gym.google_review_url ?? ""} />
+              </>
+            )}
             <Button type="submit">{t("Αποθήκευση")}</Button>
           </form>
           <div className="mt-4 rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">

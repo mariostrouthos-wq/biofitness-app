@@ -15,6 +15,7 @@ import { getI18n } from "@/lib/i18n/server";
 import { HEALTH_FORM_VERSION } from "@/lib/health-form";
 import { gymKeys, providers } from "@/lib/pay";
 import { PayLink } from "./pay-link";
+import { FamilyCard } from "./family-card";
 import { getMyGym, nutritionOn } from "@/lib/gym";
 import {
   addMeasurement,
@@ -409,6 +410,12 @@ export default async function MemberPage({ params, searchParams }: PageProps<"/m
             </form>
           </Card>
         </div>
+
+        {"referral_code" in member && (
+          <div className="lg:col-span-2">
+            <FamilyCard member={member as unknown as Parameters<typeof FamilyCard>[0]["member"]} />
+          </div>
+        )}
 
         <div className="lg:col-span-2">
           <Card title={t("Στοιχεία μέλους")}>

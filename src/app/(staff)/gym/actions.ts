@@ -47,6 +47,14 @@ export async function saveGym(fd: FormData) {
     website: str(fd, "website"),
   };
   if (logo !== undefined) row.logo_url = logo;
+  if (fd.has("cancel_hours")) {
+    const h = Number(fd.get("cancel_hours"));
+    if (!Number.isInteger(h) || h < 0 || h > 168) fail("/gym", "Κάποια τιμή δεν είναι έγκυρη.");
+    row.cancel_hours = h;
+    const review = str(fd, "google_review_url");
+    if (review && !/^https:\/\//.test(review)) fail("/gym", "Ο σύνδεσμος πρέπει να ξεκινά με https://");
+    row.google_review_url = review;
+  }
   const { error } = await supabase.from("gyms").update(row).eq("id", profile.gym_id!);
   if (error) fail("/gym", dbMessage(error));
   revalidatePath("/", "layout");
