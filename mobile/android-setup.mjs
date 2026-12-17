@@ -1,6 +1,6 @@
 // Ρυθμίζει το έργο Android που φτιάχνει το «npx cap add android»: αριθμός έκδοσης, εικονίδιο.
 // Configures the generated Android project (version, icon). Usage: node android-setup.mjs [build-number]
-import { readFileSync, writeFileSync, existsSync, readdirSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,4 +22,6 @@ const res = join(and, "app/src/main/res");
 for (const d of readdirSync(res).filter((d) => d.startsWith("mipmap-") && !d.includes("anydpi")))
   for (const f of ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"])
     if (existsSync(join(res, d, f))) cpSync(join(here, "resources", "icon-512.png"), join(res, d, f));
+// Χωρίς adaptive icon: αλλιώς το Android κόβει τις άκρες του λογότυπου / no adaptive icon, so the logo is not cropped
+rmSync(join(res, "mipmap-anydpi-v26"), { recursive: true, force: true });
 console.log(`Android project ready: version ${version} (${build})`);
