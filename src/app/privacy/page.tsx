@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = { title: "Privacy policy · BioFitness" };
 
@@ -6,7 +7,8 @@ export const metadata: Metadata = { title: "Privacy policy · BioFitness" };
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-6 p-6 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
-      <h1 className="text-2xl font-semibold text-emerald-600">BioFitness: Privacy policy</h1>
+      <Logo height={48} />
+      <h1 className="text-2xl font-semibold">BioFitness Club: Privacy policy</h1>
       <p className="text-zinc-500">Last updated: 4 December 2026</p>
 
       <section className="space-y-2">
