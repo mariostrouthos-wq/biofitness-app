@@ -11,10 +11,16 @@ export default async function PlatformPage({ searchParams }: PageProps<"/platfor
   const { error, created } = await searchParams;
   const { t, date, euro } = await getI18n();
   const { supabase } = await requirePlatformAdmin();
-  const [{ data: gyms }, { data: invites }] = await Promise.all([
+  const [{ data: gyms }, { data: invites }, { data: statRows }] = await Promise.all([
     supabase.from("gyms").select("*").order("created_at"),
     supabase.from("gym_invites").select("gym_id, email, accepted_at").eq("role", "admin"),
+    // Before the new SQL runs this function does not exist: then the numbers are simply not shown.
+    supabase.rpc("platform_stats"),
   ]);
+  type Stat = { gym_id: string; members: number; active_members: number; visits_30: number; leads_30: number };
+  const stats = new Map(((statRows ?? []) as Stat[]).map((r) => [r.gym_id, r]));
+  const totals = [...stats.values()].reduce((a, r) => ({ members: a.members + r.members, active: a.active + r.active_members }), { members: 0, active: 0 });
+  const overdue = (gyms ?? []).filter((g) => g.active && !g.is_default && !(g.paid_until && new Date(g.paid_until) >= new Date())).length;
   const base = await appUrl();
   const now = new Date();
   const monthly = (gyms ?? []).filter((g) => g.active).reduce((s, g) => s + monthlyFee(g as Gym), 0);
@@ -28,6 +34,19 @@ export default async function PlatformPage({ searchParams }: PageProps<"/platfor
           {t("Έτοιμο. Ο διαχειριστής μπαίνει από {link} με το email του (κωδικός στο email) και βλέπει το δικό του CRM.", { link: `${base}/login?gym=${created}` })}
         </p>
       )}
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          [t("Έσοδα πλατφόρμας / μήνα"), euro(monthly)],
+          [t("Γυμναστήρια"), String((gyms ?? []).filter((g) => g.active).length)],
+          [t("Ενεργά μέλη"), stats.size ? `${totals.active} / ${totals.members}` : "–"],
+          [t("Απλήρωτα γυμναστήρια"), String(overdue)],
+        ].map(([k, v]) => (
+          <div key={k} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800">
+            <p className="text-xs text-zinc-500">{k}</p>
+            <p className="mt-1 text-xl font-semibold">{v}</p>
+          </div>
+        ))}
+      </div>
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <Card title={`${t("Γυμναστήρια")} · ${euro(monthly)}/${t("μήνα")}`}>
           <ul className="divide-y divide-zinc-200 text-sm dark:divide-zinc-800">
@@ -42,6 +61,13 @@ export default async function PlatformPage({ searchParams }: PageProps<"/platfor
                       {admins.map((a) => ` · ${a.email}${a.accepted_at ? " ✓" : ` (${t("δεν μπήκε ακόμα")})`}`).join("")}
                       {!g.active && ` · ${t("ανενεργό")}`}
                     </p>
+                    {stats.has(g.id) && (
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                        {t("{a} ενεργά από {n} μέλη · {v} επισκέψεις και {l} leads τις τελευταίες 30 μέρες", {
+                          a: stats.get(g.id)!.active_members, n: stats.get(g.id)!.members, v: stats.get(g.id)!.visits_30, l: stats.get(g.id)!.leads_30,
+                        })}
+                      </p>
+                    )}
                   </div>
                   {!g.is_default && (
                     <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-xs">

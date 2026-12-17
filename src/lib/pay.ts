@@ -126,7 +126,7 @@ export function vivaNumber(raw: string, field: string) {
   return raw.match(new RegExp(`"${field}"\\s*:\\s*"?(\\d{1,32})`, "i"))?.[1] ?? "";
 }
 
-export async function vivaOrder(k: Keys, o: { amount: number; description: string; email?: string | null; fullName: string; ref: string; lang: string }) {
+export async function vivaOrder(k: Keys, o: { amount: number; description: string; email?: string | null; fullName: string; ref: string; lang: string; recurring?: boolean }) {
   const tok = await vivaToken(k);
   const r = await fetch(V().api + "/checkout/v2/orders", {
     method: "POST",
@@ -137,6 +137,7 @@ export async function vivaOrder(k: Keys, o: { amount: number; description: strin
       merchantTrns: o.ref,
       sourceCode: k.vivaSource || "Default",
       paymentTimeout: 1800,
+      ...(o.recurring ? { allowRecurring: true } : {}),
       customer: { email: o.email || undefined, fullName: o.fullName, requestLang: VIVA_LANG[o.lang] ?? "en-GB" },
     }),
     cache: "no-store",
@@ -160,6 +161,27 @@ export async function vivaTransaction(k: Keys, id: string) {
 }
 
 /** The key Viva asks for when a webhook URL is added (GET on the webhook). */
+/** Automatic monthly charge needs the Viva merchant id + API key (Basic auth) and "Allow recurring payments" in Viva. */
+export const canRecur = (k: Keys) => vivaOn(k) && !!(k.vivaMerchant && k.vivaApiKey);
+
+/**
+ * Charges the card of an earlier payment again, without the customer (Viva "recurring payment").
+ * The first payment must have been made with allowRecurring, with the customer present (their consent).
+ */
+export async function vivaRecurringCharge(k: Keys, initialTx: string, o: { amount: number; description: string; ref: string }) {
+  const r = await fetch(V().www + "/api/transactions/" + encodeURIComponent(initialTx), {
+    method: "POST",
+    headers: { authorization: "Basic " + btoa(k.vivaMerchant + ":" + k.vivaApiKey), "content-type": "application/json" },
+    body: JSON.stringify({ amount: cents(o.amount), customerTrns: o.description, merchantTrns: o.ref, sourceCode: k.vivaSource || "Default", currencyCode: "978" }),
+    cache: "no-store",
+  });
+  const raw = await r.text().catch(() => "");
+  let j: { Success?: boolean; StatusId?: string; TransactionId?: string; ErrorText?: string; Amount?: number } = {};
+  try { j = JSON.parse(raw); } catch {}
+  const ok = r.ok && j.Success !== false && j.StatusId === "F" && !!j.TransactionId && Math.abs(Number(j.Amount) - o.amount) <= 0.005;
+  return { ok, tx: j.TransactionId ?? "", error: ok ? "" : (j.ErrorText || `Viva ${r.status} ${j.StatusId ?? ""}`).slice(0, 200) };
+}
+
 export async function vivaWebhookKey(k: Keys) {
   const r = await fetch(V().www + "/api/messages/config/token", {
     headers: { authorization: "Basic " + btoa(k.vivaMerchant + ":" + k.vivaApiKey) },
@@ -236,7 +258,7 @@ async function providerPaid(k: Keys, provider: Provider, orderRef: string, amoun
  */
 export async function confirmOrder(provider: Provider, orderRef: string, vivaTx?: string, gymId?: string | null): Promise<{ token: string; paid: boolean; platform?: boolean } | null> {
   const db = service();
-  let q = db.from("online_payments").select("id, amount, status, payment_id, gym_id, members(pay_token)").eq("provider", provider).eq("order_ref", orderRef);
+  let q = db.from("online_payments").select("id, amount, status, payment_id, gym_id, member_id, package_id, membership_id, auto_renew, members(pay_token)").eq("provider", provider).eq("order_ref", orderRef);
   if (gymId) q = q.eq("gym_id", gymId);
   const { data: order } = await q.maybeSingle();
   if (!order) return confirmPlatformOrder(provider, orderRef, vivaTx);
@@ -252,19 +274,21 @@ export async function confirmOrder(provider: Provider, orderRef: string, vivaTx?
     return { token, paid: false };
   }
   await queueReceipt(db, String(paymentId)).catch((e) => console.error("receipt", e));
+  if (order.auto_renew && provider === "viva") await startMemberRenewal(db, String(order.id), ref).catch((e) => console.error("auto renew start", e));
   return { token, paid: true };
 }
 
 /** A gym paying its platform subscription (into the platform's own account, so with the Vercel keys). */
 async function confirmPlatformOrder(provider: Provider, orderRef: string, vivaTx?: string) {
   const db = service();
-  const { data: p, error } = await db.from("platform_payments").select("id, amount, status").eq("provider", provider).eq("order_ref", orderRef).maybeSingle();
+  const { data: p, error } = await db.from("platform_payments").select("id, amount, status, gym_id, months, auto_renew").eq("provider", provider).eq("order_ref", orderRef).maybeSingle();
   if (error || !p) return null;
   if (p.status === "paid") return { token: "", paid: true, platform: true };
   const ref = await providerPaid(platformKeys(), provider, orderRef, Number(p.amount), vivaTx);
   if (!ref) return { token: "", paid: false, platform: true };
   const { error: e2 } = await db.rpc("record_platform_payment", { p_id: p.id });
   if (e2) console.error("record_platform_payment", e2.message);
+  if (!e2 && p.auto_renew && provider === "viva") await startPlatformRenewal(db, p as { gym_id: string; months: number; amount: number }, ref).catch((e) => console.error("auto renew start", e));
   return { token: "", paid: !e2, platform: true };
 }
 
@@ -327,4 +351,165 @@ export async function queueReceipt(db: SupabaseClient, paymentId: string, resend
     p_key: resend ? null : `receipt:${p.id}`,
   });
   return ch as string | null;
+}
+
+
+// ---------------------------------------------------------------- Automatic renewal (Viva recurring)
+/** After the first (consenting) payment of a membership bought with "renew automatically": remember the card. */
+async function startMemberRenewal(db: SupabaseClient, onlinePaymentId: string, tx: string) {
+  const { data: o } = await db.from("online_payments").select("member_id, package_id, membership_id, gym_id, amount").eq("id", onlinePaymentId).single();
+  if (!o?.package_id || !o.membership_id) return;
+  const { data: ms } = await db.from("memberships").select("ends_on").eq("id", o.membership_id).single();
+  if (!ms?.ends_on) return;
+  await db.from("auto_renewals").update({ active: false, cancelled_at: new Date().toISOString() }).eq("member_id", o.member_id).eq("kind", "member").eq("active", true);
+  const { error } = await db.from("auto_renewals").insert({
+    gym_id: o.gym_id, kind: "member", member_id: o.member_id, package_id: o.package_id, amount: o.amount, initial_tx: tx, next_charge_on: ms.ends_on,
+  });
+  if (error) console.error("auto_renewals insert", error.message);
+}
+
+async function startPlatformRenewal(db: SupabaseClient, p: { gym_id: string; months: number; amount: number }, tx: string) {
+  const { data: g } = await db.from("gyms").select("paid_until").eq("id", p.gym_id).single();
+  if (!g?.paid_until) return;
+  await db.from("auto_renewals").update({ active: false, cancelled_at: new Date().toISOString() }).eq("gym_id", p.gym_id).eq("kind", "platform").eq("active", true);
+  const { error } = await db.from("auto_renewals").insert({
+    gym_id: p.gym_id, kind: "platform", months: p.months, amount: p.amount, initial_tx: tx, next_charge_on: g.paid_until,
+  });
+  if (error) console.error("auto_renewals insert", error.message);
+}
+
+const RETRY_DAYS = 2;
+const MAX_FAILS = 3;
+
+/**
+ * Daily cron: charges every automatic renewal that is due. Each renewal is claimed first (last_attempt_at),
+ * so two runs at the same time never charge twice. On failure: retry after 2 days, at most 3 times, and a
+ * message to the member (or the gym's email) with the pay link.
+ */
+export async function chargeDueRenewals(limit = 50) {
+  if (!serviceOn()) return { charged: 0, failed: 0 };
+  const db = service();
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Nicosia" }).format(new Date());
+  const { data: due } = await db.from("auto_renewals").select("*").eq("active", true).lte("next_charge_on", today).order("next_charge_on").limit(limit);
+  let charged = 0;
+  let failed = 0;
+  for (const r of due ?? []) {
+    const wait = r.fails > 0 ? RETRY_DAYS * 86_400_000 : 20 * 3_600_000;
+    const before = new Date(Date.now() - wait).toISOString();
+    const { data: claimed } = await db
+      .from("auto_renewals")
+      .update({ last_attempt_at: new Date().toISOString() })
+      .eq("id", r.id)
+      .eq("active", true)
+      .or(`last_attempt_at.is.null,last_attempt_at.lt.${before}`)
+      .select("id");
+    if (!claimed?.length) continue;
+    const ok = r.kind === "member" ? await chargeMember(db, r) : await chargePlatform(db, r);
+    if (ok === true) charged++;
+    else failed++;
+  }
+  return { charged, failed };
+}
+
+type Renewal = { id: string; gym_id: string; member_id: string | null; package_id: string | null; months: number; amount: number | string; initial_tx: string; fails: number };
+
+async function renewalFailed(db: SupabaseClient, r: Renewal, error: string, notify: (stop: boolean) => Promise<void>) {
+  const fails = r.fails + 1;
+  const stop = fails >= MAX_FAILS;
+  await db.from("auto_renewals").update({ fails, last_error: error, ...(stop ? { active: false, cancelled_at: new Date().toISOString() } : {}) }).eq("id", r.id);
+  await notify(stop).catch((e) => console.error("renewal notify", e));
+  return false;
+}
+
+async function chargeMember(db: SupabaseClient, r: Renewal) {
+  const k = await gymKeys(r.gym_id);
+  const [{ data: m }, { data: pkg }, { data: gym }] = await Promise.all([
+    db.from("members").select("id, full_name, status, pay_token").eq("id", r.member_id!).single(),
+    db.from("packages").select("id, name, price, active, duration_days").eq("id", r.package_id ?? "").maybeSingle(),
+    db.from("gym_settings").select("app_url").eq("gym_id", r.gym_id).maybeSingle(),
+  ]);
+  const payLink = `${(gym?.app_url ?? "https://biofitness-app.vercel.app").replace(/\/$/, "")}/pay/${m?.pay_token ?? ""}`;
+  const notify = (stop: boolean) => async () => {
+    await db.rpc("queue_member_message", {
+      p_member: r.member_id,
+      p_subject: "Η αυτόματη πληρωμή δεν έγινε",
+      p_body: stop
+        ? `Γεια ${m?.full_name?.split(" ")[0] ?? ""}! Δεν μπορέσαμε να χρεώσουμε την κάρτα σου για την ανανέωση της συνδρομής, οπότε η αυτόματη ανανέωση σταμάτησε. Μπορείς να πληρώσεις εδώ: ${payLink}`
+        : `Γεια ${m?.full_name?.split(" ")[0] ?? ""}! Δεν μπορέσαμε να χρεώσουμε την κάρτα σου για την ανανέωση της συνδρομής. Θα ξαναδοκιμάσουμε σε 2 μέρες, ή πλήρωσε εδώ: ${payLink}`,
+      p_key: `renew-fail:${r.id}:${new Date().toISOString().slice(0, 10)}`,
+    });
+  };
+  // Member left, package gone or price changed: stop, never charge something they did not agree to.
+  if (!m || m.status !== "active" || !pkg || !pkg.active || Math.abs(Number(pkg.price) - Number(r.amount)) > 0.005 || !canRecur(k)) {
+    await db.from("auto_renewals").update({ active: false, cancelled_at: new Date().toISOString(), last_error: "stopped: member, package, price or keys changed" }).eq("id", r.id);
+    return false;
+  }
+  const id = crypto.randomUUID();
+  const amount = Number(r.amount);
+  const { error: insErr } = await db.from("online_payments").insert({
+    id, member_id: m.id, package_id: pkg.id, amount, provider: "viva", order_ref: `rec:${id}`, auto_renew: true, gym_id: r.gym_id,
+  });
+  if (insErr) return renewalFailed(db, r, insErr.message, (s) => notify(s)());
+  const res = await vivaRecurringCharge(k, r.initial_tx, { amount, description: `${pkg.name} · ${m.full_name}`, ref: `bf:${id}` }).catch((e) => ({ ok: false, tx: "", error: String(e).slice(0, 200) }));
+  if (!res.ok) {
+    await db.from("online_payments").update({ status: "failed" }).eq("id", id);
+    return renewalFailed(db, r, res.error, (s) => notify(s)());
+  }
+  await db.from("online_payments").update({ order_ref: `rec:${res.tx}` }).eq("id", id);
+  const { data: paymentId, error } = await db.rpc("record_online_payment", { p_id: id, p_ref: res.tx });
+  if (error || !paymentId) {
+    // The card WAS charged: keep the renewal waiting (no retry) and leave a trace for the staff.
+    console.error("renewal record", r.id, res.tx, error?.message);
+    await db.from("auto_renewals").update({ last_error: `charged ${res.tx} but not recorded: ${error?.message ?? ""}`.slice(0, 200), next_charge_on: "2999-12-31" }).eq("id", r.id);
+    return false;
+  }
+  await queueReceipt(db, String(paymentId)).catch((e) => console.error("receipt", e));
+  const { data: o } = await db.from("online_payments").select("membership_id").eq("id", id).single();
+  const { data: ms } = await db.from("memberships").select("ends_on").eq("id", o?.membership_id ?? "").maybeSingle();
+  await db.from("auto_renewals").update({
+    fails: 0, last_error: null, last_charge_at: new Date().toISOString(),
+    ...(ms?.ends_on ? { next_charge_on: ms.ends_on } : { active: false, cancelled_at: new Date().toISOString() }),
+  }).eq("id", r.id);
+  return true;
+}
+
+async function chargePlatform(db: SupabaseClient, r: Renewal) {
+  const k = platformKeys();
+  const { data: g } = await db.from("gyms").select("*").eq("id", r.gym_id).single();
+  const notify = (stop: boolean) => async () => {
+    if (!g?.email) return;
+    await db.from("message_outbox").insert({
+      gym_id: r.gym_id, channel: "email", recipient: g.email, subject: "BioZeus: η αυτόματη πληρωμή δεν έγινε",
+      body: stop
+        ? "Δεν μπορέσαμε να χρεώσουμε την κάρτα για τη συνδρομή της πλατφόρμας και η αυτόματη πληρωμή σταμάτησε. Πληρώστε από τη σελίδα Γυμναστήριο."
+        : "Δεν μπορέσαμε να χρεώσουμε την κάρτα για τη συνδρομή της πλατφόρμας. Θα ξαναδοκιμάσουμε σε 2 μέρες, ή πληρώστε από τη σελίδα Γυμναστήριο.",
+      dedupe_key: `renew-fail:${r.id}:${new Date().toISOString().slice(0, 10)}`,
+    });
+  };
+  const fee = g ? Number(g.plan_price) + (g.nutrition_enabled ? Number(g.nutrition_price) : 0) : 0;
+  const amount = Math.round(fee * r.months * 100) / 100;
+  // Price changed (e.g. nutrition switched on): charge the new price only after the gym agrees again.
+  if (!g || !g.active || Math.abs(amount - Number(r.amount)) > 0.005 || !canRecur(k)) {
+    await db.from("auto_renewals").update({ active: false, cancelled_at: new Date().toISOString(), last_error: "stopped: gym, price or keys changed" }).eq("id", r.id);
+    await notify(true)().catch(() => {});
+    return false;
+  }
+  const id = crypto.randomUUID();
+  const { error: insErr } = await db.from("platform_payments").insert({ id, gym_id: r.gym_id, months: r.months, amount, provider: "viva", order_ref: `rec:${id}`, auto_renew: true, created_by: null });
+  if (insErr) return renewalFailed(db, r, insErr.message, (s) => notify(s)());
+  const res = await vivaRecurringCharge(k, r.initial_tx, { amount, description: `BioZeus · ${g.name} · ${r.months} month(s)`, ref: `gym:${id}` }).catch((e) => ({ ok: false, tx: "", error: String(e).slice(0, 200) }));
+  if (!res.ok) {
+    await db.from("platform_payments").update({ status: "failed" }).eq("id", id);
+    return renewalFailed(db, r, res.error, (s) => notify(s)());
+  }
+  await db.from("platform_payments").update({ order_ref: `rec:${res.tx}` }).eq("id", id);
+  const { error } = await db.rpc("record_platform_payment", { p_id: id });
+  if (error) {
+    console.error("platform renewal record", r.id, res.tx, error.message);
+    await db.from("auto_renewals").update({ last_error: `charged ${res.tx} but not recorded: ${error.message}`.slice(0, 200), next_charge_on: "2999-12-31" }).eq("id", r.id);
+    return false;
+  }
+  const { data: after } = await db.from("gyms").select("paid_until").eq("id", r.gym_id).single();
+  await db.from("auto_renewals").update({ fails: 0, last_error: null, last_charge_at: new Date().toISOString(), next_charge_on: after?.paid_until ?? "2999-12-31" }).eq("id", r.id);
+  return true;
 }
