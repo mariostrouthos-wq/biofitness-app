@@ -30,6 +30,8 @@ const config = {
     errorPath: "offline.html",
   },
   // Ο server αναγνωρίζει την εφαρμογή από αυτό (πρώτα ρωτά το γυμναστήριο) / the server shows the gym-code screen for it
+  // Ειδοποιήσεις: φαίνονται και όταν η εφαρμογή είναι ανοιχτή / notifications also show while the app is open
+  plugins: { PushNotifications: { presentationOptions: ["badge", "sound", "banner", "list"] } },
   appendUserAgent: `GymApp/1.0${gym ? ` Gym/${gym}` : ""}`,
   ios: { contentInset: "never", backgroundColor: "#ffffff" },
   android: { backgroundColor: "#ffffff" },

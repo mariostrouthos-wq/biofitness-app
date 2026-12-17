@@ -26,4 +26,25 @@ pset ITSAppUsesNonExemptEncryption bool false
 pset NSPhotoLibraryUsageDescription string "Η εφαρμογή ανοίγει τις φωτογραφίες σου μόνο όταν διαλέγεις μία (π.χ. λογότυπο γυμναστηρίου). / The app opens your photos only when you pick one (e.g. a gym logo)."
 pset NSCameraUsageDescription string "Η εφαρμογή χρησιμοποιεί την κάμερα μόνο όταν βγάζεις φωτογραφία μέσα σε αυτήν. / The app uses the camera only when you take a photo in it."
 
+# Push ειδοποιήσεις: το AppDelegate δίνει το token της συσκευής στο plugin, και το entitlement aps-environment
+# (το provisioning profile biozeus_app_store πρέπει να έχει το Push Notifications του App ID).
+# Push notifications: hand the device token to the plugin, and sign with the aps-environment entitlement.
+AD=$APP/AppDelegate.swift
+if ! grep -q capacitorDidRegisterForRemoteNotifications "$AD"; then
+  perl -0pi -e 's/(class AppDelegate: UIResponder, UIApplicationDelegate \{\n)/$1\n    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {\n        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)\n    }\n\n    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {\n        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)\n    }\n/' "$AD"
+  grep -q capacitorDidRegisterForRemoteNotifications "$AD" || { echo "AppDelegate: push code not added"; exit 1; }
+fi
+cat > "$APP/App.entitlements" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>aps-environment</key>
+	<string>production</string>
+</dict>
+</plist>
+PLIST
+grep -q CODE_SIGN_ENTITLEMENTS "$PBX" || perl -pi -e 's/^(\s*)INFOPLIST_FILE = App\/Info.plist;/$1CODE_SIGN_ENTITLEMENTS = App\/App.entitlements;\n$1INFOPLIST_FILE = App\/Info.plist;/g' "$PBX"
+grep -q CODE_SIGN_ENTITLEMENTS "$PBX" || { echo "pbxproj: entitlements not set"; exit 1; }
+
 echo "iOS project ready: $NAME $VERSION ($BUILD)"

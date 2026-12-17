@@ -5,7 +5,7 @@ import { openFitNutriPlans, unlinkFitNutriPlans } from "../actions";
 type Db = Awaited<ReturnType<typeof createClient>>;
 type Status = { linked: boolean; created_at: string | null; last_used_at: string | null };
 
-const card = "rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200/70 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
+const card = "rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 p-4 dark:ring-zinc-800 dark:bg-zinc-900";
 
 /** Fit&NutriPlans: the member sees the coach's program there, and workouts logged there come back here. */
 export async function FnpLink({ supabase }: { supabase: Db }) {
