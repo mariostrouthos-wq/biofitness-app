@@ -38,7 +38,7 @@ const T = {
     },
     prices: {
       h: "Τιμές",
-      p: "Πληρώνεις με κάρτα κατευθείαν στην εταιρεία μας, μέσω Viva Wallet ή Revolut. Τα στοιχεία της κάρτας σου δεν τα βλέπουμε.",
+      p: "Πληρώνεις με κάρτα κατευθείαν στην εταιρεία μας, μέσω Revolut. Τα στοιχεία της κάρτας σου δεν τα βλέπουμε.",
       head: ["Εφαρμογή", "Για ποιον", "Τιμή", ""],
       rows: [
         ["Fit&NutriPlans Pro", "Για σένα που γυμνάζεσαι", "5 € τον μήνα ή 29 € τον χρόνο", "Οι πρώτες 14 ημέρες είναι δωρεάν", FIT, "Ξεκίνα"],
@@ -81,7 +81,7 @@ const T = {
     },
     prices: {
       h: "Prices",
-      p: "You pay by card, directly to our company, through Viva Wallet or Revolut. We never see your card details.",
+      p: "You pay by card, directly to our company, through Revolut. We never see your card details.",
       head: ["App", "Who it is for", "Price", ""],
       rows: [
         ["Fit&NutriPlans Pro", "People who train", "€5 a month or €29 a year", "The first 14 days are free", FIT, "Start"],
