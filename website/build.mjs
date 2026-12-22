@@ -11,7 +11,7 @@ const T = {
   el: {
     file: "index.html", other: "en.html", otherLabel: "English", otherLang: "en",
     title: "BioZeus Fitness: εφαρμογές προπόνησης, ανατομίας και γυμναστηρίου",
-    desc: "Τρεις εφαρμογές από τη Λεμεσό: Fit&NutriPlans για προπόνηση και διατροφή, Anatomy 3D Ultimate για ανατομία και αποκατάσταση, BioZeus για γυμναστήρια.",
+    desc: "Τρεις εφαρμογές από τη Λεμεσό: Fit&NutriPlans για προπόνηση και διατροφή, Anatomy 3D για ανατομία και αποκατάσταση, BioZeus για γυμναστήρια.",
     nav: { apps: "Εφαρμογές", prices: "Τιμές", contact: "Επικοινωνία" },
     h1: "Τρεις εφαρμογές για όποιον γυμνάζεται, σπουδάζει ή έχει γυμναστήριο",
     lead: "Τις φτιάχνουμε στη Λεμεσό, μέσα από τη δουλειά μας στο γυμναστήριο. Διάλεξε τη δική σου και ξεκίνα από τον browser σου.",
@@ -25,7 +25,7 @@ const T = {
     an: {
       h: "Το σώμα σε 3D, από τη ρίζα ως την αποκατάσταση",
       p: "Άτλαντας για φοιτητές και επαγγελματίες υγείας. Πατάς έναν μυ και βλέπεις το νεύρο, την κίνηση, το κλινικό τεστ και τις ασκήσεις του.",
-      li: ["Πάνω από 260 μύες, νωτιαίες ρίζες και νεύρα σε πραγματικό ανατομικό μοντέλο", "62 κλινικά τεστ και 123 πρωτόκολλα αποκατάστασης", "Προσομοίωση βλάβης, κλινικά περιστατικά και κουίζ", "11 γλώσσες, δουλεύει και χωρίς ίντερνετ"],
+      li: ["Πάνω από 260 μύες, νωτιαίες ρίζες και νεύρα σε πραγματικό ανατομικό μοντέλο", "101 κλινικά τεστ και 329 πρωτόκολλα αποκατάστασης", "Προσομοίωση βλάβης, κλινικά περιστατικά και κουίζ", "11 γλώσσες, δουλεύει και χωρίς ίντερνετ"],
       cta: "Άνοιξε τον άτλαντα", ios: "Στο App Store, για την ώρα εκτός Ευρωπαϊκής Ένωσης", alt: ["Οι μύες του ώμου στο Anatomy 3D", "Έκφυση και κατάφυση του υπακανθίου"],
       note: "Για εκπαιδευτική χρήση. Δεν αντικαθιστά κλινική εξέταση ή διάγνωση.",
     },
@@ -38,12 +38,12 @@ const T = {
     },
     prices: {
       h: "Τιμές",
-      p: "Το Fit&NutriPlans και το BioZeus τα πληρώνεις με κάρτα κατευθείαν στην εταιρεία μας, μέσω Viva Wallet ή Revolut. Τα στοιχεία της κάρτας σου δεν τα βλέπουμε.",
+      p: "Πληρώνεις με κάρτα κατευθείαν στην εταιρεία μας, μέσω Viva Wallet ή Revolut. Τα στοιχεία της κάρτας σου δεν τα βλέπουμε.",
       head: ["Εφαρμογή", "Για ποιον", "Τιμή", ""],
       rows: [
         ["Fit&NutriPlans Pro", "Για σένα που γυμνάζεσαι", "5 € τον μήνα ή 29 € τον χρόνο", "Οι πρώτες 14 ημέρες είναι δωρεάν", FIT, "Ξεκίνα"],
-        ["Fit&NutriPlans για επαγγελματίες", "Γυμναστές, διαιτολόγοι, φυσιοθεραπευτές", "19,99 € τον μήνα ή 69 € τον χρόνο", "Δωρεάν για έως 4 πελάτες", FIT, "Ξεκίνα"],
-        ["Anatomy 3D Ultimate", "Φοιτητές και επαγγελματίες υγείας", "19,99 € τον χρόνο ή 49,99 € μία φορά", "Όλη η ανατομία είναι δωρεάν. Το Pro αγοράζεται μέσα από την εφαρμογή στο iPhone", ANATOMY, "Άνοιξε"],
+        ["Fit&NutriPlans για επαγγελματίες", "Γυμναστές, διαιτολόγοι, φυσιοθεραπευτές", "19,99 € τον μήνα ή 69 € τον χρόνο", "Τα 69 € ισχύουν για τους πρώτους 100, μετά 119 €. Δωρεάν για έως 4 πελάτες", FIT, "Ξεκίνα"],
+        ["Anatomy 3D", "Φοιτητές και επαγγελματίες υγείας", "19,99 € τον χρόνο ή 49,99 € μία φορά", "Όλη η ανατομία είναι δωρεάν. Το Pro το πληρώνεις μία φορά, χωρίς αυτόματη ανανέωση", ANATOMY, "Άνοιξε"],
         ["BioZeus", "Γυμναστήρια και στούντιο", "50 € τον μήνα", "Διατροφή για τα μέλη: +10 € τον μήνα. Δωρεάν για τα μέλη", "mail", "Ζήτησέ το"],
       ],
     },
@@ -54,7 +54,7 @@ const T = {
   en: {
     file: "en.html", other: "index.html", otherLabel: "Ελληνικά", otherLang: "el",
     title: "BioZeus Fitness: training, anatomy and gym apps",
-    desc: "Three apps from Limassol: Fit&NutriPlans for training and nutrition, Anatomy 3D Ultimate for anatomy and rehab, BioZeus for gyms.",
+    desc: "Three apps from Limassol: Fit&NutriPlans for training and nutrition, Anatomy 3D for anatomy and rehab, BioZeus for gyms.",
     nav: { apps: "Apps", prices: "Prices", contact: "Contact" },
     h1: "Three apps for people who train, study the body or run a gym",
     lead: "We build them in Limassol, out of our own daily work in the gym. Pick yours and start in your browser.",
@@ -68,7 +68,7 @@ const T = {
     an: {
       h: "The body in 3D, from nerve root to rehab",
       p: "An atlas for students and health professionals. Tap a muscle to see its nerve, movement, clinical test and exercises.",
-      li: ["Over 260 muscles, spinal roots and nerves on a real anatomical model", "62 clinical tests and 123 rehab protocols", "Lesion simulation, clinical cases and quizzes", "11 languages, works offline"],
+      li: ["Over 260 muscles, spinal roots and nerves on a real anatomical model", "101 clinical tests and 329 rehab protocols", "Lesion simulation, clinical cases and quizzes", "11 languages, works offline"],
       cta: "Open the atlas", ios: "On the App Store, outside the European Union for now", alt: ["Shoulder muscles in Anatomy 3D", "Origin and insertion of infraspinatus"],
       note: "For education only. It does not replace clinical examination or diagnosis.",
     },
@@ -81,12 +81,12 @@ const T = {
     },
     prices: {
       h: "Prices",
-      p: "You pay for Fit&NutriPlans and BioZeus by card, directly to our company, through Viva Wallet or Revolut. We never see your card details.",
+      p: "You pay by card, directly to our company, through Viva Wallet or Revolut. We never see your card details.",
       head: ["App", "Who it is for", "Price", ""],
       rows: [
         ["Fit&NutriPlans Pro", "People who train", "€5 a month or €29 a year", "The first 14 days are free", FIT, "Start"],
-        ["Fit&NutriPlans for professionals", "Trainers, dietitians, physiotherapists", "€19.99 a month or €69 a year", "Free for up to 4 clients", FIT, "Start"],
-        ["Anatomy 3D Ultimate", "Students and health professionals", "€19.99 a year or €49.99 once", "All the anatomy is free. Pro is bought inside the iPhone app", ANATOMY, "Open"],
+        ["Fit&NutriPlans for professionals", "Trainers, dietitians, physiotherapists", "€19.99 a month or €69 a year", "€69 is for the first 100 who join, then €119. Free for up to 4 clients", FIT, "Start"],
+        ["Anatomy 3D", "Students and health professionals", "€19.99 a year or €49.99 once", "All the anatomy is free. You pay for Pro once, with no automatic renewal", ANATOMY, "Open"],
         ["BioZeus", "Gyms and studios", "€50 a month", "Nutrition for members: +€10 a month. Free for members", "mail", "Ask for it"],
       ],
     },
@@ -169,7 +169,7 @@ for (const [lang, t] of Object.entries(T)) {
 <main>
 <section class="band" id="fit"><div class="in app"><div><div class="name"><img src="img/icon-fit.webp" width="160" height="160" alt="">Fit&amp;NutriPlans</div><h2>${esc(t.fit.h)}</h2><p>${esc(t.fit.p)}</p>${li(t.fit.li)}<a class="btn" href="${FIT}">${esc(t.fit.cta)}</a></div>
 <div class="two">${ph("fit-today", t.fit.alt[0])}${ph("fit-food", t.fit.alt[1])}</div></div></section>
-<section class="band" id="anatomy"><div class="in app flip"><div><div class="name"><img src="img/icon-an.webp" width="160" height="160" alt="">Anatomy 3D Ultimate</div><h2>${esc(t.an.h)}</h2><p>${esc(t.an.p)}</p>${li(t.an.li)}<a class="btn" href="${ANATOMY}">${esc(t.an.cta)}</a><a class="more" href="${ANATOMY_IOS}">${esc(t.an.ios)}</a><span class="more">${esc(t.an.note)}</span></div>
+<section class="band" id="anatomy"><div class="in app flip"><div><div class="name"><img src="img/icon-an.webp" width="160" height="160" alt="">Anatomy 3D</div><h2>${esc(t.an.h)}</h2><p>${esc(t.an.p)}</p>${li(t.an.li)}<a class="btn" href="${ANATOMY}">${esc(t.an.cta)}</a><a class="more" href="${ANATOMY_IOS}">${esc(t.an.ios)}</a><span class="more">${esc(t.an.note)}</span></div>
 <div class="two">${ph("an-roots", t.an.alt[0])}${ph("an-muscle", t.an.alt[1])}</div></div></section>
 <section class="band" id="gym"><div class="in app"><div><div class="name"><img src="img/icon.png" width="180" height="180" alt="">BioZeus</div><h2>${esc(t.gym.h)}</h2><p>${esc(t.gym.p)}</p>${li(t.gym.li)}<a class="btn" href="${mail}">${esc(t.gym.cta)}</a><a class="more" href="${GYM}join">${esc(t.gym.member)}</a></div>
 <div class="two">${ph("bz-classes", t.gym.alt[1])}${ph("bz-card", "QR check-in")}</div></div></section>
