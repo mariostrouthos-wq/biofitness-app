@@ -42,7 +42,7 @@ const T = {
       head: ["Εφαρμογή", "Για ποιον", "Τιμή", ""],
       rows: [
         ["Fit&NutriPlans Pro", "Για σένα που γυμνάζεσαι", "5 € τον μήνα ή 29 € τον χρόνο", "Οι πρώτες 14 ημέρες είναι δωρεάν", FIT, "Ξεκίνα"],
-        ["Fit&NutriPlans για επαγγελματίες", "Γυμναστές, διαιτολόγοι, φυσιοθεραπευτές", "19,99 € τον μήνα ή 69 € τον χρόνο", "Τα 69 € ισχύουν για τους πρώτους 100, μετά 119 €. Δωρεάν για έως 4 πελάτες", FIT, "Ξεκίνα"],
+        ["Fit&NutriPlans για επαγγελματίες", "Γυμναστές, διαιτολόγοι, φυσιοθεραπευτές", "Από 19,99 € τον μήνα ή 119 € τον χρόνο", "Δωρεάν για έως 4 πελάτες. Έως 20: 119 € τον χρόνο, 69 € για τους πρώτους 100 επαγγελματίες. Έως 50: 34,99 € τον μήνα ή 220 € τον χρόνο. Έως 100: 59,99 € τον μήνα ή 359 € τον χρόνο. Πάνω από 100: επικοινώνησε μαζί μας", FIT, "Ξεκίνα"],
         ["Anatomy 3D", "Φοιτητές και επαγγελματίες υγείας", "19,99 € τον χρόνο ή 49,99 € μία φορά", "Όλη η ανατομία είναι δωρεάν. Το Pro το πληρώνεις μία φορά, χωρίς αυτόματη ανανέωση", ANATOMY, "Άνοιξε"],
         ["BioZeus", "Γυμναστήρια και στούντιο", "50 € τον μήνα", "Διατροφή για τα μέλη: +10 € τον μήνα. Δωρεάν για τα μέλη", "mail", "Ζήτησέ το"],
       ],
@@ -85,7 +85,7 @@ const T = {
       head: ["App", "Who it is for", "Price", ""],
       rows: [
         ["Fit&NutriPlans Pro", "People who train", "€5 a month or €29 a year", "The first 14 days are free", FIT, "Start"],
-        ["Fit&NutriPlans for professionals", "Trainers, dietitians, physiotherapists", "€19.99 a month or €69 a year", "€69 is for the first 100 who join, then €119. Free for up to 4 clients", FIT, "Start"],
+        ["Fit&NutriPlans for professionals", "Trainers, dietitians, physiotherapists", "From €19.99 a month or €119 a year", "Free for up to 4 clients. Up to 20: €119 a year, €69 for the first 100 professionals. Up to 50: €34.99 a month or €220 a year. Up to 100: €59.99 a month or €359 a year. Over 100: contact us", FIT, "Start"],
         ["Anatomy 3D", "Students and health professionals", "€19.99 a year or €49.99 once", "All the anatomy is free. You pay for Pro once, with no automatic renewal", ANATOMY, "Open"],
         ["BioZeus", "Gyms and studios", "€50 a month", "Nutrition for members: +€10 a month. Free for members", "mail", "Ask for it"],
       ],
