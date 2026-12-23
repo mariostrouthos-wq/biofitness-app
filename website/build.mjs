@@ -25,7 +25,7 @@ const T = {
     an: {
       h: "Το σώμα σε 3D, από τη ρίζα ως την αποκατάσταση",
       p: "Άτλαντας για φοιτητές και επαγγελματίες υγείας. Πατάς έναν μυ και βλέπεις το νεύρο, την κίνηση, το κλινικό τεστ και τις ασκήσεις του.",
-      li: ["Πάνω από 260 μύες, νωτιαίες ρίζες και νεύρα σε πραγματικό ανατομικό μοντέλο", "101 κλινικά τεστ και 329 πρωτόκολλα αποκατάστασης", "Προσομοίωση βλάβης, κλινικά περιστατικά και κουίζ", "11 γλώσσες, δουλεύει και χωρίς ίντερνετ"],
+      li: ["Πάνω από 260 μύες, νωτιαίες ρίζες και νεύρα σε πραγματικό ανατομικό μοντέλο", "104 κλινικά τεστ και 329 πρωτόκολλα αποκατάστασης", "Προσομοίωση βλάβης, κλινικά περιστατικά και κουίζ", "11 γλώσσες, δουλεύει και χωρίς ίντερνετ"],
       cta: "Άνοιξε τον άτλαντα", ios: "Στο App Store, για την ώρα εκτός Ευρωπαϊκής Ένωσης", alt: ["Οι μύες του ώμου στο Anatomy 3D", "Έκφυση και κατάφυση του υπακανθίου"],
       note: "Για εκπαιδευτική χρήση. Δεν αντικαθιστά κλινική εξέταση ή διάγνωση.",
     },
@@ -68,7 +68,7 @@ const T = {
     an: {
       h: "The body in 3D, from nerve root to rehab",
       p: "An atlas for students and health professionals. Tap a muscle to see its nerve, movement, clinical test and exercises.",
-      li: ["Over 260 muscles, spinal roots and nerves on a real anatomical model", "101 clinical tests and 329 rehab protocols", "Lesion simulation, clinical cases and quizzes", "11 languages, works offline"],
+      li: ["Over 260 muscles, spinal roots and nerves on a real anatomical model", "104 clinical tests and 329 rehab protocols", "Lesion simulation, clinical cases and quizzes", "11 languages, works offline"],
       cta: "Open the atlas", ios: "On the App Store, outside the European Union for now", alt: ["Shoulder muscles in Anatomy 3D", "Origin and insertion of infraspinatus"],
       note: "For education only. It does not replace clinical examination or diagnosis.",
     },
