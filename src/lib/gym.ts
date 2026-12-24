@@ -25,8 +25,9 @@ export type Gym = {
   cancel_hours?: number;
   google_review_url?: string | null;
   auto_billing?: boolean;
-  // Members who may have Fit&NutriPlans free for 30 days (set by the platform)
+  // Members who may have Fit&NutriPlans free, and for how many months (set by the platform)
   fnp_seats?: number;
+  fnp_months?: number;
 };
 
 /** Whether the gym has the nutrition add-on (BioFitness always; others for +10 €/month). Before the SQL runs: yes. */

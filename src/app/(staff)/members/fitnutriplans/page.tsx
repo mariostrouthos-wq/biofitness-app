@@ -5,7 +5,7 @@ import { addDays, today } from "@/lib/format";
 import { getMyGym } from "@/lib/gym";
 import { getI18n } from "@/lib/i18n/server";
 import { Card, ErrorNote, PageTitle } from "@/components/ui";
-import { sendInvites, setTrial } from "./actions";
+import { addAll, sendInvites, setTrial } from "./actions";
 import { activeMembers, facts, type Facts } from "./members";
 
 type Row = {
@@ -49,16 +49,18 @@ export default async function FnpTrialPage({ searchParams }: PageProps<"/members
   const candidates = active.filter((m) => !inTrial.has(m.id));
   const known = await facts(supabase, rows.map((r) => r.member_id));
   const seats = gym.fnp_seats ?? 0;
+  const months = gym.fnp_months ?? 3;
   const admin = profile.role === "admin";
   const now = today();
   const linked = rows.filter((r) => r.linked).length;
   const lately = rows.filter((r) => r.last_open && r.last_open > addDays(now, -7)).length;
   const waiting = rows.filter((r) => !r.linked);
   const canInvite = waiting.filter((r) => known.get(r.member_id)?.ready).length;
-  /** The number of the week since the member connected (0-3), to leave the weeks ahead empty. */
+  /** The number of the week since the member connected (from 0), to leave the weeks ahead empty. */
   const weekOf = (r: Row) => (r.starts_on ? Math.floor((Date.parse(now) - Date.parse(r.starts_on)) / (7 * 86400_000)) : -1);
-  const text = t("Γεια σου {{first_name}}! Το {gym} σου κάνει δώρο το Fit&NutriPlans για 30 μέρες: το πρόγραμμά σου, διατροφή και πρόοδος. Σύνδεσέ το με ένα πάτημα: {link}", {
+  const text = t("Γεια σου {{first_name}}! Το {gym} σου κάνει δώρο το Fit&NutriPlans για {n} μήνες: προγράμματα προπόνησης, διατροφή και πρόοδος. Σύνδεσέ το με ένα πάτημα: {link}", {
     gym: gym.name,
+    n: months,
     link: `${await appUrl()}/me/account`,
   });
 
@@ -66,7 +68,7 @@ export default async function FnpTrialPage({ searchParams }: PageProps<"/members
     <>
       <PageTitle>{title}</PageTitle>
       <p className="mb-4 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-        {t("Διάλεξε έως {n} μέλη. Το καθένα έχει ολόκληρο το Fit&NutriPlans δωρεάν για 30 μέρες από τη μέρα που θα το συνδέσει. Εδώ βλέπεις αν το ανοίγουν κάθε εβδομάδα.", { n: seats })}
+        {t("Τα μέλη εδώ έχουν ολόκληρο το Fit&NutriPlans δωρεάν για {m} μήνες, από τη μέρα που θα το συνδέσει το καθένα. Βλέπεις αν το ανοίγουν κάθε εβδομάδα.", { m: months })}
       </p>
       <ErrorNote message={typeof error === "string" ? error : null} />
       {typeof sent === "string" && <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">{t("Μπήκαν στην ουρά {n} μηνύματα.", { n: sent })}</p>}
@@ -101,10 +103,10 @@ export default async function FnpTrialPage({ searchParams }: PageProps<"/members
                 </div>
                 <div className="flex items-center gap-3">
                   {r.starts_on && (
-                    <ol className="flex gap-1" aria-label={t("Μέρες που το άνοιξε, ανά εβδομάδα")}>
+                    <ol className="flex flex-wrap gap-1" aria-label={t("Μέρες που το άνοιξε, ανά εβδομάδα")}>
                       {r.weeks.map((n, i) => (
                         <li key={i} title={t("Εβδομάδα {n}", { n: i + 1 })}
-                          className={`w-9 rounded-md py-1 text-center text-xs font-semibold tabular-nums ${i > weekOf(r) ? "text-zinc-300 ring-1 ring-zinc-200 dark:text-zinc-600 dark:ring-zinc-800" : n ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200"}`}>
+                          className={`${r.weeks.length > 4 ? "w-6" : "w-9"} rounded-md py-1 text-center text-xs font-semibold tabular-nums ${i > weekOf(r) ? "text-zinc-300 ring-1 ring-zinc-200 dark:text-zinc-600 dark:ring-zinc-800" : n ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200"}`}>
                           {i > weekOf(r) ? "·" : n}
                         </li>
                       ))}
@@ -119,7 +121,7 @@ export default async function FnpTrialPage({ searchParams }: PageProps<"/members
               </li>
             ))}
           </ul>
-          {rows.some((r) => r.starts_on) && <p className="mt-2 text-xs text-zinc-500">{t("Τα κουτάκια είναι οι εβδομάδες 1 έως 4 από τη σύνδεση: πόσες μέρες το άνοιξε.")}</p>}
+          {rows.some((r) => r.starts_on) && <p className="mt-2 text-xs text-zinc-500">{t("Τα κουτάκια είναι οι εβδομάδες από τη σύνδεση: πόσες μέρες το άνοιξε.")}</p>}
         </Card>
 
         {waiting.length > 0 && (
@@ -127,7 +129,7 @@ export default async function FnpTrialPage({ searchParams }: PageProps<"/members
             <form action={sendInvites}>
               <textarea name="text" aria-label={t("Πρόσκληση")} defaultValue={text} rows={4} className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950" />
               <p className="mt-1 text-xs text-zinc-500">{t("Το {{first_name}} γίνεται το μικρό όνομα του μέλους. Πηγαίνει από το κανάλι που προτιμά (email, Telegram, Viber). Το πολύ ένα την εβδομάδα στο ίδιο άτομο.")}</p>
-              {canInvite < waiting.length && <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">{t("Δεν στέλνεται ακόμα σε {n} μέλη, γιατί τους λείπει πρόγραμμα ή email.", { n: waiting.length - canInvite })}</p>}
+              {canInvite < waiting.length && <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">{t("Δεν στέλνεται ακόμα σε {n} μέλη, γιατί τους λείπει email.", { n: waiting.length - canInvite })}</p>}
               <button disabled={!canInvite} className="mt-3 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">{t("Στείλε σε όσους δεν συνδέθηκαν ({n})", { n: canInvite })}</button>
             </form>
           </Card>
@@ -139,6 +141,11 @@ export default async function FnpTrialPage({ searchParams }: PageProps<"/members
               {t("Τα {n} μέλη με ενεργή συνδρομή. Πρώτοι όσοι έρχονται πιο συχνά. Σε όποιον λείπει κάτι, πάτα το για να το συμπληρώσεις.", { n: candidates.length })}
             </p>
             {!candidates.length && <p className="text-sm text-zinc-500">{t("Κανένα μέλος με ενεργή συνδρομή.")}</p>}
+            {candidates.length > 1 && (
+              <form action={addAll} className="mb-3">
+                <button className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">{t("Βάλε και τα {n} μέλη", { n: candidates.length })}</button>
+              </form>
+            )}
             <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
               {candidates.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-3 py-2 text-sm">

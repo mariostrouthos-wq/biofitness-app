@@ -17,7 +17,15 @@ export async function setTrial(memberId: string, on: boolean) {
   revalidatePath(PAGE);
 }
 
-/** Sends the invitation to the trial members who have not connected yet and have what they need, once per member per week. */
+/** Every active member with a current membership joins at once. It sends nothing. */
+export async function addAll() {
+  const { supabase } = await requireStaff();
+  const { error } = await supabase.rpc("fnp_trial_add_all");
+  if (error) fail(PAGE, dbMessage(error));
+  revalidatePath(PAGE);
+}
+
+/** Sends the invitation to the trial members who have not connected yet and can sign in to BioZeus (an email or an account), once per member per week. */
 export async function sendInvites(fd: FormData) {
   const { supabase } = await requireStaff();
   const text = str(fd, "text");

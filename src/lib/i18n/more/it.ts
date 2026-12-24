@@ -652,7 +652,7 @@ export const it: Record<string, string> = {
   "Εφαρμογή (ειδοποιήσεις)": "App (notifiche)",
   "Το πρόγραμμα του προπονητή σου στην εφαρμογή Fit&NutriPlans, μαζί με διατροφή και πρόοδο.": "Il programma del tuo coach nell'app Fit&NutriPlans, insieme a nutrizione e progressi.",
   "Δωρεάν από το {gym} έως {date}.": "Gratis da {gym} fino al {date}.",
-  "Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για 30 μέρες.": "Un regalo di {gym}: tutto Fit&NutriPlans gratis per 30 giorni.",
+  "Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για {n} μήνες.": "Un regalo di {gym}: tutto Fit&NutriPlans gratis per {n} mesi.",
   "Με τη σύνδεση:": "Collegandoti:",
   "Το Fit&NutriPlans παίρνει το μικρό σου όνομα, το πρόγραμμα του προπονητή σου με τις σημειώσεις του και ποιες προπονήσεις έχεις κάνει.": "Fit&NutriPlans riceve il tuo nome, il programma del tuo coach con le sue note e gli allenamenti che hai fatto.",
   "Το γυμναστήριο βλέπει τις προπονήσεις αυτού του προγράμματος που καταγράφεις εκεί και ποιες μέρες ανοίγεις την εφαρμογή.": "La palestra vede gli allenamenti di questo programma che registri lì e in quali giorni apri l'app.",

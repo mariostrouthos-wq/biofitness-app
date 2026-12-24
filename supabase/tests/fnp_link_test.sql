@@ -19,7 +19,7 @@ do $$ declare lina uuid := (select id from public.members where email = 'lina@fn
   perform public.fnp_trial_set(lina, true);
   perform public.fnp_trial_set(lina, true);
   assert (select count(*) from public.fnp_trial_list()) = 1, 'in the trial once';
-  assert (select starts_on is null and not linked from public.fnp_trial_list()), 'the 30 days wait for the link';
+  assert (select starts_on is null and not linked from public.fnp_trial_list()), 'the 3 months wait for the link';
   update public.gyms set fnp_seats = 1 where is_default;
   begin
     perform public.fnp_trial_set((select id from public.members where email = 'makis@fnp.test'), true);
@@ -60,7 +60,7 @@ do $$ declare c text := (select v from tk where k = 'code'); t text; begin
   assert length(t) = 64, 'typed with a dash and in lower case';
   assert public.fnp_link_claim(c) is null, 'one use';
   insert into tk values ('tok', t);
-  assert public.fnp_gym(t) ->> 'gym' = 'BioFitness' and (public.fnp_gym(t) ->> 'pro_until')::date = public.gym_today() + 30, 'gym and trial';
+  assert public.fnp_gym(t) ->> 'gym' = 'BioFitness' and (public.fnp_gym(t) ->> 'pro_until')::date = (public.gym_today() + interval '3 months')::date, 'gym and trial';
   assert public.fnp_gym('x') is null, 'bad key';
   assert public.fnp_program(t) ->> 'member' = 'Λίνα', 'program';
   perform public.fnp_opened(t); perform public.fnp_opened(t); perform public.fnp_opened('x');
@@ -102,11 +102,42 @@ set role authenticated;
 set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
 do $$ declare r record; begin
   select * into r from public.fnp_trial_list();
-  assert r.linked and r.weeks = array[1, 0, 0, 0] and r.workouts = 2 and r.last_open = public.gym_today(), 'usage: ' || r::text;
+  assert r.linked and r.weeks[1:4] = array[1, 0, 0, 0] and cardinality(r.weeks) between 13 and 14 and r.workouts = 2 and r.last_open = public.gym_today(), 'usage: ' || r::text;
   perform public.fnp_trial_set(r.member_id, false);
   assert (select count(*) from public.fnp_trial_list()) = 0, 'out of the trial';
   perform public.fnp_trial_set(r.member_id, true);
   assert (select starts_on = public.gym_today() from public.fnp_trial_list()), 'already linked: starts today';
 end $$;
+
+-- Everyone with a current membership at once: only the admin, only their own gym, within the seats
+do $$ declare
+  due int := (select count(*) from public.members m where m.gym_id = public.my_gym_id() and m.status = 'active' and exists (select 1 from public.memberships s where s.member_id = m.id and (s.ends_on is null or s.ends_on >= public.gym_today())));
+begin
+  assert due > 1, 'more than one member to add';
+  begin
+    perform public.fnp_trial_add_all(); -- one seat, from above
+    assert false, 'over the seats';
+  exception when raise_exception then null; end;
+  update public.gyms set fnp_seats = 300 where is_default;
+  assert public.fnp_trial_add_all() = due - 1, 'all but Lina, who is in';
+  assert public.fnp_trial_add_all() = 0, 'second time: nobody new';
+  assert (select count(*) from public.fnp_trial_list()) = due, 'all in the trial';
+  assert (select ends_on = (public.gym_today() + interval '3 months')::date from public.fnp_trial_list() where linked), 'linked: 3 months from today';
+  assert not exists (select 1 from public.fnp_trial_list() where not linked and starts_on is not null), 'the others start when they connect';
+end $$;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
+do $$ begin
+  update public.gyms set fnp_months = 12 where code = 'xfitness';
+  assert false, 'only the platform changes the months';
+exception when insufficient_privilege then null; end $$;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000f1';
+do $$ begin
+  perform public.fnp_trial_add_all();
+  assert false, 'client';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  perform public.fnp_trial_fill('00000000-0000-4000-8000-000000000001');
+  assert false, 'not open to users';
+exception when insufficient_privilege then null; end $$;
 reset role;
 select 'FNP_LINK_TESTS_PASSED';

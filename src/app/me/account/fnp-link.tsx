@@ -23,7 +23,7 @@ export async function FnpLink({ supabase, gymName }: { supabase: Db; gymName: st
       <p className="mb-3 text-sm text-zinc-500">{t("Το πρόγραμμα του προπονητή σου στην εφαρμογή Fit&NutriPlans, μαζί με διατροφή και πρόοδο.")}</p>
       {s.trial && (
         <p className="mb-3 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
-          🎁 {s.trial_ends ? t("Δωρεάν από το {gym} έως {date}.", { gym: gymName, date: date(s.trial_ends) }) : t("Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για 30 μέρες.", { gym: gymName })}
+          🎁 {s.trial_ends ? t("Δωρεάν από το {gym} έως {date}.", { gym: gymName, date: date(s.trial_ends) }) : t("Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για {n} μήνες.", { gym: gymName, n: s.months ?? 3 })}
         </p>
       )}
       {s.linked && (

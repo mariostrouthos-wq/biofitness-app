@@ -30,7 +30,7 @@ export async function facts(supabase: SupabaseClient, ids: string[]): Promise<Ma
     const has = new Set(programs.map((p) => p.member_id));
     for (const m of members) {
       const f = { program: has.has(m.id), email: !!m.email, account: !!m.profile_id };
-      out.set(m.id, { ...f, ready: f.program && (f.email || f.account) });
+      out.set(m.id, { ...f, ready: f.email || f.account });
     }
   }
   return out;

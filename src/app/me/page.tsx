@@ -102,7 +102,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           <span className="text-2xl" aria-hidden>🎁</span>
           <span className="min-w-0 flex-1 text-sm">
             <b className="block">Fit&amp;NutriPlans</b>
-            {t("Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για 30 μέρες.", { gym: invitedBy })}
+            {t("Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για {n} μήνες.", { gym: invitedBy, n: fnp?.months ?? 3 })}
           </span>
           <span className="text-emerald-700 dark:text-emerald-400" aria-hidden>→</span>
         </Link>
