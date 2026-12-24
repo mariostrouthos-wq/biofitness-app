@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { dbMessage, fail } from "@/lib/actions";
 import { requireStaff } from "@/lib/auth";
 import { str } from "@/lib/format";
+import { facts } from "./members";
 
 const PAGE = "/members/fitnutriplans";
 
@@ -16,7 +17,7 @@ export async function setTrial(memberId: string, on: boolean) {
   revalidatePath(PAGE);
 }
 
-/** Sends the invitation to the trial members who have not connected yet, once per member per week. */
+/** Sends the invitation to the trial members who have not connected yet and have what they need, once per member per week. */
 export async function sendInvites(fd: FormData) {
   const { supabase } = await requireStaff();
   const text = str(fd, "text");
@@ -25,7 +26,9 @@ export async function sendInvites(fd: FormData) {
   if (listError) fail(PAGE, dbMessage(listError));
   const week = Math.floor(Date.now() / (7 * 86400_000));
   let sent = 0;
-  for (const m of ((rows ?? []) as { member_id: string; full_name: string; linked: boolean }[]).filter((r) => !r.linked)) {
+  const waiting = ((rows ?? []) as { member_id: string; full_name: string; linked: boolean }[]).filter((r) => !r.linked);
+  const known = await facts(supabase, waiting.map((m) => m.member_id));
+  for (const m of waiting.filter((w) => known.get(w.member_id)?.ready)) {
     const { data, error } = await supabase.rpc("queue_member_message", {
       p_member: m.member_id,
       p_subject: "Fit&NutriPlans",
