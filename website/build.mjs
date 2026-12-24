@@ -155,7 +155,8 @@ for (const [lang, t] of Object.entries(T)) {
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://biozeusfitness.com/img/icon.png">
+<meta property="og:image" content="https://www.biozeusfitness.com/img/icon.png">
+<link rel="canonical" href="https://www.biozeusfitness.com/${lang === "en" ? "en" : ""}">
 <link rel="icon" href="img/icon.png">
 <link rel="alternate" hreflang="${t.otherLang}" href="${t.other}">
 <style>${css}</style>
