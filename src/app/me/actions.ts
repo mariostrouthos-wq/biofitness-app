@@ -8,6 +8,7 @@ import { currentPlan, requireMember } from "@/lib/member";
 import { hasHealthData, sanitizeProfile, splitProfile } from "@/lib/engine";
 import { swapChoices } from "@/lib/swap";
 import { getI18n } from "@/lib/i18n/server";
+import { FNP_CONSENT } from "@/lib/fnp";
 
 const number = (v: FormDataEntryValue | null) => {
   if (typeof v !== "string" || !v.trim()) return null;
@@ -163,18 +164,23 @@ export async function unlinkChat(ch: "telegram" | "viber") {
   revalidatePath("/me/account");
 }
 
-const FNP_URL = process.env.NEXT_PUBLIC_FNP_URL || "https://fitnutriplans.pages.dev";
-
 /**
- * Opens Fit&NutriPlans with a new key for this member (older keys stop working).
- * The key travels in the link's #hash, so it never reaches a server log; the app keeps it and removes it from the address bar.
+ * The member agreed to connect Fit&NutriPlans: gives a one-time code (15 minutes) that the other app swaps for its own key.
+ * `pain`: whether the coach may also see where an exercise hurt (health data, so a separate yes).
  */
-export async function openFitNutriPlans() {
+export async function connectFitNutriPlans(pain: boolean): Promise<string | null> {
   const { supabase, member } = await requireMember({ health: false });
-  if (!member) redirect("/me/account");
-  const { data, error } = await supabase.rpc("fnp_link_create");
-  if (error || typeof data !== "string") fail("/me/account", "Δεν έγινε η σύνδεση. Δοκιμάστε ξανά.");
-  redirect(`${FNP_URL}/#bf=${data}`);
+  if (!member) return null;
+  const { data, error } = await supabase.rpc("fnp_link_code", { p_consent: FNP_CONSENT, p_pain: pain === true });
+  return error || typeof data !== "string" ? null : data;
+}
+
+/** The member allows or stops sharing where an exercise hurt. */
+export async function setFnpPain(on: boolean) {
+  const { supabase } = await requireMember({ health: false });
+  const { error } = await supabase.rpc("fnp_set_pain", { p_on: on === true });
+  if (error) fail("/me/account", "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.");
+  revalidatePath("/me/account");
 }
 
 /** Disconnects Fit&NutriPlans: every key of this member stops working. */

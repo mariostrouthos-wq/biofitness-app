@@ -9,6 +9,8 @@ import { exerciseName } from "@/lib/i18n/core";
 import { newRecords, recordMsg, render } from "@/lib/engine";
 import { historyByExercise, type LogRow } from "@/lib/progress";
 import { NotLinked } from "./not-linked";
+import type { FnpStatus } from "@/lib/fnp";
+import { getMyGym } from "@/lib/gym";
 
 const card = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800";
 const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Nicosia" }).format(new Date(iso));
@@ -37,6 +39,10 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
     supabase.from("members").select("joined_on").eq("id", member.id).maybeSingle(),
     supabase.from("attendance").select("id", { count: "exact", head: true }).eq("member_id", member.id),
   ]);
+  // Members the gym invited to Fit&NutriPlans see it here until they connect (before the SQL runs: nobody)
+  const { data: fnpRow } = await supabase.rpc("fnp_link_status");
+  const fnp = fnpRow as FnpStatus | null;
+  const invitedBy = fnp?.trial && !fnp.linked ? (await getMyGym()).name : null;
   const upcoming = (nextClass ?? [])
     .map((b) => ({ status: b.status, ...(b.class_sessions as unknown as { id: string; title: string; starts_at: string }) }))
     .sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0];
@@ -89,6 +95,17 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           ))}
           {records.length > 3 && <span className="mt-1 block">{t("και {n} ακόμα ρεκόρ στο Ιστορικό", { n: records.length - 3 })}</span>}
         </p>
+      )}
+
+      {invitedBy && (
+        <Link href="/me/account#fitnutriplans" className={`${card} flex items-center gap-3 active:scale-[0.99]`}>
+          <span className="text-2xl" aria-hidden>🎁</span>
+          <span className="min-w-0 flex-1 text-sm">
+            <b className="block">Fit&amp;NutriPlans</b>
+            {t("Δώρο από το {gym}: ολόκληρο το Fit&NutriPlans δωρεάν για 30 μέρες.", { gym: invitedBy })}
+          </span>
+          <span className="text-emerald-700 dark:text-emerald-400" aria-hidden>→</span>
+        </Link>
       )}
 
       {next && plan ? (

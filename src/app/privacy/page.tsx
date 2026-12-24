@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-6 p-6 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
       <h1 className="text-2xl font-semibold text-emerald-600">BioFitness: Privacy policy</h1>
-      <p className="text-zinc-500">Last updated: 4 December 2026</p>
+      <p className="text-zinc-500">Last updated: 24 December 2026</p>
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Who we are</h2>
@@ -24,6 +24,7 @@ export default function PrivacyPage() {
           <li>Member details: name, phone number, email, date of birth, membership and payment history.</li>
           <li>Training data that members or our trainers enter: programs, workouts and progress.</li>
           <li>WhatsApp messages that members send to our WhatsApp number, so our staff can answer them.</li>
+          <li>If a member connects the Fit&amp;NutriPlans app: when they agreed, the workouts of the coach&apos;s program they log there, and which days they opened it. Which exercise hurt is received only if the member allows it separately.</li>
         </ul>
       </section>
 
@@ -61,7 +62,9 @@ export default function PrivacyPage() {
           Το BioFitness (BIOAPHRODITE LTD, Λεωφ. Αγίου Αθανασίου 29, Λεμεσός) κρατά τα στοιχεία των μελών του (όνομα,
           τηλέφωνο, email, ημερομηνία γέννησης, συνδρομές, πληρωμές, προπονήσεις) και τα μηνύματα WhatsApp που μας στέλνουν,
           μόνο για τη λειτουργία του γυμναστηρίου και για ενημερωτικά μηνύματα προς τα μέλη (λήξη συνδρομής, υπόλοιπο,
-          γενέθλια). Δεν πουλάμε ούτε δίνουμε τα στοιχεία σε τρίτους για διαφήμιση. Μπορείτε να ζητήσετε να δείτε, να
+          γενέθλια). Αν ένα μέλος συνδέσει την εφαρμογή Fit&amp;NutriPlans, αφού συμφωνήσει, βλέπουμε τις προπονήσεις
+          του προγράμματός του που καταγράφει εκεί και ποιες μέρες την άνοιξε. Το σε ποια άσκηση πόνεσε το βλέπουμε μόνο με
+          ξεχωριστή άδειά του. Δεν πουλάμε ούτε δίνουμε τα στοιχεία σε τρίτους για διαφήμιση. Μπορείτε να ζητήσετε να δείτε, να
           διορθώσετε ή να διαγράψετε τα στοιχεία σας, ή να σταματήσετε τα μηνύματα, απαντώντας «STOP» στο WhatsApp ή στο
           info@biozeusfitness.com.
         </p>

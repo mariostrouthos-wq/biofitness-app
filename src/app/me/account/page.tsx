@@ -179,7 +179,7 @@ export default async function AccountPage() {
 
       {member && <ChatLinks supabase={supabase} />}
 
-      {member && <FnpLink supabase={supabase} />}
+      {member && <FnpLink supabase={supabase} gymName={gym.name} />}
 
       {measurements?.data && measurements.data.length > 0 && (
         <section className={card}>
