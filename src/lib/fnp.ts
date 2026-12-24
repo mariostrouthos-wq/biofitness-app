@@ -8,4 +8,4 @@ export const FNP_PLAY_URL = "https://play.google.com/store/apps/details?id=com.m
 export const FNP_CONSENT = "2026-12-24";
 
 /** What fnp_link_status() returns. `pain`, `trial`: only after the 2026-12-24 SQL. */
-export type FnpStatus = { linked: boolean; created_at: string | null; last_used_at: string | null; pain?: boolean; trial?: boolean; trial_ends?: string | null };
+export type FnpStatus = { linked: boolean; created_at: string | null; last_used_at: string | null; pain?: boolean; trial?: boolean; trial_ends?: string | null; months?: number };
