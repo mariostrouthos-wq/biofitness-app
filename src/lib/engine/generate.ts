@@ -3,12 +3,15 @@
 // No database, no screens, so the same code can run in BioFitness and later in Anatomy 3D.
 // Text is Greek with {placeholders} (Msg); the app translates it with t().
 import {
-  ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, FOCUS_POOLS, MOVE_POOLS, POOLS, POOL_MUSCLES, PREHAB, REGION_LABEL, REHAB_SAFE, SPORTS, STRESS_NAMES, groupStress, sportOf, stress,
+  ALL_TOKENS, CONDITION_AVOID, CONDITION_LABEL, EQUIPMENT, FALLBACK, FOCUS_POOLS, MOVE_POOLS, POOLS, POOL_MUSCLES, PREHAB, REGION_LABEL, REHAB_SAFE, SPORTS, STRESS_NAMES, sportOf,
   type Condition, type Pool, type PoolItem, type Region,
 } from "./pools";
+import { FLAG_AVOID, GROUPS_OF, injuryLimit, jointLoad, skipsMuscle } from "./safety";
 import type { Check, Day, Goal, Item, LibraryEntry, Level, Model, Move, Msg, Profile, Result, Role } from "./types";
 
-export const ENGINE_VERSION = "2.3.0";
+export { libraryStress } from "./safety";
+
+export const ENGINE_VERSION = "2.4.0";
 
 const LV: Level[] = ["b", "i", "a", "e"];
 export const LEVEL_LABEL: Record<Level, string> = { b: "Αρχάριος", i: "Μέσος", a: "Προχωρημένος", e: "Ελίτ / επαγγελματίας" };
@@ -126,7 +129,8 @@ function adapt(ex: string, r: Rx, li: number, rule = ex): Rx & { distance?: stri
 // ---------------------------------------------------------------- day templates
 // Slots in order of importance: when time is short, the last ones are dropped.
 type Slot = [Pool, Role];
-const T: Record<string, { title: string; focus: "lower" | "upper" | "full"; slots: Slot[] }> = {
+const T: Record<string, { title: string; focus: "lower" | "upper" | "full" | "cardio"; slots: Slot[] }> = {
+  END: { title: "Αντοχή και κορμός", focus: "cardio", slots: [["coreAntiExt", "core"], ["coreAntiRot", "core"], ["mobility", "mob"], ["mobility", "mob"]] },
   FA: { title: "Ολόσωμη Α", focus: "full", slots: [["squat", "main"], ["hpush", "main"], ["hpull", "sec"], ["hinge", "sec"], ["coreAntiExt", "core"], ["lunge", "acc"], ["rear", "iso"], ["biceps", "iso"], ["calf", "iso"]] },
   FB: { title: "Ολόσωμη Β", focus: "full", slots: [["hinge", "main"], ["vpull", "main"], ["vpush", "sec"], ["lunge", "sec"], ["coreAntiRot", "core"], ["glute", "acc"], ["chestIso", "iso"], ["triceps", "iso"], ["hamCurl", "iso"]] },
   FC: { title: "Ολόσωμη Γ", focus: "full", slots: [["squat2", "main"], ["inclinePush", "main"], ["hpull", "sec"], ["glute", "sec"], ["coreFlex", "core"], ["vpull", "acc"], ["quadIso", "iso"], ["lat", "iso"], ["biceps", "iso"]] },
@@ -140,16 +144,7 @@ const T: Record<string, { title: string; focus: "lower" | "upper" | "full"; slot
 };
 type LibItem = PoolItem & { w: number };
 
-/** Joint stress of a library variant: its model exercise's, raised by what the name says (jumps, overhead, behind the neck, deep range). */
-export function libraryStress(e: LibraryEntry, r: Region): number {
-  let s = e.m ? stress(e.m, r) : 0;
-  const f = e.f ?? "";
-  if (f.includes("J") && (r === "knee" || r === "ankle" || r === "hip")) s = 3;
-  if (f.includes("O") && r === "shoulder") s = 3;
-  if (f.includes("N") && (r === "shoulder" || r === "neck")) s = Math.max(s, r === "neck" ? 2 : 3);
-  if (f.includes("D") && (r === "knee" || r === "hip" || r === "lowback") && s > 0) s = Math.min(s + 1, 3);
-  return s;
-}
+const LEG_MUSCLES = ["Τετρακέφαλοι", "Οπίσθιοι μηριαίοι", "Γλουτοί", "Γάμπες"];
 const ROLE_ORDER: Record<Role, number> = { warm: 0, power: 1, plyo: 2, main: 3, sec: 4, acc: 5, iso: 6, bal: 7, core: 8, mob: 9, cond: 10, cool: 11 };
 
 function split(days: number, goal: Goal, gentle: boolean): { keys: string[]; why: Msg } {
@@ -239,18 +234,8 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     }
   }
   for (const list of extras.values()) list.sort((a, b) => a.w - b.w || a.name.localeCompare(b.name));
-  /** Joint stress of any exercise: hand-picked value, or the model exercise's raised by what the name says. */
-  const groupsOf = new Map<string, { pools: string[]; req: string }>();
-  for (const [pool, list] of Object.entries(POOLS)) for (const x of list as PoolItem[]) {
-    const g = groupsOf.get(x.name) ?? { pools: [], req: x.req.join(" ") };
-    g.pools.push(pool);
-    groupsOf.set(x.name, g);
-  }
-  const stressOf = (name: string, r: Region) => {
-    const e = lib.get(name);
-    const g = e ? { pools: e.p, req: e.r } : groupsOf.get(name);
-    return Math.max(e ? libraryStress(e, r) : stress(name, r), g ? groupStress(g.pools, g.req, r) : 0);
-  };
+  const groupsOf = GROUPS_OF;
+  const stressOf = (name: string, r: Region) => jointLoad(name, r, library);
   const ruleName = (name: string) => lib.get(name)?.m ?? name;
   const never = new Set((p.never ?? []).map((n) => n.toLowerCase()));
   const favorites = new Set((p.favorites ?? []).map((n) => n.toLowerCase()));
@@ -286,7 +271,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     const active = inj.status === "active";
     // Limit = the joint stress from which an exercise is left out; painful movements are left out from a lower stress.
     // A chronic problem counts its pain too: 7+/10 is handled like an active injury, 4-6/10 favours gentler exercises (score below).
-    const limit = (pain ?? 0) >= 7 ? 1 : active ? (moves.size && pain !== null && pain <= 3 ? 3 : 2) : 3;
+    const limit = injuryLimit(inj);
     const moveLimit = active || (pain ?? 0) >= 7 ? 1 : 2;
     const label = REGION_LABEL[inj.region];
     reasons.push(m(
@@ -327,7 +312,6 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   if (youth && (age ?? 99) < 16) for (const n of ["Hang Snatch", "Power Snatch", "Depth Jump"]) avoid.set(n, m("ηλικία"));
   if (senior) for (const n of ["Depth Jump", "Hurdle Hops", "Tuck Jump", "Hang Snatch", "Power Snatch", "Single-Leg Lateral Hop"]) if (!avoid.has(n)) avoid.set(n, m("ηλικία"));
   // Library variants: the model exercise's exclusions apply, and the name adds its own (impact, lying on the back, spinal flexion).
-  const FLAG_AVOID: Partial<Record<Condition, string>> = { pregnancy: "JSF", postpartum: "J", heart: "J", osteoporosis: "JF" };
   for (const e of lib.values()) {
     if (avoid.has(e.n)) continue;
     if (e.m && avoid.has(e.m)) { avoid.set(e.n, avoid.get(e.m)!); continue; }
@@ -342,7 +326,10 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   // ---- 4. choose an exercise for a slot
   const used = new Set<string>();
   let variety = seed;
-  const allowed = (x: PoolItem) => x.lvl <= exLvl && fits(x.req) && exists(x.name) && !never.has(x.name.toLowerCase());
+  // Muscles the person chose to leave out: no direct exercise for them, except in the optional list (step 9c).
+  const skip = (p.avoid_muscles ?? []).filter((x) => x in FOCUS_POOLS);
+  let optionalFor: string | null = null;
+  const allowed = (x: PoolItem) => x.lvl <= exLvl && fits(x.req) && exists(x.name) && !never.has(x.name.toLowerCase()) && (!!optionalFor || !skip.length || !skipsMuscle(x.name, skip, library));
   const candidates = (pool: Pool) => [...(POOLS[pool] as PoolItem[]).filter(allowed), ...(extras.get(pool) ?? []).filter(allowed)];
   // Score of each allowed exercise for this person: the hand-picked order, then goal, level, joint load and what is known
   // about the person (favourites, exercises the coach or client changed, stalled or painful ones: Profile.prefs).
@@ -401,13 +388,29 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   // ---- 5. split and time
   const gentle = lowIntensity || (senior && level === "b") || cond.has("postpartum");
   const days = Math.min(Math.max(Math.round(p.days || 3), 1), 6);
-  const { keys, why: splitWhy } = split(days, p.goal, gentle);
-  reasons.unshift(splitWhy);
+  // Second goal: the first one sets the days, the main lifts and the length; the second gets about a third of the work.
+  const g2 = p.goal2 && p.goal2 !== p.goal ? p.goal2 : null;
+  const isPower = (g: Goal | null) => g === "pow" || g === "ath";
+  // Explosive work and endurance in the same session get in each other's way (Schumann 2022), so they get their own days.
+  const clash = !!g2 && ((isPower(p.goal) && g2 === "end") || (p.goal === "end" && isPower(g2)));
+  const apart = clash && days >= 3 && !gentle;
+  const nApart = apart ? Math.max(1, Math.round(days / 3)) : 0;
+  const apartDays = new Set(Array.from({ length: nApart }, (_, i) => Math.round(((i + 1) * days) / (nApart + 1))));
+  const base = split(isPower(p.goal) ? days - nApart : days, p.goal, gentle);
+  // Every leg muscle left out: no leg day either.
+  if (LEG_MUSCLES.every((x) => skip.includes(x))) base.keys = base.keys.map((k, i) => (T[k].focus === "lower" ? (["U2", "U1"][i % 2]) : k));
+  const keys = apart && isPower(p.goal) ? base.keys.slice() : base.keys;
+  if (apart && isPower(p.goal)) for (const i of apartDays) keys.splice(i, 0, "END");
+  const dayGoal = (di: number): Goal => (apart && p.goal === "end" && apartDays.has(di) ? g2! : p.goal);
+  reasons.unshift(base.why);
+  if (skip.length) reasons.push(...skip.map((f) => m("Χωρίς απευθείας ασκήσεις για: {group}, όπως ζήτησες. Θα τις βρεις στις προαιρετικές της ημέρας. Οι μύες αυτοί δουλεύουν λίγο και σε άλλες ασκήσεις.", undefined, { tv: { group: f }, src: ["clinical"] })));
   if (level === "b" && days >= 5) warnings.push(m("Για αρχάριους προτείνονται 2-4 ημέρες την εβδομάδα, ώστε να προλαβαίνει η ανάκαμψη."));
 
   const minutes = Math.min(Math.max(p.minutes || 60, 20), 120);
-  const cardioMin = { fat: 15, fit: 10, end: 20, health: 10 }[p.goal as "fat"] ?? 0;
-  const cardioUse = minutes <= 30 ? Math.min(cardioMin, 8) : cardioMin;
+  const cardio1 = { fat: 15, fit: 10, end: 20, health: 10 }[p.goal as "fat"] ?? 0;
+  const cardio2 = apart ? 0 : { fat: 10, fit: 10, end: 15, health: 10 }[g2 as "fat"] ?? 0;
+  const cardioMin = cardio1 && cardio2 ? cardio1 + 5 : cardio1 || cardio2;
+  const cardioUse = minutes <= 30 ? Math.min(cardioMin, cardio1 && cardio2 ? 10 : 8) : cardioMin;
   const perEx = { str: 11, pow: 10, ath: 9, hyp: 8 }[p.goal as "str"] ?? 7;
   const warm = minutes <= 30 ? 5 : 8;
   const nEx = Math.min(Math.max(Math.floor((minutes - warm - cardioUse) / perEx), 3), 9);
@@ -419,6 +422,26 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     p.goal === "hyp" ? "Ένταση με RIR (επαναλήψεις σε απόθεμα): τα σετ τελειώνουν 0-3 επαναλήψεις πριν από την αποτυχία· τόσο κοντά δίνει την ίδια υπερτροφία με λιγότερη κούραση."
       : "Ένταση με RIR/RPE: κάθε σετ έχει στόχο πόσες επαναλήψεις μένουν ακόμα, ώστε το βάρος να προσαρμόζεται στη μέρα."));
   if (p.goal === "str" || p.goal === "pow") reasons.push(m("Διάλειμμα 2-4′ στις βασικές ασκήσεις: μεγαλύτερο διάλειμμα δίνει περισσότερη δύναμη."));
+
+  if (g2) {
+    const gv = { tv: { goal: GOAL_LABEL[p.goal], goal2: GOAL_LABEL[g2] } }, pair = (a: Goal, b: Goal) => (p.goal === a && g2 === b) || (p.goal === b && g2 === a);
+    reasons.push(m("Δύο στόχοι: {goal} (κύριος) και {goal2}. Ο κύριος ορίζει τις βασικές ασκήσεις και τη διάρκεια· ο δεύτερος παίρνει περίπου το ένα τρίτο της προπόνησης.", undefined, { ...gv, src: ["clinical"] }));
+    if (apart) warnings.push(m("Εκρηκτικότητα και αντοχή μπαίνουν σε χωριστές ημέρες: όταν γίνονται στην ίδια προπόνηση, η εκρηκτική δύναμη ανεβαίνει λιγότερο.", undefined, { src: ["schumann2022"] }));
+    else if (gentle && (g2 === "str" || isPower(g2))) reasons.push(m("{goal2}: για λόγους ασφάλειας η ένταση μένει χαμηλή, οπότε προς το παρόν το πρόγραμμα ακολουθεί τον κύριο στόχο.", undefined, { ...gv, src: ["clinical"] }));
+    else {
+      if (g2 === "str" && !isPower(p.goal)) reasons.push(m("Δεύτερος στόχος η δύναμη: η πρώτη άσκηση κάθε ημέρας γίνεται βαριά, με λίγες επαναλήψεις και μεγάλο διάλειμμα.", undefined, { src: ["acsm2009", "grgic2018"] }));
+      if (g2 === "str" && isPower(p.goal)) reasons.push(m("Δεύτερος στόχος η δύναμη: ένα σετ παραπάνω στις βασικές ασκήσεις.", undefined, { src: ["acsm2009"] }));
+      if (g2 === "hyp" && (p.goal === "mob" || p.goal === "end")) reasons.push(m("Δεύτερος στόχος η μυϊκή μάζα: οι ασκήσεις με βάρη γίνονται πιο κοντά στην αποτυχία.", undefined, { src: ["schoenfeld2017", "refalo2023"] }));
+      else if (g2 === "hyp") reasons.push(m("Δεύτερος στόχος η μυϊκή μάζα: οι βοηθητικές ασκήσεις γίνονται με 10-15 επαναλήψεις, πιο κοντά στην αποτυχία.", undefined, { src: ["schoenfeld2017", "refalo2023"] }));
+      if (isPower(g2)) reasons.push(m("Δεύτερος στόχος {goal2}: εκρηκτικές ασκήσεις στην αρχή κάθε προπόνησης, όσο είσαι ξεκούραστος.", undefined, { ...gv, src: ["nsca2016"] }));
+      if (g2 === "mob") reasons.push(m("Δεύτερος στόχος η κινητικότητα: δύο ασκήσεις κινητικότητας σε κάθε προπόνηση και διατάσεις στο τέλος.", undefined, { src: ["garber2011"] }));
+      if (cardio2) reasons.push(m("Δεύτερος στόχος {goal2}: {min}′ αερόβιας σε κάθε προπόνηση, μετά τα βάρη.", { min: cardioUse }, { ...gv, src: ["garber2011"] }));
+      if (clash) warnings.push(m("Εκρηκτικότητα και αντοχή στην ίδια προπόνηση δυσκολεύουν η μία την άλλη. Αν μπορείς, άφησε 3 ώρες ανάμεσα ή προπονήσου 3 ημέρες ή περισσότερες, ώστε να χωριστούν.", undefined, { src: ["schumann2022"] }));
+    }
+    if (pair("hyp", "fat")) reasons.push(m("Μυϊκή μάζα και απώλεια βάρους μαζί γίνονται, αλλά πιο αργά. Κράτησε μικρό έλλειμμα: περίπου 500 θερμίδες την ημέρα αρκούν για να σταματήσει η αύξηση των μυών, όχι όμως της δύναμης.", undefined, { src: ["murphy2022"] }));
+    if (pair("str", "fat")) reasons.push(m("Δύναμη και απώλεια βάρους ταιριάζουν: η δύναμη ανεβαίνει και με έλλειμμα θερμίδων.", undefined, { src: ["murphy2022"] }));
+    if (pair("str", "end") || pair("hyp", "end")) reasons.push(m("Η αντοχή δεν εμποδίζει τη δύναμη ή τη μυϊκή μάζα. Η αερόβια μπαίνει μετά τα βάρη, ώστε να τα κάνεις ξεκούραστος.", undefined, { src: ["schumann2022"] }));
+  }
 
   // ---- 6. recovery
   const poorSleep = p.sleep_hours != null && p.sleep_hours < 6;
@@ -435,9 +458,18 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   if (p.job === "sedentary") reasons.push(m("Καθιστική εργασία: ασκήσεις στάσης σώματος (οπίσθιοι δελτοειδείς, γλουτοί, κινητικότητα θωρακικής μοίρας)."));
 
   // ---- 7. dose for one exercise
-  function dose(ex: string, role: Role): Omit<Item, "ex" | "role" | "superset" | "why"> {
-    const r = adapt(ex, baseRx(p.goal, role, li), li, ruleName(ex));
-    let sets = r.sets;
+  /** The goal that sets the dose of an exercise: the day's, or the second goal's for its share of the work. */
+  function doseGoal(role: Role, goal: Goal, first: boolean): Goal {
+    if (!g2 || apart || gentle) return goal;
+    if (g2 === "str" && role === "main" && first && !isPower(goal)) return "str";
+    // Mobility and endurance programs have few accessory lifts, so there the second goal also sets the heavier ones.
+    if (g2 === "hyp" && (role === "acc" || role === "iso" || (role === "sec" && (goal === "mob" || goal === "end")) || (role === "main" && goal === "mob"))) return "hyp";
+    return goal;
+  }
+  function dose(ex: string, role: Role, goal: Goal = p.goal, first = false): Omit<Item, "ex" | "role" | "superset" | "why"> {
+    const dg = doseGoal(role, goal, first);
+    const r = adapt(ex, baseRx(dg, role, li), li, ruleName(ex));
+    let sets = r.sets + (g2 === "str" && isPower(goal) && role === "main" && !gentle ? 1 : 0);
     if (volume < 1 && sets > 1) sets = Math.max(role === "main" ? 2 : 1, Math.round(sets * volume));
     else if (volume > 1 && ["main", "sec", "acc", "iso"].includes(role)) sets = Math.min(sets + 2, Math.max(sets + (harder >= 1.1 && (role === "main" || role === "sec") ? 1 : 0), Math.round(sets * volume + 0.25)));
     let reps = r.reps ?? null;
@@ -449,7 +481,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
         if (load && /RIR [0-2]/.test(load)) load = "RIR 2-3";
         if (cond.has("hypertension") && load?.startsWith("RPE")) load = "RPE 6-7";
       }
-      if (senior && role === "main" && p.goal !== "str") load = load ?? "RPE 6-7";
+      if (senior && role === "main" && dg !== "str") load = load ?? "RPE 6-7";
     }
     if (role === "power" && (senior || youth)) load = "ελαφρύ φορτίο, μέγιστη ταχύτητα";
     const note = harder > 1 && ["main", "sec", "acc", "iso"].includes(role) && !lowIntensity ? "λίγο περισσότερο βάρος από το προηγούμενο μπλοκ, αν η τεχνική μένει καλή" : null;
@@ -458,13 +490,13 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
 
   // ---- 8. warm-up, cardio, cool-down
   const PULSE = ["Rowing Machine", "Stationary Bike", "Jump Rope", "Marching in Place"];
-  function warmup(focus: "lower" | "upper" | "full"): Item[] {
+  function warmup(focus: "lower" | "upper" | "full" | "cardio"): Item[] {
     const out: Item[] = [];
     const pulse = gentle || senior ? (tokens.has("CARDIO") ? "Stationary Bike" : "Marching in Place")
       : PULSE.find((n) => (n === "Jump Rope" ? tokens.has("ROPE") : n === "Marching in Place" || tokens.has("CARDIO")) && !avoid.has(n) && exists(n)) ?? "Marching in Place";
     const w = minutes <= 30 ? "3′" : cond.has("asthma") ? "8′" : "5′";
     out.push(item(pulse, "warm", { sets: 1, reps: null, rest: 0, load: null, tempo: null, duration: w, distance: null, note: "ζέσταμα, χαλαρός ρυθμός" }));
-    const drills = focus === "lower" ? ["Leg Swings", "World's Greatest Stretch"] : focus === "upper" ? [tokens.has("BD") ? "Band Pull-apart" : "Arm Circles", "Scapular Wall Slide"] : ["World's Greatest Stretch", "Inchworm"];
+    const drills = focus === "lower" || focus === "cardio" ? ["Leg Swings", "World's Greatest Stretch"] : focus === "upper" ? [tokens.has("BD") ? "Band Pull-apart" : "Arm Circles", "Scapular Wall Slide"] : ["World's Greatest Stretch", "Inchworm"];
     for (const d of drills) {
       const n = [d, "Arm Circles", "Cat-Cow", "Leg Swings"].find((x) => !avoid.has(x) && exists(x));
       if (!n || out.some((x) => x.ex === n)) continue;
@@ -472,8 +504,8 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     }
     return out;
   }
-  function cardio(k: number, today: Set<string>): Item | null {
-    if (!cardioUse) return null;
+  function cardio(k: number, today: Set<string>, min = cardioUse): Item | null {
+    if (!min) return null;
     const machines = ["Incline Treadmill Walk", "Stationary Bike", "Elliptical", "Rowing Machine", "Air Bike"];
     const bw = p.place === "outdoor" ? ["Brisk Walking"] : ["Brisk Walking", "Marching in Place"];
     const all = (tokens.has("CARDIO") ? machines : bw).filter((n) => exists(n) && !avoid.has(n));
@@ -487,7 +519,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       }
     }
     const ex = steadyList[k % Math.max(steadyList.length, 1)] ?? "Brisk Walking";
-    return item(ex, "cond", { sets: 1, reps: null, rest: 0, load: "ζώνη 2 (μπορείς να μιλάς)", tempo: null, duration: `${cardioUse}′`, distance: null, note: null });
+    return item(ex, "cond", { sets: 1, reps: null, rest: 0, load: "ζώνη 2 (μπορείς να μιλάς)", tempo: null, duration: `${min}′`, distance: null, note: null });
   }
   function item(ex: string, role: Role, d: Omit<Item, "ex" | "role" | "superset" | "why">, why: Msg | null = null): Item {
     // Warm-up, single cardio blocks and cool-down: no "1 ×" and no rest to show.
@@ -500,20 +532,23 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   const poolOf = new Map<Item, Pool>();
   const sport = sportOf(p.sport);
   if (sport) reasons.push(m(SPORTS[sport].why, undefined, { src: SPORTS[sport].src }));
-  const focus = (p.focus ?? []).filter((f) => f in FOCUS_POOLS);
+  const focus = (p.focus ?? []).filter((f) => f in FOCUS_POOLS && !skip.includes(f));
   for (const f of focus) reasons.push(m("Έμφαση ({group}): μία επιπλέον άσκηση σε κάθε ημέρα που δουλεύει την περιοχή (περισσότερος εβδομαδιαίος όγκος).", undefined, { tv: { group: f }, src: ["schoenfeld2017"] }));
   const weeklySets: Record<string, number> = {};
   const counted = new Map<string, number>();
   keys.forEach((key, di) => {
-    const tpl = T[key];
+    const tpl = T[key], goal = dayGoal(di), power = isPower(goal), endDay = tpl.focus === "cardio", powerDay = goal !== p.goal;
     let slots: Slot[] = tpl.slots.slice();
     // Goal-specific slots go first so they survive when time is short.
     const extra: Slot[] = [];
-    if ((p.goal === "pow" || p.goal === "ath") && tpl.focus !== "upper") extra.push([di % 2 ? "jumpH" : "jumpV", "plyo"], [tpl.focus === "lower" ? "olympic" : "mbThrow", "power"]);
-    if ((p.goal === "pow" || p.goal === "ath") && tpl.focus === "upper") extra.push(["mbThrow", "power"]);
-    if (p.season === "pre" && sport && p.goal !== "pow" && p.goal !== "ath" && tpl.focus !== "upper") extra.push([di % 2 ? "jumpH" : "jumpV", "plyo"]);
-    if (p.goal === "ath") extra.push([di % 2 ? "rotation" : "carry", "core"]);
-    if (senior || cond.has("osteoporosis") || p.goal === "health") extra.push(["balance", "bal"]);
+    if (power && tpl.focus !== "upper") extra.push([di % 2 ? "jumpH" : "jumpV", "plyo"], [tpl.focus === "lower" ? "olympic" : "mbThrow", "power"]);
+    if (power && tpl.focus === "upper") extra.push(["mbThrow", "power"]);
+    if (p.season === "pre" && sport && !power && tpl.focus !== "upper") extra.push([di % 2 ? "jumpH" : "jumpV", "plyo"]);
+    if (goal === "ath" || (g2 === "ath" && !apart && !gentle)) extra.push([di % 2 ? "rotation" : "carry", "core"]);
+    if (g2 && isPower(g2) && !apart && !gentle) extra.push(power || tpl.focus === "upper" ? ["mbThrow", "power"] : [di % 2 ? "jumpH" : "jumpV", "plyo"]);
+    if (power && g2 === "pow" && tpl.focus !== "upper") extra.push(["olympic", "power"]);
+    if (g2 === "mob") extra.push(["mobility", "mob"], ["mobility", "mob"]);
+    if (senior || cond.has("osteoporosis") || p.goal === "health" || g2 === "health") extra.push(["balance", "bal"]);
     if (p.goal === "mob") extra.push(["mobility", "mob"], ["mobility", "mob"], ["mobility", "mob"]);
     if (p.job === "sedentary" && tpl.focus !== "lower") extra.push(["rear", "iso"]);
     // Sport: its injury-prevention and performance groups, spread over the week.
@@ -526,26 +561,29 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       const fp = FOCUS_POOLS[f].pools;
       extra.push([fp[di % fp.length], "acc"]);
     }
+    if (endDay) extra.length = 0;
     slots = [...slots.slice(0, 2), ...extra, ...slots.slice(2)];
     if (level === "b" || gentle) slots = slots.map(([pool, role]) => [({ squat: "squatB", squat2: "squatB", hinge: "hingeB", hpush: "hpushB" } as Partial<Record<Pool, Pool>>)[pool] ?? pool, role]);
-    const n = p.goal === "mob" ? Math.max(nEx, 5) : nEx + (extra.length ? 1 : 0);
+    const n = endDay ? 4 : p.goal === "mob" ? Math.max(nEx, 5) : nEx + (extra.length ? 1 : 0);
     const chosen: Item[] = [];
     const muscles = new Set<string>();
     const warmItems = warmup(tpl.focus);
     const today = new Set(warmItems.map((x) => x.ex));
     // Too little equipment for this day's plan: fill up with basic full-body movements.
     // A filler group whose movement the day already has is skipped, so an injury does not leave two squats in one day.
-    const filler: Slot[] = [["squatB", "main"], ["hpushB", "main"], ["hingeB", "sec"], ["hpull", "sec"], ["glute", "acc"], ["hamCurl", "iso"], ["quadIso", "iso"],
-      ["abd", "acc"], ["calf", "iso"], ["coreAntiExt", "core"], ["coreAntiRot", "core"]];
+    const filler: Slot[] = endDay ? [["mobility", "mob"], ["mobility", "mob"], ["mobility", "mob"], ["balance", "bal"]] : [["squatB", "main"], ["hpushB", "main"], ["hingeB", "sec"], ["hpull", "sec"], ["glute", "acc"], ["hamCurl", "iso"], ["quadIso", "iso"],
+      ["abd", "acc"], ["calf", "iso"], ["coreAntiExt", "core"], ["coreAntiRot", "core"],
+      // Many muscles left out: whatever is still allowed, then mobility.
+      ...(skip.length ? ([["rear", "iso"], ["biceps", "iso"], ["triceps", "iso"], ["lat", "iso"], ["mobility", "mob"], ["mobility", "mob"], ["mobility", "mob"]] as Slot[]) : [])];
     const family = (pool: string) => pool.replace(/(B|2)$/, "");
     const families = new Set<string>();
     for (const [pool, role, fill] of [...slots.map(([a, b]) => [a, b, false] as const), ...filler.map(([a, b]) => [a, b, true] as const)]) {
       if (chosen.length >= n) break;
-      if (fill && families.has(family(pool))) continue;
+      if (fill && !endDay && pool !== "mobility" && families.has(family(pool))) continue;
       const c = choose(pool, today, 0, role);
       if (!c) continue;
       families.add(family(c.pool));
-      const it = item(c.name, role, dose(c.name, role), c.why);
+      const it = item(c.name, role, dose(c.name, role, goal, role === "main" && !chosen.some((x) => x.role === "main")), c.why);
       if (c.alt.length && ["acc", "iso", "core"].includes(role)) it.alt = c.alt;
       poolOf.set(it, c.pool);
       today.add(c.name);
@@ -606,9 +644,11 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
       }
     }
     items.splice(warmItems.length + rehabWarm.length, 0, ...rehabItems);
-    const c = cardio(di, today);
-    if (c) items.push(c);
-    if (gentle || p.goal === "mob" || p.goal === "health") {
+    // An endurance day starts with the aerobic part; a power day in an endurance program has none.
+    const c = powerDay ? null : cardio(di, today, endDay ? Math.max(10, Math.round((minutes - warm - 14) / 5) * 5) : cardioUse);
+    if (c && endDay) items.splice(warmItems.length + rehabWarm.length + rehabItems.length, 0, c);
+    else if (c) items.push(c);
+    if (gentle || p.goal === "mob" || p.goal === "health" || g2 === "mob") {
       for (const s of ["Hip Flexor Stretch", "Child's Pose"]) if (exists(s) && !avoid.has(s) && !items.some((x) => x.ex === s)) {
         const r = adapt(s, { sets: 1, rest: 0 }, li);
         items.push(item(s, "cool", { sets: 1, reps: null, rest: 0, load: null, tempo: null, duration: r.duration ?? "30″", distance: null, note: "αποθεραπεία" }));
@@ -619,6 +659,24 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
     out.push({ title, items, muscles: [...muscles] });
   });
   void counted;
+
+  // A day whose exercises were mostly replaced (injury, muscles left out) should not keep the name "upper" or "lower body".
+  {
+    const lower = new Set(LEG_MUSCLES), letters = ["Α", "Β", "Γ", "Δ", "Ε", "ΣΤ"]; // i18n-ignore (part of a day title)
+    const off = out.filter((d, di) => {
+      const f = T[keys[di]].focus;
+      if (f !== "upper" && f !== "lower") return false;
+      const main = d.items.map((x) => (POOL_MUSCLES[poolOf.get(x)!] ?? [])[0]).filter((x) => x && FOCUS_POOLS[x] && FOCUS_POOLS[x].zone !== "core");
+      return main.filter((x) => lower.has(x) === (f === "lower")).length < main.length / 2;
+    });
+    for (const d of off) {
+      const free = letters.find((l) => !out.some((x) => x.title === `Ολόσωμη ${l}`)); // i18n-ignore
+      d.title = `Ολόσωμη ${free}`; // i18n-ignore
+    }
+    // Upper-body days only (every leg muscle left out): one letter each.
+    const up = out.filter((d) => /^Πάνω σώμα [Α-Ω]+$/.test(d.title)); // i18n-ignore
+    if (new Set(up.map((d) => d.title)).size < up.length) up.forEach((d, i) => { d.title = `Πάνω σώμα ${letters[i]}`; }); // i18n-ignore
+  }
 
   // ---- 9b. checks of the whole week (and fixes where the engine can make them)
   const checks: Check[] = [];
@@ -771,6 +829,23 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   const unsafe = out.flatMap((d) => d.items).filter((x) => avoid.has(x.ex) && !(x.rh && rehabOk(x.ex, x.rh.region)) && !["warm", "cool"].includes(x.role));
   checks.push({ status: unsafe.length ? "warn" : "ok", msg: unsafe.length ? m("Έλεγχος ασφάλειας: {n} ασκήσεις χρειάζονται έλεγχο.", { n: unsafe.length }) : m("Έλεγχος ασφάλειας: καμία άσκηση δεν αντενδείκνυται για τους τραυματισμούς και τις παθήσεις.", undefined, { src: ["parq2011"] }) });
 
+  // ---- 9c. muscles left out by choice: up to 2 exercises each, on the days that would train them, to add with one tap
+  if (skip.length) out.forEach((d, di) => {
+    const today = new Set(d.items.map((x) => x.ex)), f0 = T[keys[di]].focus, list: Item[] = [];
+    if (f0 === "cardio") return;
+    for (const f of skip.filter((x) => FOCUS_POOLS[x].zone === "core" || f0 === "full" || f0 === FOCUS_POOLS[x].zone || LEG_MUSCLES.every((y) => skip.includes(y)))) {
+      optionalFor = f;
+      for (const pool of FOCUS_POOLS[f].pools.slice(0, 2)) {
+        const c = choose(pool, today, 2, "acc");
+        if (!c || !skipsMuscle(c.name, [f], library)) continue;
+        today.add(c.name);
+        list.push({ ...item(c.name, "acc", dose(c.name, "acc")), opt: f });
+      }
+      optionalFor = null;
+    }
+    if (list.length) d.optional = list.slice(0, 6);
+  });
+
   // Alternatives for later blocks: none that the day already has, and no two items with the same one.
   for (const d of out) {
     const taken = new Set(d.items.map((x) => x.ex));
@@ -832,7 +907,7 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   }
   if (cardioUse) progression.push(m(p.goal === "end" ? "Καρδιο: +5′ κάθε 2 εβδομάδες, 80% χαμηλή και 20% υψηλή ένταση (πολωμένη προπόνηση)." : "Καρδιο: +2′ ή +1 γύρος διαλειμμάτων κάθε εβδομάδα."));
   if (p.progress_pct) progression.push(m("Στο τέλος των {w} εβδομάδων: επανεκτίμηση και νέο μπλοκ με +{pct}% δυσκολία.", { w: weeks, pct: p.progress_pct }, { src: ["acsm2009", "nsca2016"] }));
-  if (p.goal === "fat") progression.push(m("Διατροφή: μικρό έλλειμμα θερμίδων και πρωτεΐνη 1,6-2 g/kg. Στόχος −0,5 έως −1% σωματικού βάρους την εβδομάδα."));
+  if (p.goal === "fat" || g2 === "fat") progression.push(m("Διατροφή: μικρό έλλειμμα θερμίδων και πρωτεΐνη 1,6-2 g/kg. Στόχος −0,5 έως −1% σωματικού βάρους την εβδομάδα."));
 
   if (weeks >= 8 && out.some((d) => d.items.some((x) => x.alt?.length))) progression.push(m("Ποικιλία: οι βασικές ασκήσεις μένουν ίδιες όλο το πρόγραμμα για να φαίνεται η πρόοδος· οι βοηθητικές αλλάζουν κάθε 4 εβδομάδες.", undefined, { src: ["nsca2016"] }));
   // Sources of the general rules, by the start of their sentence (rules with their own sources keep them).
@@ -845,9 +920,11 @@ export function generate({ profile: p, catalog, missing, library, variant = 0, t
   return {
     version: ENGINE_VERSION,
     seed,
-    name: m("{goal} · {level} · {days} ημέρες", { days }, { tv: { goal: GOAL_LABEL[p.goal], level: LEVEL_LABEL[level] } }),
+    name: g2 ? m("{goal} + {goal2} · {level} · {days} ημέρες", { days }, { tv: { goal: GOAL_LABEL[p.goal], goal2: GOAL_LABEL[g2], level: LEVEL_LABEL[level] } })
+      : m("{goal} · {level} · {days} ημέρες", { days }, { tv: { goal: GOAL_LABEL[p.goal], level: LEVEL_LABEL[level] } }),
     level,
     goal: p.goal,
+    ...(g2 ? { goal2: g2 } : {}),
     days_per_week: days,
     weeks,
     model,

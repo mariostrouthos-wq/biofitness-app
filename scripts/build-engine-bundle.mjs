@@ -13,7 +13,7 @@ import { join, resolve } from "node:path";
 
 const root = new URL("..", import.meta.url);
 const outDir = resolve(process.argv[2] ?? new URL("dist/engine/", root).pathname);
-const FILES = ["types", "evidence", "pools", "profile", "generate", "weeks", "adjust", "records"];
+const FILES = ["types", "evidence", "pools", "safety", "profile", "generate", "weeks", "adjust", "records"];
 
 // 1. Compile to CommonJS and join the modules behind a small require().
 const tmp = mkdtempSync(join(tmpdir(), "engine-bundle-"));
@@ -36,7 +36,7 @@ ${modules}
     defs[key](module, module.exports, req);
     return module.exports;
   }
-  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), rc = req("./records"), p = req("./pools"), pr = req("./profile"), ev = req("./evidence");
+  var g = req("./generate"), w = req("./weeks"), a = req("./adjust"), rc = req("./records"), p = req("./pools"), pr = req("./profile"), ev = req("./evidence"), sf = req("./safety");
   /** Text of an engine message. t(greek, vars) translates a Greek sentence; exName gives an exercise's display name. */
   function render(msg, t, exName) {
     exName = exName || function (n) { return n; };
@@ -56,6 +56,8 @@ ${modules}
     GOAL_LABEL: g.GOAL_LABEL, LEVEL_LABEL: g.LEVEL_LABEL, EQUIPMENT: p.EQUIPMENT, REGIONS: p.REGIONS, REGION_LABEL: p.REGION_LABEL, REHAB_SAFE: p.REHAB_SAFE, PREHAB: p.PREHAB,
     CONDITIONS: p.CONDITIONS, CONDITION_LABEL: p.CONDITION_LABEL, POOL_MUSCLES: p.POOL_MUSCLES,
     MOVES: p.MOVES, MOVE_LABEL: p.MOVE_LABEL, FOCUS: p.FOCUS, SPORTS: p.SPORTS,
+    jointLoad: sf.jointLoad, blockedBy: sf.blockedBy, blockLabel: sf.blockLabel, directMuscles: sf.directMuscles, skipsMuscle: sf.skipsMuscle, safeSwap: sf.safeSwap, guardItems: sf.guardItems,
+    ALL_TOKENS: p.ALL_TOKENS,
     SOURCES: ev.SOURCES, sourceLabel: ev.sourceLabel, citedSources: ev.citedSources,
     render: render,
   };

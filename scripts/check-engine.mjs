@@ -15,6 +15,7 @@ const require = createRequire(import.meta.url);
 const { generate, libraryStress, ENGINE_EXERCISES } = require(join(out, "generate.js"));
 const { stress, groupStress, CONDITION_AVOID, POOLS } = require(join(out, "pools.js"));
 const { expandWeeks } = require(join(out, "weeks.js"));
+const { blockedBy, directMuscles, guardItems, jointLoad, safeSwap } = require(join(out, "safety.js"));
 const { nextLoad, attendance, easierVariants, readiness } = require(join(out, "adjust.js"));
 const { e1rm, newRecords, warmupSets } = require(join(out, "records.js"));
 const LIBRARY = JSON.parse(readFileSync(new URL("../src/lib/engine/library.json", import.meta.url), "utf8"));
@@ -68,7 +69,8 @@ const RUNS = 5000;
 let fromLibrary = 0;
 for (let i = 0; i < RUNS && errors.length < 20; i++) {
   const p = {
-    goal: pick(["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"]), level: pick(["b", "i", "a", "e", null]),
+    goal: pick(["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"]), goal2: rand() < 0.4 ? pick(["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"]) : null,
+    ...(rand() < 0.3 ? { avoid_muscles: some(["Στήθος", "Ώμοι", "Πλάτη", "Τετρακέφαλοι", "Οπίσθιοι μηριαίοι", "Γλουτοί", "Γάμπες", "Κοιλιακοί"], 0.4).slice(0, 4) } : {}), level: pick(["b", "i", "a", "e", null]),
     days: 1 + Math.floor(rand() * 6), minutes: pick([20, 30, 45, 60, 75, 90, 120]), place: pick(["gym", "home", "outdoor"]),
     equipment: some(["barbell", "dumbbells", "bench", "kettlebell", "bands", "pullup", "dip", "machines", "cables", "cardio", "box", "medball", "ball", "trx", "rope", "wheel"], 0.3),
     injuries: some(regions, 0.15).map((region) => ({ region, status: pick(["active", "chronic", "healed"]), pain: Math.floor(rand() * 11), surgery: rand() < 0.2,
@@ -115,6 +117,9 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
       const mild = inj.moves?.length && inj.pain != null && inj.pain <= 3 && inj.pain < 7;
       if (inj.status === "active" && stressOf(x.ex, inj.region) >= (mild ? 3 : 2)) errors.push(`${x.ex} with an active ${inj.region} injury: ${tag}`);
     }
+    // Muscles left out by choice: only in the optional list, and that list keeps the health rules too.
+    for (const x of work) if (!x.rh && directMuscles(x.ex, LIBRARY).some((mu) => (p.avoid_muscles ?? []).includes(mu))) errors.push(`${x.ex} although ${p.avoid_muscles} are left out: ${tag}`);
+    for (const x of d.optional ?? []) if (!x.opt || !p.avoid_muscles?.includes(x.opt) || blockedBy(x.ex, p, LIBRARY) || work.some((y) => y.ex === x.ex)) errors.push(`Optional ${x.ex} (${x.opt}): ${tag}`);
     for (const x of work) {
       if (!curated.has(x.ex) && libByName.has(x.ex)) fromLibrary++;
       for (const c of p.conditions) {
@@ -124,6 +129,36 @@ for (let i = 0; i < RUNS && errors.length < 20; i++) {
       }
     }
   }
+}
+// Second goal: every pair must change the program, and power + endurance get their own days from 3 days a week.
+const GOALS9 = ["hyp", "str", "fat", "fit", "end", "pow", "ath", "mob", "health"];
+const plan = (o) => generate({ profile: { level: "i", age: 30, days: 4, minutes: 60, place: "gym", equipment: [], injuries: [], conditions: [], ...o }, library: LIBRARY, today: "2026-12-04" });
+const shape = (r) => JSON.stringify(r.days.map((d) => d.items.map((x) => [x.ex, x.sets, x.reps, x.rest, x.duration])));
+for (const goal of GOALS9) for (const goal2 of GOALS9) if (goal !== goal2) for (const days of [2, 3, 4, 6]) {
+  const a = plan({ goal, days }), b = plan({ goal, goal2, days });
+  if (shape(a) === shape(b)) errors.push(`Second goal changes nothing: ${goal} + ${goal2}, ${days} days`);
+  if (b.days.length !== days) errors.push(`${goal} + ${goal2}: ${b.days.length} days instead of ${days}`);
+  const boom = (d) => d.items.some((x) => ["power", "plyo"].includes(x.role)), aero = (d) => d.items.some((x) => x.role === "cond");
+  const clash = (goal === "end" && ["pow", "ath"].includes(goal2)) || (goal2 === "end" && ["pow", "ath"].includes(goal));
+  if (clash && days >= 3 && (b.days.some((d) => boom(d) && aero(d)) || !b.days.some(boom) || !b.days.some(aero))) errors.push(`${goal} + ${goal2}: power and endurance share a day (${days} days)`);
+}
+// The same rules on any list of exercises (ready-made programs): nothing blocked stays, rehab does, a mild pain can be overruled.
+{
+  const day = ["Back Squat", "Barbell Bench Press", "Outdoor Run", "Box Jump", "Lying Leg Curl", "Wall Ball", "Single-leg Hop", "Plank"].map((ex) => ({ ex, role: "main", sets: 3, reps: "10" }));
+  for (const region of regions) for (const status of ["active", "chronic"]) for (const pain of [null, 2, 5, 9]) for (const place of [null, ["BW"], ["DB", "BD"]]) {
+    const c = { injuries: [{ region, status, pain }], library: LIBRARY, ...(place ? { tokens: place } : {}) }, r = guardItems(day, c);
+    for (const x of r.items) if (blockedBy(x.ex, c, LIBRARY)) errors.push(`guardItems kept ${x.ex} (${region} ${status} ${pain})`);
+    if (new Set(r.items.map((x) => x.ex)).size !== r.items.length) errors.push(`guardItems repeated an exercise (${region} ${status} ${pain})`);
+    if (r.items.length + r.out.length !== day.length) errors.push(`guardItems lost an exercise (${region} ${status} ${pain})`);
+  }
+  const knee = (pain) => ({ injuries: [{ region: "knee", status: "chronic", pain }], library: LIBRARY, allow: ["Back Squat"] });
+  if (!guardItems(day, knee(2)).items.some((x) => x.ex === "Back Squat")) errors.push("Mild pain: the exercise put back did not stay");
+  if (guardItems(day, knee(6)).items.some((x) => x.ex === "Back Squat")) errors.push("Pain 6/10: an exercise put back earlier stayed");
+  if (guardItems([{ ex: "Wall Sit", rh: { region: "knee" } }], knee(9)).items.length !== 1) errors.push("guardItems removed a rehab exercise");
+  const sk = guardItems(day, { avoid_muscles: ["Στήθος"], library: LIBRARY });
+  if (sk.items.some((x) => x.ex === "Barbell Bench Press") || sk.optional[0]?.ex !== "Barbell Bench Press") errors.push("Left-out muscle: not moved to the optional ones");
+  if (jointLoad("Outdoor Run", "knee") !== 3 || jointLoad("Deep Water Running", "knee") !== 0 || jointLoad("Mini Squat", "knee") !== 1) errors.push("jointLoad by name");
+  if (safeSwap("Outdoor Run", { injuries: [{ region: "knee", status: "chronic", pain: 5 }], library: LIBRARY }) !== "Stationary Bike") errors.push("A run is not replaced by the bike");
 }
 // Automatic adjustment: fixed cases.
 const S = (reps, kg, pain) => ({ date: "2026-12-01", sets: reps.map((n) => ({ reps: n, kg, secs: null })), pain });
