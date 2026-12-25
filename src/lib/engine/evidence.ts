@@ -121,6 +121,16 @@ export const SOURCES: Record<string, Source> = {
     cite: "Paluch AE, et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. Lancet Public Health. 2022;7(3):e219-28.",
     url: "https://doi.org/10.1016/S2468-2667(21)00302-9",
   },
+  schumann2022: {
+    id: "schumann2022", short: "Schumann 2022", grade: "A",
+    cite: "Schumann M, et al. Compatibility of concurrent aerobic and strength training for skeletal muscle size and function: an updated systematic review and meta-analysis. Sports Med. 2022;52(3):601-612.",
+    url: "https://doi.org/10.1007/s40279-021-01587-7",
+  },
+  murphy2022: {
+    id: "murphy2022", short: "Murphy & Koehler 2022", grade: "A",
+    cite: "Murphy C, Koehler K. Energy deficiency impairs resistance training gains in lean mass but not strength: a meta-analysis and meta-regression. Scand J Med Sci Sports. 2022;32(1):125-137.",
+    url: "https://doi.org/10.1111/sms.14075",
+  },
   jager2017: {
     id: "jager2017", short: "ISSN 2017 (πρωτεΐνη)", grade: "A",
     cite: "Jäger R, et al. International Society of Sports Nutrition position stand: protein and exercise. J Int Soc Sports Nutr. 2017;14:20.",

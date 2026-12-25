@@ -31,6 +31,8 @@ export function sanitizeProfile(raw: unknown): Profile {
       moves: (Array.isArray(i.moves) ? i.moves : []).filter((v): v is Move => (MOVES as string[]).includes(v as string)),
     });
   }
+  const goal = oneOf(r.goal, GOALS) ?? "fit";
+  const avoid = (Array.isArray(r.avoid_muscles) ? r.avoid_muscles : []).filter((f, i, a): f is string => FOCUS.includes(f as string) && a.indexOf(f) === i).slice(0, 4);
   return {
     sex: oneOf(r.sex, ["m", "f"] as const),
     age: numOr(r.age, 5, 110),
@@ -38,8 +40,8 @@ export function sanitizeProfile(raw: unknown): Profile {
     weight_kg: numOr(r.weight_kg, 15, 300),
     years_training: numOr(r.years_training, 0, 60),
     level: oneOf(r.level, LEVELS),
-    goal: oneOf(r.goal, GOALS) ?? "fit",
-    goal2: oneOf(r.goal2, GOALS),
+    goal,
+    goal2: oneOf(r.goal2, GOALS.filter((g) => g !== goal)),
     target_date: date(r.target_date),
     sport: typeof r.sport === "string" && r.sport.trim() ? r.sport.trim().slice(0, 60) : null,
     season: oneOf(r.season, ["off", "pre", "in"] as const),
@@ -57,7 +59,9 @@ export function sanitizeProfile(raw: unknown): Profile {
     never: names(r.never),
     favorites: names(r.favorites),
     style: oneOf(r.style, ["normal", "supersets", "circuit"] as const) ?? "normal",
-    focus: (Array.isArray(r.focus) ? r.focus : []).filter((f): f is string => FOCUS.includes(f as string)).slice(0, 4),
+    focus: (Array.isArray(r.focus) ? r.focus : []).filter((f): f is string => FOCUS.includes(f as string) && !avoid.includes(f as string)).slice(0, 4),
+    // Only when set: the profile's text is the seed of "another suggestion", so an empty key would change saved programs.
+    ...(avoid.length ? { avoid_muscles: avoid } : {}),
     weeks: r.weeks == null ? null : Math.round(numOr(r.weeks, 2, 16) ?? 0) || null,
     rehab_warmup: (Array.isArray(r.rehab_warmup) ? r.rehab_warmup : []).filter((x, i, a): x is Region => (REGIONS as readonly string[]).includes(x as string) && a.indexOf(x) === i).slice(0, 3),
     block: r.block == null ? null : Math.round(numOr(r.block, 1, 20) ?? 1),

@@ -17,6 +17,7 @@ export type Profile = {
   years_training?: number | null;
   level?: Level | null;
   goal: Goal;
+  /** Second goal: gets about a third of the work (dose of the accessory lifts, aerobic part, explosive or mobility exercises). */
   goal2?: Goal | null;
   target_date?: string | null;
   sport?: string | null;
@@ -37,6 +38,8 @@ export type Profile = {
   style?: "normal" | "supersets" | "circuit";
   /** Muscle groups to bring up (weak points or body goals), as named in POOL_MUSCLES, e.g. "Γλουτοί". */
   focus?: string[];
+  /** Muscle groups to leave out by choice (same names as focus): no direct exercise for them, offered as optional ones. */
+  avoid_muscles?: string[];
   /** Learned preferences, -3…+3 by exercise name (name_en): + liked or doing well, − changed, painful or stalled. */
   prefs?: Record<string, number>;
   /** Program length in weeks, when the coach asks for one (else the engine picks it from the level). */
@@ -77,11 +80,14 @@ export type Item = {
   why: Msg | null;
   /** Accessory exercises: what replaces this one in the 2nd, 3rd… block of 4 weeks (same movement, also safe). */
   alt?: string[];
+  /** Optional exercise: the muscle the person chose to leave out. */
+  opt?: string;
   /** Rehab / prehab exercise: for which area, the pain the person gave (0-10), gentle (rehab) or strengthening (prehab), and the phase (1 protection, 2 strengthening, 3 return). */
   rh?: { region: Region; pain: number | null; kind: "rehab" | "prehab"; phase: 1 | 2 | 3 };
 };
 
-export type Day = { title: string; items: Item[]; muscles: string[] };
+/** optional = exercises for the muscles left out by choice, to add with one tap (Item.opt = the muscle). */
+export type Day = { title: string; items: Item[]; muscles: string[]; optional?: Item[] };
 
 /** How the weeks progress: gentle (health), linear (beginners), dup (daily undulating, intermediates), block (advanced or with a target date). */
 export type Model = "gentle" | "linear" | "dup" | "block";
@@ -92,6 +98,7 @@ export type Result = {
   name: Msg;
   level: Level;
   goal: Goal;
+  goal2?: Goal;
   days_per_week: number;
   weeks: number;
   /** Missing in results saved before engine 1.2. */

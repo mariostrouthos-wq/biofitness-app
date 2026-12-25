@@ -3,6 +3,7 @@ import type { T } from "@/lib/i18n/core";
 import type { Msg } from "./types";
 
 export { generate, libraryStress, ENGINE_VERSION, ENGINE_EXERCISES, GOAL_LABEL, LEVEL_LABEL, LEVEL_DB } from "./generate";
+export { blockedBy, directMuscles, guardItems, jointLoad, safeSwap, skipsMuscle } from "./safety";
 export * from "./profile";
 export * from "./pools";
 export * from "./weeks";
