@@ -50,11 +50,23 @@ export default async function LeadsPage({ searchParams }: PageProps<"/leads">) {
       <PageTitle>{t("Leads και δοκιμαστικό")}</PageTitle>
       <ErrorNote message={typeof error === "string" ? error : null} />
 
+      <div className="mb-4">
+        <AddCard title={t("Νέο lead")}>
+          <form action={addLead} className="space-y-3">
+            <Field label={t("Ονοματεπώνυμο")} name="full_name" required />
+            <Field label={t("Τηλέφωνο")} name="phone" type="tel" />
+            <Field label="Email" name="email" type="email" />
+            <Field label={t("Σημείωση")} name="notes" />
+            <Button type="submit">{t("Προσθήκη")}</Button>
+          </form>
+        </AddCard>
+      </div>
+      {!leads.length && <p className="mb-4 text-sm text-zinc-500 lg:hidden">{t("Κανένα lead ακόμα.")}</p>}
       <div className="grid gap-4 lg:grid-cols-4">
         {COLS.map((col) => {
           const list = leads.filter((l) => l.stage === col.stage);
           return (
-            <section key={col.stage} className="rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-900/50">
+            <section key={col.stage} className={`rounded-2xl bg-zinc-50 p-3 dark:bg-zinc-900/50 ${list.length ? "" : "max-lg:hidden"}`}>
               <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold">
                 <span className={`h-2.5 w-2.5 rounded-full ${col.tone}`} /> {t(col.title)} <span className="text-zinc-400">{list.length}</span>
               </h2>
@@ -110,22 +122,13 @@ export default async function LeadsPage({ searchParams }: PageProps<"/leads">) {
       </div>
       {!all && <p className="mt-3 text-xs text-zinc-500"><a href="/leads?all=1" className="underline">{t("Δείξε και παλαιότερα (πάνω από 60 μέρες)")}</a></p>}
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <div className="mt-6 max-w-xl">
         <Card title={t("Φόρμα για site και Instagram")}>
           <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">{t("Βάλε αυτόν τον σύνδεσμο στο bio του Instagram, στο site ή στο Facebook. Όποιος τη συμπληρώνει εμφανίζεται εδώ στα «Νέα».")}</p>
           <p className="mb-3 break-all rounded-lg bg-zinc-100 px-3 py-2 font-mono text-xs dark:bg-zinc-800">{form}?src=instagram</p>
           <div className="w-40 [&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />
           <p className="mt-3 text-xs text-zinc-500">{t("Το μήνυμα μετά τη δοκιμή στέλνεται αυτόματα την επόμενη μέρα. Το κείμενό του αλλάζει στα Μηνύματα.")}</p>
         </Card>
-        <AddCard title={t("Νέο lead")}>
-          <form action={addLead} className="space-y-3">
-            <Field label={t("Ονοματεπώνυμο")} name="full_name" required />
-            <Field label={t("Τηλέφωνο")} name="phone" type="tel" />
-            <Field label="Email" name="email" type="email" />
-            <Field label={t("Σημείωση")} name="notes" />
-            <Button type="submit">{t("Προσθήκη")}</Button>
-          </form>
-        </AddCard>
       </div>
     </>
   );

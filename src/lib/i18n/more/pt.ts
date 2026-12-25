@@ -816,4 +816,12 @@ export const pt: Record<string, string> = {
   "Ολοκλήρωση": "Terminar",
   "Συνεχίζεις από εκεί που είχες μείνει.": "Continuas de onde paraste.",
   "Δεν υπάρχει σύνδεση. Ό,τι έγραψες μένει στο κινητό. Πάτησε ξανά όταν συνδεθείς.": "Sem ligação. O que escreveste fica no telemóvel. Toca de novo quando tiveres ligação.",
+  "ασκήσεις": "exercícios",
+  "σετ": "séries",
+  "κιλά συνολικά": "kg no total",
+  "νέα ρεκόρ": "novos recordes",
+  "Μόλις τελείωσα προπόνηση στο {gym}. Έλα για μια δωρεάν δοκιμή:": "Acabei de treinar no {gym}. Vem fazer uma aula experimental grátis:",
+  "Μοιράσου την προπόνηση": "Partilha o treino",
+  "Εικόνα με τα νούμερα της προπόνησης": "Imagem com os números do treino",
+  "Κράτα πατημένη την εικόνα για να την αποθηκεύσεις.": "Mantém a imagem premida para a guardar.",
 };

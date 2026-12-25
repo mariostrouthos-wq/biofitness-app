@@ -13,6 +13,8 @@ import type { FnpStatus } from "@/lib/fnp";
 import { getMyGym } from "@/lib/gym";
 import { currentMembership, passView } from "@/lib/pass";
 import { ClearWorkoutDrafts } from "./workout/[dayId]/workout-bar";
+import { ShareWorkout } from "./share-workout";
+import { appUrl } from "@/lib/app-url";
 import { PassCard } from "@/components/member/pass-card";
 import { Icon } from "@/components/icons";
 
@@ -61,6 +63,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   const progress = plan ? planProgress(plan, planSessions ?? []) : null;
   const next = progress?.next ?? null;
   const records = typeof done === "string" && /^[0-9a-f-]{36}$/.test(done) ? await sessionRecords(supabase, member, done) : [];
+  const shared = typeof done === "string" && /^[0-9a-f-]{36}$/.test(done) ? await shareCard(supabase, member, done, records.length) : null;
   const doneToday = last?.performed_on === today();
   const firstName = member.full_name.split(/\s+/)[0];
   const membership = currentMembership(memberships ?? [], today());
@@ -93,6 +96,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
           {records.length > 3 && <span className="mt-1 block">{t("και {n} ακόμα ρεκόρ στο Ιστορικό", { n: records.length - 3 })}</span>}
         </p>
       )}
+      {shared && <ShareWorkout {...shared} />}
 
       {invitedBy && (
         <Link href="/me/account#fitnutriplans" className={`${card} flex items-center gap-3 active:scale-[0.99]`}>
@@ -156,8 +160,9 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
               <div className="h-full rounded-full bg-emerald-600" style={{ width: `${Math.round((progress.done.size / progress.total) * 100)}%` }} />
             </div>
           )}
+          {progress?.finished && <p className="mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-400">🏁 {t("Ολοκληρώσατε όλο το πρόγραμμα! Ζητήστε από τον προπονητή το επόμενο.")}</p>}
           <Link href={`/me/workout/${next.id}`} className="mt-4 flex min-h-13 items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700">
-            {t("Ξεκίνα την προπόνηση")}
+            {progress?.finished ? t("Κάνε την ξανά") : t("Ξεκίνα την προπόνηση")}
           </Link>
         </section>
       ) : (
@@ -251,4 +256,38 @@ async function sessionRecords(supabase: Supabase, member: MemberRow, sessionId: 
     const ex = (mine ?? []).find((l) => l.exercise_id === id)?.exercises as unknown as { name: string; name_en: string | null };
     return newRecords(history.get(id) ?? []).slice(0, 1).map((r) => ({ name: exerciseName(ex, lang), msg: recordMsg(r) }));
   });
+}
+
+/** What the "share my workout" picture shows: numbers of this workout only, never pain, notes or body data. */
+async function shareCard(supabase: Supabase, member: MemberRow, sessionId: string, records: number) {
+  const [{ data: session }, { data: logs }, me, gym, { t, date, locale }] = await Promise.all([
+    supabase.from("workout_sessions").select("title, performed_on").eq("id", sessionId).eq("member_id", member.id).maybeSingle(),
+    supabase.from("workout_logs").select("exercise_id, reps, weight_kg").eq("session_id", sessionId).eq("member_id", member.id),
+    supabase.from("members").select("*").eq("id", member.id).maybeSingle(),
+    getMyGym(),
+    getI18n(),
+  ]);
+  if (!session || !logs?.length) return null;
+  const kg = Math.round(logs.reduce((sum, l) => sum + (Number(l.weight_kg) || 0) * (l.reps ?? 0), 0));
+  const referral = (me.data as { referral_code?: string } | null)?.referral_code;
+  const link = `${await appUrl()}/lead/${gym.code}${referral ? `?ref=${referral}` : ""}`;
+  const number = new Intl.NumberFormat(locale);
+  return {
+    card: {
+      gym: gym.name,
+      color: /^#[0-9a-fA-F]{6}$/.test(gym.color) ? gym.color : "#059669",
+      logo: gym.logo_url,
+      date: date(session.performed_on),
+      title: session.title ? t(session.title) : t("Προπόνηση"),
+      stats: [
+        { value: String(new Set(logs.map((l) => l.exercise_id)).size), label: t("ασκήσεις") },
+        { value: String(logs.length), label: t("σετ") },
+        ...(kg > 0 ? [{ value: number.format(kg), label: t("κιλά συνολικά") }] : []),
+        ...(records > 0 ? [{ value: String(records), label: t("νέα ρεκόρ") }] : []),
+      ],
+      footer: "BioZeus",
+    },
+    message: t("Μόλις τελείωσα προπόνηση στο {gym}. Έλα για μια δωρεάν δοκιμή:", { gym: gym.name }) + ` ${link}`,
+    labels: { open: t("Μοιράσου την προπόνηση"), share: t("Κοινοποίηση"), alt: t("Εικόνα με τα νούμερα της προπόνησης"), hold: t("Κράτα πατημένη την εικόνα για να την αποθηκεύσεις.") },
+  };
 }

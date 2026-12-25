@@ -816,4 +816,12 @@ export const nl: Record<string, string> = {
   "Ολοκλήρωση": "Klaar",
   "Συνεχίζεις από εκεί που είχες μείνει.": "Je gaat verder waar je was gebleven.",
   "Δεν υπάρχει σύνδεση. Ό,τι έγραψες μένει στο κινητό. Πάτησε ξανά όταν συνδεθείς.": "Geen verbinding. Je invoer blijft op je telefoon. Tik opnieuw als je online bent.",
+  "ασκήσεις": "oefeningen",
+  "σετ": "sets",
+  "κιλά συνολικά": "kg totaal",
+  "νέα ρεκόρ": "nieuwe records",
+  "Μόλις τελείωσα προπόνηση στο {gym}. Έλα για μια δωρεάν δοκιμή:": "Ik heb net getraind bij {gym}. Kom voor een gratis proefles:",
+  "Μοιράσου την προπόνηση": "Deel je training",
+  "Εικόνα με τα νούμερα της προπόνησης": "Afbeelding met de cijfers van de training",
+  "Κράτα πατημένη την εικόνα για να την αποθηκεύσεις.": "Houd de afbeelding ingedrukt om op te slaan.",
 };
