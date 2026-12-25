@@ -53,7 +53,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
               <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 text-sm font-medium [&::-webkit-details-marker]:hidden dark:border-zinc-700 dark:bg-zinc-900">
                 <Icon name="menu" className="h-4 w-4" />{t("Περισσότερα")}
               </summary>
-              <ul className="absolute left-0 z-20 mt-2 w-64 rounded-xl border border-zinc-200 bg-white p-1.5 text-sm shadow-xl sm:left-auto sm:right-0 dark:border-zinc-700 dark:bg-zinc-900">
+              <ul className="absolute left-0 z-20 max-sm:right-0 max-sm:left-auto mt-2 w-64 rounded-xl border border-zinc-200 bg-white p-1.5 text-sm shadow-xl sm:left-auto sm:right-0 dark:border-zinc-700 dark:bg-zinc-900">
                 {([["/members/at-risk", t("Μέλη σε κίνδυνο")], ["/members/fitnutriplans", "Fit&NutriPlans"], ["/members/health", t("Κάρτες υγείας")], ["/kiosk", t("Σάρωση εισόδου")], ["/members/import", t("Εισαγωγή από αρχείο")]] as const).map(([href, label]) => (
                   <li key={href}><Link href={href} className="flex min-h-10 items-center rounded-lg px-3 hover:bg-zinc-100 dark:hover:bg-zinc-800">{label}</Link></li>
                 ))}

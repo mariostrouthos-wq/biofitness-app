@@ -4,7 +4,7 @@ import { appUrl } from "@/lib/app-url";
 import { getMyGym } from "@/lib/gym";
 import { addDays, today } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
-import { Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
+import { AddCard, Button, Card, ErrorNote, Field, PageTitle } from "@/components/ui";
 import { addLead, makeMember, saveNotes, setStage, setTrial } from "./actions";
 
 type Lead = {
@@ -117,7 +117,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/leads">) {
           <div className="w-40 [&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />
           <p className="mt-3 text-xs text-zinc-500">{t("Το μήνυμα μετά τη δοκιμή στέλνεται αυτόματα την επόμενη μέρα. Το κείμενό του αλλάζει στα Μηνύματα.")}</p>
         </Card>
-        <Card title={t("Νέο lead")}>
+        <AddCard title={t("Νέο lead")}>
           <form action={addLead} className="space-y-3">
             <Field label={t("Ονοματεπώνυμο")} name="full_name" required />
             <Field label={t("Τηλέφωνο")} name="phone" type="tel" />
@@ -125,7 +125,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/leads">) {
             <Field label={t("Σημείωση")} name="notes" />
             <Button type="submit">{t("Προσθήκη")}</Button>
           </form>
-        </Card>
+        </AddCard>
       </div>
     </>
   );

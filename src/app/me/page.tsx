@@ -12,6 +12,7 @@ import { NotLinked } from "./not-linked";
 import type { FnpStatus } from "@/lib/fnp";
 import { getMyGym } from "@/lib/gym";
 import { currentMembership, passView } from "@/lib/pass";
+import { ClearWorkoutDrafts } from "./workout/[dayId]/workout-bar";
 import { PassCard } from "@/components/member/pass-card";
 import { Icon } from "@/components/icons";
 
@@ -82,6 +83,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
         <p className="text-sm text-zinc-500 first-letter:uppercase">{longDate.format(new Date())}</p>
         <h1 className="text-2xl font-semibold">{t("Γεια σου, {name}!", { name: firstName })}</h1>
       </div>
+      {done && <ClearWorkoutDrafts />}
       {done && (
         <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
           🎉 {t("Μπράβο! Η προπόνηση αποθηκεύτηκε.")}

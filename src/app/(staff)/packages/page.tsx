@@ -5,7 +5,8 @@ import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { num, str } from "@/lib/format";
 import { LocationSelect } from "@/components/location-select";
-import { Button, Card, ErrorNote, Field, OkNote, PageTitle, Select, Table, Td, TextArea } from "@/components/ui";
+import { AddCard, Button, ErrorNote, Field, OkNote, PageTitle, Select, TextArea, TextButton } from "@/components/ui";
+import { Icon } from "@/components/icons";
 import { getI18n } from "@/lib/i18n/server";
 import { includesList, packageFacts } from "@/lib/package-info";
 
@@ -82,7 +83,7 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
       <ErrorNote message={typeof error === "string" ? error : null} />
       {saved && <OkNote>{t("Αποθηκεύτηκε.")}</OkNote>}
       {isAdmin && (
-        <Card title={editing ? t("Αλλαγή πακέτου") : t("Νέο πακέτο")}>
+        <AddCard title={editing ? t("Αλλαγή πακέτου") : t("Νέο πακέτο")} open={!!editing || !packages?.length || !!error}>
           <form key={editing?.id ?? "new"} action={savePackage.bind(null, editing?.id ?? null)} className="grid gap-3 sm:grid-cols-4 sm:items-end">
             <div className="sm:col-span-2"><Field label={t("Όνομα")} name="name" defaultValue={editing?.name ?? ""} required placeholder={t("π.χ. Μηνιαία απεριόριστη")} /></div>
             <Select label={t("Είδος")} name="kind" defaultValue={editing?.kind ?? "monthly"}>
@@ -111,43 +112,40 @@ export default async function PackagesPage({ searchParams }: PageProps<"/package
               {editing && <span className="text-xs text-zinc-500">{t("Όσες συνδρομές έχουν ήδη πουληθεί κρατούν την τιμή και τις ημερομηνίες τους.")}</span>}
             </div>
           </form>
-        </Card>
+        </AddCard>
       )}
-      <div className="mt-4">
-        <Card>
-          <Table head={[t("Όνομα"), t("Είδος"), t("Τιμή"), t("Τι παίρνει το μέλος"), t("Online"), ""]} empty={!packages?.length}>
-            {packages?.map((p) => (
-              <tr key={p.id} className={p.active ? "" : "opacity-50"}>
-                <Td className="font-medium">
-                  {p.name}
-                  {p.location_id && locName.has(p.location_id) && <span className="block text-xs text-zinc-500">{locName.get(p.location_id)}</span>}
-                </Td>
-                <Td>{t(kindLabel[p.kind as keyof typeof kindLabel])}</Td>
-                <Td>{euro(p.price)}</Td>
-                <Td>
-                  <ul className="min-w-48 text-xs text-zinc-600 dark:text-zinc-400">{packageFacts(p, t).map((f) => <li key={f}>✓ {f}</li>)}</ul>
-                </Td>
-                <Td>
-                  {isAdmin ? (
-                    <form action={toggleOnline.bind(null, p.id, !p.sell_online)}>
-                      <button className={`text-xs ${p.sell_online ? "font-medium text-emerald-700 dark:text-emerald-400" : "text-zinc-500 underline"}`}>
-                        {p.sell_online ? `✓ ${t("Ναι")}` : t("Όχι")}
-                      </button>
-                    </form>
-                  ) : p.sell_online ? `✓ ${t("Ναι")}` : "—"}
-                </Td>
-                <Td>
-                  {isAdmin && (
-                    <form action={togglePackage.bind(null, p.id, !p.active)} className="flex flex-wrap gap-x-3">
-                      <Link href={`/packages?edit=${p.id}`} className="text-xs underline">{t("Αλλαγή")}</Link>
-                      <button className="text-xs underline">{p.active ? t("Απενεργοποίηση") : t("Ενεργοποίηση")}</button>
-                    </form>
-                  )}
-                </Td>
-              </tr>
-            ))}
-          </Table>
-        </Card>
+      {!packages?.length && <p className="mt-4 text-sm text-zinc-500">{t("Δεν υπάρχουν εγγραφές ακόμα.")}</p>}
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {packages?.map((p) => (
+          <section key={p.id} className={`flex flex-col rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 ${p.active ? "" : "opacity-60"}`}>
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="font-semibold">{p.name}</h2>
+              <p className="shrink-0 text-lg font-semibold tabular-nums">{euro(p.price)}</p>
+            </div>
+            <p className="text-xs text-zinc-500">
+              {[t(kindLabel[p.kind as keyof typeof kindLabel]), p.location_id && locName.get(p.location_id), !p.active && t("Ανενεργό")].filter(Boolean).join(" · ")}
+            </p>
+            <ul className="mt-3 mb-4 flex-1 space-y-1 text-sm">
+              {packageFacts(p, t).map((f) => <li key={f} className="flex gap-2"><Icon name="check" strong className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{f}</li>)}
+            </ul>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-zinc-100 pt-2 text-sm dark:border-zinc-800">
+              {isAdmin ? (
+                <form action={toggleOnline.bind(null, p.id, !p.sell_online)}>
+                  <TextButton role="switch" aria-checked={!!p.sell_online} className="flex min-h-10 items-center gap-2">
+                    <span aria-hidden className={`flex h-5 w-9 items-center rounded-full p-0.5 ${p.sell_online ? "justify-end bg-emerald-600" : "bg-zinc-300 dark:bg-zinc-700"}`}><span className="h-4 w-4 rounded-full bg-white" /></span>
+                    {t("Πωλείται online")}
+                  </TextButton>
+                </form>
+              ) : <span className="py-2 text-zinc-500">{p.sell_online ? t("Πωλείται online") : ""}</span>}
+              {isAdmin && (
+                <div className="flex items-center gap-4">
+                  <Link href={`/packages?edit=${p.id}`} className="flex min-h-10 items-center underline">{t("Αλλαγή")}</Link>
+                  <form action={togglePackage.bind(null, p.id, !p.active)}><TextButton className="min-h-10 underline">{p.active ? t("Απενεργοποίηση") : t("Ενεργοποίηση")}</TextButton></form>
+                </div>
+              )}
+            </div>
+          </section>
+        ))}
       </div>
     </>
   );

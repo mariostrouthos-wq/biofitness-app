@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { addDays, dayStartIso, today } from "@/lib/format";
-import { Button, Card, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
+import { AddCard, Button, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
 import { LocationSelect } from "@/components/location-select";
 import { createClass } from "./actions";
 import { getI18n } from "@/lib/i18n/server";
 
 export default async function ClassesPage({ searchParams }: PageProps<"/classes">) {
-  const { t, date, time } = await getI18n();
+  const { t, time, locale } = await getI18n();
   const { supabase } = await requireStaff();
   const { error, from, loc } = await searchParams;
   const location = typeof loc === "string" && loc ? loc : null;
@@ -36,6 +36,7 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
     byDay.set(d, [...(byDay.get(d) ?? []), c]);
   }
 
+  const dayName = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   return (
     <>
       <PageTitle
@@ -59,10 +60,31 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
         </div>
       )}
 
+      <div className="mb-4">
+        <AddCard title={t("Νέο μάθημα")} open={!!error}>
+          <form action={createClass} className="grid gap-3 sm:grid-cols-4 lg:grid-cols-8 sm:items-end">
+            <div className="sm:col-span-2"><Field label={t("Τίτλος")} name="title" required placeholder={t("π.χ. HIIT")} /></div>
+            <Field label={t("Ημέρα")} name="day" type="date" required defaultValue={start} />
+            <Field label={t("Ώρα")} name="time" type="time" required defaultValue="18:00" />
+            <Field label={t("Διάρκεια (λεπτά)")} name="duration_min" type="number" min={15} defaultValue={60} />
+            <Field label={t("Θέσεις")} name="capacity" type="number" min={1} defaultValue={10} />
+            <Select label={t("Προπονητής")} name="trainer_id">
+              <option value="">—</option>
+              {trainers?.map((t) => <option key={t.id} value={t.id}>{t.full_name || t.email}</option>)}
+            </Select>
+            <LocationSelect locations={locations ?? []} defaultValue={location} />
+            <Field label={t("Credits ανά κράτηση")} name="credits_cost" type="number" min={0} defaultValue={0} />
+            <Field label={t("Επανάληψη (εβδομάδες)")} name="repeat_weeks" type="number" min={1} max={26} defaultValue={1} />
+            <Button type="submit">{t("Προσθήκη")}</Button>
+          </form>
+        </AddCard>
+      </div>
+
+      {!byDay.size && <p className="mb-4 text-sm text-zinc-500 sm:hidden">{t("Δεν υπάρχουν μαθήματα αυτές τις μέρες.")}</p>}
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
         {days.map((d) => (
-          <div key={d} className="rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="mb-2 text-sm font-semibold">{date(d)}</p>
+          <div key={d} className={`${byDay.has(d) ? "" : "max-sm:hidden"} rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900`}>
+            <p className="mb-2 text-sm font-semibold first-letter:uppercase">{dayName.format(new Date(`${d}T12:00:00Z`))}</p>
             <ul className="space-y-2">
               {byDay.get(d)?.map((c) => {
                 const booked = (c.bookings as { status: string }[]).filter((b) => b.status === "booked" || b.status === "attended").length;
@@ -84,24 +106,6 @@ export default async function ClassesPage({ searchParams }: PageProps<"/classes"
           </div>
         ))}
       </div>
-
-      <Card title={t("Νέο μάθημα")}>
-        <form action={createClass} className="grid gap-3 sm:grid-cols-4 lg:grid-cols-8 sm:items-end">
-          <div className="sm:col-span-2"><Field label={t("Τίτλος")} name="title" required placeholder={t("π.χ. HIIT")} /></div>
-          <Field label={t("Ημέρα")} name="day" type="date" required defaultValue={start} />
-          <Field label={t("Ώρα")} name="time" type="time" required defaultValue="18:00" />
-          <Field label={t("Διάρκεια (λεπτά)")} name="duration_min" type="number" min={15} defaultValue={60} />
-          <Field label={t("Θέσεις")} name="capacity" type="number" min={1} defaultValue={10} />
-          <Select label={t("Προπονητής")} name="trainer_id">
-            <option value="">—</option>
-            {trainers?.map((t) => <option key={t.id} value={t.id}>{t.full_name || t.email}</option>)}
-          </Select>
-          <LocationSelect locations={locations ?? []} defaultValue={location} />
-          <Field label={t("Credits ανά κράτηση")} name="credits_cost" type="number" min={0} defaultValue={0} />
-          <Field label={t("Επανάληψη (εβδομάδες)")} name="repeat_weeks" type="number" min={1} max={26} defaultValue={1} />
-          <Button type="submit">{t("Προσθήκη")}</Button>
-        </form>
-      </Card>
     </>
   );
 }

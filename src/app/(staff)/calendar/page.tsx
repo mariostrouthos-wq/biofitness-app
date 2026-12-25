@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { addDays, dayStartIso, today } from "@/lib/format";
 import { appUrl } from "@/lib/app-url";
-import { Button, Card, ErrorNote, Field, PageTitle, Select, TextButton } from "@/components/ui";
+import { AddCard, Button, Card, ErrorNote, Field, PageTitle, Select, TextButton } from "@/components/ui";
 import { MemberPicker } from "@/components/member-picker";
 import { LocationSelect } from "@/components/location-select";
 import { CalendarLinks } from "@/components/calendar-links";
@@ -23,7 +23,7 @@ type Row = {
 
 /** Each trainer's week: personal training (at the gym or online), classes, who is coming and who owes money. */
 export default async function CalendarPage({ searchParams }: PageProps<"/calendar">) {
-  const { t, date, time, euro } = await getI18n();
+  const { t, time, euro, locale } = await getI18n();
   const { supabase, profile } = await requireStaff();
   const { error, from, trainer, reset } = await searchParams;
   const start = typeof from === "string" && /^\d{4}-\d{2}-\d{2}$/.test(from) ? from : today();
@@ -82,6 +82,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
     return `${s.title} · ${p.length}/${s.capacity}`;
   };
 
+  const dayName = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   return (
     <>
       <PageTitle
@@ -132,10 +133,46 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         </div>
       )}
 
+      <div className="mb-4">
+        <AddCard title={t("Νέο ραντεβού (personal training)")} open={!!error}>
+          <form action={createAppointment.bind(null, back)} className="grid gap-3 sm:grid-cols-4 sm:items-end">
+            <div className="sm:col-span-2">
+              <MemberPicker
+                members={members ?? []}
+                label={t("Πελάτης")}
+                emptyLabel={t("Χωρίς πελάτη: ελεύθερη ώρα που κλείνει ο πελάτης από την εφαρμογή")}
+                searchPlaceholder={t("Αναζήτηση με όνομα, τηλέφωνο ή email")}
+                noMatch={t("Κανένα μέλος δεν ταιριάζει")}
+              />
+            </div>
+            <Select label={t("Προπονητής")} name="trainer_id" defaultValue={who !== "all" ? who : profile.id}>
+              {trainers?.map((tr) => <option key={tr.id} value={tr.id}>{tr.full_name || tr.email}</option>)}
+            </Select>
+            <Field label={t("Τίτλος")} name="title" defaultValue="Personal training" />
+            <Field label={t("Ημέρα")} name="day" type="date" required defaultValue={start} />
+            <Field label={t("Ώρα")} name="time" type="time" required defaultValue="09:00" />
+            <Field label={t("Διάρκεια (λεπτά)")} name="duration_min" type="number" min={15} step={5} defaultValue={60} />
+            <Field label={t("Άτομα (1 = ατομικό)")} name="capacity" type="number" min={1} max={20} defaultValue={1} />
+            <Select label={t("Πού")} name="mode" defaultValue="gym">
+              <option value="gym">{t("Στο γυμναστήριο")}</option>
+              <option value="online">{t("Online (βιντεοκλήση)")}</option>
+            </Select>
+            <LocationSelect locations={locations ?? []} />
+            <div className="sm:col-span-2"><Field label={t("Σύνδεσμος βιντεοκλήσης (Zoom, Google Meet, για online)")} name="video_url" type="url" placeholder="https://meet.google.com/..." /></div>
+            <Field label={t("Επανάληψη (εβδομάδες)")} name="repeat_weeks" type="number" min={1} max={26} defaultValue={1} />
+            <Field label={t("Credits ανά κράτηση")} name="credits_cost" type="number" min={0} defaultValue={0} />
+            <div className="sm:col-span-3"><Field label={t("Σημείωση (φαίνεται στο ημερολόγιο)")} name="notes" /></div>
+            <Button type="submit">{t("Κλείσιμο ραντεβού")}</Button>
+          </form>
+          <p className="mt-2 text-xs text-zinc-500">{t("Ομαδικά μαθήματα προσθέτετε στα Μαθήματα. Με «Επανάληψη» το ίδιο ραντεβού μπαίνει κάθε εβδομάδα.")}</p>
+        </AddCard>
+      </div>
+
+      {!byDay.size && !(start <= todayKey && todayKey < end) && <p className="mb-4 text-sm text-zinc-500 sm:hidden">{t("Δεν υπάρχουν ραντεβού αυτές τις μέρες.")}</p>}
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
         {days.map((d) => (
-          <div key={d} className={`rounded-xl border bg-white p-3 dark:bg-zinc-900 ${d === todayKey ? "border-emerald-500" : "border-zinc-200 dark:border-zinc-800"}`}>
-            <p className="mb-2 text-sm font-semibold">{date(d)}</p>
+          <div key={d} className={`${byDay.has(d) || d === todayKey ? "" : "max-sm:hidden"} rounded-xl border bg-white p-3 dark:bg-zinc-900 ${d === todayKey ? "border-emerald-500" : "border-zinc-200 dark:border-zinc-800"}`}>
+            <p className="mb-2 text-sm font-semibold first-letter:uppercase">{dayName.format(new Date(`${d}T12:00:00Z`))}</p>
             <ul className="space-y-2">
               {byDay.get(d)?.map((s) => {
                 const pt = s.kind === "pt";
@@ -159,41 +196,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <Card title={t("Νέο ραντεβού (personal training)")}>
-            <form action={createAppointment.bind(null, back)} className="grid gap-3 sm:grid-cols-4 sm:items-end">
-              <div className="sm:col-span-2">
-                <MemberPicker
-                  members={members ?? []}
-                  label={t("Πελάτης")}
-                  emptyLabel={t("Χωρίς πελάτη: ελεύθερη ώρα που κλείνει ο πελάτης από την εφαρμογή")}
-                  searchPlaceholder={t("Αναζήτηση με όνομα, τηλέφωνο ή email")}
-                  noMatch={t("Κανένα μέλος δεν ταιριάζει")}
-                />
-              </div>
-              <Select label={t("Προπονητής")} name="trainer_id" defaultValue={who !== "all" ? who : profile.id}>
-                {trainers?.map((tr) => <option key={tr.id} value={tr.id}>{tr.full_name || tr.email}</option>)}
-              </Select>
-              <Field label={t("Τίτλος")} name="title" defaultValue="Personal training" />
-              <Field label={t("Ημέρα")} name="day" type="date" required defaultValue={start} />
-              <Field label={t("Ώρα")} name="time" type="time" required defaultValue="09:00" />
-              <Field label={t("Διάρκεια (λεπτά)")} name="duration_min" type="number" min={15} step={5} defaultValue={60} />
-              <Field label={t("Άτομα (1 = ατομικό)")} name="capacity" type="number" min={1} max={20} defaultValue={1} />
-              <Select label={t("Πού")} name="mode" defaultValue="gym">
-                <option value="gym">{t("Στο γυμναστήριο")}</option>
-                <option value="online">{t("Online (βιντεοκλήση)")}</option>
-              </Select>
-              <LocationSelect locations={locations ?? []} />
-              <div className="sm:col-span-2"><Field label={t("Σύνδεσμος βιντεοκλήσης (Zoom, Google Meet, για online)")} name="video_url" type="url" placeholder="https://meet.google.com/..." /></div>
-              <Field label={t("Επανάληψη (εβδομάδες)")} name="repeat_weeks" type="number" min={1} max={26} defaultValue={1} />
-              <Field label={t("Credits ανά κράτηση")} name="credits_cost" type="number" min={0} defaultValue={0} />
-              <div className="sm:col-span-3"><Field label={t("Σημείωση (φαίνεται στο ημερολόγιο)")} name="notes" /></div>
-              <Button type="submit">{t("Κλείσιμο ραντεβού")}</Button>
-            </form>
-            <p className="mt-2 text-xs text-zinc-500">{t("Ομαδικά μαθήματα προσθέτετε στα Μαθήματα. Με «Επανάληψη» το ίδιο ραντεβού μπαίνει κάθε εβδομάδα.")}</p>
-          </Card>
-        </div>
+      <div className="grid gap-4">
         <Card title={t("Το ημερολόγιό μου στο κινητό")}>
           {reset && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t("Νέος σύνδεσμος. Ο παλιός δεν δουλεύει πια.")}</p>}
           {token ? (

@@ -206,4 +206,10 @@ export const enUsability: Record<string, string> = {
   "Η εφαρμογή μελών του {gym}": "{gym} member app",
   "Άφησε τα στοιχεία σου και το γυμναστήριο θα σε καλέσει για να κλείσετε ώρα.": "Leave your details and the gym will call you to arrange a time.",
   "Μαθήματα, τιμές, ωράριο και χάρτης.": "Classes, prices, opening hours and map.",
+  "Δεν υπάρχουν ραντεβού αυτές τις μέρες.": "No appointments on these days.",
+  "Πωλείται online": "Sold online",
+  "{done} από {all} ασκήσεις": "{done} of {all} exercises",
+  "Ολοκλήρωση": "Finish",
+  "Συνεχίζεις από εκεί που είχες μείνει.": "Picking up where you left off.",
+  "Δεν υπάρχει σύνδεση. Ό,τι έγραψες μένει στο κινητό. Πάτησε ξανά όταν συνδεθείς.": "No connection. What you typed stays on your phone. Tap again when you are online.",
 };

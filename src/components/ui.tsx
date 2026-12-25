@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { getI18n } from "@/lib/i18n/server";
@@ -19,6 +20,18 @@ export function Card({ title, children }: { title?: ReactNode; children: ReactNo
       {title && <h2 className="mb-3 font-semibold">{title}</h2>}
       {children}
     </section>
+  );
+}
+
+/** A card with a form for something new: closed until it is pressed, so the page opens on what is already there. */
+export function AddCard({ title, open, children }: { title: string; open?: boolean; children: ReactNode }) {
+  return (
+    <details open={open} className="group min-w-0 rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 font-semibold text-emerald-700 dark:text-emerald-400 [&::-webkit-details-marker]:hidden">
+        <Icon name="plus" className="h-5 w-5 transition group-open:rotate-45" />{title}
+      </summary>
+      <div className="px-4 pb-4">{children}</div>
+    </details>
   );
 }
 

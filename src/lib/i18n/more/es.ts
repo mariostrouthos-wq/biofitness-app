@@ -812,4 +812,8 @@ export const es: Record<string, string> = {
   "ημέρες": "días",
   "Έληξε": "Vencida",
   "Έως {date}": "Hasta {date}",
+  "{done} από {all} ασκήσεις": "{done} de {all} ejercicios",
+  "Ολοκλήρωση": "Terminar",
+  "Συνεχίζεις από εκεί που είχες μείνει.": "Sigues donde lo dejaste.",
+  "Δεν υπάρχει σύνδεση. Ό,τι έγραψες μένει στο κινητό. Πάτησε ξανά όταν συνδεθείς.": "Sin conexión. Lo que has escrito queda en el móvil. Toca otra vez cuando tengas conexión.",
 };

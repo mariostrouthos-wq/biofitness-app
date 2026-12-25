@@ -812,4 +812,8 @@ export const nl: Record<string, string> = {
   "ημέρες": "dagen",
   "Έληξε": "Verlopen",
   "Έως {date}": "Tot {date}",
+  "{done} από {all} ασκήσεις": "{done} van {all} oefeningen",
+  "Ολοκλήρωση": "Klaar",
+  "Συνεχίζεις από εκεί που είχες μείνει.": "Je gaat verder waar je was gebleven.",
+  "Δεν υπάρχει σύνδεση. Ό,τι έγραψες μένει στο κινητό. Πάτησε ξανά όταν συνδεθείς.": "Geen verbinding. Je invoer blijft op je telefoon. Tik opnieuw als je online bent.",
 };

@@ -28,11 +28,11 @@ export async function gymsDirectory(): Promise<DirectoryGym[]> {
 
 /** Title, text and picture shown when a gym's link is shared in a chat or on social media. */
 export async function gymShareMeta(code: unknown, text: "join" | "page" | "trial"): Promise<Metadata> {
-  const { t } = await getI18n();
+  const { t, lang } = await getI18n();
   const gym = typeof code === "string" ? await gymByCode(code) : null;
   const name = gym?.name ?? "BioZeus";
   const title = !gym ? t("BioZeus: η εφαρμογή του γυμναστηρίου σου") : text === "trial" ? t("Δωρεάν δοκιμή στο {gym}", { gym: name }) : text === "join" ? t("Η εφαρμογή μελών του {gym}", { gym: name }) : name;
   const description = text === "trial" ? t("Άφησε τα στοιχεία σου και το γυμναστήριο θα σε καλέσει για να κλείσετε ώρα.") : text === "page" ? t("Μαθήματα, τιμές, ωράριο και χάρτης.") : t("Κρατήσεις μαθημάτων, πρόγραμμα προπόνησης, συνδρομή και check-in με το κινητό.");
-  const images = [{ url: `${await appUrl()}/og/${gym?.code ?? "biozeus-app"}`, width: 1200, height: 630, alt: name }];
+  const images = [{ url: `${await appUrl()}${gym ? `/og/${gym.code}` : `/share-${lang === "el" ? "el" : "en"}.jpg`}`, width: 1200, height: 630, alt: name }];
   return { title, description, openGraph: { title, description, type: "website", siteName: "BioZeus", images }, twitter: { card: "summary_large_image", title, description, images } };
 }

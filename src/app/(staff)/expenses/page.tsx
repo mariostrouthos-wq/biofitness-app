@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { num, str, today } from "@/lib/format";
 import { LocationSelect } from "@/components/location-select";
-import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextButton } from "@/components/ui";
+import { AddCard, Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextButton } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 
 async function createExpense(fd: FormData) {
@@ -80,13 +80,13 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
       </PageTitle>
       <ErrorNote message={error} />
 
-      <div className="mb-4 grid gap-4 sm:grid-cols-3">
-        <Card title={t("Έσοδα μήνα")}><p className="text-2xl font-semibold text-emerald-600">{euro(income)}</p></Card>
-        <Card title={t("Έξοδα μήνα")}><p className="text-2xl font-semibold text-red-600">{euro(spent)}</p></Card>
-        <Card title={t("Κέρδος")}><p className={`text-2xl font-semibold ${income - spent >= 0 ? "text-emerald-600" : "text-red-600"}`}>{euro(income - spent)}</p></Card>
+      <div className="mb-4 grid grid-cols-3 gap-2 sm:gap-4">
+        <Card title={t("Έσοδα μήνα")}><p className="whitespace-nowrap text-base font-semibold tabular-nums sm:text-2xl text-emerald-600">{euro(income)}</p></Card>
+        <Card title={t("Έξοδα μήνα")}><p className="whitespace-nowrap text-base font-semibold tabular-nums sm:text-2xl text-red-600">{euro(spent)}</p></Card>
+        <Card title={t("Κέρδος")}><p className={`whitespace-nowrap text-base font-semibold tabular-nums sm:text-2xl ${income - spent >= 0 ? "text-emerald-600" : "text-red-600"}`}>{euro(income - spent)}</p></Card>
       </div>
 
-      <Card title={t("Νέο έξοδο")}>
+      <AddCard title={t("Νέο έξοδο")} open={!!error}>
         <form action={createExpense} className="grid gap-3 sm:grid-cols-4 sm:items-end">
           <div className="sm:col-span-2"><Field label={t("Περιγραφή")} name="name" required placeholder={t("π.χ. Ενοίκιο Δεκεμβρίου")} /></div>
           <Field label={t("Ποσό (€)")} name="amount" inputMode="decimal" required />
@@ -100,7 +100,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
           <div className="sm:col-span-2"><Field label={t("Σημείωση")} name="note" /></div>
           <Button type="submit">{t("Προσθήκη")}</Button>
         </form>
-      </Card>
+      </AddCard>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">

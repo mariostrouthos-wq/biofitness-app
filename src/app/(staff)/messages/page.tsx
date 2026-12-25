@@ -5,7 +5,7 @@ import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { num, str } from "@/lib/format";
 import { getI18n } from "@/lib/i18n/server";
-import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea, TextButton } from "@/components/ui";
+import { AddCard, Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextArea, TextButton } from "@/components/ui";
 import { WhatsAppLink } from "@/components/whatsapp";
 
 const triggers = {
@@ -243,7 +243,7 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
 
       {isAdmin && (
         <div className="mb-4">
-          <Card title={t("Νέος κανόνας")}>
+          <AddCard title={t("Νέος κανόνας")}>
             <form action={createRule} className="grid gap-3 sm:grid-cols-4">
               <Field label={t("Όνομα")} name="name" required placeholder={t("π.χ. Υπενθύμιση λήξης")} />
               <Select label={t("Αφορμή")} name="trigger">
@@ -273,7 +273,7 @@ export default async function MessagesPage({ searchParams }: PageProps<"/message
               </div>
               <div><Button type="submit">{t("Αποθήκευση κανόνα")}</Button></div>
             </form>
-          </Card>
+          </AddCard>
         </div>
       )}
 
