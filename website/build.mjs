@@ -1,188 +1,199 @@
-// Builds public/index.html (Greek) and public/en.html (English). Run: node website/build.mjs
-import { writeFileSync } from "node:fs";
+// Builds the public pages, one per file in i18n/. English is the root page.
+// Run: node website/build.mjs
+import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 
+const SITE = "https://www.biozeusfitness.com";
 const FIT = "https://fitnutriplans.pages.dev/";
 const ANATOMY = "https://anatomy3d-ultimate.pages.dev/";
 const ANATOMY_IOS = "https://apps.apple.com/us/app/anatomy-3d-clinical-rehab/id6840547473";
 const GYM = "https://biofitness-app.vercel.app/";
 const MAIL = "info@biozeusfitness.com";
 
-const T = {
-  el: {
-    file: "index.html", other: "en.html", otherLabel: "English", otherLang: "en",
-    title: "BioZeus Fitness: εφαρμογές προπόνησης, ανατομίας και γυμναστηρίου",
-    desc: "Τρεις εφαρμογές από τη Λεμεσό: Fit&NutriPlans για προπόνηση και διατροφή, Anatomy 3D για ανατομία και αποκατάσταση, BioZeus για γυμναστήρια.",
-    nav: { apps: "Εφαρμογές", prices: "Τιμές", contact: "Επικοινωνία" },
-    h1: "Τρεις εφαρμογές για όποιον γυμνάζεται, σπουδάζει ή έχει γυμναστήριο",
-    lead: "Τις φτιάχνουμε στη Λεμεσό, μέσα από τη δουλειά μας στο γυμναστήριο. Διάλεξε τη δική σου και ξεκίνα από τον browser σου.",
-    pick: [["#fit", "Θέλω πρόγραμμα και διατροφή"], ["#anatomy", "Σπουδάζω ή δουλεύω με το σώμα"], ["#gym", "Έχω γυμναστήριο"]],
-    fit: {
-      h: "Προπόνηση και διατροφή στα μέτρα σου",
-      p: "Απαντάς σε λίγες ερωτήσεις για τον στόχο, το επίπεδο και τον εξοπλισμό σου. Παίρνεις πρόγραμμα και πλάνο γευμάτων που αλλάζουν καθώς προχωράς.",
-      li: ["Προγράμματα για γυμναστήριο, σπίτι και πάνω από 180 αθλήματα", "Θερμίδες, γεύματα, συνταγές και λίστα αγορών", "Έλεγχος τεχνικής με την κάμερα του κινητού", "Χώρος για γυμναστές, διαιτολόγους και φυσιοθεραπευτές με τους πελάτες τους"],
-      cta: "Δοκίμασέ το 14 ημέρες δωρεάν", alt: ["Η αρχική οθόνη του Fit&NutriPlans με προπόνηση και διατροφή", "Το πλάνο διατροφής με θερμίδες και μακροθρεπτικά"],
-    },
-    an: {
-      h: "Το σώμα σε 3D, από τη ρίζα ως την αποκατάσταση",
-      p: "Άτλαντας για φοιτητές και επαγγελματίες υγείας. Πατάς έναν μυ και βλέπεις το νεύρο, την κίνηση, το κλινικό τεστ και τις ασκήσεις του.",
-      li: ["Πάνω από 260 μύες, νωτιαίες ρίζες και νεύρα σε πραγματικό ανατομικό μοντέλο", "104 κλινικά τεστ και 329 πρωτόκολλα αποκατάστασης", "Προσομοίωση βλάβης, κλινικά περιστατικά και κουίζ", "11 γλώσσες, δουλεύει και χωρίς ίντερνετ"],
-      cta: "Άνοιξε τον άτλαντα", ios: "Στο App Store, για την ώρα εκτός Ευρωπαϊκής Ένωσης", alt: ["Οι μύες του ώμου στο Anatomy 3D", "Έκφυση και κατάφυση του υπακανθίου"],
-      note: "Για εκπαιδευτική χρήση. Δεν αντικαθιστά κλινική εξέταση ή διάγνωση.",
-    },
-    gym: {
-      h: "Το γυμναστήριό σου σε ένα σύστημα",
-      p: "Εσύ βλέπεις μέλη, συνδρομές και πληρωμές. Τα μέλη σου έχουν την εφαρμογή στο κινητό, με το όνομα και το λογότυπο του δικού σου γυμναστηρίου.",
-      li: ["Μέλη, συνδρομές, δόσεις και υπενθυμίσεις οφειλών", "Κρατήσεις μαθημάτων με λίστα αναμονής", "Είσοδος με QR και προγράμματα από τους γυμναστές σου", "Τα μέλη σε πληρώνουν με κάρτα στον δικό σου λογαριασμό"],
-      cta: "Ζήτα το για το γυμναστήριό σου", subject: "BioZeus για το γυμναστήριό μου", alt: ["Η αρχική οθόνη του μέλους", "Κρατήσεις ομαδικών μαθημάτων"],
-      member: "Είσαι ήδη μέλος; Μπες εδώ",
-    },
-    prices: {
-      h: "Τιμές",
-      p: "Πληρώνεις με κάρτα κατευθείαν στην εταιρεία μας, μέσω Revolut. Τα στοιχεία της κάρτας σου δεν τα βλέπουμε.",
-      head: ["Εφαρμογή", "Για ποιον", "Τιμή", ""],
-      rows: [
-        ["Fit&NutriPlans Pro", "Για σένα που γυμνάζεσαι", "5 € τον μήνα ή 29 € τον χρόνο", "Οι πρώτες 14 ημέρες είναι δωρεάν", FIT, "Ξεκίνα"],
-        ["Fit&NutriPlans για επαγγελματίες", "Γυμναστές, διαιτολόγοι, φυσιοθεραπευτές", "Από 19,99 € τον μήνα ή 119 € τον χρόνο", "Δωρεάν για έως 4 πελάτες. Έως 20: 119 € τον χρόνο, 69 € για τους πρώτους 100 επαγγελματίες. Έως 50: 34,99 € τον μήνα ή 220 € τον χρόνο. Έως 100: 59,99 € τον μήνα ή 359 € τον χρόνο. Πάνω από 100: επικοινώνησε μαζί μας", FIT, "Ξεκίνα"],
-        ["Anatomy 3D", "Φοιτητές και επαγγελματίες υγείας", "9 € τον μήνα ή 49 € τον χρόνο", "Όλη η ανατομία είναι δωρεάν. Στην ιστοσελίδα το Pro δεν ανανεώνεται αυτόματα", ANATOMY, "Άνοιξε"],
-        ["BioZeus", "Γυμναστήρια και στούντιο", "50 € τον μήνα", "Διατροφή για τα μέλη: +10 € τον μήνα. Δωρεάν για τα μέλη", "mail", "Ζήτησέ το"],
-      ],
-    },
-    how: { h: "Πώς ξεκινάς το Fit&NutriPlans", steps: [["Ανοίγεις την εφαρμογή", "Από τα κουμπιά αυτής της σελίδας, σε κινητό ή υπολογιστή."], ["Συνδέεσαι με το email σου", "Σου στέλνουμε κωδικό μίας χρήσης, χωρίς password."], ["Διαλέγεις πακέτο και πληρώνεις", "Με κάρτα, μέσα από την εφαρμογή. Ακυρώνεις όποτε θέλεις."]] },
-    contact: { h: "Μίλα μαζί μας", p: "Για γυμναστήρια, συνεργασίες ή βοήθεια με συνδρομή.", addr: "Λεωφ. Αγίου Αθανασίου 29, Λεμεσός, Κύπρος" },
-    foot: { vat: "ΑΦΜ", reg: "Αρ. εγγραφής", cookies: "Η σελίδα δεν χρησιμοποιεί cookies.", terms: "Όροι Fit&NutriPlans", priv: "Απόρρητο" },
-  },
-  en: {
-    file: "en.html", other: "index.html", otherLabel: "Ελληνικά", otherLang: "el",
-    title: "BioZeus Fitness: training, anatomy and gym apps",
-    desc: "Three apps from Limassol: Fit&NutriPlans for training and nutrition, Anatomy 3D for anatomy and rehab, BioZeus for gyms.",
-    nav: { apps: "Apps", prices: "Prices", contact: "Contact" },
-    h1: "Three apps for people who train, study the body or run a gym",
-    lead: "We build them in Limassol, out of our own daily work in the gym. Pick yours and start in your browser.",
-    pick: [["#fit", "I want a training and meal plan"], ["#anatomy", "I study or work with the body"], ["#gym", "I run a gym"]],
-    fit: {
-      h: "Training and nutrition made to your measure",
-      p: "Answer a few questions about your goal, level and equipment. You get a program and a meal plan that change as you progress.",
-      li: ["Programs for the gym, home and more than 180 sports", "Calories, meals, recipes and a shopping list", "Technique check with your phone's camera", "A workspace for trainers, dietitians and physiotherapists with their clients"],
-      cta: "Try it free for 14 days", alt: ["The Fit&NutriPlans home screen with training and nutrition", "The nutrition plan with calories and macros"],
-    },
-    an: {
-      h: "The body in 3D, from nerve root to rehab",
-      p: "An atlas for students and health professionals. Tap a muscle to see its nerve, movement, clinical test and exercises.",
-      li: ["Over 260 muscles, spinal roots and nerves on a real anatomical model", "104 clinical tests and 329 rehab protocols", "Lesion simulation, clinical cases and quizzes", "11 languages, works offline"],
-      cta: "Open the atlas", ios: "On the App Store, outside the European Union for now", alt: ["Shoulder muscles in Anatomy 3D", "Origin and insertion of infraspinatus"],
-      note: "For education only. It does not replace clinical examination or diagnosis.",
-    },
-    gym: {
-      h: "Your gym in one system",
-      p: "You see members, memberships and payments. Your members get the app on their phone, with your own gym's name and logo.",
-      li: ["Members, memberships, instalments and payment reminders", "Class booking with a waitlist", "QR check-in and programs from your trainers", "Members pay you by card, into your own account"],
-      cta: "Ask for it for your gym", subject: "BioZeus for my gym", alt: ["The member's home screen", "Group class booking"],
-      member: "Already a member? Sign in here",
-    },
-    prices: {
-      h: "Prices",
-      p: "You pay by card, directly to our company, through Revolut. We never see your card details.",
-      head: ["App", "Who it is for", "Price", ""],
-      rows: [
-        ["Fit&NutriPlans Pro", "People who train", "€5 a month or €29 a year", "The first 14 days are free", FIT, "Start"],
-        ["Fit&NutriPlans for professionals", "Trainers, dietitians, physiotherapists", "From €19.99 a month or €119 a year", "Free for up to 4 clients. Up to 20: €119 a year, €69 for the first 100 professionals. Up to 50: €34.99 a month or €220 a year. Up to 100: €59.99 a month or €359 a year. Over 100: contact us", FIT, "Start"],
-        ["Anatomy 3D", "Students and health professionals", "€9 a month or €49 a year", "All the anatomy is free. On the website, Pro does not renew automatically", ANATOMY, "Open"],
-        ["BioZeus", "Gyms and studios", "€50 a month", "Nutrition for members: +€10 a month. Free for members", "mail", "Ask for it"],
-      ],
-    },
-    how: { h: "How to start with Fit&NutriPlans", steps: [["Open the app", "From the buttons on this page, on a phone or computer."], ["Sign in with your email", "We send you a one-time code, no password."], ["Choose a plan and pay", "By card, inside the app. Cancel whenever you like."]] },
-    contact: { h: "Talk to us", p: "For gyms, partnerships or help with a subscription.", addr: "29 Agiou Athanasiou Avenue, Limassol, Cyprus" },
-    foot: { vat: "VAT", reg: "Reg. no.", cookies: "This page uses no cookies.", terms: "Fit&NutriPlans terms", priv: "Privacy" },
-  },
-};
-
+// path (and i18n file name), lang attribute, name in the menu
+const LANGS = [
+  ["en", "en", "English"], ["el", "el", "Ελληνικά"], ["de", "de", "Deutsch"], ["fr", "fr", "Français"],
+  ["es", "es", "Español"], ["es-mx", "es-MX", "Español (México)"], ["it", "it", "Italiano"],
+  ["pt-br", "pt-BR", "Português (Brasil)"], ["pt", "pt", "Português (Portugal)"], ["nl", "nl", "Nederlands"],
+  ["pl", "pl", "Polski"], ["sv", "sv", "Svenska"], ["uk", "uk", "Українська"], ["ru", "ru", "Русский"],
+  ["tr", "tr", "Türkçe"], ["ar", "ar", "العربية"], ["hi", "hi", "हिन्दी"], ["id", "id", "Bahasa Indonesia"],
+  ["zh", "zh-Hans", "简体中文"], ["ja", "ja", "日本語"], ["ko", "ko", "한국어"],
+];
+const url = (path) => (path === "en" ? "/" : `/${path}`);
+const read = (path) => JSON.parse(readFileSync(new URL(`i18n/${path}.json`, import.meta.url), "utf8"));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+const en = read("en");
+const texts = LANGS.map(([path]) => {
+  const t = read(path);
+  for (const k of Object.keys(en)) if (!t[k]?.trim()) throw new Error(`${path}.json: missing "${k}"`);
+  return t;
+});
+
+// "Free for up to 4 clients. Up to 20: price. Up to 50: price..." becomes a small table
+function tiers(note, path) {
+  const parts = note.split(/\. |। |。/).filter(Boolean).map((x) => x.split(/\s*[:：]\s*/));
+  if (parts.length !== 5 || parts.slice(1).some((x) => x.length !== 2)) throw new Error(`${path}.json: prices.pros.note needs 5 sentences, 4 of them "size: price"`);
+  return `<dl>${parts.map(([a, b]) => (b ? `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>` : `<div><dt>${esc(a)}</dt></div>`)).join("")}</dl>`;
+}
+
+const SUBSETS = [
+  ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122"],
+  ["latin-ext", "U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0"],
+  ["greek", "U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF"],
+  ["cyrillic", "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"],
+];
+const fonts = [["Sofia Sans", "sofia-sans"], ["Sofia Sans Semi Condensed", "sofia-sans-semi-condensed"]]
+  .flatMap(([name, file]) => SUBSETS.map(([s, range]) => `@font-face{font-family:"${name}";src:url(/fonts/${file}-${s}-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:${range}}`))
+  .join("\n");
+const BOLT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20'%3E%3Cpath d='M9 0 1 11h5L3 20 14 7H8l3-7z'/%3E%3C/svg%3E")`;
+
 const css = `
-${["Sofia Sans:sofia-sans", "Sofia Sans Semi Condensed:sofia-sans-semi-condensed"].map((x) => { const [n, f] = x.split(":"); return [["greek", "U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF"], ["latin", "U+0000-00FF,U+2000-206F,U+20AC,U+2122"]].map(([s, r]) => `@font-face{font-family:"${n}";src:url(fonts/${f}-${s}-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:${r}}`).join("\n"); }).join("\n")}
-:root{color-scheme:light;--black:#0b0b0c;--silver:#d9dde1;--green:#07573f;--red:#e2503f;--ink:#121314;--soft:#53585e}
+${fonts}
+:root{color-scheme:light;--black:#0b0b0c;--silver:#d9dde1;--green:#07573f;--mint:#d9eee5;--night:#0f161f;--red:#e8604f;--ink:#121314;--soft:#50555b;--pad:max(5vw,18px);--cut:5vw;--head:"Sofia Sans Semi Condensed","Sofia Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Sofia Sans Semi Condensed","Sofia Sans",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(31px,3.8vw,48px)}h3{font-size:22px}
-p{margin:0;max-width:62ch}img{max-width:100%;height:auto;display:block}a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:850;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.012em}
+h1{font-size:clamp(35px,5vw,72px)}h2{font-size:clamp(33px,4.3vw,60px)}h3{font-size:24px}
+:is(:lang(ar),:lang(hi),:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2,h3,.price){line-height:1.28;letter-spacing:0;font-weight:800}
+:is(:lang(ar),:lang(hi),:lang(ja),:lang(ko),:lang(zh)) h1{font-size:clamp(30px,4vw,56px)}
+:is(:lang(ar),:lang(hi),:lang(ja),:lang(ko),:lang(zh)) .door b{line-height:1.28}
+:is(:lang(ar),:lang(hi),:lang(ja),:lang(ko),:lang(zh)) h2{font-size:clamp(29px,3.4vw,46px)}
+:lang(ko){word-break:keep-all}:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
+p{margin:0;max-width:60ch;text-wrap:pretty}img{max-width:100%;height:auto;display:block}a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-header{background:var(--black);color:#fff;padding:14px max(5vw,16px) 0;overflow:hidden}
-nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap}nav img{width:132px;margin-right:auto}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;min-height:min(640px,82vh)}
-.hero>div:first-child{padding:40px 0 56px}.hero p{color:#c6cacf;font-size:19px;margin:20px 0 30px}
-.pick{display:grid;gap:10px;max-width:430px}.pick a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:18px;color:#fff}
-.pick a::after{content:"";width:9px;height:9px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);flex:none;margin-top:-5px}
-.pick a:nth-child(1){background:#0b7a58}.pick a:nth-child(2){background:#b93425}.pick a:nth-child(3){background:var(--silver);color:var(--ink)}.pick a:hover{filter:brightness(1.1)}
-.trio{position:relative;height:100%;min-height:520px}.trio .ph{position:absolute;width:46%}
-.trio .ph:nth-child(1){left:0;top:110px}.trio .ph:nth-child(2){right:0;top:150px}.trio .ph:nth-child(3){left:26%;top:32px;width:48%;box-shadow:0 0 0 1px #4b5056,0 24px 60px #000c}
-.ph{border-radius:30px;border:7px solid #1b1c1e;box-shadow:0 0 0 1px #4b5056;overflow:hidden;background:#1b1c1e}.ph img{border-radius:23px;width:100%}
-.app{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:6vw;align-items:center}
-.app.flip>.two{order:-1}.app h2{margin:14px 0 18px}.name{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}.name img{width:52px;height:52px;border-radius:12px}
-.app ul{list-style:none;margin:24px 0 30px;padding:0}.app li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.two .ph:nth-child(2){margin-top:56px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:8px;font-weight:800;font-size:18px;text-decoration:none;background:#fff;color:var(--ink)}.btn:hover{text-decoration:underline}
+.band{padding:clamp(56px,8vw,120px) var(--pad)}.in{max-width:1320px;margin:auto}section{overflow:clip}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--black);color:#fff;padding:0 var(--pad)}
+nav{display:flex;align-items:center;gap:26px;min-height:68px}nav>a:first-child{margin-inline-end:auto;flex:none}nav img{width:114px}
+nav a,summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:650}nav a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+details{position:relative}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.langs{position:absolute;top:52px;inset-inline-end:0;width:min(540px,calc(100vw - 2*var(--pad)));max-height:min(480px,calc(100vh - 90px));overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;color:var(--ink);border-radius:14px;padding:10px;box-shadow:0 18px 50px #0009}
+.langs a{padding:4px 12px;border-radius:8px;line-height:1.2;font-weight:550}.langs a:hover{background:#eef0f2;text-decoration:none}.langs [aria-current]{background:var(--ink);color:#fff}
+
+.hero{background:var(--black);color:#fff;overflow:clip}
+.say{display:grid;gap:18px;padding:clamp(26px,4vw,60px) var(--pad) clamp(28px,3.4vw,48px)}.say p{color:#cbd0d5;font-size:19px}
+.doors{display:flex;height:clamp(390px,56vh,600px)}
+.door{position:relative;flex:1;text-decoration:none;color:#fff;overflow:hidden;clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);padding:28px calc(var(--cut) + 14px) 0}
+.door+.door{margin-inline-start:calc(10px - var(--cut))}
+[dir=ltr] .door:first-child,[dir=rtl] .door:last-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+[dir=ltr] .door:last-child,[dir=rtl] .door:first-child{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%)}
+.door:first-child{padding-inline-start:var(--pad)}.door:last-child{padding-inline-end:var(--pad)}
+.door b{display:block;position:relative;z-index:1;font:800 clamp(23px,2.1vw,31px)/1.1 var(--head);text-wrap:balance;min-height:2.2em}
+.door span{display:block;position:relative;z-index:1;font-weight:650;margin-bottom:6px}
+.door .ph{position:relative;width:min(290px,84%);margin:22px auto 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.door:hover .ph{transform:translateY(-14px)}
+.door.f{background:#0a7452}.door.g{background:var(--silver);color:var(--ink)}
+.door.a{background:var(--night)}.door.a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.door.a:hover img{transform:scale(1.04)}
+.door.a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0f161ff2 12%,#0f161f00 52%)}
+.ph{border-radius:34px;border:7px solid #17181a;box-shadow:0 0 0 1px #5b6067,0 26px 60px #0006;overflow:hidden;background:#17181a}.ph img{border-radius:27px;width:100%}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
+.app h2{margin:18px 0 20px}.app h2+p{font-size:19px}.name{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}.name img{width:52px;height:52px;border-radius:12px}
+.app ul{list-style:none;margin:32px 0 36px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.app li{position:relative;padding-inline-start:28px;line-height:1.4}.app li::before{content:"";position:absolute;inset-inline-start:0;top:2px;width:14px;height:20px;background:var(--mark);-webkit-mask:${BOLT} center/contain no-repeat;mask:${BOLT} center/contain no-repeat}
+.app li b{font-weight:850}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:10px 28px;border-radius:10px;font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;background:#fff;color:var(--ink);transition:transform .2s}.btn:hover{transform:translateY(-2px)}
 .more{display:block;margin-top:16px;font-size:16px}
-#fit{background:var(--green);color:#fff}#anatomy{background:#10151d;color:#fff}#anatomy .btn{background:var(--red);color:#160402}#anatomy .more+.more,.fine{color:#b4bcc6;font-size:15px}
-#gym{background:var(--silver)}#gym .btn{background:var(--ink);color:#fff}
-#prices h2+p{margin:14px 0 34px;color:var(--soft)}
-.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) 150px;gap:8px 28px;align-items:center;padding:24px 0;border-top:2px solid var(--ink)}.row:last-child{border-bottom:2px solid var(--ink)}
-.row small{display:block;font-size:16px;color:var(--soft);margin-top:4px}.row strong{font:800 clamp(22px,2.3vw,28px)/1.15 "Sofia Sans Semi Condensed","Sofia Sans",sans-serif}
-.row .btn{background:var(--ink);color:#fff}
-.how{background:#f1f2f3}.how ol{list-style:none;counter-reset:s;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.how li{counter-increment:s}.how li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:20px;margin-bottom:16px}.how li p{margin-top:8px;color:var(--soft)}
-footer{background:var(--black);color:#fff}footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 6vw}
-footer h2+p{margin:14px 0 24px;color:#c6cacf}.mail{font:700 clamp(21px,2.6vw,30px)/1.2 "Sofia Sans Semi Condensed","Sofia Sans",sans-serif;overflow-wrap:anywhere;display:inline-block;padding:8px 0}
-address{font-style:normal;color:#c6cacf;font-size:16px}address b{color:#fff}.legal{grid-column:1/-1;border-top:1px solid #35383c;padding-top:20px;font-size:15px;color:#aeb4ba;display:flex;flex-wrap:wrap;gap:6px 24px}.legal a{padding:4px 0}
-@media(max-width:860px){.hero,.app{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div:first-child{padding:28px 0 12px}.trio{height:min(98vw,560px);min-height:0;max-width:560px;width:100%;margin:auto}.trio .ph:nth-child(1){top:70px}.trio .ph:nth-child(2){top:100px}.trio .ph:nth-child(3){top:20px}.app.flip>.two{order:0}.two{max-width:480px;gap:12px}.row{grid-template-columns:minmax(0,1fr)}.row .btn{justify-self:start}.how ol,footer .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){nav{gap:0 18px}nav img{width:112px}.ph{border-width:5px;border-radius:22px}.ph img{border-radius:17px}.btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-self:end;margin-bottom:calc(-1*clamp(56px,8vw,120px))}
+.two .ph{border-bottom:0;border-radius:34px 34px 0 0}.two .ph img{border-radius:27px 27px 0 0;aspect-ratio:620/1290;object-fit:cover;object-position:top}.two .ph:nth-child(2){align-self:end}.two .ph:nth-child(2) img{aspect-ratio:620/770}
+#fit{background:var(--green);color:#fff;--mark:#7fe3bd}#gym{background:var(--silver);--mark:var(--ink)}#gym .btn{background:var(--ink);color:#fff}
+#anatomy{background:var(--night);color:#fff;--mark:var(--red);position:relative;overflow:clip}#anatomy .btn{background:var(--red);color:#1a0502}#anatomy .in{position:relative}#anatomy .app{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}#anatomy .app>div{grid-column:2}#anatomy .note{color:#b9c1ca;font-size:15px}
+.body{position:absolute;inset-block:0;left:0;width:54%;height:100%;object-fit:cover;object-position:0 50%;-webkit-mask:linear-gradient(90deg,#000 62%,#0000);mask:linear-gradient(90deg,#000 62%,#0000)}[dir=rtl] .body{left:auto;right:0;transform:scaleX(-1)}
+
+.how{background:var(--mint);padding-block:clamp(44px,5vw,76px)}.how h2{font-size:clamp(28px,3vw,42px)}.how ol{list-style:none;counter-reset:s;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.how li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 16px}.how li::before{content:counter(s);grid-row:1/3;font:850 64px/.86 var(--head);color:#0a7452}.how li p{margin-top:6px;color:#2f4a40}
+
+.lead{margin:16px 0 40px;color:var(--soft);font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card.p{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:0 5vw;justify-items:start}.card.p>*{grid-column:1}.card.p dl{grid-column:2;grid-row:1/5;margin:0;align-self:center}.card.p .btn{margin-top:16px}
+.card{border-radius:22px;padding:clamp(24px,2.8vw,38px);display:flex;flex-direction:column;align-items:flex-start}.card>p{margin-top:6px}.price{font:850 clamp(28px,2.9vw,41px)/1.08 var(--head);margin:26px 0 10px;text-wrap:balance}.card small{font-size:16px;margin-bottom:28px}.card .btn{margin-top:auto}
+.card.f{background:var(--green);color:#fff}.card.p{background:var(--mint)}.card.a{background:var(--night);color:#fff}.card.a .btn{background:var(--red);color:#1a0502}.card.g{background:var(--silver)}.card:is(.p,.g) .btn{background:var(--ink);color:#fff}
+dl{margin:6px 0 26px;width:100%}dl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px;padding:9px 0;border-top:1px solid #07573f45}dt{font-weight:750}dt:only-child{grid-column:1/-1}dd{margin:0}
+
+footer{background:var(--black);color:#fff}footer .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px 6vw;align-items:end}
+footer h2+p{margin:14px 0 22px;color:#c6cacf;font-size:19px}.mail{font:750 clamp(23px,3.4vw,44px)/1.2 var(--head);overflow-wrap:anywhere;display:inline-block;padding:6px 0;text-underline-offset:.16em;text-decoration-thickness:2px}
+address{font-style:normal;color:#c6cacf;font-size:16px}address b{color:#fff}.legal{grid-column:1/-1;border-top:1px solid #35383c;padding-top:20px;font-size:15px;color:#b4babf;display:flex;flex-wrap:wrap;gap:6px 24px}.legal a{padding:4px 0}
+
+@media(max-width:1000px){.card.p{display:flex}.card.p dl{margin:6px 0 26px;align-self:auto}.app ul{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:860px){
+.doors{display:grid;gap:8px;height:auto}.door,.door:first-child,.door:last-child{clip-path:none!important;margin:0!important;height:clamp(176px,30vw,240px);padding:22px var(--pad);padding-inline-end:46%;display:flex;flex-direction:column;justify-content:center}.door b{min-height:0;font-size:clamp(23px,4vw,31px)}
+.door .ph{position:absolute;top:22px;inset-inline-end:max(5vw,18px);width:36%;max-width:210px;margin:0;border-width:5px;border-radius:24px}.door .ph img{border-radius:19px}
+.door.a img{inset:0 auto 0 auto;inset-inline-end:0;width:62%;object-position:60% 62%}.door.a::before{background:linear-gradient(90deg,#0f161f 38%,#0f161f00 66%)}[dir=rtl] .door.a::before{background:linear-gradient(270deg,#0f161f 38%,#0f161f00 66%)}
+.app,#anatomy .app{grid-template-columns:minmax(0,1fr);gap:44px}#anatomy .app>div{grid-column:1}.two{max-width:520px;width:100%;margin-inline:auto;gap:14px}
+#anatomy{padding-top:0}.body{position:static;width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:auto;aspect-ratio:1/.8;object-position:0 70%;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000);margin-bottom:8px}
+.how ol,.cards,footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){nav{gap:16px;min-height:60px}nav img{width:94px}.bar nav>a:nth-child(2),.bar nav>a:nth-child(4){display:none}.langs{grid-template-columns:repeat(2,minmax(0,1fr))}.two .ph{border-width:5px;border-bottom:0;border-radius:24px 24px 0 0}.two .ph img{border-radius:19px 19px 0 0}.btn{width:100%}dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 `;
 
-for (const [lang, t] of Object.entries(T)) {
-  const mail = `mailto:${MAIL}?subject=${encodeURIComponent(t.gym.subject)}`;
-  const ph = (n, alt, eager) => `<div class="ph"><img src="img/${n}-${lang}.webp" width="620" height="${n.startsWith("an-") ? 1344 : 1348}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'}></div>`;
-  const li = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+// Root page only: a first visit goes to the browser's own language. Nothing is stored.
+const pickLanguage = `<script>{const own=document.referrer&&new URL(document.referrer).host===location.host;if(!own&&!location.search.includes("l=en")){const all=${JSON.stringify(LANGS.map(([p]) => p))};for(const x of navigator.languages||[]){const n=x.toLowerCase(),b=n.split("-")[0];const hit=all.includes(n)?n:b==="es"&&n!=="es"&&n!=="es-es"?"es-mx":all.includes(b)?b:"";if(hit){if(hit!=="en")location.replace("/"+hit+location.search+location.hash);break}}}}</script>`;
+
+for (const f of readdirSync(new URL("public/", import.meta.url))) if (f.endsWith(".html")) rmSync(new URL(`public/${f}`, import.meta.url));
+
+LANGS.forEach(([path, lang, label], i) => {
+  const t = texts[i];
+  const x = Object.fromEntries(Object.entries(t).map(([k, v]) => [k, esc(v)]));
+  const shots = path === "el" ? "el" : "en";
+  const mail = `mailto:${MAIL}?subject=${encodeURIComponent(t["gym.subject"])}`;
+  const ph = (n, alt, eager) => `<div class="ph"><img src="/img/${n}-${shots}.webp" width="620" height="${n.startsWith("an-") ? 1343 : 1347}" alt="${alt}"${eager ? "" : ' loading="lazy"'}></div>`;
+  const li = (app) => `<ul>${[0, 1, 2, 3].map((n) => `<li>${x[`${app}.li.${n}`].replace(/\d+/g, "<b>$&</b>")}</li>`).join("")}</ul>`;
+  const card = (cls, name, key, note, href, cta) => `<article class="card ${cls}"><h3>${name}</h3><p>${x[`prices.${key}.who`]}</p><div class="price">${x[`prices.${key}.price`]}</div>${note}<a class="btn" href="${href}" aria-label="${cta}: ${name}">${cta}</a></article>`;
+  const small = (key) => `<small>${x[`prices.${key}.note`]}</small>`;
   const html = `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="${lang}" dir="${path === "ar" ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
-<title>${esc(t.title)}</title>
-<meta name="claude:search" content="Company website that presents three apps, with screenshots, features, prices and links to open each one. Black opening screen with three phones, then a green, a dark and a silver section. Also a landing page or product page.">
+<title>${x.title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="${esc(t.desc)}">
-<meta property="og:title" content="${esc(t.title)}">
-<meta property="og:description" content="${esc(t.desc)}">
+<meta name="description" content="${x.desc}">
+${path === "en" ? pickLanguage : ""}
+<link rel="canonical" href="${SITE}${url(path)}">
+${LANGS.map(([p, l]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${url(p)}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<meta property="og:title" content="${x.title}">
+<meta property="og:description" content="${x.desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.biozeusfitness.com/img/icon.png">
-<link rel="canonical" href="https://www.biozeusfitness.com/${lang === "en" ? "en" : ""}">
-<link rel="icon" href="img/icon.png">
-<link rel="alternate" hreflang="${t.otherLang}" href="${t.other}">
+<meta property="og:url" content="${SITE}${url(path)}">
+<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/img/icon.png">
 <style>${css}</style>
 </head>
 <body>
-<header><div class="in">
-<nav><img src="img/logo.webp" width="640" height="290" alt="BioZeus Fitness"><a href="#fit">${t.nav.apps}</a><a href="#prices">${t.nav.prices}</a><a href="#contact">${t.nav.contact}</a><a href="${t.other}" lang="${t.otherLang}">${t.otherLabel}</a></nav>
-<div class="hero"><div><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p><div class="pick">${t.pick.map(([h, x]) => `<a href="${h}">${esc(x)}</a>`).join("")}</div></div>
-<div class="trio">${ph("fit-today", t.fit.alt[0], 1)}${ph("bz-today", t.gym.alt[0], 1)}${ph("an-rom", t.an.alt[0], 1)}</div></div>
-</div></header>
+<div class="bar"><nav><a href="#top"><img src="/img/logo.webp" width="640" height="290" alt="BioZeus Fitness"></a><a href="#fit">${x["nav.apps"]}</a><a href="#prices">${x["nav.prices"]}</a><a href="#contact">${x["nav.contact"]}</a>
+<details><summary aria-label="${x.language}: ${label}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M1.8 10h16.4M10 1.8c5 5 5 11.4 0 16.4M10 1.8c-5 5-5 11.4 0 16.4"/></svg>${lang.slice(0, 2).toUpperCase()}</summary><div class="langs">${LANGS.map(([p, l, n]) => `<a href="${url(p)}" lang="${l}" hreflang="${l}"${p === path ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</div></details></nav></div>
+<header class="hero" id="top">
+<div class="say"><h1>${x.h1}</h1><p>${x.lead}</p></div>
+<div class="doors">
+<a class="door f" href="#fit"><span>Fit&amp;NutriPlans</span><b>${x["pick.0"]}</b>${ph("fit-today", "", 1)}</a>
+<a class="door a" href="#anatomy"><img src="/img/body.webp" width="1069" height="1063" alt=""><span>Anatomy 3D</span><b>${x["pick.1"]}</b></a>
+<a class="door g" href="#gym"><span>BioZeus</span><b>${x["pick.2"]}</b>${ph("bz-today", "", 1)}</a>
+</div>
+</header>
 <main>
-<section class="band" id="fit"><div class="in app"><div><div class="name"><img src="img/icon-fit.webp" width="160" height="160" alt="">Fit&amp;NutriPlans</div><h2>${esc(t.fit.h)}</h2><p>${esc(t.fit.p)}</p>${li(t.fit.li)}<a class="btn" href="${FIT}">${esc(t.fit.cta)}</a></div>
-<div class="two">${ph("fit-today", t.fit.alt[0])}${ph("fit-food", t.fit.alt[1])}</div></div></section>
-<section class="band" id="anatomy"><div class="in app flip"><div><div class="name"><img src="img/icon-an.webp" width="160" height="160" alt="">Anatomy 3D</div><h2>${esc(t.an.h)}</h2><p>${esc(t.an.p)}</p>${li(t.an.li)}<a class="btn" href="${ANATOMY}">${esc(t.an.cta)}</a><a class="more" href="${ANATOMY_IOS}">${esc(t.an.ios)}</a><span class="more">${esc(t.an.note)}</span></div>
-<div class="two">${ph("an-roots", t.an.alt[0])}${ph("an-muscle", t.an.alt[1])}</div></div></section>
-<section class="band" id="gym"><div class="in app"><div><div class="name"><img src="img/icon.png" width="180" height="180" alt="">BioZeus</div><h2>${esc(t.gym.h)}</h2><p>${esc(t.gym.p)}</p>${li(t.gym.li)}<a class="btn" href="${mail}">${esc(t.gym.cta)}</a><a class="more" href="${GYM}join">${esc(t.gym.member)}</a></div>
-<div class="two">${ph("bz-classes", t.gym.alt[1])}${ph("bz-card", "QR check-in")}</div></div></section>
-<section class="band" id="prices"><div class="in"><h2>${esc(t.prices.h)}</h2><p>${esc(t.prices.p)}</p>
-${t.prices.rows.map(([n, w, p, x, u, b]) => `<div class="row"><div><h3>${esc(n)}</h3><small>${esc(w)}</small></div><div><strong>${esc(p)}</strong><small>${esc(x)}</small></div><a class="btn" href="${u === "mail" ? mail : u}" aria-label="${esc(b + ": " + n)}">${esc(b)}</a></div>`).join("\n")}</div></section>
-<section class="band how"><div class="in"><h2>${esc(t.how.h)}</h2><ol>${t.how.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("")}</ol></div></section>
+<section class="band" id="fit"><div class="in app"><div><div class="name"><img src="/img/icon-fit.webp" width="160" height="160" alt="">Fit&amp;NutriPlans</div><h2>${x["fit.h"]}</h2><p>${x["fit.p"]}</p>${li("fit")}<a class="btn" href="${FIT}">${x["fit.cta"]}</a><span class="more">${x["fit.langs"]}</span></div>
+<div class="two">${ph("fit-today", x["fit.alt.0"])}${ph("fit-food", x["fit.alt.1"])}</div></div></section>
+<section class="band how"><div class="in"><h2>${x["how.h"]}</h2><ol>${[0, 1, 2].map((n) => `<li><h3>${x[`how.steps.${n}.0`]}</h3><p>${x[`how.steps.${n}.1`]}</p></li>`).join("")}</ol></div></section>
+<section class="band" id="anatomy"><img class="body" src="/img/body.webp" width="1069" height="1063" alt="${x["an.alt.0"]}" loading="lazy"><div class="in app"><div><div class="name"><img src="/img/icon-an.webp" width="160" height="160" alt="">Anatomy 3D</div><h2>${x["an.h"]}</h2><p>${x["an.p"]}</p>${li("an")}<a class="btn" href="${ANATOMY}">${x["an.cta"]}</a><a class="more" href="${ANATOMY_IOS}">${x["an.ios"]}</a><span class="more note">${x["an.note"]}</span></div></div></section>
+<section class="band" id="gym"><div class="in app"><div><div class="name"><img src="/img/icon.png" width="180" height="180" alt="">BioZeus</div><h2>${x["gym.h"]}</h2><p>${x["gym.p"]}</p>${li("gym")}<a class="btn" href="${mail}">${x["gym.cta"]}</a><a class="more" href="${GYM}join">${x["gym.member"]}</a><span class="more">${x["gym.langs"]}</span></div>
+<div class="two">${ph("bz-classes", x["gym.alt.1"])}${ph("bz-card", "QR")}</div></div></section>
+<section class="band" id="prices"><div class="in"><h2>${x["prices.h"]}</h2><p class="lead">${x["prices.p"]}</p><div class="cards">
+${card("f", "Fit&amp;NutriPlans Pro", "pro", small("pro"), FIT, x.start)}
+${card("a", "Anatomy 3D", "an", small("an"), ANATOMY, x.open)}
+${card("g", "BioZeus", "gym", small("gym"), mail, x.ask)}
+${card("p", x["prices.pros.name"], "pros", tiers(t["prices.pros.note"], path), FIT, x.start)}
+</div></div></section>
 </main>
-<footer class="band" id="contact"><div class="in"><div><h2>${esc(t.contact.h)}</h2><p>${esc(t.contact.p)}</p><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
-<address><b>BIOAPHRODITE LIMITED</b><br>${esc(t.contact.addr)}<br>${t.foot.reg} HE 310697<br>${t.foot.vat} CY10310697R<br>+357 25 101757</address>
-<div class="legal"><span>© 2026 BioZeus Fitness</span><a href="${FIT}terms.html">${esc(t.foot.terms)}</a><a href="${FIT}privacy.html">${t.foot.priv} Fit&amp;NutriPlans</a><a href="${ANATOMY}privacy.html">${t.foot.priv} Anatomy 3D</a><a href="${GYM}privacy">${t.foot.priv} BioZeus</a><span>${esc(t.foot.cookies)}</span></div></div></footer>
+<footer class="band" id="contact"><div class="in"><div><h2>${x["contact.h"]}</h2><p>${x["contact.p"]}</p><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
+<address><b>BIOAPHRODITE LIMITED</b><br>${path === "el" ? "Λεωφ. Αγίου Αθανασίου 29, Λεμεσός, Κύπρος" : "<bdi>29 Agiou Athanasiou Avenue, Limassol, Cyprus</bdi>"}<br>${x["foot.reg"]} <bdi>HE 310697</bdi><br>${x["foot.vat"]} <bdi>CY10310697R</bdi><br><bdi>+357 25 101757</bdi></address>
+<div class="legal"><span>© 2026 BioZeus Fitness</span><a href="${FIT}terms.html">${x["foot.terms"]}</a>${[["Fit&amp;NutriPlans", `${FIT}privacy.html`], ["Anatomy 3D", `${ANATOMY}privacy.html`], ["BioZeus", `${GYM}privacy`]].map(([n, u]) => `<a href="${u}">${x["foot.priv"]}: ${n}</a>`).join("")}<span>${x["foot.cookies"]}</span></div></div></footer>
+<script>{const d=document.querySelector("details");addEventListener("click",(e)=>{if(!d.contains(e.target))d.open=false});addEventListener("keydown",(e)=>{if(e.key==="Escape")d.open=false})}</script>
 </body>
 </html>
 `;
-  writeFileSync(new URL(`public/${t.file}`, import.meta.url), html);
-}
+  writeFileSync(new URL(`public/${path === "en" ? "index" : path}.html`, import.meta.url), html);
+});
+
+writeFileSync(new URL("public/_redirects", import.meta.url), "/en /?l=en 302\n");
+writeFileSync(new URL("public/sitemap.xml", import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map(([p]) => `<url><loc>${SITE}${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
