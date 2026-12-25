@@ -1,3 +1,4 @@
+import { packageFacts } from "@/lib/package-info";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -100,11 +101,7 @@ async function Pay({ params, searchParams }: PageProps<"/pay/[token]">) {
               ...info.packages.map((p): PayItem => ({
                 value: `pkg:${p.id}`,
                 title: p.name,
-                sub: [
-                  p.days && (p.days === 1 ? t("1 ημέρα") : t("{n} ημέρες", { n: p.days })),
-                  p.sessions && (p.sessions === 1 ? t("1 επίσκεψη") : t("{n} επισκέψεις", { n: p.sessions })),
-                  p.credits && `${p.credits} credits`,
-                ].filter(Boolean).join(" · ") || undefined,
+                facts: packageFacts(p.info, t),
                 amount: euro(p.price),
                 // Memberships (a month or more) first, then single services and visits
                 group: (p.days ?? 0) >= 28 && !(p.sessions && p.sessions <= 1) ? "plan" : "service",

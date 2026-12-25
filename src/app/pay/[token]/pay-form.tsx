@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@/components/icons";
 
-export type PayItem = { value: string; title: string; sub?: string; amount: string; group: "due" | "plan" | "service" };
+export type PayItem = { value: string; title: string; facts?: string[]; amount: string; group: "due" | "plan" | "service" };
 
 /**
  * What the member pays, made for a phone: owed amount or packages in two tabs, short rows,
@@ -45,7 +46,10 @@ export function PayForm({
       <input type="radio" name="amount" value={i.value} checked={picked === i.value} onChange={() => setPicked(i.value)} className="sr-only" />
       <span className="min-w-0">
         <span className="block text-[15px] leading-snug font-medium [overflow-wrap:anywhere]">{i.title}</span>
-        {i.sub && <span className="block text-xs text-zinc-500">{i.sub}</span>}
+        {/* The picked package opens and shows everything it includes */}
+        {i.facts && (picked === i.value
+          ? <span className="mt-1.5 block space-y-1 text-sm">{i.facts.map((f) => <span key={f} className="flex gap-2"><Icon name="check" strong className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{f}</span>)}</span>
+          : <span className="block text-xs text-zinc-500">{i.facts.slice(0, 2).join(" · ")}</span>)}
       </span>
       <span className="shrink-0 text-base font-semibold tabular-nums">{i.amount}</span>
     </label>

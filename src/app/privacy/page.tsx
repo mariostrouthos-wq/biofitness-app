@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-6 p-6 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
       <h1 className="text-2xl font-semibold text-emerald-600">BioFitness: Privacy policy</h1>
-      <p className="text-zinc-500">Last updated: 24 December 2026</p>
+      <p className="text-zinc-500">Last updated: 25 December 2026</p>
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Who we are</h2>
@@ -43,6 +43,11 @@ export default function PrivacyPage() {
           Supabase (database, EU region), Vercel (app hosting), Resend (email) and Meta Platforms (WhatsApp Business
           Platform). They process the data only to provide their service to us.
         </p>
+        <p>
+          Map pictures come from OpenStreetMap: when a page with a map opens, your device asks its servers for them and they
+          see your IP address. &quot;Near me&quot; uses your location only on your device, after you allow it. We do not
+          receive or keep it.
+        </p>
       </section>
 
       <section className="space-y-2">
@@ -58,6 +63,11 @@ export default function PrivacyPage() {
 
       <section className="space-y-2">
         <h2 className="text-lg font-semibold">Πολιτική απορρήτου (Ελληνικά)</h2>
+        <p>
+          Οι εικόνες του χάρτη έρχονται από το OpenStreetMap: όταν ανοίγει σελίδα με χάρτη, η συσκευή σας τις ζητά από τους
+          διακομιστές του, που βλέπουν τη διεύθυνση IP σας. Το «Κοντά μου» χρησιμοποιεί την τοποθεσία σας μόνο μέσα στη
+          συσκευή σας, αφού το επιτρέψετε. Δεν τη λαμβάνουμε και δεν την κρατάμε.
+        </p>
         <p>
           Το BioFitness (BIOAPHRODITE LTD, Λεωφ. Αγίου Αθανασίου 29, Λεμεσός) κρατά τα στοιχεία των μελών του (όνομα,
           τηλέφωνο, email, ημερομηνία γέννησης, συνδρομές, πληρωμές, προπονήσεις) και τα μηνύματα WhatsApp που μας στέλνουν,

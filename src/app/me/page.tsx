@@ -11,6 +11,9 @@ import { historyByExercise, type LogRow } from "@/lib/progress";
 import { NotLinked } from "./not-linked";
 import type { FnpStatus } from "@/lib/fnp";
 import { getMyGym } from "@/lib/gym";
+import { currentMembership, passView } from "@/lib/pass";
+import { PassCard } from "@/components/member/pass-card";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800";
 const dayKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Nicosia" }).format(new Date(iso));
@@ -23,10 +26,10 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   await io(); // the time of the request (classes from now on)
 
   const since = addDays(today(), -182);
-  const [plan, { data: last }, { data: membership }, { data: request }, { data: nextClass }, { data: recent }, { data: visitsIn }, { count: totalWorkouts }, { data: joined }, { count: totalVisits }] = await Promise.all([
+  const [plan, { data: last }, { data: memberships }, { data: request }, { data: nextClass }, { data: recent }, { data: visitsIn }, { count: totalWorkouts }, { data: joined }, { count: totalVisits }] = await Promise.all([
     currentPlan(supabase, member.id),
     supabase.from("workout_sessions").select("program_day_id, title, performed_on").eq("member_id", member.id).order("performed_on", { ascending: false }).order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    supabase.from("memberships").select("ends_on, sessions_left, packages(name)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, packages(name, session_count)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(12),
     // Before the new SQL is run this table does not exist: then there is simply no questionnaire card.
     supabase.from("profile_requests").select("status, created_at").eq("member_id", member.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     // The member's next booked class
@@ -59,8 +62,8 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
   const records = typeof done === "string" && /^[0-9a-f-]{36}$/.test(done) ? await sessionRecords(supabase, member, done) : [];
   const doneToday = last?.performed_on === today();
   const firstName = member.full_name.split(/\s+/)[0];
-  const ends = membership?.ends_on;
-  const daysLeft = ends ? Math.round((Date.parse(ends) - Date.parse(today())) / 86400000) : null;
+  const membership = currentMembership(memberships ?? [], today());
+  const pass = membership ? passView(membership, today(), t, date) : null;
   const visits = new Set([...(recent ?? []).map((r) => r.performed_on), ...(visitsIn ?? []).map((a) => dayKey(a.checked_in_at))]);
   const goal = Math.min(Math.max(plan?.days_per_week ?? 3, 1), 7);
   const days = weekDays(visits, today());
@@ -75,17 +78,9 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-sm capitalize text-zinc-500">{longDate.format(new Date())}</p>
-          <h1 className="text-2xl font-semibold">{t("Γεια σου, {name}!", { name: firstName })}</h1>
-        </div>
-        <Link href="/me/card" aria-label={t("Κάρτα μέλους")} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-sm font-medium shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800">
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
-            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" />
-          </svg>
-          {t("Check-in")}
-        </Link>
+      <div>
+        <p className="text-sm text-zinc-500 first-letter:uppercase">{longDate.format(new Date())}</p>
+        <h1 className="text-2xl font-semibold">{t("Γεια σου, {name}!", { name: firstName })}</h1>
       </div>
       {done && (
         <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
@@ -108,33 +103,59 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
         </Link>
       )}
 
+      {pass ? (
+        <PassCard tone={pass.tone} share={pass.share} labels={{ ...pass.labels, details: t("Τι περιλαμβάνει"), checkIn: "Check-in" }} detailsHref="/me/membership" checkInHref="/me/card" />
+      ) : (
+        <Link href="/me/membership" className={`${card} flex items-center gap-3`}>
+          <Icon name="payments" className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
+          <span className="flex-1"><b className="block">{t("Χωρίς ενεργή συνδρομή")}</b><span className="text-sm text-zinc-500">{t("Δες πώς θα ξεκινήσεις")}</span></span><span aria-hidden>→</span>
+        </Link>
+      )}
+
+      {upcoming && (
+        <div className={`${card} flex items-center gap-3 text-sm`}>
+          <Link href="/me/classes" className="min-w-0 flex-1">
+            <span className="text-xs text-zinc-500">📅 {t("Επόμενο μάθημα")}</span>
+            <span className="mt-0.5 block font-semibold">{upcoming.title} · {date(upcoming.starts_at)} {time(upcoming.starts_at)}</span>
+            {upcoming.status === "waitlisted" && (
+              <span className="text-xs text-amber-700 dark:text-amber-400">⏳ {waitPlace ? t("Σε αναμονή · είσαι {n}ος", { n: waitPlace }) : t("Σε αναμονή")}</span>
+            )}
+          </Link>
+          {upcoming.status !== "waitlisted" && (
+            <a href={`/me/classes/ics/${upcoming.id}`} className="shrink-0 rounded-xl bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              + {t("Στο ημερολόγιο")}
+            </a>
+          )}
+        </div>
+      )}
+
       {next && plan ? (
-        <section className="rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-700 p-5 text-white shadow-lg shadow-emerald-900/10">
-          <p className="text-sm opacity-90">{doneToday ? t("Επόμενη προπόνηση") : t("Η σημερινή προπόνηση")}</p>
+        <section className={`${card} p-5`}>
+          <p className="text-sm text-zinc-500">{doneToday ? t("Επόμενη προπόνηση") : t("Η σημερινή προπόνηση")}</p>
           <h2 className="mt-1 text-xl font-semibold">{dayLabel(next, t)}</h2>
-          <p className="mt-1 text-sm opacity-90">
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             {t(plan.name)} · {t("{n} ασκήσεις", { n: next.program_exercises.length })}
           </p>
           {next.program_exercises.length > 0 && (
             <div className="mt-3 flex gap-2 overflow-hidden" aria-hidden>
               {next.program_exercises.filter((r) => !/^(ζέσταμα|αποθεραπεία)/.test(r.note ?? "")).slice(0, 5).map((r) => (
-                <ExerciseThumb key={r.id} e={r.exercises} className="h-14 w-14 ring-2 ring-white/50" />
+                <ExerciseThumb key={r.id} e={r.exercises} className="h-14 w-14" />
               ))}
             </div>
           )}
           {progress && progress.weeks.length > 1 && (
-            <p className="mt-1 text-sm opacity-90">
+            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
               {t("Εβδομάδα {w} από {n}", { w: next.week, n: progress.weeks.length })}
               {progress.weeks.find((x) => x.week === next.week)?.deload ? ` · 🌿 ${t("αποφόρτιση")}` : ""}
             </p>
           )}
           {progress && progress.total > 0 && (
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/30" aria-label={t("{done} από {total} προπονήσεις", { done: progress.done.size, total: progress.total })}>
-              <div className="h-full rounded-full bg-white" style={{ width: `${Math.round((progress.done.size / progress.total) * 100)}%` }} />
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800" aria-label={t("{done} από {total} προπονήσεις", { done: progress.done.size, total: progress.total })}>
+              <div className="h-full rounded-full bg-emerald-600" style={{ width: `${Math.round((progress.done.size / progress.total) * 100)}%` }} />
             </div>
           )}
-          <Link href={`/me/workout/${next.id}`} className="mt-4 inline-block rounded-xl bg-white px-5 py-2.5 font-semibold text-emerald-700">
-            {t("Ξεκίνα")} →
+          <Link href={`/me/workout/${next.id}`} className="mt-4 flex min-h-13 items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700">
+            {t("Ξεκίνα την προπόνηση")}
           </Link>
         </section>
       ) : (
@@ -206,31 +227,6 @@ export default async function TodayPage({ searchParams }: PageProps<"/me">) {
         )}
       </section>
 
-      {upcoming && (
-        <div className={`${card} flex items-center gap-3 text-sm`}>
-          <Link href="/me/classes" className="min-w-0 flex-1">
-            <span className="text-xs text-zinc-500">📅 {t("Επόμενο μάθημα")}</span>
-            <span className="mt-0.5 block font-semibold">{upcoming.title} · {date(upcoming.starts_at)} {time(upcoming.starts_at)}</span>
-            {upcoming.status === "waitlisted" && (
-              <span className="text-xs text-amber-700 dark:text-amber-400">⏳ {waitPlace ? t("Σε αναμονή · είσαι {n}ος", { n: waitPlace }) : t("Σε αναμονή")}</span>
-            )}
-          </Link>
-          {upcoming.status !== "waitlisted" && (
-            <a href={`/me/classes/ics/${upcoming.id}`} className="shrink-0 rounded-xl bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-              + {t("Στο ημερολόγιο")}
-            </a>
-          )}
-        </div>
-      )}
-
-      {membership && (
-        <Link href="/me/account" className={`block rounded-2xl border p-4 text-sm ${daysLeft != null && daysLeft <= 7 ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200" : "border-transparent bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800"}`}>
-          <span className="font-medium">{(membership.packages as unknown as { name: string } | null)?.name ?? t("Συνδρομή")}</span>
-          {" · "}
-          {ends ? (daysLeft != null && daysLeft < 0 ? t("Έληξε στις {date}", { date: date(ends) }) : t("Λήγει {date}", { date: date(ends) })) : t("Χωρίς λήξη")}
-          {membership.sessions_left != null && " · " + t("{n} συνεδρίες", { n: membership.sessions_left })}
-        </Link>
-      )}
     </div>
   );
 }

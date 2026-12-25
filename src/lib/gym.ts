@@ -28,6 +28,14 @@ export type Gym = {
   // Members who may have Fit&NutriPlans free, and for how many months (set by the platform)
   fnp_seats?: number;
   fnp_months?: number;
+  // Place, hours and public page (missing until their SQL runs)
+  lat?: number | null;
+  lng?: number | null;
+  hours?: unknown;
+  about?: string | null;
+  amenities?: string[];
+  listed?: boolean;
+  timezone?: string;
 };
 
 /** Whether the gym has the nutrition add-on (BioFitness always; others for +10 €/month). Before the SQL runs: yes. */

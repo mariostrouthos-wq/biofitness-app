@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -7,8 +8,13 @@ import { LangSwitch } from "@/components/lang-switch";
 import { HashSession } from "./hash-session";
 import { getI18n } from "@/lib/i18n/server";
 import { DEFAULT_GYM, chosenGym, gymByCode } from "@/lib/gym";
+import { gymShareMeta } from "@/lib/public-gym";
 import { GymBrand } from "@/components/gym-brand";
 import { GymTheme } from "@/components/gym-theme";
+
+export async function generateMetadata({ searchParams }: PageProps<"/login">): Promise<Metadata> {
+  return gymShareMeta((await searchParams).gym ?? DEFAULT_GYM.code, "join");
+}
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
