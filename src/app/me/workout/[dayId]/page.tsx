@@ -11,6 +11,7 @@ import { ErrorNote } from "@/components/ui";
 import { NotLinked } from "../../not-linked";
 import { ExerciseInfo } from "../../exercise-info";
 import { finishWorkout, swapExercise } from "../../actions";
+import { WorkoutBar } from "./workout-bar";
 import { RestTimer } from "./rest-timer";
 import { FillTargets } from "./fill-targets";
 
@@ -240,9 +241,10 @@ export default async function WorkoutPage({ params, searchParams }: PageProps<"/
           <span className="text-zinc-600 dark:text-zinc-400">{t("Σχόλιο για τον προπονητή (προαιρετικό)")}</span>
           <textarea name="note" rows={2} maxLength={2000} className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950" />
         </label>
-        <button type="submit" className="w-full rounded-xl bg-emerald-600 py-3 text-base font-semibold text-white hover:bg-emerald-700">
-          ✓ {t("Ολοκλήρωση προπόνησης")}
-        </button>
+        <WorkoutBar
+          dayId={day.id}
+          labels={{ count: t("{done} από {all} ασκήσεις", { done: "{done}", all: "{all}" }), finish: t("Ολοκλήρωση"), restored: t("Συνεχίζεις από εκεί που είχες μείνει."), offline: t("Δεν υπάρχει σύνδεση. Ό,τι έγραψες μένει στο κινητό. Πάτησε ξανά όταν συνδεθείς.") }}
+        />
       </form>
     </div>
   );

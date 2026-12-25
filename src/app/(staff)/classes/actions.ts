@@ -55,7 +55,10 @@ export async function setBookingStatus(classId: string, bookingId: string, statu
   const { data, error } = await supabase.from("bookings").update({ status }).eq("id", bookingId).select("member_id").single();
   if (error) fail(back, dbMessage(error));
   if (status === "attended") {
-    await supabase.from("attendance").insert({ member_id: data.member_id });
+    // Already scanned at the door for this class: one visit, not two.
+    const { count } = await supabase.from("attendance").select("id", { count: "exact", head: true })
+      .eq("member_id", data.member_id).gte("checked_in_at", new Date(Date.now() - 2 * 3600_000).toISOString());
+    if (!count) await supabase.from("attendance").insert({ member_id: data.member_id });
   }
   revalidatePath(back);
   redirect(back);

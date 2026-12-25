@@ -76,6 +76,7 @@ export default async function HealthPage({ searchParams }: PageProps<"/me/health
           clear: t("Καθαρισμός"),
           submit: t("Υπογραφή και αποθήκευση"),
           sending: t("Αποθήκευση…"),
+          progress: t("Συμπληρώθηκαν {done} από {total}. Γίνεται μία φορά."),
         }}
       />
     </div>

@@ -5,6 +5,7 @@ import { requireAdmin, requireStaff } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { str } from "@/lib/format";
 import { gymKeys, providers, settlePending } from "@/lib/pay";
+import { overdueMembers } from "@/lib/dues";
 import { Button, Card, ErrorNote, Field, PageTitle, Table, Td } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 import { today } from "@/lib/format";
@@ -37,13 +38,13 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
   const trainerFilter = typeof pt === "string" && /^[0-9a-f-]{36}$/.test(pt) ? pt : "all";
   await settlePending({ gymId: profile.gym_id ?? null, limit: 20 }).catch(() => 0);
   const [dues, recent, online, gym] = await Promise.all([
-    supabase.from("member_dues").select("member_id, balance, due_now, members(full_name, status)").gt("due_now", 0).order("due_now", { ascending: false }).limit(100),
+    overdueMembers(supabase),
     supabase.from("payments").select("id, receipt_no, amount, method, provider, paid_on, members(id, full_name)").order("receipt_no", { ascending: false }).limit(30),
     supabase.from("online_payments").select("id, amount, provider, status, created_at, members(id, full_name)").order("created_at", { ascending: false }).limit(20),
     supabase.from("gym_settings").select("*").eq("id", 1).maybeSingle(),
   ]);
   const active = providers(await gymKeys(profile.gym_id ?? null));
-  const totalDue = (dues.data ?? []).reduce((s, d) => s + Number(d.due_now), 0);
+  const totalDue = dues.reduce((s, d) => s + d.due_now, 0);
   type M = { id?: string; full_name: string; status?: string } | null;
 
   return (
@@ -63,10 +64,10 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/payment
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title={t("Ληξιπρόθεσμες οφειλές ({amount})", { amount: euro(totalDue) })}>
-          <Table head={[t("Μέλος"), t("Ληξιπρόθεσμο"), t("Όλο το υπόλοιπο")]} empty={!dues.data?.length}>
-            {dues.data?.map((d) => (
+          <Table head={[t("Μέλος"), t("Ληξιπρόθεσμο"), t("Όλο το υπόλοιπο")]} empty={!dues.length}>
+            {dues.slice(0, 100).map((d) => (
               <tr key={d.member_id}>
-                <Td><Link href={`/members/${d.member_id}`} className="underline">{(d.members as unknown as M)?.full_name}</Link></Td>
+                <Td><Link href={`/members/${d.member_id}?tab=payments`} className="underline">{d.full_name}</Link></Td>
                 <Td><span className="font-medium text-red-600">{euro(d.due_now)}</span></Td>
                 <Td>{euro(d.balance)}</Td>
               </tr>

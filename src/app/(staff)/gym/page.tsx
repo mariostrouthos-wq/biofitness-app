@@ -4,14 +4,19 @@ import { appUrl } from "@/lib/app-url";
 import { getMyGym, monthlyFee } from "@/lib/gym";
 import { canRecur, platformKeys, providers } from "@/lib/pay";
 import { getI18n } from "@/lib/i18n/server";
-import { Button, Card, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea, TextButton } from "@/components/ui";
 import { GymBrand } from "@/components/gym-brand";
-import { cancelInvite, inviteStaff, payPlatform, removeStaff, saveGym, savePaymentKeys, stopAutoRenewal } from "./actions";
+import { PlacePicker } from "@/components/staff/place-picker";
+import { AMENITIES } from "@/lib/amenities";
+import { DEFAULT_TZ, readHours, timeZones } from "@/lib/hours";
+import { cancelInvite, inviteStaff, payPlatform, removeStaff, saveGym, saveGymPublic, savePaymentKeys, stopAutoRenewal } from "./actions";
+
+const timeInput = "min-w-0 rounded-lg border border-zinc-300 bg-white px-2 py-1.5 dark:border-zinc-700 dark:bg-zinc-950";
 
 /** The gym's own settings: name, logo, colour, the link/QR for members, and the staff. */
 export default async function GymPage({ searchParams }: PageProps<"/gym">) {
   const { error, saved, invited, keys: keysSaved, billing_paid, billing_failed, billing_pending } = await searchParams;
-  const { t, date, euro } = await getI18n();
+  const { t, date, euro, locale } = await getI18n();
   const { supabase, profile } = await requireAdmin();
   const gym = await getMyGym();
   if (!gym.id) {
@@ -38,6 +43,7 @@ export default async function GymPage({ searchParams }: PageProps<"/gym">) {
   const canPay = providers(platformKeys()).length > 0;
   const paidUntil = gym.paid_until ? new Date(gym.paid_until) : null;
   const overdue = fee > 0 && (!paidUntil || paidUntil < new Date());
+  const hours = readHours(gym.hours);
   const link = `${base}/login?gym=${gym.code}`;
   const qr = await QRCode.toString(link, { type: "svg", margin: 1, color: { dark: "#000000", light: "#ffffff" } });
 
@@ -140,6 +146,57 @@ export default async function GymPage({ searchParams }: PageProps<"/gym">) {
           </div>
         </Card>
 
+        {gym.listed !== undefined && (
+          <Card title={t("Χάρτης, ωράριο και δημόσια σελίδα")}>
+            <form action={saveGymPublic} className="space-y-4">
+              <PlacePicker
+                lat={gym.lat ?? null} lng={gym.lng ?? null} name={gym.name}
+                labels={{
+                  map: t("Χάρτης"), failed: t("Ο χάρτης δεν άνοιξε. Επικόλλησε τον σύνδεσμο από το Google Maps."),
+                  hint: t("Πάτησε στον χάρτη εκεί που είναι η είσοδος."), paste: t("ή επικόλλησε τον σύνδεσμο από το Google Maps"),
+                  bad: t("Δεν βρήκα σημείο σε αυτόν τον σύνδεσμο. Άνοιξέ τον στον υπολογιστή και αντίγραψε τη μεγάλη διεύθυνση."),
+                  here: t("Είμαι τώρα στο γυμναστήριο"), denied: t("Δεν δόθηκε άδεια τοποθεσίας."), clear: t("Αφαίρεση από τον χάρτη"), none: t("Δεν έχει μπει στον χάρτη"),
+                }}
+              />
+              <fieldset>
+                <legend className="mb-1 text-sm font-medium">{t("Ωράριο")} <span className="font-normal text-zinc-500">({t("κενό = κλειστό")})</span></legend>
+                {[1, 2, 3, 4, 5, 6, 7].map((d) => {
+                  const day = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, d)));
+                  return (
+                    <div key={d} className="flex items-center gap-2 py-0.5 text-sm">
+                      <span className="w-24 first-letter:uppercase">{day}</span>
+                      <input type="time" name={`from_${d}`} aria-label={`${day}, ${t("άνοιγμα")}`} defaultValue={hours?.[d]?.[0] ?? ""} className={timeInput} />
+                      <span aria-hidden>–</span>
+                      <input type="time" name={`to_${d}`} aria-label={`${day}, ${t("κλείσιμο")}`} defaultValue={hours?.[d]?.[1] ?? ""} className={timeInput} />
+                    </div>
+                  );
+                })}
+              </fieldset>
+              <Select label={t("Ζώνη ώρας του ωραρίου")} name="timezone" defaultValue={gym.timezone ?? DEFAULT_TZ}>
+                {timeZones(gym.timezone).map((z) => <option key={z}>{z}</option>)}
+              </Select>
+              <fieldset>
+                <legend className="mb-1 text-sm font-medium">{t("Τι έχει το γυμναστήριο")}</legend>
+                <div className="grid gap-x-4 sm:grid-cols-2">
+                  {AMENITIES.map((a) => <label key={a} className="flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" name="amenities" value={a} defaultChecked={gym.amenities?.includes(a)} className="h-4 w-4" />{t(a)}</label>)}
+                </div>
+              </fieldset>
+              <TextArea label={t("Λίγα λόγια για το γυμναστήριο")} name="about" rows={4} maxLength={1000} defaultValue={gym.about ?? ""} />
+              <label className="flex items-start gap-2 rounded-xl border border-zinc-200 p-3 text-sm dark:border-zinc-800">
+                <input type="checkbox" name="listed" defaultChecked={gym.listed} className="mt-0.5 h-4 w-4" />
+                <span>
+                  <b>{t("Να φαίνεται σε όλους στον χάρτη του BioZeus")}</b>
+                  <span className="block text-xs text-zinc-500">{t("Όποιος ψάχνει γυμναστήριο βλέπει τα στοιχεία αυτής της κάρτας, τα μαθήματα και τις τιμές των πακέτων που πωλούνται online. Ποτέ μέλη ή προσωπικό.")}</span>
+                </span>
+              </label>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button type="submit">{t("Αποθήκευση")}</Button>
+                {gym.listed && <a href={`/g/${gym.code}`} target="_blank" className="text-sm underline">{t("Δες τη δημόσια σελίδα")}</a>}
+              </div>
+            </form>
+          </Card>
+        )}
+
         <Card title={t("Σύνδεσμος για τα μέλη")}>
           <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">
             {t("Τα μέλη κατεβάζουν την εφαρμογή και γράφουν τον κωδικό, ή σκανάρουν το QR. Βάλ' το στη ρεσεψιόν.")}
@@ -155,7 +212,7 @@ export default async function GymPage({ searchParams }: PageProps<"/gym">) {
               <li key={s.id} className="flex items-center justify-between gap-2 py-2">
                 <span>{s.full_name || s.email} · <span className="text-zinc-500">{s.role === "admin" ? t("Διαχειριστής") : t("Προπονητής")}</span></span>
                 {s.id !== profile.id && (
-                  <form action={removeStaff.bind(null, s.id)}><button className="text-xs text-red-600 underline">{t("Αφαίρεση")}</button></form>
+                  <form action={removeStaff.bind(null, s.id)}><TextButton confirm={t("Να αφαιρεθεί από το προσωπικό; Δεν θα μπορεί πια να μπει στο CRM.")} className="text-xs text-red-600 underline">{t("Αφαίρεση")}</TextButton></form>
                 )}
               </li>
             ))}

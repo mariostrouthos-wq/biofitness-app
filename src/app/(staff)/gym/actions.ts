@@ -9,6 +9,9 @@ import { GYM_CODE, monthlyFee, normCode, type Gym } from "@/lib/gym";
 import { canRecur, platformKeys, providers, revolutOrder, service, vivaOrder } from "@/lib/pay";
 import { appUrl } from "@/lib/app-url";
 import { getLang } from "@/lib/i18n/server";
+import { parsePlace } from "@/lib/maps";
+import { DEFAULT_TZ, isTimeZone, readHours } from "@/lib/hours";
+import { AMENITIES } from "@/lib/amenities";
 
 const COLOR = /^#[0-9a-fA-F]{6}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -57,6 +60,32 @@ export async function saveGym(fd: FormData) {
   }
   if (fd.has("auto_billing_shown")) row.auto_billing = fd.get("auto_billing") === "on";
   const { error } = await supabase.from("gyms").update(row).eq("id", profile.gym_id!);
+  if (error) fail("/gym", dbMessage(error));
+  revalidatePath("/", "layout");
+  redirect("/gym?saved=1");
+}
+
+/** Where the gym is, its opening hours, what it offers, and whether it shows on the public map. */
+export async function saveGymPublic(fd: FormData) {
+  const { supabase, profile } = await requireAdmin();
+  const lat = str(fd, "lat"), lng = str(fd, "lng");
+  const place = lat && lng ? parsePlace(`${lat},${lng}`) : null;
+  const hours: Record<string, [string, string]> = {};
+  for (let d = 1; d <= 7; d++) {
+    const a = str(fd, `from_${d}`), b = str(fd, `to_${d}`);
+    if (!a && !b) continue;
+    if (!a || !b) fail("/gym", "Στο ωράριο γράψτε και άνοιγμα και κλείσιμο, ή αφήστε και τα δύο κενά για κλειστό.");
+    hours[d] = [a, b];
+  }
+  const tz = str(fd, "timezone") ?? DEFAULT_TZ;
+  if (!isTimeZone(tz)) fail("/gym", "Κάποια τιμή δεν είναι έγκυρη.");
+  const listed = fd.get("listed") === "on";
+  if (listed && !place) fail("/gym", "Βάλτε πρώτα το γυμναστήριο στον χάρτη.");
+  const { error } = await supabase.from("gyms").update({
+    lat: place?.lat ?? null, lng: place?.lng ?? null,
+    hours: readHours(hours), about: str(fd, "about")?.slice(0, 1000) ?? null,
+    amenities: AMENITIES.filter((a) => fd.getAll("amenities").includes(a)), timezone: tz, listed,
+  }).eq("id", profile.gym_id!);
   if (error) fail("/gym", dbMessage(error));
   revalidatePath("/", "layout");
   redirect("/gym?saved=1");

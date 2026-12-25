@@ -125,9 +125,9 @@ export async function CoachAlerts({ staff }: { staff: Staff }) {
   out.sort((a, b) => order[a.tone] - order[b.tone] || b.date.localeCompare(a.date));
   const shown = out.slice(0, 30);
 
+  if (!shown.length) return null; // nothing to do: the home page stays short
   return (
     <Card title={t("Ειδοποιήσεις προπονητή · {n}", { n: out.length })}>
-      {!shown.length && <p className="text-sm text-zinc-500">{t("Τίποτα καινούργιο. Εδώ θα βλέπετε νέα ερωτηματολόγια, πόνο, αλλαγές ασκήσεων, χαμηλή συμμετοχή και επανεκτιμήσεις.")}</p>}
       <ul className="space-y-2">
         {shown.map((a) => (
           <li key={a.key} className={`flex items-start gap-2 rounded-lg border-l-4 bg-zinc-50 px-3 py-2 text-sm dark:bg-zinc-950 ${TONE[a.tone]}`}>

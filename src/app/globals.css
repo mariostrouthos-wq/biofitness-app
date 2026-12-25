@@ -30,6 +30,13 @@
   }
 }
 
+/* A long option in a list never makes a phone page wider than the screen. */
+@layer base {
+  input, select, textarea { max-width: 100%; }
+  fieldset, :where(.grid) > * { min-width: 0; }
+  body { overflow-wrap: break-word; }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

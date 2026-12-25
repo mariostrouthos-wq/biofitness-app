@@ -10,12 +10,13 @@ const STRING = /"((?:[^"\\\n]|\\.)*)"/g;
 const SKIP_FILES = ["src/lib/i18n/", "src/lib/import.ts", "src/lib/library.tsx", "src/lib/health-form.ts", "src/lib/nutrition/sports.ts"];
 // Greek text that is intentionally not translated (or translated inline).
 const IGNORE = new Set(["ΕΛ", "Ελληνικά", "χιλ.", "Δεν υπάρχουν δεδομένα.", "CRM και προγράμματα προπόνησης BioFitness",
+  "μαριος", "Μάριος", // example in a comment of member-picker.tsx
   "άέήίόύώϊϋΐΰς", "αεηιουωιυιυσ", // accent-folding alphabet in library.tsx
 ]);
 
 const keys = new Set();
 const missing = new Map();
-for (const f of ["src/lib/i18n/en.ts", "src/lib/i18n/en-library.ts", "src/lib/i18n/en-rehab.ts", "src/lib/i18n/en-catalog.ts", "src/lib/i18n/en-calendar.ts"]) {
+for (const f of ["src/lib/i18n/en.ts", "src/lib/i18n/en-library.ts", "src/lib/i18n/en-rehab.ts", "src/lib/i18n/en-catalog.ts", "src/lib/i18n/en-calendar.ts", "src/lib/i18n/en-payments.ts", "src/lib/i18n/en-usability.ts"]) {
   for (const m of readFileSync(f, "utf8").matchAll(/"((?:[^"\\]|\\.)*)"\s*:/g)) keys.add(JSON.parse(`"${m[1]}"`));
 }
 // The library lists are data, but their values are shown through t().

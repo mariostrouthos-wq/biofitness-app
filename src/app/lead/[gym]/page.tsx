@@ -1,10 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getI18n } from "@/lib/i18n/server";
 import { Button, ErrorNote, Field, TextArea } from "@/components/ui";
 import { LangSwitch } from "@/components/lang-switch";
+import { gymShareMeta } from "@/lib/public-gym";
 import { sendLead } from "./actions";
+
+export async function generateMetadata({ params }: PageProps<"/lead/[gym]">): Promise<Metadata> {
+  return gymShareMeta((await params).gym, "trial");
+}
 
 /** Public page: "Book a free trial" at a gym. Linked from the gym's site, Instagram bio, and members' invite links. */
 export default function LeadPage(props: PageProps<"/lead/[gym]">) {

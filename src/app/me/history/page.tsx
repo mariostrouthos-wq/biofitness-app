@@ -3,6 +3,8 @@ import { exerciseName } from "@/lib/i18n/core";
 import { requireMember } from "@/lib/member";
 import { e1rm } from "@/lib/engine";
 import { today } from "@/lib/format";
+import { TextButton } from "@/components/button";
+import { NextStep } from "@/components/member/next-step";
 import { NotLinked } from "../not-linked";
 import { deleteWorkout } from "../actions";
 import { ProgressCharts } from "@/components/progress-charts";
@@ -131,12 +133,18 @@ export default async function HistoryPage() {
             </ul>
             {s.note && <p className="mt-2 text-sm italic text-zinc-600 dark:text-zinc-400">“{s.note}”</p>}
             <form action={deleteWorkout.bind(null, s.id)} className="mt-2 text-right">
-              <button className="text-xs text-red-600 underline">{t("Διαγραφή")}</button>
+              <TextButton confirm={t("Να διαγραφεί η προπόνηση; Δεν γίνεται αναίρεση.")} className="text-xs text-red-600 underline">{t("Διαγραφή")}</TextButton>
             </form>
           </details>
         );
       })}
-      {!sessions.length && <p className="text-sm text-zinc-500">{t("Δεν έχετε καταγράψει προπόνηση ακόμα.")}</p>}
+      {!sessions.length && (
+        <NextStep
+          title={t("Δεν έχετε καταγράψει προπόνηση ακόμα.")}
+          text={t("Μετά την πρώτη σου προπόνηση θα βλέπεις εδώ τα κιλά, τα ρεκόρ και την πρόοδό σου.")}
+          links={[{ href: "/me/program", label: t("Δες το πρόγραμμα") }, { href: "/me/classes", label: t("Κλείσε μάθημα") }]}
+        />
+      )}
     </div>
   );
 }

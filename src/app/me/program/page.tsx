@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
 import { LinkedText } from "@/lib/library";
 import { currentPlan, dayLabel, planProgress, requireMember } from "@/lib/member";
+import { NextStep } from "@/components/member/next-step";
 import { NotLinked } from "../not-linked";
 import { ExerciseInfo } from "../exercise-info";
 
@@ -11,7 +12,18 @@ export default async function ProgramPage({ searchParams }: PageProps<"/me/progr
   const { supabase, member, profile } = await requireMember();
   if (!member) return <NotLinked email={profile.email} />;
   const plan = await currentPlan(supabase, member.id);
-  if (!plan) return <p className="text-sm text-zinc-500">{t("Ο προπονητής σας δεν σας έχει δώσει πρόγραμμα ακόμα.")}</p>;
+  if (!plan) {
+    // Before its SQL runs this table does not exist: then the questionnaire is simply offered
+    const { data: request } = await supabase.from("profile_requests").select("status").eq("member_id", member.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    const pending = request?.status === "pending";
+    return (
+      <NextStep
+        title={pending ? t("Ο προπονητής ελέγχει το ερωτηματολόγιό σου") : t("Ο προπονητής σας δεν σας έχει δώσει πρόγραμμα ακόμα.")}
+        text={pending ? t("Θα σε ενημερώσει μόλις είναι έτοιμο το πρόγραμμα.") : t("Λίγες ερωτήσεις για τον στόχο, τον χρόνο και την υγεία σου, για να σου φτιάξει ο προπονητής το σωστό πρόγραμμα.")}
+        links={[...(pending ? [] : [{ href: "/me/check", label: t("Συμπλήρωσε το ερωτηματολόγιο") }]), { href: "/me/classes", label: t("Κλείσε μάθημα") }]}
+      />
+    );
+  }
   const { data: sessions } = await supabase
     .from("workout_sessions")
     .select("program_day_id, performed_on")

@@ -109,7 +109,7 @@ export default async function ProgramsPage({ searchParams }: PageProps<"/program
           {[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{t("{n} φορές/εβδ.", { n })}</option>)}
         </select>
         <button className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">{t("Αναζήτηση")}</button>
-        {(q || level || goal || kind || sport || days) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>}
+        {(q || level || goal || kind || sport || days > 0) && <Link href="/programs" className="self-center text-sm text-zinc-500 underline">{t("Καθαρισμός")}</Link>}
       </form>
 
       <form action={createTemplateFromFilters} className={`mb-5 rounded-xl border p-4 ${anyFilter && !filtered.length ? "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"}`}>

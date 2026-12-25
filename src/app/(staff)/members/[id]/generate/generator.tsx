@@ -486,8 +486,8 @@ function ExerciseList({ text, values, onChange, exercises, label, s }: {
     <div className="flex flex-col gap-1 text-sm sm:col-span-2">
       <span className="text-zinc-600 dark:text-zinc-400">{text}</span>
       <div className="flex gap-2">
-        <input className={`${box} flex-1`} list={id} value={q} placeholder={s.pickExercise} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} />
-        <button type="button" onClick={add} className="rounded-lg border border-zinc-300 px-3 text-sm dark:border-zinc-700">{s.add}</button>
+        <input className={`${box} min-w-0 flex-1`} list={id} value={q} placeholder={s.pickExercise} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }} />
+        <button type="button" onClick={add} className="shrink-0 rounded-lg border border-zinc-300 px-3 text-sm dark:border-zinc-700">{s.add}</button>
       </div>
       <datalist id={id}>{exercises.map((e) => <option key={e.key} value={e.label} />)}</datalist>
       {values.length > 0 && (

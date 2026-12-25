@@ -4,15 +4,14 @@ import { LangSwitch } from "@/components/lang-switch";
 import { signOut } from "@/app/login/actions";
 import Link from "next/link";
 import { headers } from "next/headers";
-import { today } from "@/lib/format";
 import { getMyGym, nutritionOn } from "@/lib/gym";
+import { Icon, type IconName } from "@/components/icons";
 import { NotLinked } from "../not-linked";
 import { InstallButton } from "../install-button";
 import { ChatLinks } from "./chat-links";
 import { FnpLink } from "./fnp-link";
 import { InviteFriend } from "./invite-friend";
 import { PushCard } from "../push/push-card";
-import { stopMyRenewal } from "./renew-actions";
 import { appUrl } from "@/lib/app-url";
 
 const card = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800";
@@ -25,29 +24,20 @@ export default async function AccountPage() {
   // Inside the store app there is nothing to install.
   const nativeApp = /GymApp\//.test((await headers()).get("user-agent") ?? "");
 
-  const [memberships, balance, measurements, payments, installments, me, shop] = member
+  const [balance, measurements, me] = member
     ? await Promise.all([
-        supabase.from("memberships").select("id, starts_on, ends_on, sessions_left, packages(name)").eq("member_id", member.id).order("starts_on", { ascending: false }).limit(5),
-        supabase.from("member_dues").select("balance, due_now").eq("member_id", member.id).maybeSingle(),
+        supabase.from("member_dues").select("balance").eq("member_id", member.id).maybeSingle(),
         supabase.from("measurements").select("id, measured_on, weight_kg, body_fat_pct, waist_cm").eq("member_id", member.id).order("measured_on", { ascending: false }).limit(10),
-        supabase.from("payments").select("id, amount, paid_on, receipt_no").eq("member_id", member.id).order("paid_on", { ascending: false }).order("receipt_no", { ascending: false }).limit(10),
-        supabase.from("installments").select("id, due_on, amount").eq("member_id", member.id).gte("due_on", today()).order("due_on").limit(3),
         supabase.from("members").select("*").eq("id", member.id).maybeSingle(),
-        supabase.from("packages").select("id", { count: "exact", head: true }).eq("active", true).eq("sell_online", true).gt("price", 0),
       ])
-    : [null, null, null, null, null, null, null];
-  const canBuy = (shop?.count ?? 0) > 0;
+    : [null, null, null];
   const gym = await getMyGym();
   const owed = Number(balance?.data?.balance ?? 0);
   // Before the new SQL runs, my_family does not exist and members have no referral code: both cards stay hidden.
   const { data: familyRows } = member ? await supabase.rpc("my_family") : { data: null };
   const family = ((familyRows ?? []) as { id: string; full_name: string; is_head: boolean; is_me: boolean; pay_token: string | null }[]);
-  const { data: renewal } = member
-    ? await supabase.from("auto_renewals").select("id, amount, next_charge_on, fails, packages(name)").eq("kind", "member").eq("member_id", member.id).eq("active", true).maybeSingle()
-    : { data: null };
   const referral = (me?.data as { referral_code?: string } | null)?.referral_code;
   const inviteLink = referral ? `${await appUrl()}/lead/${gym.code}?ref=${referral}` : null;
-  const dueNow = Number(balance?.data?.due_now ?? 0);
 
   return (
     <div className="space-y-4">
@@ -63,74 +53,21 @@ export default async function AccountPage() {
       {!member && <NotLinked email={profile.email} />}
       {member && (
         <nav className="grid grid-cols-2 gap-3">
-          {[
-            { href: "/me/card", icon: "🪪", label: t("Κάρτα μέλους"), sub: t("QR για τη ρεσεψιόν") },
-            { href: "/me/nutrition", icon: "🥗", label: t("Διατροφή"), sub: t("Πλάνο, ημερολόγιο, λίστα") },
-            { href: "/me/messages", icon: "💬", label: t("Μηνύματα"), sub: t("Από το γυμναστήριο") },
-            { href: "/me/check", icon: "📝", label: t("Ερωτηματολόγιο"), sub: t("Στόχοι και τεστ δύναμης") },
-          ].filter((x) => x.href !== "/me/nutrition" || nutritionOn(gym)).map((x) => (
+          {([
+            { href: "/me/membership", icon: "payments", label: t("Συνδρομή"), sub: owed > 0 ? t("Χρωστάς {amount}", { amount: euro(owed) }) : t("Τι περιλαμβάνει, αποδείξεις"), alert: owed > 0 },
+            { href: "/me/card", icon: "qr", label: t("Κάρτα μέλους"), sub: t("QR για τη ρεσεψιόν") },
+            { href: "/me/gym", icon: "pin", label: t("Το γυμναστήριο"), sub: t("Χάρτης, ωράριο, τηλέφωνο") },
+            { href: "/me/messages", icon: "messages", label: t("Μηνύματα"), sub: t("Από το γυμναστήριο") },
+            { href: "/me/nutrition", icon: "nutrition", label: t("Διατροφή"), sub: t("Πλάνο, ημερολόγιο, λίστα") },
+            { href: "/me/check", icon: "training", label: t("Ερωτηματολόγιο"), sub: t("Στόχοι και τεστ δύναμης") },
+          ] as { href: string; icon: IconName; label: string; sub: string; alert?: boolean }[]).filter((x) => x.href !== "/me/nutrition" || nutritionOn(gym)).map((x) => (
             <Link key={x.href} href={x.href} className={`${card} block active:scale-[0.98]`}>
-              <span className="text-2xl" aria-hidden>{x.icon}</span>
-              <span className="mt-1 block font-semibold">{x.label}</span>
-              <span className="block text-xs text-zinc-500">{x.sub}</span>
+              <Icon name={x.icon} className="h-7 w-7 text-emerald-700 dark:text-emerald-400" />
+              <span className="mt-2 block font-semibold">{x.label}</span>
+              <span className={`block text-xs ${x.alert ? "font-semibold text-red-600 dark:text-red-400" : "text-zinc-500"}`}>{x.sub}</span>
             </Link>
           ))}
         </nav>
-      )}
-
-      {memberships && (
-        <section className={card}>
-          <h2 className="mb-2 font-semibold">{t("Συνδρομή")}</h2>
-          <ul className="space-y-1 text-sm">
-            {memberships.data?.map((m) => (
-              <li key={m.id} className="flex justify-between gap-2">
-                <span>{(m.packages as unknown as { name: string } | null)?.name ?? "—"}</span>
-                <span className="text-zinc-500">
-                  {date(m.starts_on)} – {m.ends_on ? date(m.ends_on) : "…"}
-                  {m.sessions_left != null && ` · ${t("{n} συνεδρίες", { n: m.sessions_left })}`}
-                </span>
-              </li>
-            ))}
-            {!memberships.data?.length && <li className="text-zinc-500">{t("Χωρίς ενεργή συνδρομή")}</li>}
-          </ul>
-          {owed > 0 && <p className="mt-2 text-sm font-medium text-red-600">{t("Υπόλοιπο προς πληρωμή: {amount}", { amount: euro(owed) })}</p>}
-          {owed > 0 && dueNow < owed && <p className="text-xs text-zinc-500">{t("ληξιπρόθεσμο τώρα: {amount}", { amount: euro(dueNow) })}</p>}
-          {(owed > 0 || canBuy) && me?.data?.pay_token && (
-            <Link href={`/pay/${me.data.pay_token}`} className="mt-3 block rounded-xl bg-emerald-600 px-4 py-3 text-center font-medium text-white hover:bg-emerald-700">
-              💳 {owed > 0 ? t("Πλήρωσε online με κάρτα") : t("Αγορά ή ανανέωση πακέτου με κάρτα")}
-            </Link>
-          )}
-          {renewal && (
-            <div className="mt-3 rounded-xl bg-emerald-50 px-3 py-2 text-sm dark:bg-emerald-950">
-              <p>🔁 {t("Αυτόματη ανανέωση: {amount} στις {date}", { amount: euro(Number(renewal.amount)), date: date(renewal.next_charge_on) })}</p>
-              {(renewal.packages as unknown as { name: string } | null)?.name && <p className="text-xs text-zinc-500">{(renewal.packages as unknown as { name: string }).name}</p>}
-              {renewal.fails > 0 && <p className="text-xs text-red-600">{t("Η τελευταία χρέωση δεν έγινε. Θα ξαναδοκιμάσουμε σε 2 μέρες.")}</p>}
-              <form action={stopMyRenewal.bind(null, renewal.id)} className="mt-1">
-                <button className="text-xs text-zinc-600 underline dark:text-zinc-400">{t("Διακοπή αυτόματης ανανέωσης")}</button>
-              </form>
-            </div>
-          )}
-          {owed > 0 && !!installments?.data?.length && (
-            <div className="mt-3 text-sm">
-              <p className="text-xs text-zinc-500">{t("Επόμενες δόσεις")}</p>
-              <ul>{installments.data.map((i) => <li key={i.id}>{date(i.due_on)} · {euro(i.amount)}</li>)}</ul>
-            </div>
-          )}
-        </section>
-      )}
-
-      {!!payments?.data?.length && (
-        <section className={card}>
-          <h2 className="mb-2 font-semibold">{t("Πληρωμές")}</h2>
-          <ul className="space-y-1 text-sm">
-            {payments.data.map((p) => (
-              <li key={p.id} className="flex justify-between gap-2">
-                <span>{date(p.paid_on)} · {euro(p.amount)}</span>
-                <Link href={`/print/receipt/${p.id}`} className="text-emerald-700 underline dark:text-emerald-400">🧾 {t("Απόδειξη Νο {n}", { n: p.receipt_no })}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
 
       {family.length > 1 && (

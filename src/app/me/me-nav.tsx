@@ -36,7 +36,7 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 /** Pages that open from the "Me" tab: the tab stays lit on them. */
-const UNDER_ME = ["/me/account", "/me/messages", "/me/check", "/me/card", "/me/health", "/me/nutrition"];
+const UNDER_ME = ["/me/account", "/me/messages", "/me/check", "/me/card", "/me/health", "/me/nutrition", "/me/membership", "/me/gym"];
 
 /** Bottom tab bar of the client app (labels come translated from the server). */
 export function MeNav({ items }: { items: { href: string; label: string }[] }) {

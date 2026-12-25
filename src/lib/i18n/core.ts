@@ -5,12 +5,9 @@
 import { en } from "./en";
 import { MORE, PER } from "./more";
 
-export const LANGS = ["el", "en", "de", "fr", "es", "it", "pt", "nl", "pl", "ru"] as const;
-export type Lang = (typeof LANGS)[number];
-export const DEFAULT_LANG: Lang = "el";
-export const LANG_COOKIE = "lang";
+import { type Lang } from "./langs";
 
-export const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGS as readonly string[]).includes(v);
+export { DEFAULT_LANG, LANG_COOKIE, LANGS, fromAcceptLanguage, isLang, type Lang } from "./langs";
 
 export type Vars = Record<string, string | number | null | undefined>;
 export type T = (text: string | null | undefined, vars?: Vars) => string;
@@ -25,15 +22,6 @@ export const LANG_NAMES: Record<Lang, string> = {
 
 /** Content that exists only in Greek and English (exercise names, library) is shown in English for every other language. */
 export const contentLang = (lang: Lang): "el" | "en" => (lang === "el" ? "el" : "en");
-
-/** The best supported language for an Accept-Language header (null when none fits). */
-export function fromAcceptLanguage(header: string | null | undefined): Lang | null {
-  for (const part of (header ?? "").split(",")) {
-    const code = part.trim().slice(0, 2).toLowerCase();
-    if (isLang(code)) return code;
-  }
-  return null;
-}
 
 function lookup(text: string, lang: Lang): string {
   if (lang === "el") return text;

@@ -56,7 +56,7 @@ export async function finishWorkout(dayId: string, fd: FormData) {
         weight_kg: weight != null ? Math.min(weight, 9999) : null,
         reps: reps != null ? Math.round(reps) : null,
         duration_seconds: secs != null ? Math.round(secs) : null,
-        ...(pain ? { pain: true } : {}),
+        pain, // on every row: a key that only some rows have is sent as null for the others, and the save is refused
       });
     }
   }
@@ -64,7 +64,7 @@ export async function finishWorkout(dayId: string, fd: FormData) {
     let { error: logError } = await supabase.from("workout_logs").insert(rows);
     // Before migration 20261205000100 there is no pain column: save the sets without it.
     if (logError && (logError.code === "PGRST204" || logError.code === "42703")) {
-      ({ error: logError } = await supabase.from("workout_logs").insert(rows.map((x) => { const y = { ...x }; delete y.pain; return y; })));
+      ({ error: logError } = await supabase.from("workout_logs").insert(rows.map((x) => { const y: Partial<typeof x> = { ...x }; delete y.pain; return y; })));
     }
     if (logError) {
       await supabase.from("workout_sessions").delete().eq("id", session.id);

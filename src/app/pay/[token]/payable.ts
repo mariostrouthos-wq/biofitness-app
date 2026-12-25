@@ -1,3 +1,4 @@
+import type { PackageInfo } from "@/lib/package-info";
 import { service, serviceOn } from "@/lib/pay";
 
 /**
@@ -15,7 +16,7 @@ export async function payable(token: string, a?: unknown) {
     db.from("membership_dues").select("membership_id, starts_on, price, paid").eq("member_id", m.id),
     db.from("gym_settings").select("name").eq("gym_id", m.gym_id).maybeSingle(),
     // Packages the gym sells online: the member can buy or renew one by card.
-    db.from("packages").select("id, name, price, duration_days, session_count, credits")
+    db.from("packages").select("*") // "*": the list of extras exists only after its SQL
       .eq("gym_id", m.gym_id).eq("active", true).eq("sell_online", true).gt("price", 0).order("price"),
   ]);
   const balance = Math.max(0, Number(dues?.balance ?? 0));
@@ -49,7 +50,7 @@ export async function payable(token: string, a?: unknown) {
       price: round(Number(p.price)),
       days: p.duration_days as number | null,
       sessions: p.session_count as number | null,
-      credits: p.credits as number | null,
+      info: p as PackageInfo,
     })),
   };
 }
