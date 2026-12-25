@@ -43,7 +43,7 @@ export async function createMember(fd: FormData) {
   const { data, error } = await supabase.from("members").insert(fields).select("id").single();
   if (error) fail("/members/new", dbMessage(error));
   revalidatePath("/members");
-  redirect(`/members/${data.id}`);
+  redirect(`/members/${data.id}?tab=payments&created=1`);
 }
 
 export async function updateMember(id: string, fd: FormData) {
@@ -65,11 +65,13 @@ export async function addMembership(memberId: string, fd: FormData) {
   if (!packageId) fail(back, "Επιλέξτε πακέτο.");
   const { data: pkg, error: pkgErr } = await supabase
     .from("packages")
-    .select("price, duration_days, session_count")
+    .select("price, duration_days, session_count, trainer_id")
     .eq("id", packageId)
     .single();
   if (pkgErr) fail(back, dbMessage(pkgErr));
-  const starts = str(fd, "starts_on") ?? today();
+  // The form suggests the day after the current membership ends; personal training packages run next to it, so they start today.
+  const chosen = str(fd, "starts_on") ?? today();
+  const starts = pkg.trainer_id && chosen === str(fd, "suggested_start") ? today() : chosen;
   const price = num(fd, "price") ?? Number(pkg.price);
   const { data: ms, error } = await supabase.from("memberships").insert({
     member_id: memberId,
@@ -82,8 +84,8 @@ export async function addMembership(memberId: string, fd: FormData) {
   if (error) fail(back, dbMessage(error));
   // Installments: equal monthly parts from the start date (the last part takes the cents left over).
   const parts = Math.min(24, Math.max(1, Math.round(num(fd, "installments") ?? 1)));
+  const each = parts > 1 ? Math.floor((price * 100) / parts) / 100 : price;
   if (parts > 1 && price > 0) {
-    const each = Math.floor((price * 100) / parts) / 100;
     const rows = Array.from({ length: parts }, (_, i) => ({
       membership_id: ms.id,
       member_id: memberId,
@@ -93,8 +95,18 @@ export async function addMembership(memberId: string, fd: FormData) {
     const { error: instErr } = await supabase.from("installments").insert(rows);
     if (instErr) fail(back, dbMessage(instErr));
   }
+  // Paid at the desk in the same step: the whole price, or the first installment.
+  const paid = str(fd, "paid_now");
+  let receipt: string | null = null;
+  if ((paid === "cash" || paid === "card" || paid === "bank") && each > 0) {
+    const { data: payment, error: payErr } = await supabase.from("payments").insert({ member_id: memberId, membership_id: ms.id, amount: each, method: paid, paid_on: today() }).select("id").single();
+    revalidatePath(page);
+    if (payErr) fail(back, "Η συνδρομή καταχωρίστηκε, αλλά η πληρωμή όχι. Καταχωρίστε την πληρωμή ξανά.");
+    const { queueReceipt } = await import("@/lib/pay");
+    receipt = await queueReceipt(supabase, payment.id).catch(() => null);
+  }
   revalidatePath(page);
-  redirect(back);
+  redirect(receipt ? `${back}&sold=1&receipt=${receipt}` : `${back}&sold=1`);
 }
 
 export async function addPayment(memberId: string, fd: FormData) {

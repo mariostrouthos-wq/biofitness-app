@@ -824,4 +824,8 @@ export const pl: Record<string, string> = {
   "Μοιράσου την προπόνηση": "Udostępnij trening",
   "Εικόνα με τα νούμερα της προπόνησης": "Obraz z liczbami z treningu",
   "Κράτα πατημένη την εικόνα για να την αποθηκεύσεις.": "Przytrzymaj obraz, aby go zapisać.",
+  "Συμπληρώθηκαν {done} από {total}. Γίνεται μία φορά.": "Wypełniono {done} z {total}. Robisz to tylko raz.",
+  "Κλείσε μάθημα": "Zarezerwuj zajęcia",
+  "Δες το πρόγραμμα": "Zobacz program",
+  "Μετά την πρώτη σου προπόνηση θα βλέπεις εδώ τα κιλά, τα ρεκόρ και την πρόοδό σου.": "Po pierwszym treningu zobaczysz tu swoje ciężary, rekordy i postępy.",
 };

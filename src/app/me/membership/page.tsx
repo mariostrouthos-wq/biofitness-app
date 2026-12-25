@@ -53,10 +53,10 @@ export default async function MembershipPage() {
       )}
 
       {owed > 0 && (
-        <section className="rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100">
+        <section className={dueNow > 0 ? "rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100" : card}>
           <p className="text-sm">{t("Μένει να πληρώσεις")}</p>
           <p className="text-2xl font-semibold tabular-nums">{euro(owed)}</p>
-          {dueNow < owed && <p className="text-sm">{t("ληξιπρόθεσμο τώρα: {amount}", { amount: euro(dueNow) })}</p>}
+          {dueNow > 0 && dueNow < owed && <p className="text-sm">{t("ληξιπρόθεσμο τώρα: {amount}", { amount: euro(dueNow) })}</p>}
         </section>
       )}
       {pay && (
