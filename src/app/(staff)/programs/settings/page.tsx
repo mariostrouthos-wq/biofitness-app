@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
-import { Button, Card, ErrorNote, PageTitle } from "@/components/ui";
+import { Button, Card, ErrorNote, PageTitle, TextButton } from "@/components/ui";
 import { TrainingTabs } from "@/components/training-tabs";
 import { getI18n } from "@/lib/i18n/server";
 import { exerciseName } from "@/lib/i18n/core";
@@ -53,7 +53,7 @@ export default async function EnginePage({ searchParams }: PageProps<"/programs/
             {prefs.map(([en, n]) => (
               <li key={en} className="flex items-center justify-between gap-2">
                 <span>{label(en)} <span className={n > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}>· {scoreText(n)}</span></span>
-                <form action={removeGymPref.bind(null, en)}><button className="text-xs text-red-600 underline">{t("Διαγραφή")}</button></form>
+                <form action={removeGymPref.bind(null, en)}><TextButton confirm={t("Σίγουρα διαγραφή;")} className="text-xs text-red-600 underline">{t("Διαγραφή")}</TextButton></form>
               </li>
             ))}
             {!prefs.length && <li className="text-zinc-500">{t("Καμία προτίμηση ακόμα.")}</li>}
@@ -70,7 +70,7 @@ export default async function EnginePage({ searchParams }: PageProps<"/programs/
                     <span className="font-medium">{x.name}</span>
                     <span className="text-zinc-500"> · {g.goal ? t(GOAL_LABEL[g.goal]) : "—"}{g.days ? ` · ${t("{n} ημέρες", { n: g.days })}` : ""}</span>
                   </span>
-                  <form action={deleteTemplate.bind(null, x.id)}><button className="text-xs text-red-600 underline">{t("Διαγραφή")}</button></form>
+                  <form action={deleteTemplate.bind(null, x.id)}><TextButton confirm={t("Σίγουρα διαγραφή;")} className="text-xs text-red-600 underline">{t("Διαγραφή")}</TextButton></form>
                 </li>
               );
             })}

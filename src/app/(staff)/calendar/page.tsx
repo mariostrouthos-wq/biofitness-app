@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/auth";
 import { addDays, dayStartIso, today } from "@/lib/format";
 import { appUrl } from "@/lib/app-url";
-import { Button, Card, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, TextButton } from "@/components/ui";
 import { MemberPicker } from "@/components/member-picker";
 import { LocationSelect } from "@/components/location-select";
 import { CalendarLinks } from "@/components/calendar-links";
@@ -264,7 +264,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
                       <span className="text-zinc-500"> · {t("ανά {n} λεπτά", { n: h.slot_min })} · {t(MODE_LABEL[h.mode] ?? h.mode)}{h.location_id && locName.has(h.location_id) ? ` · ${locName.get(h.location_id)}` : ""}</span>
                     </span>
                     {canEditHours && (
-                      <form action={deleteAvailability.bind(null, back, h.id)}><button className="text-xs text-red-600 underline">{t("Αφαίρεση")}</button></form>
+                      <form action={deleteAvailability.bind(null, back, h.id)}><TextButton confirm={t("Να αφαιρεθούν αυτές οι ώρες;")} className="text-xs text-red-600 underline">{t("Αφαίρεση")}</TextButton></form>
                     )}
                   </li>
                 ))}

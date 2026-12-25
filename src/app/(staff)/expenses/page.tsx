@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { dbMessage, fail } from "@/lib/actions";
 import { num, str, today } from "@/lib/format";
 import { LocationSelect } from "@/components/location-select";
-import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, Table, Td, TextButton } from "@/components/ui";
 import { getI18n } from "@/lib/i18n/server";
 
 async function createExpense(fd: FormData) {
@@ -116,7 +116,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/expense
                   </Td>
                   <Td>{euro(e.amount)}<span className="block text-xs text-zinc-500">{t("ΦΠΑ")} {e.vat_pct}%</span></Td>
                   <Td>
-                    <form action={deleteExpense.bind(null, e.id)}><button className="text-xs text-red-600 underline">{t("Διαγραφή")}</button></form>
+                    <form action={deleteExpense.bind(null, e.id)}><TextButton confirm={t("Να διαγραφεί το έξοδο;")} className="text-xs text-red-600 underline">{t("Διαγραφή")}</TextButton></form>
                   </Td>
                 </tr>
               ))}

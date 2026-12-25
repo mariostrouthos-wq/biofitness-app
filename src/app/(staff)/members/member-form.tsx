@@ -31,16 +31,19 @@ export async function MemberForm({
   trainers,
   locations = [],
   member,
+  initialName,
 }: {
   action: (fd: FormData) => Promise<void>;
   trainers: Trainer[];
   locations?: Location[];
   member?: Member;
+  /** A new member's name, already typed in the search box. */
+  initialName?: string;
 }) {
   const { t } = await getI18n();
   return (
     <form action={action} className="grid gap-4 sm:grid-cols-2">
-      <Field label={t("Ονοματεπώνυμο *")} name="full_name" required defaultValue={member?.full_name} />
+      <Field label={t("Ονοματεπώνυμο *")} name="full_name" required defaultValue={member?.full_name ?? initialName} />
       <Field label={t("Τηλέφωνο (με +357)")} name="phone" type="tel" defaultValue={member?.phone ?? ""} />
       <Field label="Email" name="email" type="email" defaultValue={member?.email ?? ""} />
       <Field label={t("Ημερομηνία γέννησης")} name="birth_date" type="date" defaultValue={member?.birth_date ?? ""} />

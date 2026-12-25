@@ -5,6 +5,7 @@ import { enRehab } from "./en-rehab";
 import { enCatalog } from "./en-catalog";
 import { enPayments } from "./en-payments";
 import { enCalendar } from "./en-calendar";
+import { enUsability } from "./en-usability";
 
 export const en: Record<string, string> = {
   // ---- Training section: programs + exercise library together
@@ -685,6 +686,7 @@ export const en: Record<string, string> = {
 
   ...enPayments,
   ...enCalendar,
+  ...enUsability,
   ...enLibrary,
   ...enRehab,
   ...enCatalog,

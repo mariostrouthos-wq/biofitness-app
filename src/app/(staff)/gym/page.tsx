@@ -4,7 +4,7 @@ import { appUrl } from "@/lib/app-url";
 import { getMyGym, monthlyFee } from "@/lib/gym";
 import { canRecur, platformKeys, providers } from "@/lib/pay";
 import { getI18n } from "@/lib/i18n/server";
-import { Button, Card, ErrorNote, Field, PageTitle, Select } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, TextButton } from "@/components/ui";
 import { GymBrand } from "@/components/gym-brand";
 import { cancelInvite, inviteStaff, payPlatform, removeStaff, saveGym, savePaymentKeys, stopAutoRenewal } from "./actions";
 
@@ -155,7 +155,7 @@ export default async function GymPage({ searchParams }: PageProps<"/gym">) {
               <li key={s.id} className="flex items-center justify-between gap-2 py-2">
                 <span>{s.full_name || s.email} · <span className="text-zinc-500">{s.role === "admin" ? t("Διαχειριστής") : t("Προπονητής")}</span></span>
                 {s.id !== profile.id && (
-                  <form action={removeStaff.bind(null, s.id)}><button className="text-xs text-red-600 underline">{t("Αφαίρεση")}</button></form>
+                  <form action={removeStaff.bind(null, s.id)}><TextButton confirm={t("Να αφαιρεθεί από το προσωπικό; Δεν θα μπορεί πια να μπει στο CRM.")} className="text-xs text-red-600 underline">{t("Αφαίρεση")}</TextButton></form>
                 )}
               </li>
             ))}

@@ -2,7 +2,7 @@ import { MemberPicker } from "@/components/member-picker";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
-import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea } from "@/components/ui";
+import { Button, Card, ErrorNote, Field, PageTitle, Select, TextArea, TextButton } from "@/components/ui";
 import { Badge, LinkedText, goals, isRehabProtocol, levelLabel, programLevels, youtubeSearchUrl } from "@/lib/library";
 import { addDay, addProgramExercise, assignTemplate, copyDay, copyWeek, deleteDay, deleteProgram, duplicateProgram, moveProgramExercise, removeProgramExercise, showWeek, updateDay, updateProgramExercise, updateProgramInfo } from "../actions";
 import { ConfirmButton } from "@/components/confirm-button";
@@ -192,7 +192,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
                       <span className="ml-auto flex items-center gap-2 text-xs">
                         {i > 0 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, -1)}><button title={t("Πάνω")} className="px-1 text-zinc-500 hover:text-zinc-900">↑</button></form>}
                         {i < all.length - 1 && <form action={moveProgramExercise.bind(null, id, d.id, r.id, 1)}><button title={t("Κάτω")} className="px-1 text-zinc-500 hover:text-zinc-900">↓</button></form>}
-                        <form action={removeProgramExercise.bind(null, id, r.id)}><button className="text-red-600 underline">{t("Αφαίρεση")}</button></form>
+                        <form action={removeProgramExercise.bind(null, id, r.id)}><TextButton confirm={t("Να αφαιρεθεί η άσκηση από το πρόγραμμα;")} className="text-red-600 underline">{t("Αφαίρεση")}</TextButton></form>
                       </span>
                     </div>
                     <details className="mt-1 pl-9">
